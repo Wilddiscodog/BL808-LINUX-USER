@@ -1,0 +1,265 @@
+/dts-v1/;
+
+/ {
+	model = "T-HEAD c906 simple soc";
+	compatible = "thead,c910_simple_soc";
+	#address-cells = <0x2>;
+	#size-cells = <0x2>;
+
+	memory@0 {
+		device_type = "memory";
+		/* 0x50000000~0x53DFFFFF; 0x53E00000~0x53FFFFFF is OpenSBI + M0 WiFi fw */
+		reg = <0x0 0x50000000 0x0 0x3100000>;
+	};
+
+	cpus {
+		#address-cells = <0x1>;
+		#size-cells = <0x0>;
+		timebase-frequency = <0xf4240>;
+
+		cpu@0 {
+			device_type = "cpu";
+			reg = <0x0>;
+			status = "okay";
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcvsu";
+			mmu-type = "riscv,sv39";
+
+			interrupt-controller {
+				#interrupt-cells = <0x1>;
+				compatible = "riscv,cpu-intc";
+				interrupt-controller;
+				phandle = <0x1>;
+			};
+		};
+	};
+
+	soc {
+		#address-cells = <0x2>;
+		#size-cells = <0x2>;
+		compatible = "simple-bus";
+		ranges;
+
+		interrupt-controller@e0000000 {
+			#interrupt-cells = <0x1>;
+			compatible = "riscv,plic0";
+			interrupt-controller;
+			interrupts-extended = <0x1 0xffffffff 0x1 0x9>;
+			reg = <0x0 0xe0000000 0x0 0x4000000>;
+			reg-names = "control";
+			riscv,max-priority = <0x7>;
+			riscv,ndev = <82>;
+			phandle = <0x2>;
+		};
+
+		mm-clock {
+			compatible = "fixed-clock";
+			clock-frequency = <0x2625a00>;
+			clock-output-names = "mm_xclk";
+			#clock-cells = <0x0>;
+			phandle = <0x3>;
+		};
+
+		pmu {
+			interrupt-parent = <0x1>;
+			interrupts = <0x11>;
+			compatible = "thead,c900_pmu";
+		};
+
+		serial@30002000 {
+			compatible = "bflb-uart,uart0";
+			reg = <0x0 0x30002000 0x0 0x1000>;
+			interrupt-parent = <0x2>;
+			interrupts = <0x14>;
+			clocks = <0x3>;
+			clock-frequency = <0x2625a00>;
+			clock-names = "baudclk";
+			status = "okay";
+		};
+		
+		ipc@30005000 {
+			compatible = "bflb-ipc,ipc0";
+			reg = <0x0 0x30005000 0x0 0x1000>;
+			interrupt-parent = <0x2>;
+			interrupts = <0x36>;
+			status = "okay";
+		};
+		
+		shm@30005000 {
+			compatible = "bflb-shm,shm0";
+			reg = <0x0 0x30005000 0x0 0x1000>;
+			interrupt-parent = <0x2>;
+			interrupts = <0x36>;
+			status = "okay";
+		};
+
+		/*
+		 * MCU-domain interrupt aggregation (GLB), shared by SDH, GPIO,
+		 * UART2 etc. The M0/WiFi-domain interrupt sources are exposed to
+		 * the C906 through one PLIC line (IRQ 81).
+		 */
+		m0ic: mcu-interrupt-controller@20000050 {
+			compatible = "bflb,bl808-mcu-irq";
+			interrupt-parent = <0x2>;
+			interrupts = <81>;
+			reg = <0x0 0x20000050 0x0 0x18>;
+			interrupt-controller;
+			#address-cells = <0>;
+			#interrupt-cells = <1>;
+		};
+
+		/*
+		 * GLB GPIO/Pinctrl + IRQ controller.
+		 * Routes MCU-domain GPIO_INT0 (m0ic IRQ 44) directly to C906.
+		 */
+		pinctrl: pinctrl@200008c4 {
+			compatible = "bflb,pinctrl";
+			reg = <0x0 0x200008c4 0x0 0xb8>;
+			interrupt-parent = <&m0ic>;
+			interrupts = <44>;
+			interrupt-controller;
+			#interrupt-cells = <2>;
+			gpio-controller;
+			#gpio-cells = <2>;
+			bflb,npins = <46>;
+			status = "okay";
+		};
+
+		xip_flash@58580000 {
+			compatible = "mtd-rom";
+			reg = <0x0 0x58580000 0x0 0x400000>;
+			linux,mtd-name = "xip-flash.0";
+			erase-size = <0x10000>;
+			bank-width = <0x4>;
+			#address-cells = <0x1>;
+			#size-cells = <0x1>;
+
+		};
+
+
+		sdh: sdh-clk {
+			compatible = "fixed-clock";
+			clock-frequency = <96000000>;
+			clock-output-names = "sdh";
+			#clock-cells = <0>;
+		};
+		
+		sdhci0: sdhci@20060000 {
+			compatible = "bflb,bl808-sdhci";
+			reg = <0x0 0x20060000 0x0 0x100>;
+			interrupts-extended = <&m0ic 17>;
+			clocks = <&sdh>;
+			bus-width = <4>;
+			broken-cd;
+			no-sdio;
+			no-mmc;
+			status = "okay";
+		};
+
+		/*
+		 * Standard MIPI-DPI RGB565 LCD (800x480, LCD_DPI_STANDARD).
+		 * Set bflb,dpi-pins (and optional bflb,bl-pin / bflb,rst-pin)
+		 * to match your board's GPIO wiring.
+		 */
+		dpi_fb: display@30012900 {
+			compatible = "bflb,bl808-dpi-fb";
+			reg = <0x0 0x30012900 0x0 0x100>,
+			      <0x0 0x30010000 0x0 0x100>,
+			      <0x0 0x20000000 0x0 0x1000>;
+			interrupt-parent = <0x2>;
+			interrupts = <63>;
+			bflb,width = <800>;
+			bflb,height = <480>;
+			/*
+			 * Panel datasheet (800x480 RGB, typ.):
+			 *   DCLK 30 MHz (1500 MHz / 50), FPS ~61.6 Hz
+			 *   HSYNC: th=928 (thd=800, thpw=48, thb=88 incl. thpw -> HBP=40, thfp=40)
+			 *   VSYNC: tv=525 (tvd=480, tvpw=3,  tvb=32 incl. tvpw -> VBP=29, tvfp=13)
+			 *   h-blank = 48 + 40 + 40 = 128, v-blank = 3 + 29 + 13 = 45
+			 */
+			bflb,h-total = <928>;
+			bflb,h-blank = <128>;
+			bflb,v-total = <525>;
+			bflb,v-blank = <45>;
+			bflb,hsync-width = <48>;
+			bflb,hfp-width = <40>;
+			bflb,vsync-width = <3>;
+			bflb,vfp-width = <13>;
+			bflb,clk-div = <50>;
+			bflb,clko-inv;
+			/* 12:VS, 13:HS, 16:PCLK, 17-32:RGB565, 33:DE */
+			bflb,dpi-pins = <12 13 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33>;
+			/* IO8 is shared with GT911 reset-gpios, reset is coordinated by gt911 */
+			/* bflb,bl-pin = <...>; */
+			status = "okay";
+		};
+
+		/*
+		 * 512 KB high-speed MM-domain on-chip SRAM (0x3EF80000 ~ 0x3EFFFFFF).
+		 * Exposed via standard Linux mmio-sram + genalloc:
+		 *   - 0x00000 ~ 0x3FFFF (256 KB): kernel genalloc pool (of_gen_pool_get)
+		 *   - 0x40000 ~ 0x7FFFF (256 KB): exported to user space via sysfs mmap
+		 */
+		mm_sram: sram@3ef80000 {
+			compatible = "mmio-sram";
+			reg = <0x0 0x3ef80000 0x0 0x80000>;
+			#address-cells = <1>;
+			#size-cells = <1>;
+			ranges = <0x0 0x0 0x3ef80000 0x80000>;
+
+			user_sram: sram-section@40000 {
+				reg = <0x40000 0x40000>;
+				export;
+			};
+		};
+
+		/*
+		 * BL808 USB2.0 OTG controller (Faraday FOTG210, Host mode by default).
+		 * Clocks & PHY are initialized early by E907; IRQ 21 routed via m0ic.
+		 */
+		usb0: usb@20072000 {
+			compatible = "faraday,fotg210";
+			reg = <0x0 0x20072000 0x0 0x1000>;
+			interrupt-parent = <&m0ic>;
+			interrupts = <21>;
+			status = "okay";
+		};
+	};
+
+	/*
+	 * Touch I2C bus via i2c-gpio: IO6=SCL, IO7=SDA.
+	 * GPIO flags 0x16 = GPIO_ACTIVE_HIGH(0) | GPIO_OPEN_DRAIN(6) | GPIO_PULL_UP(16).
+	 */
+	i2c_touch: i2c-gpio-0 {
+		compatible = "i2c-gpio";
+		scl-gpios = <&pinctrl 6 0x16>;
+		sda-gpios = <&pinctrl 7 0x16>;
+		i2c-gpio,delay-us = <5>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		status = "okay";
+
+		/*
+		 * GT911 capacitive touchscreen:
+		 *  - IO11: T-INT (IRQ_TYPE_EDGE_FALLING = 2)
+		 *  - IO8 : T-RST (shared with LCD_RESET, GPIO_ACTIVE_HIGH | GPIO_PULL_UP = 0x10)
+		 *  - Address 0x5d selected by holding INT low on RST rising edge
+		 */
+		gt911@5d {
+			compatible = "goodix,gt911";
+			reg = <0x5d>;
+			interrupt-parent = <&pinctrl>;
+			interrupts = <11 2>;
+			irq-gpios = <&pinctrl 11 0>;
+			reset-gpios = <&pinctrl 8 0x10>;
+			touchscreen-size-x = <800>;
+			touchscreen-size-y = <480>;
+			status = "okay";
+		};
+	};
+
+	chosen {
+		bootargs = "console=ttyS0,2000000 loglevel=8 earlyprintk earlycon=sbi initrd=0x52000000,0x800000 root=/dev/ram0 rw rootwait rootfstype=ext2";
+		stdout-path = "/soc/serial@30002000:2000000";
+	};
+};

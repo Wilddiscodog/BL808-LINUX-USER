@@ -1,0 +1,48 @@
+#!/bin/sh
+export LD_LIBRARY_PATH=/lib:/usr/lib
+echo "--------Start Local Services--------"
+
+# SD card auto-mount & verification (console RX on IO41 is broken,
+# so results are printed to the console instead of typed manually)
+echo "======== SD card check ========"
+if [ ! -e /dev/mmcblk0 ]; then
+    # devtmpfs may be covered by the tmpfs mounted at /dev in fstab
+    grep -q devtmpfs /proc/mounts || mount -t devtmpfs none /dev 2>/dev/null
+fi
+if [ -e /dev/mmcblk0 ]; then
+    echo "mmc devices: $(ls /dev/mmcblk*)"
+    if ! grep -q "mmcblk0p1" /proc/mounts; then
+        mount -t vfat /dev/mmcblk0p1 /mnt/sd 2>/dev/null ||
+        mount /dev/mmcblk0p1 /mnt/sd 2>/dev/null
+    fi
+    if grep -q "mmcblk0" /proc/mounts; then
+        echo "SD card MOUNTED OK at /mnt/sd"
+        df -h /mnt/sd
+        echo "files on card:"
+        ls /mnt/sd
+    else
+        echo "SD detected but MOUNT FAILED (no partition / unsupported fs?)"
+    fi
+else
+    echo "NO SD card detected (/dev/mmcblk* missing)"
+fi
+echo "======== SD check done ========"
+
+# M0 now boots directly into FreeRTOS + Wi-Fi + xram_net firmware from Flash Group0 (0x10000).
+# No need to run m0load.
+
+# Auto-load xram_net Wi-Fi virtual Ethernet driver (bleth0/bleth1)
+if [ -f /lib/modules/xram_net.ko ]; then
+    echo "Loading xram_net.ko..."
+    insmod /lib/modules/xram_net.ko
+    ifconfig bleth0 up 2>/dev/null
+    udhcpc -i bleth0 -s /usr/share/udhcpc/default.script -b >/dev/null 2>&1 &
+fi
+# Disable fbcon blinking cursor before starting LVGL UI
+if [ -w /sys/class/graphics/fbcon/cursor_blink ]; then
+    echo 0 > /sys/class/graphics/fbcon/cursor_blink
+fi
+if [ -x /usr/bin/m1s_launcher ]; then
+    echo "Starting m1s_launcher (LVGL UI)..."
+    /usr/bin/m1s_launcher >/dev/null 2>&1 &
+fi
