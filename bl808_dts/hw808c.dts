@@ -224,6 +224,24 @@
 			interrupts = <21>;
 			status = "okay";
 		};
+
+		mjpeg0: mjpeg@30021000 {
+			compatible = "bflb,bl808-mjpeg";
+			reg = <0x0 0x30021000 0x0 0x1000>;
+			status = "okay";
+		};
+
+		h264_0: h264@30022000 {
+			compatible = "bflb,bl808-h264";
+			reg = <0x0 0x30022000 0x0 0x1000>;
+			status = "okay";
+		};
+
+		rtc0: rtc@2000f000 {
+			compatible = "bflb,bl808-rtc";
+			reg = <0x0 0x2000f000 0x0 0x200>;
+			status = "okay";
+		};
 	};
 
 	/*

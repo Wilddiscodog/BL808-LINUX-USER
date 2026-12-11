@@ -10,6 +10,9 @@ apps/m1s_launcher/build/*
 apps/m1s_launcher/m1s_launcher
 apps/m1s_launcher/m1s_ctl
 apps/m1s_launcher/m1s_ota
+apps/m1s_screen_httpd/m1s_screen_httpd
+apps/m1s_h264_test/m1s_h264_test
+apps/m1s_screen_stream/m1s_screen_stream
 
 bl_mcu_sdk_bl808/out/*
 bl_mcu_sdk_bl808/build/*

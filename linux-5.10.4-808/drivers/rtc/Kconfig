@@ -1932,6 +1932,11 @@ config RTC_DRV_HID_SENSOR_TIME
 	  If this driver is compiled as a module, it will be named
 	  rtc-hid-sensor-time.
 
+config RTC_DRV_BFLB
+	tristate "Bouffalo Lab BL808 HBN RTC"
+	help
+	  Support for the Bouffalo Lab BL808 HBN 32.768 kHz RTC controller.
+
 config RTC_DRV_GOLDFISH
 	tristate "Goldfish Real Time Clock"
 	depends on OF && HAS_IOMEM

@@ -481,4 +481,18 @@ source "drivers/misc/ocxl/Kconfig"
 source "drivers/misc/cardreader/Kconfig"
 source "drivers/misc/habanalabs/Kconfig"
 source "drivers/misc/uacce/Kconfig"
+config BFLB_MJPEG
+	tristate "Bouffalo Lab BL808 hardware MJPEG encoder"
+	depends on OF
+	help
+	  Hardware MJPEG (JPEG) encoder of the BL808 MM domain at 0x30021000.
+	  Exposes /dev/bflb_mjpeg (SW frame mode, YUYV input, JPEG output).
+
+config BFLB_H264
+	tristate "Bouffalo Lab BL808 hardware H.264 encoder"
+	depends on OF
+	help
+	  Hardware H.264 encoder (VIDEO block) of the BL808 at 0x30022000.
+	  Exposes /dev/bflb_h264 (SW frame mode, NV12 input, Annex-B output).
+
 endmenu

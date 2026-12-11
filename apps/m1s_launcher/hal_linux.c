@@ -27,10 +27,18 @@ static int touch_x = 0;
 static int touch_y = 0;
 static bool touch_pressed = false;
 
+static int mouse_fd = -1;
+static int mouse_x = SCREEN_WIDTH / 2;
+static int mouse_y = SCREEN_HEIGHT / 2;
+static bool mouse_pressed = false;
+static uint32_t mouse_last_scan_ms = 0;
+static lv_obj_t *mouse_cursor_obj = NULL;
+
 static lv_disp_draw_buf_t draw_buf;
 static lv_color_t *buf1 = NULL;
 static lv_disp_drv_t disp_drv;
 static lv_indev_drv_t indev_drv;
+static lv_indev_drv_t mouse_indev_drv;
 
 uint32_t hal_get_tick_ms(void)
 {
@@ -91,6 +99,144 @@ static void touch_read_cb(lv_indev_drv_t *drv, lv_indev_data_t *data)
     data->point.x = (lv_coord_t)touch_x;
     data->point.y = (lv_coord_t)touch_y;
     data->state = touch_pressed ? LV_INDEV_STATE_PRESSED : LV_INDEV_STATE_RELEASED;
+}
+
+/* 12x18 crisp white-with-black-outline arrow cursor (RGB565 + alpha) */
+#define CURSOR_W 12
+#define CURSOR_H 18
+static const char *cursor_art[CURSOR_H] = {
+    "X...........",
+    "XX..........",
+    "XOX.........",
+    "XOOX........",
+    "XOOOX.......",
+    "XOOOOX......",
+    "XOOOOOX.....",
+    "XOOOOOOX....",
+    "XOOOOOOOX...",
+    "XOOOOOOOOX..",
+    "XOOOOOOOOOX.",
+    "XOOOOOOXXXXX",
+    "XOOOXOOX....",
+    "XOOX.XOOX...",
+    "XOX..XOOX...",
+    "XX....XOOX..",
+    "X.....XOOX..",
+    ".......XX..."
+};
+static uint8_t cursor_map[CURSOR_W * CURSOR_H * LV_IMG_PX_SIZE_ALPHA_BYTE];
+static lv_img_dsc_t cursor_img_dsc;
+
+static void build_cursor_img(void)
+{
+    uint8_t *p = cursor_map;
+    for (int y = 0; y < CURSOR_H; y++) {
+        for (int x = 0; x < CURSOR_W; x++) {
+            char c = cursor_art[y][x];
+            lv_color_t col;
+            uint8_t opa;
+            if (c == 'X') {
+                col = lv_color_hex(0x000000);
+                opa = 255;
+            } else if (c == 'O') {
+                col = lv_color_hex(0xFFFFFF);
+                opa = 255;
+            } else {
+                col = lv_color_hex(0x000000);
+                opa = 0;
+            }
+            p[0] = (uint8_t)(col.full & 0xFF);
+            p[1] = (uint8_t)((col.full >> 8) & 0xFF);
+            p[2] = opa;
+            p += LV_IMG_PX_SIZE_ALPHA_BYTE;
+        }
+    }
+    cursor_img_dsc.header.always_zero = 0;
+    cursor_img_dsc.header.w = CURSOR_W;
+    cursor_img_dsc.header.h = CURSOR_H;
+    cursor_img_dsc.header.cf = LV_IMG_CF_TRUE_COLOR_ALPHA;
+    cursor_img_dsc.data_size = sizeof(cursor_map);
+    cursor_img_dsc.data = cursor_map;
+}
+
+#define TEST_BIT(arr, bit) ((arr[(bit) / (8 * sizeof(unsigned long))] >> ((bit) % (8 * sizeof(unsigned long)))) & 1UL)
+
+static int open_mouse_evdev(void)
+{
+    char path[32];
+    for (int i = 1; i <= 10; i++) {
+        snprintf(path, sizeof(path), "/dev/input/event%d", i);
+        int fd = open(path, O_RDONLY | O_NONBLOCK);
+        if (fd < 0) continue;
+
+        unsigned long ev_bits[(EV_MAX + 8 * sizeof(unsigned long)) / (8 * sizeof(unsigned long))] = {0};
+        unsigned long rel_bits[(REL_MAX + 8 * sizeof(unsigned long)) / (8 * sizeof(unsigned long))] = {0};
+        unsigned long key_bits[(KEY_MAX + 8 * sizeof(unsigned long)) / (8 * sizeof(unsigned long))] = {0};
+
+        if (ioctl(fd, EVIOCGBIT(0, sizeof(ev_bits)), ev_bits) >= 0 &&
+            TEST_BIT(ev_bits, EV_REL) && TEST_BIT(ev_bits, EV_KEY) &&
+            ioctl(fd, EVIOCGBIT(EV_REL, sizeof(rel_bits)), rel_bits) >= 0 &&
+            TEST_BIT(rel_bits, REL_X) && TEST_BIT(rel_bits, REL_Y) &&
+            ioctl(fd, EVIOCGBIT(EV_KEY, sizeof(key_bits)), key_bits) >= 0 &&
+            TEST_BIT(key_bits, BTN_LEFT)) {
+            char name[64] = "mouse";
+            (void)ioctl(fd, EVIOCGNAME(sizeof(name)), name);
+            printf("m1s_launcher: USB mouse attached: %s (%s)\n", path, name);
+            return fd;
+        }
+        close(fd);
+    }
+    return -1;
+}
+
+static void mouse_read_cb(lv_indev_drv_t *drv, lv_indev_data_t *data)
+{
+    (void)drv;
+    struct input_event ev;
+
+    if (mouse_fd < 0) {
+        uint32_t now = hal_get_tick_ms();
+        if (now - mouse_last_scan_ms >= 1000U) {
+            mouse_last_scan_ms = now;
+            mouse_fd = open_mouse_evdev();
+            if (mouse_fd >= 0 && mouse_cursor_obj) {
+                lv_obj_clear_flag(mouse_cursor_obj, LV_OBJ_FLAG_HIDDEN);
+            }
+        }
+    }
+
+    if (mouse_fd >= 0) {
+        ssize_t n;
+        while ((n = read(mouse_fd, &ev, sizeof(ev))) == (ssize_t)sizeof(ev)) {
+            if (ev.type == EV_REL) {
+                if (ev.code == REL_X) {
+                    mouse_x += ev.value;
+                } else if (ev.code == REL_Y) {
+                    mouse_y += ev.value;
+                }
+            } else if (ev.type == EV_KEY && ev.code == BTN_LEFT) {
+                mouse_pressed = (ev.value != 0);
+            }
+        }
+        if (n < 0 && errno != EAGAIN && errno != EWOULDBLOCK) {
+            printf("m1s_launcher: USB mouse disconnected\n");
+            close(mouse_fd);
+            mouse_fd = -1;
+            mouse_pressed = false;
+            if (mouse_cursor_obj) {
+                lv_obj_add_flag(mouse_cursor_obj, LV_OBJ_FLAG_HIDDEN);
+            }
+        }
+    }
+
+    if (mouse_x < 0) mouse_x = 0;
+    if (mouse_x >= (int)fb_w) mouse_x = (int)fb_w - 1;
+    if (mouse_y < 0) mouse_y = 0;
+    if (mouse_y >= (int)fb_h) mouse_y = (int)fb_h - 1;
+
+    data->point.x = (lv_coord_t)mouse_x;
+    data->point.y = (lv_coord_t)mouse_y;
+    data->state = mouse_pressed ? LV_INDEV_STATE_PRESSED : LV_INDEV_STATE_RELEASED;
 }
 
 static void disable_fbcon_cursor(void)
@@ -176,7 +322,27 @@ int hal_linux_init(void)
     indev_drv.read_cb = touch_read_cb;
     lv_indev_drv_register(&indev_drv);
 
-    printf("m1s_launcher HAL ready: %ux%u, touch_fd=%d\n", fb_w, fb_h, touch_fd);
+    /* USB mouse input device (auto-detects & hot-plugs /dev/input/event1..10) */
+    mouse_x = (int)(fb_w / 2);
+    mouse_y = (int)(fb_h / 2);
+    mouse_fd = open_mouse_evdev();
+    mouse_last_scan_ms = hal_get_tick_ms();
+
+    lv_indev_drv_init(&mouse_indev_drv);
+    mouse_indev_drv.type = LV_INDEV_TYPE_POINTER;
+    mouse_indev_drv.read_cb = mouse_read_cb;
+    lv_indev_t *mouse_indev = lv_indev_drv_register(&mouse_indev_drv);
+
+    build_cursor_img();
+    mouse_cursor_obj = lv_img_create(lv_scr_act());
+    lv_img_set_src(mouse_cursor_obj, &cursor_img_dsc);
+    lv_indev_set_cursor(mouse_indev, mouse_cursor_obj);
+    if (mouse_fd < 0) {
+        lv_obj_add_flag(mouse_cursor_obj, LV_OBJ_FLAG_HIDDEN);
+    }
+
+    printf("m1s_launcher HAL ready: %ux%u, touch_fd=%d, mouse_fd=%d\n",
+           fb_w, fb_h, touch_fd, mouse_fd);
     return 0;
 }
 
@@ -189,6 +355,10 @@ void hal_linux_deinit(void)
     if (touch_fd >= 0) {
         close(touch_fd);
         touch_fd = -1;
+    }
+    if (mouse_fd >= 0) {
+        close(mouse_fd);
+        mouse_fd = -1;
     }
     if (fb_mem) {
         munmap(fb_mem, fb_size);

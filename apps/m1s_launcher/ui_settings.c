@@ -25,12 +25,18 @@ static lv_obj_t *g_spinner = NULL;
 static lv_obj_t *g_panel_wifi = NULL;
 static lv_obj_t *g_panel_disp = NULL;
 static lv_obj_t *g_panel_ota = NULL;
+static lv_obj_t *g_panel_stream = NULL;
 static lv_obj_t *g_panel_about = NULL;
 
 static lv_obj_t *g_nav_wifi_btn = NULL;
 static lv_obj_t *g_nav_disp_btn = NULL;
 static lv_obj_t *g_nav_ota_btn = NULL;
+static lv_obj_t *g_nav_stream_btn = NULL;
 static lv_obj_t *g_nav_about_btn = NULL;
+
+/* Stream panel widgets */
+static lv_obj_t *g_stream_status_lbl = NULL;
+static lv_obj_t *g_stream_url_lbl = NULL;
 
 /* Display live tuner widgets */
 static lv_obj_t *g_disp_info_lbl = NULL;
@@ -624,16 +630,133 @@ static void forget_btn_cb(lv_event_t *e)
     wifi_mgr_forget();
 }
 
+#define STREAM_MJPEG_PID   "/tmp/m1s_mjpeg.pid"
+#define STREAM_RTSP_PID    "/tmp/m1s_rtsp.pid"
+#define STREAM_PENDING_MS  4000
+
+/* One switchable stream service = one m1s_screen_stream process */
+typedef struct {
+    const char *args;           /* m1s_screen_stream options for this service */
+    const char *pidfile;       /* the process writes its PID here */
+    lv_obj_t   *sw;            /* switch widget */
+    bool        want;          /* state requested by the user */
+    uint32_t    pending_until; /* lv_tick: follow `want` until then */
+} stream_svc_t;
+
+static stream_svc_t g_svc_mjpeg = { "-h 8081 -r 0",  STREAM_MJPEG_PID, NULL, false, 0 };
+static stream_svc_t g_svc_rtsp  = { "-h 0 -r 8554", STREAM_RTSP_PID,  NULL, false, 0 };
+
+static pid_t stream_read_pid(const char *path)
+{
+    FILE *f = fopen(path, "r");
+    long pid = 0;
+
+    if (!f)
+        return 0;
+    if (fscanf(f, "%ld", &pid) != 1)
+        pid = 0;
+    fclose(f);
+    return (pid_t)pid;
+}
+
+static bool stream_is_running(const char *pidfile)
+{
+    pid_t pid = stream_read_pid(pidfile);
+
+    if (pid <= 0)
+        return false;
+    if (kill(pid, 0) == 0)
+        return true;
+    unlink(pidfile);    /* stale: process has exited */
+    return false;
+}
+
+static void stream_start(const stream_svc_t *svc)
+{
+    char cmd[256];
+
+    if (stream_is_running(svc->pidfile))
+        return;
+    snprintf(cmd, sizeof(cmd), "/usr/bin/m1s_screen_stream %s -p %s >/dev/null 2>&1 &",
+             svc->args, svc->pidfile);
+    system(cmd);
+}
+
+static void stream_stop(const stream_svc_t *svc)
+{
+    pid_t pid = stream_read_pid(svc->pidfile);
+
+    if (pid > 0)
+        kill(pid, SIGTERM);
+}
+
+static void stream_sync_switch(stream_svc_t *svc, bool running)
+{
+    if (!svc->sw)
+        return;
+    /* Right after a toggle keep the switch where the user put it until the process catches up */
+    if (svc->pending_until && lv_tick_get() < svc->pending_until && running != svc->want)
+        return;
+    svc->pending_until = 0;
+    if (running)
+        lv_obj_add_state(svc->sw, LV_STATE_CHECKED);
+    else
+        lv_obj_clear_state(svc->sw, LV_STATE_CHECKED);
+}
+
+static void sync_stream_status(const wifi_status_t *wst)
+{
+    if (!g_stream_status_lbl)
+        return;
+
+    bool m = stream_is_running(STREAM_MJPEG_PID);
+    bool r = stream_is_running(STREAM_RTSP_PID);
+
+    stream_sync_switch(&g_svc_mjpeg, m);
+    stream_sync_switch(&g_svc_rtsp, r);
+
+    lv_label_set_text_fmt(g_stream_status_lbl, "MJPEG: %s      RTSP H.264: %s",
+                          m ? "RUNNING" : "STOPPED", r ? "RUNNING" : "STOPPED");
+    lv_obj_set_style_text_color(g_stream_status_lbl,
+                                (m || r) ? lv_color_hex(0x22C55E) : lv_color_hex(0x94A3B8), 0);
+
+    if (g_stream_url_lbl && wst) {
+        const char *ip = (wst->state == WIFI_STATE_CONNECTED && wst->ip_addr[0])
+                             ? wst->ip_addr : "<device-ip>";
+        lv_label_set_text_fmt(g_stream_url_lbl,
+                              "HTTP / MJPEG:  http://%s:8081/\n"
+                              "RTSP / H.264:  rtsp://%s:8554/screen", ip, ip);
+    }
+}
+
+static void stream_switch_cb(lv_event_t *e)
+{
+    stream_svc_t *svc = (stream_svc_t *)lv_event_get_user_data(e);
+    wifi_status_t st;
+
+    svc->want = lv_obj_has_state(svc->sw, LV_STATE_CHECKED);
+    svc->pending_until = lv_tick_get() + STREAM_PENDING_MS;
+    if (svc->want)
+        stream_start(svc);
+    else
+        stream_stop(svc);
+
+    wifi_mgr_get_status(&st);
+    sync_stream_status(&st);
+}
+
 static void select_tab(int tab)
 {
     lv_obj_add_flag(g_panel_wifi, LV_OBJ_FLAG_HIDDEN);
     lv_obj_add_flag(g_panel_disp, LV_OBJ_FLAG_HIDDEN);
     lv_obj_add_flag(g_panel_ota, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_add_flag(g_panel_stream, LV_OBJ_FLAG_HIDDEN);
     lv_obj_add_flag(g_panel_about, LV_OBJ_FLAG_HIDDEN);
 
     lv_obj_set_style_bg_color(g_nav_wifi_btn, lv_color_hex(0x334155), 0);
     lv_obj_set_style_bg_color(g_nav_disp_btn, lv_color_hex(0x334155), 0);
     lv_obj_set_style_bg_color(g_nav_ota_btn, lv_color_hex(0x334155), 0);
+    lv_obj_set_style_bg_color(g_nav_stream_btn, lv_color_hex(0x334155), 0);
     lv_obj_set_style_bg_color(g_nav_about_btn, lv_color_hex(0x334155), 0);
 
     if (tab == 0) {
@@ -646,16 +769,23 @@ static void select_tab(int tab)
     } else if (tab == 2) {
         lv_obj_clear_flag(g_panel_ota, LV_OBJ_FLAG_HIDDEN);
         lv_obj_set_style_bg_color(g_nav_ota_btn, lv_color_hex(0x2563EB), 0);
+    } else if (tab == 3) {
+        lv_obj_clear_flag(g_panel_stream, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_style_bg_color(g_nav_stream_btn, lv_color_hex(0x2563EB), 0);
+        wifi_status_t st;
+        wifi_mgr_get_status(&st);
+        sync_stream_status(&st);
     } else {
         lv_obj_clear_flag(g_panel_about, LV_OBJ_FLAG_HIDDEN);
         lv_obj_set_style_bg_color(g_nav_about_btn, lv_color_hex(0x2563EB), 0);
     }
 }
 
-static void nav_wifi_cb(lv_event_t *e)  { (void)e; select_tab(0); }
-static void nav_disp_cb(lv_event_t *e)  { (void)e; select_tab(1); }
-static void nav_ota_cb(lv_event_t *e)   { (void)e; select_tab(2); }
-static void nav_about_cb(lv_event_t *e) { (void)e; select_tab(3); }
+static void nav_wifi_cb(lv_event_t *e)   { (void)e; select_tab(0); }
+static void nav_disp_cb(lv_event_t *e)   { (void)e; select_tab(1); }
+static void nav_ota_cb(lv_event_t *e)    { (void)e; select_tab(2); }
+static void nav_stream_cb(lv_event_t *e) { (void)e; select_tab(3); }
+static void nav_about_cb(lv_event_t *e)  { (void)e; select_tab(4); }
 
 void ui_settings_sync_wifi(void)
 {
@@ -666,6 +796,9 @@ void ui_settings_sync_wifi(void)
 
     /* Always poll OTA status file even if Wi-Fi version didn't change */
     sync_ota_status(&st);
+    if (g_panel_stream && !lv_obj_has_flag(g_panel_stream, LV_OBJ_FLAG_HIDDEN)) {
+        sync_stream_status(&st);
+    }
 
     if (st.version == g_last_wifi_ver) return;
     g_last_wifi_ver = st.version;
@@ -781,6 +914,14 @@ lv_obj_t *ui_settings_create(lv_obj_t *parent)
     lv_obj_t *lo = lv_label_create(g_nav_ota_btn);
     lv_label_set_text(lo, LV_SYMBOL_DOWNLOAD "  Update");
     lv_obj_align(lo, LV_ALIGN_LEFT_MID, 6, 0);
+
+    g_nav_stream_btn = lv_btn_create(sidebar);
+    lv_obj_set_size(g_nav_stream_btn, LV_PCT(100), 46);
+    lv_obj_set_style_bg_color(g_nav_stream_btn, lv_color_hex(0x334155), 0);
+    lv_obj_add_event_cb(g_nav_stream_btn, nav_stream_cb, LV_EVENT_CLICKED, NULL);
+    lv_obj_t *lstream = lv_label_create(g_nav_stream_btn);
+    lv_label_set_text(lstream, LV_SYMBOL_VIDEO "  Stream");
+    lv_obj_align(lstream, LV_ALIGN_LEFT_MID, 6, 0);
 
     g_nav_about_btn = lv_btn_create(sidebar);
     lv_obj_set_size(g_nav_about_btn, LV_PCT(100), 46);
@@ -1162,6 +1303,75 @@ lv_obj_t *ui_settings_create(lv_obj_t *parent)
     lv_obj_align(g_ota_status_lbl, LV_ALIGN_TOP_LEFT, 0, 314);
 
     /* ================= Panel 3: About ================= */
+    /* ================= Panel 4: Screen Stream (MJPEG + RTSP) ================= */
+    g_panel_stream = lv_obj_create(page);
+    lv_obj_remove_style_all(g_panel_stream);
+    lv_obj_set_pos(g_panel_stream, 180, 0);
+    lv_obj_set_size(g_panel_stream, 620, LV_PCT(100));
+    lv_obj_set_style_pad_all(g_panel_stream, 18, 0);
+    lv_obj_add_flag(g_panel_stream, LV_OBJ_FLAG_HIDDEN);
+
+    lv_obj_t *st_title = lv_label_create(g_panel_stream);
+    lv_label_set_text(st_title, LV_SYMBOL_VIDEO "  LAN Screen Stream (MJPEG + RTSP)");
+    lv_obj_set_style_text_font(st_title, &lv_font_montserrat_20, 0);
+    lv_obj_set_style_text_color(st_title, lv_color_hex(0xF8FAFC), 0);
+    lv_obj_align(st_title, LV_ALIGN_TOP_LEFT, 0, 0);
+
+    lv_obj_t *card_st = lv_obj_create(g_panel_stream);
+    lv_obj_set_size(card_st, LV_PCT(100), 230);
+    lv_obj_align(card_st, LV_ALIGN_TOP_MID, 0, 40);
+    lv_obj_set_style_bg_color(card_st, lv_color_hex(0x1E293B), 0);
+    lv_obj_set_style_border_width(card_st, 0, 0);
+    lv_obj_set_style_radius(card_st, 10, 0);
+    lv_obj_set_style_pad_all(card_st, 16, 0);
+
+    g_stream_status_lbl = lv_label_create(card_st);
+    lv_label_set_text(g_stream_status_lbl, "MJPEG: STOPPED      RTSP H.264: STOPPED");
+    lv_obj_set_style_text_font(g_stream_status_lbl, &lv_font_montserrat_16, 0);
+    lv_obj_set_style_text_color(g_stream_status_lbl, lv_color_hex(0x94A3B8), 0);
+    lv_obj_align(g_stream_status_lbl, LV_ALIGN_TOP_LEFT, 0, 0);
+
+    g_stream_url_lbl = lv_label_create(card_st);
+    lv_label_set_text(g_stream_url_lbl,
+                      "HTTP / MJPEG:  http://<device-ip>:8081/\n"
+                      "RTSP / H.264:  rtsp://<device-ip>:8554/screen");
+    lv_obj_set_style_text_font(g_stream_url_lbl, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(g_stream_url_lbl, lv_color_hex(0x93C5FD), 0);
+    lv_obj_set_style_text_line_space(g_stream_url_lbl, 6, 0);
+    lv_obj_align(g_stream_url_lbl, LV_ALIGN_TOP_LEFT, 0, 34);
+
+    /* Row 1: MJPEG switch */
+    lv_obj_t *lbl_mj = lv_label_create(card_st);
+    lv_label_set_text(lbl_mj, "MJPEG  (browser / snapshot)");
+    lv_obj_set_style_text_font(lbl_mj, &lv_font_montserrat_16, 0);
+    lv_obj_set_style_text_color(lbl_mj, lv_color_hex(0xE2E8F0), 0);
+    lv_obj_align(lbl_mj, LV_ALIGN_TOP_LEFT, 0, 100);
+
+    g_svc_mjpeg.sw = lv_switch_create(card_st);
+    lv_obj_align(g_svc_mjpeg.sw, LV_ALIGN_TOP_RIGHT, 0, 94);
+    lv_obj_set_style_bg_color(g_svc_mjpeg.sw, lv_color_hex(0x2563EB), LV_PART_INDICATOR | LV_STATE_CHECKED);
+    lv_obj_add_event_cb(g_svc_mjpeg.sw, stream_switch_cb, LV_EVENT_VALUE_CHANGED, &g_svc_mjpeg);
+
+    /* Row 2: RTSP H.264 switch */
+    lv_obj_t *lbl_rt = lv_label_create(card_st);
+    lv_label_set_text(lbl_rt, "RTSP H.264  (VLC / ffplay)");
+    lv_obj_set_style_text_font(lbl_rt, &lv_font_montserrat_16, 0);
+    lv_obj_set_style_text_color(lbl_rt, lv_color_hex(0xE2E8F0), 0);
+    lv_obj_align(lbl_rt, LV_ALIGN_TOP_LEFT, 0, 148);
+
+    g_svc_rtsp.sw = lv_switch_create(card_st);
+    lv_obj_align(g_svc_rtsp.sw, LV_ALIGN_TOP_RIGHT, 0, 142);
+    lv_obj_set_style_bg_color(g_svc_rtsp.sw, lv_color_hex(0x2563EB), LV_PART_INDICATOR | LV_STATE_CHECKED);
+    lv_obj_add_event_cb(g_svc_rtsp.sw, stream_switch_cb, LV_EVENT_VALUE_CHANGED, &g_svc_rtsp);
+
+    /* Player hint: VLC buffers 1 s by default, which is most of the RTSP lag */
+    lv_obj_t *hint_rt = lv_label_create(card_st);
+    lv_label_set_text(hint_rt, "VLC: Preferences > Input/Codecs > Network caching = 200 ms");
+    lv_obj_set_style_text_font(hint_rt, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(hint_rt, lv_color_hex(0x64748B), 0);
+    lv_obj_align(hint_rt, LV_ALIGN_TOP_LEFT, 0, 190);
+
+    /* ================= Panel 5: About ================= */
     g_panel_about = lv_obj_create(page);
     lv_obj_remove_style_all(g_panel_about);
     lv_obj_set_pos(g_panel_about, 180, 0);

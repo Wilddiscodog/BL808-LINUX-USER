@@ -34,6 +34,12 @@ case "$1" in
                 echo "nameserver $i" >> "$RESOLV_CONF"
             done
         fi
+
+        # Auto-sync system time via NTP in background and write back to /dev/rtc0
+        (
+            /usr/sbin/ntpd -n -q -p ntp.aliyun.com -p ntp.tencent.com -p pool.ntp.org >/dev/null 2>&1 && \
+            /sbin/hwclock -w >/dev/null 2>&1
+        ) &
         ;;
 esac
 
