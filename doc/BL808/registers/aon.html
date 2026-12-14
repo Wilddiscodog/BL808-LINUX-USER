@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AON 常开域 / DCDC 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">AON 常开域 / DCDC</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html" class="active">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>AON 常开域 / DCDC</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>aon_reg.h</code></div>
+  <div><strong>基址</strong>：AON_BASE 0x2000f000</div>
+  <div><strong>寄存器数</strong>：34　<strong>位域数</strong>：336</div>
+  <div><strong>M1s 使用</strong>：DCDC11 核压（1.10V/1.20V）；480M 前抬压写 AON_DCDC_TOP_0。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/LowPower.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r800">aon</a> <a href="#r804">aon_common</a> <a href="#r808">aon_misc</a> <a href="#r810">bg_sys_top</a> <a href="#r814">dcdc_top_0</a> <a href="#r818">dcdc_top_1</a> <a href="#r81c">ldo11soc_and_dctest</a> <a href="#r820">move to 0x2000F000[23]</a> <a href="#r824">dcdc18_top_1</a> <a href="#r828">dcdc18_top_2</a> <a href="#r82c">psw_irrcv</a> <a href="#r880">rf_top_aon</a> <a href="#r884">xtal_cfg</a> <a href="#r888">xtal_cfg2</a> <a href="#r88c">xtal_cfg3</a> <a href="#r890">tsen</a> <a href="#r8c4">ldo18io</a> <a href="#r900">acomp0_ctrl</a> <a href="#r904">acomp1_ctrl</a> <a href="#r908">acomp_ctrl</a> <a href="#r90c">gpadc_reg_cmd</a> <a href="#r910">gpadc_reg_config1</a> <a href="#r914">gpadc_reg_config2</a> <a href="#r918">adc converation sequence 1</a> <a href="#r91c">adc converation sequence 2</a> <a href="#r920">adc converation sequence 3</a> <a href="#r924">adc converation sequence 4</a> <a href="#r928">gpadc_reg_status</a> <a href="#r92c">gpadc_reg_isr</a> <a href="#r930">gpadc_reg_result</a> <a href="#r934">gpadc_reg_raw_result</a> <a href="#r938">gpadc_reg_define</a> <a href="#r93c">hbncore_resv0</a> <a href="#r940">hbncore_resv1</a></p>
+
+<section id="r800">
+  <h4>0x800 — aon</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_RESV</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xf</td><td>[7: 0] aon_resv</td></tr><tr><td><code>RESERVED_8_11</code></td><td>11:8</td><td>4</td><td>rsvd</td><td>0x0</td><td>[11: 8] reserved_8_11</td></tr><tr><td><code>AON_PU_AON_DC_TBUF</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] pu_aon_dc_tbuf</td></tr><tr><td><code>RESERVED_13_19</code></td><td>19:13</td><td>7</td><td>rsvd</td><td>0x0</td><td>[19:13] reserved_13_19</td></tr><tr><td><code>AON_LDO11_RT_PULLDOWN</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] ldo11_rt_pulldown</td></tr><tr><td><code>AON_LDO11_RT_PULLDOWN_SEL</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] ldo11_rt_pulldown_sel</td></tr><tr><td><code>AON_SW_PU_LDO11_RT</code></td><td>22</td><td>1</td><td>r/w</td><td>0x1</td><td>[22] sw_pu_ldo11_rt</td></tr><tr><td><code>RESERVED_23_31</code></td><td>31:23</td><td>9</td><td>rsvd</td><td>0x0</td><td>[31:23] reserved_23_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r804">
+  <h4>0x804 — aon_common</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_TMUX_AON</code></td><td>2:0</td><td>3</td><td>r/w</td><td>0x0</td><td>[2: 0] tmux_aon</td></tr><tr><td><code>AON_PMIP_DC_TP_OUT_EN_AON</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] pmip_dc_tp_out_en_aon</td></tr><tr><td><code>AON_TEN_BG_SYS_AON</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] ten_bg_sys_aon</td></tr><tr><td><code>AON_TEN_DCDC11_0_AON</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] ten_dcdc11_0_aon</td></tr><tr><td><code>AON_TEN_DCDC11_1_AON</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] ten_dcdc11_1_aon</td></tr><tr><td><code>AON_TEN_DCDC18_0_AON</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] ten_dcdc18_0_aon</td></tr><tr><td><code>AON_TEN_DCDC18_1_AON</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] ten_dcdc18_1_aon</td></tr><tr><td><code>AON_TEN_LDO12UHS</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] ten_ldo12uhs</td></tr><tr><td><code>AON_TEN_LDO18FLASH</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] ten_ldo18flash</td></tr><tr><td><code>AON_TEN_LDO15CIS</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] ten_ldo15cis</td></tr><tr><td><code>AON_TEN_LDO18IO_AON</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] ten_ldo18io_aon</td></tr><tr><td><code>AON_TEN_LDO28CIS</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] ten_ldo28cis</td></tr><tr><td><code>AON_TEN_RC32M</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] ten_rc32m</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>AON_TEN_LDO15RF_AON</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] ten_ldo15rf_aon</td></tr><tr><td><code>AON_TEN_XTAL_AON</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] ten_xtal_aon</td></tr><tr><td><code>AON_DTEN_XTAL_AON</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] dten_xtal_aon</td></tr><tr><td><code>AON_TEN_MBG_AON</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] ten_mbg_aon</td></tr><tr><td><code>AON_TEN_CIP_MISC_AON</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] ten_cip_misc_aon</td></tr><tr><td><code>AON_TEN_AON</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] ten_aon</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r808">
+  <h4>0x808 — aon_misc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_SW_SOC_EN_AON</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] sw_soc_en_aon</td></tr><tr><td><code>AON_SW_WB_EN_AON</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] sw_wb_en_aon</td></tr><tr><td><code>RESERVED_2_31</code></td><td>31:2</td><td>30</td><td>rsvd</td><td>0x0</td><td>[31: 2] reserved_2_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r810">
+  <h4>0x810 — bg_sys_top</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_PU_BG_SYS_AON</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] pu_bg_sys_aon</td></tr><tr><td><code>AON_ISTART_CTRL_AON</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] istart_ctrl_aon</td></tr><tr><td><code>RESERVED_2_31</code></td><td>31:2</td><td>30</td><td>rsvd</td><td>0x0</td><td>[31: 2] reserved_2_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r814">
+  <h4>0x814 — dcdc_top_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_DCDC11_SSTART_TIME_AON</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] dcdc11_sstart_time_aon</td></tr><tr><td><code>RESERVED_2_3</code></td><td>3:2</td><td>2</td><td>rsvd</td><td>0x0</td><td>[3: 2] reserved_2_3</td></tr><tr><td><code>AON_DCDC11_STBY_LP_CUR_AON</code></td><td>6:4</td><td>3</td><td>r/w</td><td>0x2</td><td>[6: 4] dcdc11_stby_lp_cur_aon</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>AON_DCDC11_VC_CLAMP_VTH_AON</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x4</td><td>[10: 8] dcdc11_vc_clamp_vth_aon</td></tr><tr><td><code>AON_DCDC11_VOUT_SEL_AON</code></td><td>15:11</td><td>5</td><td>r/w</td><td>0x8</td><td>[15:11] dcdc11_vout_sel_aon</td></tr><tr><td><code>AON_DCDC11_VOUT_TRIM_AON</code></td><td>19:16</td><td>4</td><td>r/w</td><td>0x7</td><td>[19:16] dcdc11_vout_trim_aon</td></tr><tr><td><code>AON_DCDC11_VPFM_AON</code></td><td>23:20</td><td>4</td><td>r/w</td><td>0x4</td><td>[23:20] dcdc11_vpfm_aon</td></tr><tr><td><code>AON_DCDC11_ZVS_TD_OPT_AON</code></td><td>26:24</td><td>3</td><td>r/w</td><td>0x4</td><td>[26:24] dcdc11_zvs_td_opt_aon</td></tr><tr><td><code>RESERVED_27</code></td><td>27</td><td>1</td><td>rsvd</td><td>0x0</td><td>[27] reserved_27</td></tr><tr><td><code>AON_DCDC11_VSTBY_AON</code></td><td>29:28</td><td>2</td><td>r/w</td><td>0x1</td><td>[29:28] dcdc11_vstby_aon</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r818">
+  <h4>0x818 — dcdc_top_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_DCDC11_NONOVERLAP_TD_AON</code></td><td>4:0</td><td>5</td><td>r/w</td><td>0x0</td><td>[4: 0] dcdc11_nonoverlap_td_aon</td></tr><tr><td><code>AON_DCDC11_OCP_OUT_AON</code></td><td>5</td><td>1</td><td>r</td><td>0x0</td><td>[5] dcdc11_ocp_out_aon</td></tr><tr><td><code>AON_DCDC11_OCP_RST_AON</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] dcdc11_ocp_rst_aon</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>AON_DCDC11_OCP_VTH_AON</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x4</td><td>[10: 8] dcdc11_ocp_vth_aon</td></tr><tr><td><code>AON_DCDC11_OSC_2M_MODE_AON</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] dcdc11_osc_2m_mode_aon</td></tr><tr><td><code>AON_DCDC11_OSC_FREQ_TRIM_AON</code></td><td>15:12</td><td>4</td><td>r/w</td><td>0x8</td><td>[15:12] dcdc11_osc_freq_trim_aon</td></tr><tr><td><code>AON_DCDC11_PULLDOWN_AON</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] dcdc11_pulldown_aon</td></tr><tr><td><code>RESERVED_17_19</code></td><td>19:17</td><td>3</td><td>rsvd</td><td>0x0</td><td>[19:17] reserved_17_19</td></tr><tr><td><code>AON_DCDC11_RC_SEL_AON</code></td><td>23:20</td><td>4</td><td>r/w</td><td>0x8</td><td>[23:20] dcdc11_rc_sel_aon</td></tr><tr><td><code>AON_DCDC11_RDY_AON</code></td><td>24</td><td>1</td><td>r</td><td>0x0</td><td>[24] dcdc11_rdy_aon</td></tr><tr><td><code>RESERVED_25</code></td><td>25</td><td>1</td><td>rsvd</td><td>0x0</td><td>[25] reserved_25</td></tr><tr><td><code>AON_DCDC11_SLOPE_CURR_SEL_AON</code></td><td>30:26</td><td>5</td><td>r/w</td><td>0x6</td><td>[30:26] dcdc11_slope_curr_sel_aon</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r81c">
+  <h4>0x81C — ldo11soc_and_dctest</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_3</code></td><td>3:0</td><td>4</td><td>rsvd</td><td>0x0</td><td>[3: 0] reserved_0_3</td></tr><tr><td><code>AON_DCDC11_CFB_SEL_AON</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0x8</td><td>[7: 4] dcdc11_cfb_sel_aon</td></tr><tr><td><code>AON_DCDC11_CHF_SEL_AON</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0x1</td><td>[11: 8] dcdc11_chf_sel_aon</td></tr><tr><td><code>AON_DCDC11_COMP_GM_SEL_AON</code></td><td>14:12</td><td>3</td><td>r/w</td><td>0x4</td><td>[14:12] dcdc11_comp_gm_sel_aon</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>AON_DCDC11_CS_DELAY_AON</code></td><td>18:16</td><td>3</td><td>r/w</td><td>0x4</td><td>[18:16] dcdc11_cs_delay_aon</td></tr><tr><td><code>RESERVED_19</code></td><td>19</td><td>1</td><td>rsvd</td><td>0x0</td><td>[19] reserved_19</td></tr><tr><td><code>AON_DCDC11_DRV_SR_AON</code></td><td>21:20</td><td>2</td><td>r/w</td><td>0x3</td><td>[21:20] dcdc11_drv_sr_aon</td></tr><tr><td><code>AON_DCDC11_EN_ANTIRING_AON</code></td><td>22</td><td>1</td><td>r/w</td><td>0x1</td><td>[22] dcdc11_en_antiring_aon</td></tr><tr><td><code>AON_DCDC11_EN_OSC_INHIBIT_T2_AON</code></td><td>23</td><td>1</td><td>r/w</td><td>0x1</td><td>[23] dcdc11_en_osc_inhibit_t2_aon</td></tr><tr><td><code>AON_DCDC11_EN_SLOW_OSC_AON</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] dcdc11_en_slow_osc_aon</td></tr><tr><td><code>AON_DCDC11_EN_STBY_LP_AON</code></td><td>25</td><td>1</td><td>r/w</td><td>0x1</td><td>[25] dcdc11_en_stby_lp_aon</td></tr><tr><td><code>AON_DCDC11_EN_STOP_OSC_AON</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] dcdc11_en_stop_osc_aon</td></tr><tr><td><code>AON_DCDC11_FORCE_EN_CS_ZVS_AON</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] dcdc11_force_en_cs_zvs_aon</td></tr><tr><td><code>AON_DCDC11_ISENSE_TRIM_AON</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x4</td><td>[30:28] dcdc11_isense_trim_aon</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r820">
+  <h4>0x820 — move to 0x2000F000[23]</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_DCDC18_SSTART_TIME_AON</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] dcdc18_sstart_time_aon</td></tr><tr><td><code>RESERVED_2_3</code></td><td>3:2</td><td>2</td><td>rsvd</td><td>0x0</td><td>[3: 2] reserved_2_3</td></tr><tr><td><code>AON_DCDC18_STBY_LP_CUR_AON</code></td><td>6:4</td><td>3</td><td>r/w</td><td>0x2</td><td>[6: 4] dcdc18_stby_lp_cur_aon</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>AON_DCDC18_VC_CLAMP_VTH_AON</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x4</td><td>[10: 8] dcdc18_vc_clamp_vth_aon</td></tr><tr><td><code>AON_DCDC18_VOUT_SEL_AON</code></td><td>15:11</td><td>5</td><td>r/w</td><td>0x1b</td><td>[15:11] dcdc18_vout_sel_aon</td></tr><tr><td><code>AON_DCDC18_VOUT_TRIM_AON</code></td><td>19:16</td><td>4</td><td>r/w</td><td>0x7</td><td>[19:16] dcdc18_vout_trim_aon</td></tr><tr><td><code>AON_DCDC18_VPFM_AON</code></td><td>23:20</td><td>4</td><td>r/w</td><td>0x4</td><td>[23:20] dcdc18_vpfm_aon</td></tr><tr><td><code>AON_DCDC18_ZVS_TD_OPT_AON</code></td><td>26:24</td><td>3</td><td>r/w</td><td>0x4</td><td>[26:24] dcdc18_zvs_td_opt_aon</td></tr><tr><td><code>RESERVED_27</code></td><td>27</td><td>1</td><td>rsvd</td><td>0x0</td><td>[27] reserved_27</td></tr><tr><td><code>AON_DCDC18_VSTBY_AON</code></td><td>29:28</td><td>2</td><td>r/w</td><td>0x1</td><td>[29:28] dcdc18_vstby_aon</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r824">
+  <h4>0x824 — dcdc18_top_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_DCDC18_NONOVERLAP_TD_AON</code></td><td>4:0</td><td>5</td><td>r/w</td><td>0x0</td><td>[4: 0] dcdc18_nonoverlap_td_aon</td></tr><tr><td><code>AON_DCDC18_OCP_OUT_AON</code></td><td>5</td><td>1</td><td>r</td><td>0x0</td><td>[5] dcdc18_ocp_out_aon</td></tr><tr><td><code>AON_DCDC18_OCP_RST_AON</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] dcdc18_ocp_rst_aon</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>AON_DCDC18_OCP_VTH_AON</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x4</td><td>[10: 8] dcdc18_ocp_vth_aon</td></tr><tr><td><code>AON_DCDC18_OSC_2M_MODE_AON</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] dcdc18_osc_2m_mode_aon</td></tr><tr><td><code>AON_DCDC18_OSC_FREQ_TRIM_AON</code></td><td>15:12</td><td>4</td><td>r/w</td><td>0x8</td><td>[15:12] dcdc18_osc_freq_trim_aon</td></tr><tr><td><code>AON_DCDC18_PULLDOWN_AON</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] dcdc18_pulldown_aon</td></tr><tr><td><code>RESERVED_17_19</code></td><td>19:17</td><td>3</td><td>rsvd</td><td>0x0</td><td>[19:17] reserved_17_19</td></tr><tr><td><code>AON_DCDC18_RC_SEL_AON</code></td><td>23:20</td><td>4</td><td>r/w</td><td>0x8</td><td>[23:20] dcdc18_rc_sel_aon</td></tr><tr><td><code>AON_DCDC18_RDY_AON</code></td><td>24</td><td>1</td><td>r</td><td>0x0</td><td>[24] dcdc18_rdy_aon</td></tr><tr><td><code>RESERVED_25</code></td><td>25</td><td>1</td><td>rsvd</td><td>0x0</td><td>[25] reserved_25</td></tr><tr><td><code>AON_DCDC18_SLOPE_CURR_SEL_AON</code></td><td>30:26</td><td>5</td><td>r/w</td><td>0xa</td><td>[30:26] dcdc18_slope_curr_sel_aon</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r828">
+  <h4>0x828 — dcdc18_top_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_3</code></td><td>3:0</td><td>4</td><td>rsvd</td><td>0x0</td><td>[3: 0] reserved_0_3</td></tr><tr><td><code>AON_DCDC18_CFB_SEL_AON</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0x8</td><td>[7: 4] dcdc18_cfb_sel_aon</td></tr><tr><td><code>AON_DCDC18_CHF_SEL_AON</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0x1</td><td>[11: 8] dcdc18_chf_sel_aon</td></tr><tr><td><code>AON_DCDC18_COMP_GM_SEL_AON</code></td><td>14:12</td><td>3</td><td>r/w</td><td>0x4</td><td>[14:12] dcdc18_comp_gm_sel_aon</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>AON_DCDC18_CS_DELAY_AON</code></td><td>18:16</td><td>3</td><td>r/w</td><td>0x4</td><td>[18:16] dcdc18_cs_delay_aon</td></tr><tr><td><code>RESERVED_19</code></td><td>19</td><td>1</td><td>rsvd</td><td>0x0</td><td>[19] reserved_19</td></tr><tr><td><code>AON_DCDC18_DRV_SR_AON</code></td><td>21:20</td><td>2</td><td>r/w</td><td>0x3</td><td>[21:20] dcdc18_drv_sr_aon</td></tr><tr><td><code>AON_DCDC18_EN_ANTIRING_AON</code></td><td>22</td><td>1</td><td>r/w</td><td>0x1</td><td>[22] dcdc18_en_antiring_aon</td></tr><tr><td><code>AON_DCDC18_EN_OSC_INHIBIT_T2_AON</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] dcdc18_en_osc_inhibit_t2_aon</td></tr><tr><td><code>AON_DCDC18_EN_SLOW_OSC_AON</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] dcdc18_en_slow_osc_aon</td></tr><tr><td><code>AON_DCDC18_EN_STBY_LP_AON</code></td><td>25</td><td>1</td><td>r/w</td><td>0x1</td><td>[25] dcdc18_en_stby_lp_aon</td></tr><tr><td><code>AON_DCDC18_EN_STOP_OSC_AON</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] dcdc18_en_stop_osc_aon</td></tr><tr><td><code>AON_DCDC18_FORCE_EN_CS_ZVS_AON</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] dcdc18_force_en_cs_zvs_aon</td></tr><tr><td><code>AON_DCDC18_ISENSE_TRIM_AON</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x4</td><td>[30:28] dcdc18_isense_trim_aon</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r82c">
+  <h4>0x82C — psw_irrcv</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_PU_PSW_IRRCV_AON</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] pu_psw_irrcv_aon</td></tr><tr><td><code>RESERVED_1_18</code></td><td>18:1</td><td>18</td><td>rsvd</td><td>0x0</td><td>[18: 1] reserved_1_18</td></tr><tr><td><code>AON_USB20_RREF_EXT_EN_AON</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] usb20_rref_ext_en_aon</td></tr><tr><td><code>AON_EN_POR33_AON</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] en_por33_aon</td></tr><tr><td><code>AON_USB20_RREF_HIZ_AON</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] usb20_rref_hiz_aon</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>AON_USB20_RCAL_CODE_AON</code></td><td>29:24</td><td>6</td><td>r/w</td><td>0x1a</td><td>[29:24] usb20_rcal_code_aon</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r880">
+  <h4>0x880 — rf_top_aon</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_PU_MBG_AON</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] pu_mbg_aon</td></tr><tr><td><code>AON_PU_LDO15RF_AON</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] pu_ldo15rf_aon</td></tr><tr><td><code>AON_PU_SFREG_AON</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] pu_sfreg_aon</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>AON_PU_XTAL_BUF_AON</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] pu_xtal_buf_aon</td></tr><tr><td><code>AON_PU_XTAL_AON</code></td><td>5</td><td>1</td><td>r/w</td><td>0x1</td><td>[5] pu_xtal_aon</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>AON_LDO15RF_SSTART_SEL_AON</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] ldo15rf_sstart_sel_aon</td></tr><tr><td><code>AON_LDO15RF_SSTART_DELAY_AON</code></td><td>10:9</td><td>2</td><td>r/w</td><td>0x0</td><td>[10: 9] ldo15rf_sstart_delay_aon</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>AON_LDO15RF_PULLDOWN_AON</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] ldo15rf_pulldown_aon</td></tr><tr><td><code>AON_LDO15RF_PULLDOWN_SEL_AON</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] ldo15rf_pulldown_sel_aon</td></tr><tr><td><code>RESERVED_14_15</code></td><td>15:14</td><td>2</td><td>rsvd</td><td>0x0</td><td>[15:14] reserved_14_15</td></tr><tr><td><code>AON_LDO15RF_VOUT_SEL_AON</code></td><td>18:16</td><td>3</td><td>r/w</td><td>0x2</td><td>[18:16] ldo15rf_vout_sel_aon</td></tr><tr><td><code>RESERVED_19_23</code></td><td>23:19</td><td>5</td><td>rsvd</td><td>0x0</td><td>[23:19] reserved_19_23</td></tr><tr><td><code>AON_LDO15RF_CC_AON</code></td><td>25:24</td><td>2</td><td>r/w</td><td>0x0</td><td>[25:24] ldo15rf_cc_aon</td></tr><tr><td><code>RESERVED_26_27</code></td><td>27:26</td><td>2</td><td>rsvd</td><td>0x0</td><td>[27:26] reserved_26_27</td></tr><tr><td><code>AON_LDO15RF_BYPASS_AON</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] ldo15rf_bypass_aon</td></tr><tr><td><code>RESERVED_29_31</code></td><td>31:29</td><td>3</td><td>rsvd</td><td>0x0</td><td>[31:29] reserved_29_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r884">
+  <h4>0x884 — xtal_cfg</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_XTAL_BK_AON</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x1</td><td>[1: 0] xtal_bk_aon</td></tr><tr><td><code>AON_XTAL_CAPCODE_EXTRA_AON</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] xtal_capcode_extra_aon</td></tr><tr><td><code>AON_XTAL_EXT_SEL_AON</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] xtal_ext_sel_aon</td></tr><tr><td><code>AON_XTAL_BUF_EN_AON</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0xe</td><td>[7: 4] xtal_buf_en_aon</td></tr><tr><td><code>AON_XTAL_BUF_HP_AON</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0x0</td><td>[11: 8] xtal_buf_hp_aon</td></tr><tr><td><code>AON_XTAL_FAST_STARTUP_AON</code></td><td>12</td><td>1</td><td>r/w</td><td>0x1</td><td>[12] xtal_fast_startup_aon</td></tr><tr><td><code>AON_XTAL_SLEEP_AON</code></td><td>13</td><td>1</td><td>r/w</td><td>0x1</td><td>[13] xtal_sleep_aon</td></tr><tr><td><code>AON_XTAL_AMP_CTRL_AON</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x3</td><td>[15:14] xtal_amp_ctrl_aon</td></tr><tr><td><code>AON_XTAL_CAPCODE_OUT_AON</code></td><td>21:16</td><td>6</td><td>r/w</td><td>0x10</td><td>[21:16] xtal_capcode_out_aon</td></tr><tr><td><code>AON_XTAL_CAPCODE_IN_AON</code></td><td>27:22</td><td>6</td><td>r/w</td><td>0x10</td><td>[27:22] xtal_capcode_in_aon</td></tr><tr><td><code>AON_XTAL_GM_BOOST_AON</code></td><td>29:28</td><td>2</td><td>r/w</td><td>0x3</td><td>[29:28] xtal_gm_boost_aon</td></tr><tr><td><code>AON_XTAL_RDY_SEL_AON</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x2</td><td>[31:30] xtal_rdy_sel_aon</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r888">
+  <h4>0x888 — xtal_cfg2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_WIFI_XTAL_LDO33_BYPASS_AON</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] wifi_xtal_ldo33_bypass_aon</td></tr><tr><td><code>AON_WIFI_XTAL_LDO33_SEL_AON</code></td><td>3:1</td><td>3</td><td>r/w</td><td>0x0</td><td>[3: 1] wifi_xtal_ldo33_sel_aon</td></tr><tr><td><code>AON_WIFI_XTAL_LDO18_SEL_AON</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x1</td><td>[5: 4] wifi_xtal_ldo18_sel_aon</td></tr><tr><td><code>AON_WIFI_XTAL_LDO33_PU_AON</code></td><td>6</td><td>1</td><td>r/w</td><td>0x1</td><td>[6] wifi_xtal_ldo33_pu_aon</td></tr><tr><td><code>AON_WIFI_XTAL_LDO18_PU_AON</code></td><td>7</td><td>1</td><td>r/w</td><td>0x1</td><td>[7] wifi_xtal_ldo18_pu_aon</td></tr><tr><td><code>RESERVED_8_9</code></td><td>9:8</td><td>2</td><td>rsvd</td><td>0x0</td><td>[9: 8] reserved_8_9</td></tr><tr><td><code>AON_WIFI_XTAL_RESERVE</code></td><td>13:10</td><td>4</td><td>r/w</td><td>0x0</td><td>[13:10] wifi_xtal_reserve</td></tr><tr><td><code>RESERVED_14_15</code></td><td>15:14</td><td>2</td><td>rsvd</td><td>0x0</td><td>[15:14] reserved_14_15</td></tr><tr><td><code>AON_WIFI_XTAL_LDO18_SHORT_FILTER_AON</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] wifi_xtal_ldo18_short_filter_aon</td></tr><tr><td><code>RESERVED_17_29</code></td><td>29:17</td><td>13</td><td>rsvd</td><td>0x0</td><td>[29:17] reserved_17_29</td></tr><tr><td><code>AON_XTAL_BUF_DRV_AON</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x1</td><td>[31:30] xtal_buf_drv_aon</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r88c">
+  <h4>0x88C — xtal_cfg3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_11</code></td><td>11:0</td><td>12</td><td>rsvd</td><td>0x0</td><td>[11: 0] reserved_0_11</td></tr><tr><td><code>AON_WIFI_XTAL_CLK_INV_EN_AON</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] wifi_xtal_clk_inv_en_aon</td></tr><tr><td><code>RESERVED_13_15</code></td><td>15:13</td><td>3</td><td>rsvd</td><td>0x0</td><td>[15:13] reserved_13_15</td></tr><tr><td><code>AON_WIFI_XTAL_CML_EN_AON</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] wifi_xtal_cml_en_aon</td></tr><tr><td><code>AON_WIFI_XTAL_CML_R_SEL_AON</code></td><td>18:17</td><td>2</td><td>r/w</td><td>0x1</td><td>[18:17] wifi_xtal_cml_r_sel_aon</td></tr><tr><td><code>RESERVED_19</code></td><td>19</td><td>1</td><td>rsvd</td><td>0x0</td><td>[19] reserved_19</td></tr><tr><td><code>AON_WIFI_XTAL_CLK_EN_AON</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] wifi_xtal_clk_en_aon</td></tr><tr><td><code>RESERVED_21_29</code></td><td>29:21</td><td>9</td><td>rsvd</td><td>0x0</td><td>[29:21] reserved_21_29</td></tr><tr><td><code>AON_WIFI_XTAL_BUF_DRV_AON</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x1</td><td>[31:30] wifi_xtal_buf_drv_aon</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r890">
+  <h4>0x890 — tsen</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_TSEN_REFCODE_CORNER</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x8ff</td><td>[11: 0] tsen_refcode_corner</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>AON_TSEN_REFCODE_RFCAL</code></td><td>27:16</td><td>12</td><td>r/w</td><td>0x8ff</td><td>[27:16] tsen_refcode_rfcal</td></tr><tr><td><code>AON_XTAL_RDY</code></td><td>28</td><td>1</td><td>r</td><td>0x1</td><td>[28] xtal_rdy</td></tr><tr><td><code>AON_XTAL_INN_CFG_EN_AON</code></td><td>29</td><td>1</td><td>r/w</td><td>0x1</td><td>[29] xtal_inn_cfg_en_aon</td></tr><tr><td><code>AON_XTAL_RDY_INT_SEL_AON</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x1</td><td>[31:30] xtal_rdy_int_sel_aon</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8c4">
+  <h4>0x8C4 — ldo18io</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>AON_LDO18IO_BYPASS_ISO_AON</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] ldo18io_bypass_iso_aon</td></tr><tr><td><code>AON_LDO18IO_PULLDOWN_AON</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] ldo18io_pulldown_aon</td></tr><tr><td><code>AON_LDO18IO_PULLDOWN_SEL_AON</code></td><td>3</td><td>1</td><td>r/w</td><td>0x1</td><td>[3] ldo18io_pulldown_sel_aon</td></tr><tr><td><code>AON_LDO18IO_BM_AON</code></td><td>6:4</td><td>3</td><td>r/w</td><td>0x3</td><td>[6: 4] ldo18io_bm_aon</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>AON_LDO18IO_CC_AON</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x3</td><td>[10: 8] ldo18io_cc_aon</td></tr><tr><td><code>AON_LDO18IO_OCP_OUT_AON</code></td><td>11</td><td>1</td><td>r</td><td>0x0</td><td>[11] ldo18io_ocp_out_aon</td></tr><tr><td><code>AON_LDO18IO_OCP_TH_AON</code></td><td>14:12</td><td>3</td><td>r/w</td><td>0x3</td><td>[14:12] ldo18io_ocp_th_aon</td></tr><tr><td><code>AON_LDO18IO_OCP_EN_AON</code></td><td>15</td><td>1</td><td>r/w</td><td>0x1</td><td>[15] ldo18io_ocp_en_aon</td></tr><tr><td><code>AON_LDO18IO_SSTART_DELAY_AON</code></td><td>18:16</td><td>3</td><td>r/w</td><td>0x3</td><td>[18:16] ldo18io_sstart_delay_aon</td></tr><tr><td><code>AON_LDO18IO_SSTART_EN_AON</code></td><td>19</td><td>1</td><td>r/w</td><td>0x1</td><td>[19] ldo18io_sstart_en_aon</td></tr><tr><td><code>AON_LDO18IO_VOUT_SEL_AON</code></td><td>23:20</td><td>4</td><td>r/w</td><td>0x5</td><td>[23:20] ldo18io_vout_sel_aon</td></tr><tr><td><code>AON_LDO18IO_VOUT_TRIM_AON</code></td><td>27:24</td><td>4</td><td>r/w</td><td>0x7</td><td>[27:24] ldo18io_vout_trim_aon</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r900">
+  <h4>0x900 — acomp0_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_ACOMP0_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] acomp0_en</td></tr><tr><td><code>RESERVED_1_3</code></td><td>3:1</td><td>3</td><td>rsvd</td><td>0x0</td><td>[3: 1] reserved_1_3</td></tr><tr><td><code>AON_ACOMP0_HYST_SELN</code></td><td>6:4</td><td>3</td><td>r/w</td><td>0x0</td><td>[6: 4] acomp0_hyst_seln</td></tr><tr><td><code>AON_ACOMP0_HYST_SELP</code></td><td>9:7</td><td>3</td><td>r/w</td><td>0x0</td><td>[9: 7] acomp0_hyst_selp</td></tr><tr><td><code>AON_ACOMP0_BIAS_PROG</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x0</td><td>[11:10] acomp0_bias_prog</td></tr><tr><td><code>AON_ACOMP0_LEVEL_SEL</code></td><td>17:12</td><td>6</td><td>r/w</td><td>0x0</td><td>[17:12] acomp0_level_sel</td></tr><tr><td><code>AON_ACOMP0_NEG_SEL</code></td><td>21:18</td><td>4</td><td>r/w</td><td>0x0</td><td>[21:18] acomp0_neg_sel</td></tr><tr><td><code>AON_ACOMP0_POS_SEL</code></td><td>25:22</td><td>4</td><td>r/w</td><td>0x0</td><td>[25:22] acomp0_pos_sel</td></tr><tr><td><code>AON_ACOMP0_MUXEN</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] acomp0_muxen</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r904">
+  <h4>0x904 — acomp1_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_ACOMP1_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] acomp1_en</td></tr><tr><td><code>RESERVED_1_3</code></td><td>3:1</td><td>3</td><td>rsvd</td><td>0x0</td><td>[3: 1] reserved_1_3</td></tr><tr><td><code>AON_ACOMP1_HYST_SELN</code></td><td>6:4</td><td>3</td><td>r/w</td><td>0x0</td><td>[6: 4] acomp1_hyst_seln</td></tr><tr><td><code>AON_ACOMP1_HYST_SELP</code></td><td>9:7</td><td>3</td><td>r/w</td><td>0x0</td><td>[9: 7] acomp1_hyst_selp</td></tr><tr><td><code>AON_ACOMP1_BIAS_PROG</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x0</td><td>[11:10] acomp1_bias_prog</td></tr><tr><td><code>AON_ACOMP1_LEVEL_SEL</code></td><td>17:12</td><td>6</td><td>r/w</td><td>0x0</td><td>[17:12] acomp1_level_sel</td></tr><tr><td><code>AON_ACOMP1_NEG_SEL</code></td><td>21:18</td><td>4</td><td>r/w</td><td>0x0</td><td>[21:18] acomp1_neg_sel</td></tr><tr><td><code>AON_ACOMP1_POS_SEL</code></td><td>25:22</td><td>4</td><td>r/w</td><td>0x0</td><td>[25:22] acomp1_pos_sel</td></tr><tr><td><code>AON_ACOMP1_MUXEN</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] acomp1_muxen</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r908">
+  <h4>0x908 — acomp_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_ACOMP1_RSTN_ANA</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] acomp1_rstn_ana</td></tr><tr><td><code>AON_ACOMP0_RSTN_ANA</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] acomp0_rstn_ana</td></tr><tr><td><code>RESERVED_2_7</code></td><td>7:2</td><td>6</td><td>rsvd</td><td>0x0</td><td>[7: 2] reserved_2_7</td></tr><tr><td><code>AON_ACOMP1_TEST_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] acomp1_test_en</td></tr><tr><td><code>AON_ACOMP0_TEST_EN</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] acomp0_test_en</td></tr><tr><td><code>AON_ACOMP1_TEST_SEL</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x0</td><td>[11:10] acomp1_test_sel</td></tr><tr><td><code>AON_ACOMP0_TEST_SEL</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x0</td><td>[13:12] acomp0_test_sel</td></tr><tr><td><code>RESERVED_14_16</code></td><td>16:14</td><td>3</td><td>rsvd</td><td>0x0</td><td>[16:14] reserved_14_16</td></tr><tr><td><code>AON_ACOMP1_OUT_RAW</code></td><td>17</td><td>1</td><td>r</td><td>0x0</td><td>[17] acomp1_out_raw</td></tr><tr><td><code>RESERVED_18</code></td><td>18</td><td>1</td><td>rsvd</td><td>0x0</td><td>[18] reserved_18</td></tr><tr><td><code>AON_ACOMP0_OUT_RAW</code></td><td>19</td><td>1</td><td>r</td><td>0x0</td><td>[19] acomp0_out_raw</td></tr><tr><td><code>RESERVED_20_23</code></td><td>23:20</td><td>4</td><td>rsvd</td><td>0x0</td><td>[23:20] reserved_20_23</td></tr><tr><td><code>AON_ACOMP_VREF_SEL</code></td><td>29:24</td><td>6</td><td>r/w</td><td>0x0</td><td>[29:24] acomp_vref_sel</td></tr><tr><td><code>AON_ACOMP_RESERVED</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x0</td><td>[31:30] acomp_reserved</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r90c">
+  <h4>0x90C — gpadc_reg_cmd</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_GPADC_GLOBAL_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] gpadc_global_en</td></tr><tr><td><code>AON_GPADC_CONV_START</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] gpadc_conv_start</td></tr><tr><td><code>AON_GPADC_SOFT_RST</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] gpadc_soft_rst</td></tr><tr><td><code>AON_GPADC_NEG_SEL</code></td><td>7:3</td><td>5</td><td>r/w</td><td>0xf</td><td>[7: 3] gpadc_neg_sel</td></tr><tr><td><code>AON_GPADC_POS_SEL</code></td><td>12:8</td><td>5</td><td>r/w</td><td>0xf</td><td>[12: 8] gpadc_pos_sel</td></tr><tr><td><code>AON_GPADC_NEG_GND</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] gpadc_neg_gnd</td></tr><tr><td><code>AON_GPADC_MICBIAS_EN</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] gpadc_micbias_en</td></tr><tr><td><code>AON_GPADC_MICPGA_EN</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] gpadc_micpga_en</td></tr><tr><td><code>AON_GPADC_BYP_MICBOOST</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] gpadc_byp_micboost</td></tr><tr><td><code>AON_GPADC_RCAL_EN</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] gpadc_rcal_en</td></tr><tr><td><code>AON_GPADC_DWA_EN</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] gpadc_dwa_en</td></tr><tr><td><code>AON_GPADC_MIC2_DIFF</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] gpadc_mic2_diff</td></tr><tr><td><code>AON_GPADC_MIC1_DIFF</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] gpadc_mic1_diff</td></tr><tr><td><code>AON_GPADC_MIC_PGA2_GAIN</code></td><td>22:21</td><td>2</td><td>r/w</td><td>0x0</td><td>[22:21] gpadc_mic_pga2_gain</td></tr><tr><td><code>AON_GPADC_MICBOOST_32DB_EN</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] gpadc_micboost_32db_en</td></tr><tr><td><code>RESERVED_24_26</code></td><td>26:24</td><td>3</td><td>rsvd</td><td>0x0</td><td>[26:24] reserved_24_26</td></tr><tr><td><code>AON_GPADC_CHIP_SEN_PU</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] gpadc_chip_sen_pu</td></tr><tr><td><code>AON_GPADC_SEN_SEL</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] gpadc_sen_sel</td></tr><tr><td><code>AON_GPADC_SEN_TEST_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] gpadc_sen_test_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r910">
+  <h4>0x910 — gpadc_reg_config1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_GPADC_CAL_OS_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] gpadc_cal_os_en</td></tr><tr><td><code>AON_GPADC_CONT_CONV_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] gpadc_cont_conv_en</td></tr><tr><td><code>AON_GPADC_RES_SEL</code></td><td>4:2</td><td>3</td><td>r/w</td><td>0x0</td><td>[4: 2] gpadc_res_sel</td></tr><tr><td><code>RESERVED_5_7</code></td><td>7:5</td><td>3</td><td>rsvd</td><td>0x0</td><td>[7: 5] reserved_5_7</td></tr><tr><td><code>AON_GPADC_VCM_SEL_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] gpadc_vcm_sel_en</td></tr><tr><td><code>AON_GPADC_VCM_HYST_SEL</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] gpadc_vcm_hyst_sel</td></tr><tr><td><code>AON_GPADC_LOWV_DET_EN</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] gpadc_lowv_det_en</td></tr><tr><td><code>AON_GPADC_PWM_TRG_EN</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] gpadc_pwm_trg_en</td></tr><tr><td><code>AON_GPADC_CLK_ANA_DLY</code></td><td>15:12</td><td>4</td><td>r/w</td><td>0x0</td><td>[15:12] gpadc_clk_ana_dly</td></tr><tr><td><code>AON_GPADC_CLK_ANA_DLY_EN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] gpadc_clk_ana_dly_en</td></tr><tr><td><code>AON_GPADC_CLK_ANA_INV</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] gpadc_clk_ana_inv</td></tr><tr><td><code>AON_GPADC_CLK_DIV_RATIO</code></td><td>20:18</td><td>3</td><td>r/w</td><td>0x3</td><td>[20:18] gpadc_clk_div_ratio</td></tr><tr><td><code>AON_GPADC_SCAN_LENGTH</code></td><td>24:21</td><td>4</td><td>r/w</td><td>0x0</td><td>[24:21] gpadc_scan_length</td></tr><tr><td><code>AON_GPADC_SCAN_EN</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] gpadc_scan_en</td></tr><tr><td><code>AON_GPADC_DITHER_EN</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] gpadc_dither_en</td></tr><tr><td><code>AON_GPADC_V11_SEL</code></td><td>28:27</td><td>2</td><td>r/w</td><td>0x0</td><td>[28:27] gpadc_v11_sel</td></tr><tr><td><code>AON_GPADC_V18_SEL</code></td><td>30:29</td><td>2</td><td>r/w</td><td>0x0</td><td>[30:29] gpadc_v18_sel</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r914">
+  <h4>0x914 — gpadc_reg_config2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_1</code></td><td>1:0</td><td>2</td><td>rsvd</td><td>0x0</td><td>[1: 0] reserved_0_1</td></tr><tr><td><code>AON_GPADC_DIFF_MODE</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] gpadc_diff_mode</td></tr><tr><td><code>AON_GPADC_VREF_SEL</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] gpadc_vref_sel</td></tr><tr><td><code>AON_GPADC_VBAT_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] gpadc_vbat_en</td></tr><tr><td><code>AON_GPADC_TSEXT_SEL</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] gpadc_tsext_sel</td></tr><tr><td><code>AON_GPADC_TS_EN</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] gpadc_ts_en</td></tr><tr><td><code>AON_GPADC_PGA_VCM</code></td><td>8:7</td><td>2</td><td>r/w</td><td>0x2</td><td>[8: 7] gpadc_pga_vcm</td></tr><tr><td><code>AON_GPADC_PGA_OS_CAL</code></td><td>12:9</td><td>4</td><td>r/w</td><td>0x8</td><td>[12: 9] gpadc_pga_os_cal</td></tr><tr><td><code>AON_GPADC_PGA_EN</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] gpadc_pga_en</td></tr><tr><td><code>AON_GPADC_PGA_VCMI_EN</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] gpadc_pga_vcmi_en</td></tr><tr><td><code>AON_GPADC_CHOP_MODE</code></td><td>16:15</td><td>2</td><td>r/w</td><td>0x3</td><td>[16:15] gpadc_chop_mode</td></tr><tr><td><code>AON_GPADC_BIAS_SEL</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] gpadc_bias_sel</td></tr><tr><td><code>AON_GPADC_TEST_EN</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] gpadc_test_en</td></tr><tr><td><code>AON_GPADC_TEST_SEL</code></td><td>21:19</td><td>3</td><td>r/w</td><td>0x0</td><td>[21:19] gpadc_test_sel</td></tr><tr><td><code>AON_GPADC_PGA2_GAIN</code></td><td>24:22</td><td>3</td><td>r/w</td><td>0x0</td><td>[24:22] gpadc_pga2_gain</td></tr><tr><td><code>AON_GPADC_PGA1_GAIN</code></td><td>27:25</td><td>3</td><td>r/w</td><td>0x0</td><td>[27:25] gpadc_pga1_gain</td></tr><tr><td><code>AON_GPADC_DLY_SEL</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] gpadc_dly_sel</td></tr><tr><td><code>AON_GPADC_TSVBE_LOW</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] gpadc_tsvbe_low</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r918">
+  <h4>0x918 — adc converation sequence 1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_GPADC_SCAN_POS_0</code></td><td>4:0</td><td>5</td><td>r/w</td><td>0xf</td><td>[4: 0] gpadc_scan_pos_0</td></tr><tr><td><code>AON_GPADC_SCAN_POS_1</code></td><td>9:5</td><td>5</td><td>r/w</td><td>0xf</td><td>[9: 5] gpadc_scan_pos_1</td></tr><tr><td><code>AON_GPADC_SCAN_POS_2</code></td><td>14:10</td><td>5</td><td>r/w</td><td>0xf</td><td>[14:10] gpadc_scan_pos_2</td></tr><tr><td><code>AON_GPADC_SCAN_POS_3</code></td><td>19:15</td><td>5</td><td>r/w</td><td>0xf</td><td>[19:15] gpadc_scan_pos_3</td></tr><tr><td><code>AON_GPADC_SCAN_POS_4</code></td><td>24:20</td><td>5</td><td>r/w</td><td>0xf</td><td>[24:20] gpadc_scan_pos_4</td></tr><tr><td><code>AON_GPADC_SCAN_POS_5</code></td><td>29:25</td><td>5</td><td>r/w</td><td>0xf</td><td>[29:25] gpadc_scan_pos_5</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r91c">
+  <h4>0x91C — adc converation sequence 2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_GPADC_SCAN_POS_6</code></td><td>4:0</td><td>5</td><td>r/w</td><td>0xf</td><td>[4: 0] gpadc_scan_pos_6</td></tr><tr><td><code>AON_GPADC_SCAN_POS_7</code></td><td>9:5</td><td>5</td><td>r/w</td><td>0xf</td><td>[9: 5] gpadc_scan_pos_7</td></tr><tr><td><code>AON_GPADC_SCAN_POS_8</code></td><td>14:10</td><td>5</td><td>r/w</td><td>0xf</td><td>[14:10] gpadc_scan_pos_8</td></tr><tr><td><code>AON_GPADC_SCAN_POS_9</code></td><td>19:15</td><td>5</td><td>r/w</td><td>0xf</td><td>[19:15] gpadc_scan_pos_9</td></tr><tr><td><code>AON_GPADC_SCAN_POS_10</code></td><td>24:20</td><td>5</td><td>r/w</td><td>0xf</td><td>[24:20] gpadc_scan_pos_10</td></tr><tr><td><code>AON_GPADC_SCAN_POS_11</code></td><td>29:25</td><td>5</td><td>r/w</td><td>0xf</td><td>[29:25] gpadc_scan_pos_11</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r920">
+  <h4>0x920 — adc converation sequence 3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_GPADC_SCAN_NEG_0</code></td><td>4:0</td><td>5</td><td>r/w</td><td>0xf</td><td>[4: 0] gpadc_scan_neg_0</td></tr><tr><td><code>AON_GPADC_SCAN_NEG_1</code></td><td>9:5</td><td>5</td><td>r/w</td><td>0xf</td><td>[9: 5] gpadc_scan_neg_1</td></tr><tr><td><code>AON_GPADC_SCAN_NEG_2</code></td><td>14:10</td><td>5</td><td>r/w</td><td>0xf</td><td>[14:10] gpadc_scan_neg_2</td></tr><tr><td><code>AON_GPADC_SCAN_NEG_3</code></td><td>19:15</td><td>5</td><td>r/w</td><td>0xf</td><td>[19:15] gpadc_scan_neg_3</td></tr><tr><td><code>AON_GPADC_SCAN_NEG_4</code></td><td>24:20</td><td>5</td><td>r/w</td><td>0xf</td><td>[24:20] gpadc_scan_neg_4</td></tr><tr><td><code>AON_GPADC_SCAN_NEG_5</code></td><td>29:25</td><td>5</td><td>r/w</td><td>0xf</td><td>[29:25] gpadc_scan_neg_5</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r924">
+  <h4>0x924 — adc converation sequence 4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_GPADC_SCAN_NEG_6</code></td><td>4:0</td><td>5</td><td>r/w</td><td>0xf</td><td>[4: 0] gpadc_scan_neg_6</td></tr><tr><td><code>AON_GPADC_SCAN_NEG_7</code></td><td>9:5</td><td>5</td><td>r/w</td><td>0xf</td><td>[9: 5] gpadc_scan_neg_7</td></tr><tr><td><code>AON_GPADC_SCAN_NEG_8</code></td><td>14:10</td><td>5</td><td>r/w</td><td>0xf</td><td>[14:10] gpadc_scan_neg_8</td></tr><tr><td><code>AON_GPADC_SCAN_NEG_9</code></td><td>19:15</td><td>5</td><td>r/w</td><td>0xf</td><td>[19:15] gpadc_scan_neg_9</td></tr><tr><td><code>AON_GPADC_SCAN_NEG_10</code></td><td>24:20</td><td>5</td><td>r/w</td><td>0xf</td><td>[24:20] gpadc_scan_neg_10</td></tr><tr><td><code>AON_GPADC_SCAN_NEG_11</code></td><td>29:25</td><td>5</td><td>r/w</td><td>0xf</td><td>[29:25] gpadc_scan_neg_11</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r928">
+  <h4>0x928 — gpadc_reg_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_GPADC_DATA_RDY</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] gpadc_data_rdy</td></tr><tr><td><code>RESERVED_1_15</code></td><td>15:1</td><td>15</td><td>rsvd</td><td>0x0</td><td>[15: 1] reserved_1_15</td></tr><tr><td><code>AON_GPADC_RESERVED</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] gpadc_reserved</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r92c">
+  <h4>0x92C — gpadc_reg_isr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_GPADC_NEG_SATUR</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] gpadc_neg_satur</td></tr><tr><td><code>AON_GPADC_POS_SATUR</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] gpadc_pos_satur</td></tr><tr><td><code>RESERVED_2_3</code></td><td>3:2</td><td>2</td><td>rsvd</td><td>0x0</td><td>[3: 2] reserved_2_3</td></tr><tr><td><code>AON_GPADC_NEG_SATUR_CLR</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] gpadc_neg_satur_clr</td></tr><tr><td><code>AON_GPADC_POS_SATUR_CLR</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] gpadc_pos_satur_clr</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>AON_GPADC_NEG_SATUR_MASK</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] gpadc_neg_satur_mask</td></tr><tr><td><code>AON_GPADC_POS_SATUR_MASK</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] gpadc_pos_satur_mask</td></tr><tr><td><code>RESERVED_10_31</code></td><td>31:10</td><td>22</td><td>rsvd</td><td>0x0</td><td>[31:10] reserved_10_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r930">
+  <h4>0x930 — gpadc_reg_result</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_GPADC_DATA_OUT</code></td><td>25:0</td><td>26</td><td>r</td><td>0x1ef0000</td><td>[25: 0] gpadc_data_out</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r934">
+  <h4>0x934 — gpadc_reg_raw_result</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_GPADC_RAW_DATA</code></td><td>11:0</td><td>12</td><td>r</td><td>0x0</td><td>[11: 0] gpadc_raw_data</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r938">
+  <h4>0x938 — gpadc_reg_define</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_GPADC_OS_CAL_DATA</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] gpadc_os_cal_data</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r93c">
+  <h4>0x93C — hbncore_resv0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_HBNCORE_RESV0_DATA</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] hbncore_resv0_data</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r940">
+  <h4>0x940 — hbncore_resv1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AON_HBNCORE_RESV1_DATA</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffffffff</td><td>[31: 0] hbncore_resv1_data</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>aon_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

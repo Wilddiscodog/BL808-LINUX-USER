@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TZC SEC 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">TZC SEC</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html" class="active">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>TZC SEC</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>tzc_sec_reg.h</code></div>
+  <div><strong>基址</strong>：TZC_SEC_BASE 0x20005000</div>
+  <div><strong>寄存器数</strong>：83　<strong>位域数</strong>：578</div>
+  <div><strong>M1s 使用</strong>：PSRAM/外设安全区；启动时 Release PSRAMA。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r40">tzc_rom_tzsrg_ctrl</a> <a href="#r44">tzc_rom_tzsrg_adr_mask</a> <a href="#r48">tzc_rom_tzsrg_r0</a> <a href="#r4c">tzc_rom_tzsrg_r1</a> <a href="#r50">tzc_rom_tzsrg_r2</a> <a href="#r54">tzc_rom_tzsrg_r3</a> <a href="#r100">tzc_bmx_tzmid</a> <a href="#r104">tzc_bmx_tzmid_lock</a> <a href="#r108">tzc_bmx_s0</a> <a href="#r10c">tzc_bmx_s1</a> <a href="#r110">tzc_bmx_s2</a> <a href="#r114">tzc_bmx_s_lock</a> <a href="#r140">tzc_ocram_tzsrg_ctrl</a> <a href="#r144">tzc_ocram_tzsrg_adr_mask</a> <a href="#r148">tzc_ocram_tzsrg_r0</a> <a href="#r14c">tzc_ocram_tzsrg_r1</a> <a href="#r150">tzc_ocram_tzsrg_r2</a> <a href="#r154">tzc_ocram_tzsrg_r3</a> <a href="#r180">tzc_wram_tzsrg_ctrl</a> <a href="#r184">tzc_wram_tzsrg_adr_mask</a> <a href="#r188">tzc_wram_tzsrg_r0</a> <a href="#r18c">tzc_wram_tzsrg_r1</a> <a href="#r190">tzc_wram_tzsrg_r2</a> <a href="#r194">tzc_wram_tzsrg_r3</a> <a href="#r198">tzc_wifi_dbg</a> <a href="#r240">tzc_pdm_ctrl</a> <a href="#r244">tzc_uart_ctrl</a> <a href="#r248">tzc_i2c_ctrl</a> <a href="#r24c">tzc_timer_ctrl</a> <a href="#r250">tzc_i2s_ctrl</a> <a href="#r280">tzc_sf_tzsrg_ctrl</a> <a href="#r284">tzc_sf_tzsrg_adr_mask</a> <a href="#r288">tzc_sf_tzsrg_r0</a> <a href="#r28c">tzc_sf_tzsrg_r1</a> <a href="#r290">tzc_sf_tzsrg_r2</a> <a href="#r294">tzc_sf_tzsrg_r3</a> <a href="#r298">tzc_sf_tzsrg_msb</a> <a href="#r300">tzc_mm_bmx_tzmid</a> <a href="#r304">tzc_mm_bmx_tzmid_lock</a> <a href="#r308">tzc_mm_bmx_s0</a> <a href="#r30c">tzc_mm_bmx_s1</a> <a href="#r310">tzc_mm_bmx_s2</a> <a href="#r314">tzc_mm_bmx_s_lock0</a> <a href="#r318">tzc_mm_bmx_s_lock1</a> <a href="#r340">tzc_l2sram_tzsrg_ctrl</a> <a href="#r344">tzc_l2sram_tzsrg_adr_mask</a> <a href="#r348">tzc_l2sram_tzsrg_r0</a> <a href="#r34c">tzc_l2sram_tzsrg_r1</a> <a href="#r350">tzc_l2sram_tzsrg_r2</a> <a href="#r354">tzc_l2sram_tzsrg_r3</a> <a href="#r360">tzc_vram_tzsrg_ctrl</a> <a href="#r364">tzc_vram_tzsrg_adr_mask</a> <a href="#r368">tzc_vram_tzsrg_r0</a> <a href="#r36c">tzc_vram_tzsrg_r1</a> <a href="#r370">tzc_vram_tzsrg_r2</a> <a href="#r374">tzc_vram_tzsrg_r3</a> <a href="#r380">tzc_psrama_tzsrg_ctrl</a> <a href="#r384">tzc_psrama_tzsrg_adr_mask</a> <a href="#r388">tzc_psrama_tzsrg_r0</a> <a href="#r38c">tzc_psrama_tzsrg_r1</a> <a href="#r390">tzc_psrama_tzsrg_r2</a> <a href="#r394">tzc_psrama_tzsrg_r3</a> <a href="#r3a0">tzc_psramb_tzsrg_ctrl</a> <a href="#r3a4">tzc_psramb_tzsrg_adr_mask</a> <a href="#r3a8">tzc_psramb_tzsrg_r0</a> <a href="#r3ac">tzc_psramb_tzsrg_r1</a> <a href="#r3b0">tzc_psramb_tzsrg_r2</a> <a href="#r3b4">tzc_psramb_tzsrg_r3</a> <a href="#r3c0">tzc_xram_tzsrg_ctrl</a> <a href="#r3c4">tzc_xram_tzsrg_adr_mask</a> <a href="#r3c8">tzc_xram_tzsrg_r0</a> <a href="#r3cc">tzc_xram_tzsrg_r1</a> <a href="#r3d0">tzc_xram_tzsrg_r2</a> <a href="#r3d4">tzc_xram_tzsrg_r3</a> <a href="#rf00">tzc_glb_ctrl_0</a> <a href="#rf04">tzc_glb_ctrl_1</a> <a href="#rf08">tzc_glb_ctrl_2</a> <a href="#rf20">tzc_mm_ctrl_0</a> <a href="#rf24">tzc_mm_ctrl_1</a> <a href="#rf28">tzc_mm_ctrl_2</a> …</p>
+
+<section id="r40">
+  <h4>0x040 — tzc_rom_tzsrg_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_ROM_TZSRG_R0_ID_EN</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x3</td><td>[1: 0] tzc_rom_tzsrg_r0_id_en</td></tr><tr><td><code>TZC_SEC_TZC_ROM_TZSRG_R1_ID_EN</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x3</td><td>[3: 2] tzc_rom_tzsrg_r1_id_en</td></tr><tr><td><code>TZC_SEC_TZC_ROM_TZSRG_R2_ID_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x3</td><td>[5: 4] tzc_rom_tzsrg_r2_id_en</td></tr><tr><td><code>RESERVED_6_15</code></td><td>15:6</td><td>10</td><td>rsvd</td><td>0x0</td><td>[15: 6] reserved_6_15</td></tr><tr><td><code>TZC_SEC_TZC_ROM_TZSRG_R0_EN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_rom_tzsrg_r0_en</td></tr><tr><td><code>TZC_SEC_TZC_ROM_TZSRG_R1_EN</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] tzc_rom_tzsrg_r1_en</td></tr><tr><td><code>TZC_SEC_TZC_ROM_TZSRG_R2_EN</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] tzc_rom_tzsrg_r2_en</td></tr><tr><td><code>RESERVED_19_23</code></td><td>23:19</td><td>5</td><td>rsvd</td><td>0x0</td><td>[23:19] reserved_19_23</td></tr><tr><td><code>TZC_SEC_TZC_ROM_TZSRG_R0_LOCK</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] tzc_rom_tzsrg_r0_lock</td></tr><tr><td><code>TZC_SEC_TZC_ROM_TZSRG_R1_LOCK</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] tzc_rom_tzsrg_r1_lock</td></tr><tr><td><code>TZC_SEC_TZC_ROM_TZSRG_R2_LOCK</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] tzc_rom_tzsrg_r2_lock</td></tr><tr><td><code>RESERVED_27</code></td><td>27</td><td>1</td><td>rsvd</td><td>0x0</td><td>[27] reserved_27</td></tr><tr><td><code>TZC_SEC_TZC_SBOOT_DONE</code></td><td>31:28</td><td>4</td><td>r/w</td><td>0x0</td><td>[31:28] tzc_sboot_done</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — tzc_rom_tzsrg_adr_mask</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_ROM_TZSRG_ADR_MASK</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x0</td><td>[9: 0] tzc_rom_tzsrg_adr_mask</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_ROM_TZSRG_ADR_MASK_LOCK</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_rom_tzsrg_adr_mask_lock</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — tzc_rom_tzsrg_r0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_ROM_TZSRG_R0_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_rom_tzsrg_r0_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_ROM_TZSRG_R0_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_rom_tzsrg_r0_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4c">
+  <h4>0x04C — tzc_rom_tzsrg_r1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_ROM_TZSRG_R1_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_rom_tzsrg_r1_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_ROM_TZSRG_R1_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_rom_tzsrg_r1_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50">
+  <h4>0x050 — tzc_rom_tzsrg_r2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_ROM_TZSRG_R2_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_rom_tzsrg_r2_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_ROM_TZSRG_R2_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_rom_tzsrg_r2_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r54">
+  <h4>0x054 — tzc_rom_tzsrg_r3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r100">
+  <h4>0x100 — tzc_bmx_tzmid</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_PICO_TZMID</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] tzc_pico_tzmid</td></tr><tr><td><code>TZC_SEC_TZC_MM_TZMID</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] tzc_mm_tzmid</td></tr><tr><td><code>TZC_SEC_TZC_USB_TZMID</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] tzc_usb_tzmid</td></tr><tr><td><code>TZC_SEC_TZC_WIFI_TZMID</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] tzc_wifi_tzmid</td></tr><tr><td><code>TZC_SEC_TZC_CCI_TZMID</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] tzc_cci_tzmid</td></tr><tr><td><code>TZC_SEC_TZC_SDHM_TZMID</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] tzc_sdhm_tzmid</td></tr><tr><td><code>TZC_SEC_TZC_EMACA_TZMID</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] tzc_emacA_tzmid</td></tr><tr><td><code>TZC_SEC_TZC_CPU_TZMID</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] tzc_cpu_tzmid</td></tr><tr><td><code>TZC_SEC_TZC_DMA_TZMID</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] tzc_dma_tzmid</td></tr><tr><td><code>TZC_SEC_TZC_DMA2_TZMID</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] tzc_dma2_tzmid</td></tr><tr><td><code>TZC_SEC_TZC_LZ4_TZMID</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] tzc_lz4_tzmid</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>TZC_SEC_TZC_PICO_TZMID_SEL</code></td><td>16</td><td>1</td><td>r/w</td><td>0x1</td><td>[16] tzc_pico_tzmid_sel</td></tr><tr><td><code>TZC_SEC_TZC_MM_TZMID_SEL</code></td><td>17</td><td>1</td><td>r/w</td><td>0x1</td><td>[17] tzc_mm_tzmid_sel</td></tr><tr><td><code>TZC_SEC_TZC_USB_TZMID_SEL</code></td><td>18</td><td>1</td><td>r/w</td><td>0x1</td><td>[18] tzc_usb_tzmid_sel</td></tr><tr><td><code>TZC_SEC_TZC_WIFI_TZMID_SEL</code></td><td>19</td><td>1</td><td>r/w</td><td>0x1</td><td>[19] tzc_wifi_tzmid_sel</td></tr><tr><td><code>TZC_SEC_TZC_CCI_TZMID_SEL</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] tzc_cci_tzmid_sel</td></tr><tr><td><code>TZC_SEC_TZC_SDHM_TZMID_SEL</code></td><td>21</td><td>1</td><td>r/w</td><td>0x1</td><td>[21] tzc_sdhm_tzmid_sel</td></tr><tr><td><code>TZC_SEC_TZC_EMACA_TZMID_SEL</code></td><td>22</td><td>1</td><td>r/w</td><td>0x1</td><td>[22] tzc_emacA_tzmid_sel</td></tr><tr><td><code>TZC_SEC_TZC_CPU_TZMID_SEL</code></td><td>23</td><td>1</td><td>r/w</td><td>0x1</td><td>[23] tzc_cpu_tzmid_sel</td></tr><tr><td><code>TZC_SEC_TZC_DMA_TZMID_SEL</code></td><td>24</td><td>1</td><td>r/w</td><td>0x1</td><td>[24] tzc_dma_tzmid_sel</td></tr><tr><td><code>TZC_SEC_TZC_DMA2_TZMID_SEL</code></td><td>25</td><td>1</td><td>r/w</td><td>0x1</td><td>[25] tzc_dma2_tzmid_sel</td></tr><tr><td><code>TZC_SEC_TZC_LZ4_TZMID_SEL</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] tzc_lz4_tzmid_sel</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r104">
+  <h4>0x104 — tzc_bmx_tzmid_lock</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_PICO_TZMID_LOCK</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] tzc_pico_tzmid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MM_TZMID_LOCK</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] tzc_mm_tzmid_lock</td></tr><tr><td><code>TZC_SEC_TZC_USB_TZMID_LOCK</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] tzc_usb_tzmid_lock</td></tr><tr><td><code>TZC_SEC_TZC_WIFI_TZMID_LOCK</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] tzc_wifi_tzmid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CCI_TZMID_LOCK</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] tzc_cci_tzmid_lock</td></tr><tr><td><code>TZC_SEC_TZC_SDHM_TZMID_LOCK</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] tzc_sdhm_tzmid_lock</td></tr><tr><td><code>TZC_SEC_TZC_EMACA_TZMID_LOCK</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] tzc_emacA_tzmid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CPU_TZMID_LOCK</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] tzc_cpu_tzmid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DMA_TZMID_LOCK</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] tzc_dma_tzmid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DMA2_TZMID_LOCK</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] tzc_dma2_tzmid_lock</td></tr><tr><td><code>TZC_SEC_TZC_LZ4_TZMID_LOCK</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] tzc_lz4_tzmid_lock</td></tr><tr><td><code>RESERVED_11_31</code></td><td>31:11</td><td>21</td><td>rsvd</td><td>0x0</td><td>[31:11] reserved_11_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r108">
+  <h4>0x108 — tzc_bmx_s0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_BMX_MM_TZSID_EN</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x3</td><td>[1: 0] tzc_bmx_mm_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_DMA_TZSID_EN</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x3</td><td>[3: 2] tzc_bmx_dma_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_DMA2_TZSID_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x3</td><td>[5: 4] tzc_bmx_dma2_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_PWR_TZSID_EN</code></td><td>7:6</td><td>2</td><td>r/w</td><td>0x3</td><td>[7: 6] tzc_bmx_pwr_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_SDH_TZSID_EN</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x3</td><td>[9: 8] tzc_bmx_sdh_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_EMAC_TZSID_EN</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x3</td><td>[11:10] tzc_bmx_emac_tzsid_en</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>TZC_SEC_TZC_BMX_MM_TZSID_LOCK</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_bmx_mm_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_DMA_TZSID_LOCK</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] tzc_bmx_dma_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_DMA2_TZSID_LOCK</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] tzc_bmx_dma2_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_PWR_TZSID_LOCK</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] tzc_bmx_pwr_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_SDH_TZSID_LOCK</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] tzc_bmx_sdh_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_EMAC_TZSID_LOCK</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] tzc_bmx_emac_tzsid_lock</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10c">
+  <h4>0x10C — tzc_bmx_s1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_BMX_S10_TZSID_EN</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x3</td><td>[1: 0] tzc_bmx_s10_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S11_TZSID_EN</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x3</td><td>[3: 2] tzc_bmx_s11_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S12_TZSID_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x3</td><td>[5: 4] tzc_bmx_s12_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S13_TZSID_EN</code></td><td>7:6</td><td>2</td><td>r/w</td><td>0x3</td><td>[7: 6] tzc_bmx_s13_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S14_TZSID_EN</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x3</td><td>[9: 8] tzc_bmx_s14_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S15_TZSID_EN</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x3</td><td>[11:10] tzc_bmx_s15_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S16_TZSID_EN</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x3</td><td>[13:12] tzc_bmx_s16_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S17_TZSID_EN</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x3</td><td>[15:14] tzc_bmx_s17_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S18_TZSID_EN</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x3</td><td>[17:16] tzc_bmx_s18_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S19_TZSID_EN</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x3</td><td>[19:18] tzc_bmx_s19_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S1A_TZSID_EN</code></td><td>21:20</td><td>2</td><td>r/w</td><td>0x3</td><td>[21:20] tzc_bmx_s1a_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S1B_TZSID_EN</code></td><td>23:22</td><td>2</td><td>r/w</td><td>0x3</td><td>[23:22] tzc_bmx_s1b_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S1C_TZSID_EN</code></td><td>25:24</td><td>2</td><td>r/w</td><td>0x3</td><td>[25:24] tzc_bmx_s1c_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S1D_TZSID_EN</code></td><td>27:26</td><td>2</td><td>r/w</td><td>0x3</td><td>[27:26] tzc_bmx_s1d_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S1E_TZSID_EN</code></td><td>29:28</td><td>2</td><td>r/w</td><td>0x3</td><td>[29:28] tzc_bmx_s1e_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S1F_TZSID_EN</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x3</td><td>[31:30] tzc_bmx_s1f_tzsid_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r110">
+  <h4>0x110 — tzc_bmx_s2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_BMX_S20_TZSID_EN</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x3</td><td>[1: 0] tzc_bmx_s20_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S21_TZSID_EN</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x3</td><td>[3: 2] tzc_bmx_s21_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S22_TZSID_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x3</td><td>[5: 4] tzc_bmx_s22_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S23_TZSID_EN</code></td><td>7:6</td><td>2</td><td>r/w</td><td>0x3</td><td>[7: 6] tzc_bmx_s23_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S24_TZSID_EN</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x3</td><td>[9: 8] tzc_bmx_s24_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S25_TZSID_EN</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x3</td><td>[11:10] tzc_bmx_s25_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S26_TZSID_EN</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x3</td><td>[13:12] tzc_bmx_s26_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S27_TZSID_EN</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x3</td><td>[15:14] tzc_bmx_s27_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S28_TZSID_EN</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x3</td><td>[17:16] tzc_bmx_s28_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S29_TZSID_EN</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x3</td><td>[19:18] tzc_bmx_s29_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S2A_TZSID_EN</code></td><td>21:20</td><td>2</td><td>r/w</td><td>0x3</td><td>[21:20] tzc_bmx_s2a_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S2B_TZSID_EN</code></td><td>23:22</td><td>2</td><td>r/w</td><td>0x3</td><td>[23:22] tzc_bmx_s2b_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S2C_TZSID_EN</code></td><td>25:24</td><td>2</td><td>r/w</td><td>0x3</td><td>[25:24] tzc_bmx_s2c_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S2D_TZSID_EN</code></td><td>27:26</td><td>2</td><td>r/w</td><td>0x3</td><td>[27:26] tzc_bmx_s2d_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S2E_TZSID_EN</code></td><td>29:28</td><td>2</td><td>r/w</td><td>0x3</td><td>[29:28] tzc_bmx_s2e_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S2F_TZSID_EN</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x3</td><td>[31:30] tzc_bmx_s2f_tzsid_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r114">
+  <h4>0x114 — tzc_bmx_s_lock</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_BMX_S10_TZSID_LOCK</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] tzc_bmx_s10_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S11_TZSID_LOCK</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] tzc_bmx_s11_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S12_TZSID_LOCK</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] tzc_bmx_s12_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S13_TZSID_LOCK</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] tzc_bmx_s13_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S14_TZSID_LOCK</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] tzc_bmx_s14_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S15_TZSID_LOCK</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] tzc_bmx_s15_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S16_TZSID_LOCK</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] tzc_bmx_s16_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S17_TZSID_LOCK</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] tzc_bmx_s17_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S18_TZSID_LOCK</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] tzc_bmx_s18_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S19_TZSID_LOCK</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] tzc_bmx_s19_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S1A_TZSID_LOCK</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] tzc_bmx_s1a_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S1B_TZSID_LOCK</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] tzc_bmx_s1b_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S1C_TZSID_LOCK</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] tzc_bmx_s1c_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S1D_TZSID_LOCK</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] tzc_bmx_s1d_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S1E_TZSID_LOCK</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] tzc_bmx_s1e_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S1F_TZSID_LOCK</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] tzc_bmx_s1f_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S20_TZSID_LOCK</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_bmx_s20_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S21_TZSID_LOCK</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] tzc_bmx_s21_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S22_TZSID_LOCK</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] tzc_bmx_s22_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S23_TZSID_LOCK</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] tzc_bmx_s23_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S24_TZSID_LOCK</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] tzc_bmx_s24_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S25_TZSID_LOCK</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] tzc_bmx_s25_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S26_TZSID_LOCK</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] tzc_bmx_s26_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S27_TZSID_LOCK</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] tzc_bmx_s27_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S28_TZSID_LOCK</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] tzc_bmx_s28_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S29_TZSID_LOCK</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] tzc_bmx_s29_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S2A_TZSID_LOCK</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] tzc_bmx_s2a_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S2B_TZSID_LOCK</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] tzc_bmx_s2b_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S2C_TZSID_LOCK</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] tzc_bmx_s2c_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S2D_TZSID_LOCK</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] tzc_bmx_s2d_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S2E_TZSID_LOCK</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] tzc_bmx_s2e_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BMX_S2F_TZSID_LOCK</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] tzc_bmx_s2f_tzsid_lock</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r140">
+  <h4>0x140 — tzc_ocram_tzsrg_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_R0_ID_EN</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0xf</td><td>[3: 0] tzc_ocram_tzsrg_r0_id_en</td></tr><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_R1_ID_EN</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0xf</td><td>[7: 4] tzc_ocram_tzsrg_r1_id_en</td></tr><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_R2_ID_EN</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0xf</td><td>[11: 8] tzc_ocram_tzsrg_r2_id_en</td></tr><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_RX_ID_EN</code></td><td>15:12</td><td>4</td><td>r/w</td><td>0xf</td><td>[15:12] tzc_ocram_tzsrg_rx_id_en</td></tr><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_R0_EN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_ocram_tzsrg_r0_en</td></tr><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_R1_EN</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] tzc_ocram_tzsrg_r1_en</td></tr><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_R2_EN</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] tzc_ocram_tzsrg_r2_en</td></tr><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_RX_EN</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] tzc_ocram_tzsrg_rx_en</td></tr><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_R0_LOCK</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] tzc_ocram_tzsrg_r0_lock</td></tr><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_R1_LOCK</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] tzc_ocram_tzsrg_r1_lock</td></tr><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_R2_LOCK</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] tzc_ocram_tzsrg_r2_lock</td></tr><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_RX_LOCK</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] tzc_ocram_tzsrg_rx_lock</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r144">
+  <h4>0x144 — tzc_ocram_tzsrg_adr_mask</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_ADR_MASK</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x0</td><td>[9: 0] tzc_ocram_tzsrg_adr_mask</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_ADR_MASK_LOCK</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_ocram_tzsrg_adr_mask_lock</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r148">
+  <h4>0x148 — tzc_ocram_tzsrg_r0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_R0_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_ocram_tzsrg_r0_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_R0_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_ocram_tzsrg_r0_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14c">
+  <h4>0x14C — tzc_ocram_tzsrg_r1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_R1_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_ocram_tzsrg_r1_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_R1_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_ocram_tzsrg_r1_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r150">
+  <h4>0x150 — tzc_ocram_tzsrg_r2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_R2_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_ocram_tzsrg_r2_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_OCRAM_TZSRG_R2_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_ocram_tzsrg_r2_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r154">
+  <h4>0x154 — tzc_ocram_tzsrg_r3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r180">
+  <h4>0x180 — tzc_wram_tzsrg_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_R0_ID_EN</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0xf</td><td>[3: 0] tzc_wram_tzsrg_r0_id_en</td></tr><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_R1_ID_EN</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0xf</td><td>[7: 4] tzc_wram_tzsrg_r1_id_en</td></tr><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_R2_ID_EN</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0xf</td><td>[11: 8] tzc_wram_tzsrg_r2_id_en</td></tr><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_RX_ID_EN</code></td><td>15:12</td><td>4</td><td>r/w</td><td>0xf</td><td>[15:12] tzc_wram_tzsrg_rx_id_en</td></tr><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_R0_EN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_wram_tzsrg_r0_en</td></tr><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_R1_EN</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] tzc_wram_tzsrg_r1_en</td></tr><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_R2_EN</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] tzc_wram_tzsrg_r2_en</td></tr><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_RX_EN</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] tzc_wram_tzsrg_rx_en</td></tr><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_R0_LOCK</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] tzc_wram_tzsrg_r0_lock</td></tr><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_R1_LOCK</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] tzc_wram_tzsrg_r1_lock</td></tr><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_R2_LOCK</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] tzc_wram_tzsrg_r2_lock</td></tr><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_RX_LOCK</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] tzc_wram_tzsrg_rx_lock</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r184">
+  <h4>0x184 — tzc_wram_tzsrg_adr_mask</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_ADR_MASK</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x0</td><td>[9: 0] tzc_wram_tzsrg_adr_mask</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_ADR_MASK_LOCK</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_wram_tzsrg_adr_mask_lock</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r188">
+  <h4>0x188 — tzc_wram_tzsrg_r0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_R0_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_wram_tzsrg_r0_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_R0_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_wram_tzsrg_r0_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18c">
+  <h4>0x18C — tzc_wram_tzsrg_r1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_R1_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_wram_tzsrg_r1_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_R1_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_wram_tzsrg_r1_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r190">
+  <h4>0x190 — tzc_wram_tzsrg_r2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_R2_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_wram_tzsrg_r2_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_WRAM_TZSRG_R2_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_wram_tzsrg_r2_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r194">
+  <h4>0x194 — tzc_wram_tzsrg_r3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r198">
+  <h4>0x198 — tzc_wifi_dbg</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_MAC_DBG_DIS</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] tzc_mac_dbg_dis</td></tr><tr><td><code>RESERVED_1_31</code></td><td>31:1</td><td>31</td><td>rsvd</td><td>0x0</td><td>[31: 1] reserved_1_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r240">
+  <h4>0x240 — tzc_pdm_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r244">
+  <h4>0x244 — tzc_uart_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r248">
+  <h4>0x248 — tzc_i2c_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24c">
+  <h4>0x24C — tzc_timer_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r250">
+  <h4>0x250 — tzc_i2s_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r280">
+  <h4>0x280 — tzc_sf_tzsrg_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R0_ID_EN</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0xf</td><td>[3: 0] tzc_sf_tzsrg_r0_id_en</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R1_ID_EN</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0xf</td><td>[7: 4] tzc_sf_tzsrg_r1_id_en</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R2_ID_EN</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0xf</td><td>[11: 8] tzc_sf_tzsrg_r2_id_en</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R3_ID_EN</code></td><td>15:12</td><td>4</td><td>r/w</td><td>0xf</td><td>[15:12] tzc_sf_tzsrg_r3_id_en</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_RX_ID_EN</code></td><td>19:16</td><td>4</td><td>r/w</td><td>0xf</td><td>[19:16] tzc_sf_tzsrg_rx_id_en</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R0_EN</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] tzc_sf_tzsrg_r0_en</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R1_EN</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] tzc_sf_tzsrg_r1_en</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R2_EN</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] tzc_sf_tzsrg_r2_en</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R3_EN</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] tzc_sf_tzsrg_r3_en</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_RX_EN</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] tzc_sf_tzsrg_rx_en</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R0_LOCK</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] tzc_sf_tzsrg_r0_lock</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R1_LOCK</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] tzc_sf_tzsrg_r1_lock</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R2_LOCK</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] tzc_sf_tzsrg_r2_lock</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R3_LOCK</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] tzc_sf_tzsrg_r3_lock</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_RX_LOCK</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] tzc_sf_tzsrg_rx_lock</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r284">
+  <h4>0x284 — tzc_sf_tzsrg_adr_mask</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_SF_TZSRG_ADR_MASK</code></td><td>18:0</td><td>19</td><td>r/w</td><td>0x0</td><td>[18: 0] tzc_sf_tzsrg_adr_mask</td></tr><tr><td><code>RESERVED_19_30</code></td><td>30:19</td><td>12</td><td>rsvd</td><td>0x0</td><td>[30:19] reserved_19_30</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_ADR_MASK_LOCK</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] tzc_sf_tzsrg_adr_mask_lock</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r288">
+  <h4>0x288 — tzc_sf_tzsrg_r0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R0_END</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xffff</td><td>[15: 0] tzc_sf_tzsrg_r0_end</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R0_START</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] tzc_sf_tzsrg_r0_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28c">
+  <h4>0x28C — tzc_sf_tzsrg_r1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R1_END</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xffff</td><td>[15: 0] tzc_sf_tzsrg_r1_end</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R1_START</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] tzc_sf_tzsrg_r1_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r290">
+  <h4>0x290 — tzc_sf_tzsrg_r2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R2_END</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xffff</td><td>[15: 0] tzc_sf_tzsrg_r2_end</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R2_START</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] tzc_sf_tzsrg_r2_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r294">
+  <h4>0x294 — tzc_sf_tzsrg_r3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R3_END</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xffff</td><td>[15: 0] tzc_sf_tzsrg_r3_end</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R3_START</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] tzc_sf_tzsrg_r3_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r298">
+  <h4>0x298 — tzc_sf_tzsrg_msb</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R0_END_MSB</code></td><td>2:0</td><td>3</td><td>r/w</td><td>0x0</td><td>[2: 0] tzc_sf_tzsrg_r0_end_msb</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R0_START_MSB</code></td><td>6:4</td><td>3</td><td>r/w</td><td>0x0</td><td>[6: 4] tzc_sf_tzsrg_r0_start_msb</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R1_END_MSB</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x0</td><td>[10: 8] tzc_sf_tzsrg_r1_end_msb</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R1_START_MSB</code></td><td>14:12</td><td>3</td><td>r/w</td><td>0x0</td><td>[14:12] tzc_sf_tzsrg_r1_start_msb</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R2_END_MSB</code></td><td>18:16</td><td>3</td><td>r/w</td><td>0x0</td><td>[18:16] tzc_sf_tzsrg_r2_end_msb</td></tr><tr><td><code>RESERVED_19</code></td><td>19</td><td>1</td><td>rsvd</td><td>0x0</td><td>[19] reserved_19</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R2_START_MSB</code></td><td>22:20</td><td>3</td><td>r/w</td><td>0x0</td><td>[22:20] tzc_sf_tzsrg_r2_start_msb</td></tr><tr><td><code>RESERVED_23</code></td><td>23</td><td>1</td><td>rsvd</td><td>0x0</td><td>[23] reserved_23</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R3_END_MSB</code></td><td>26:24</td><td>3</td><td>r/w</td><td>0x0</td><td>[26:24] tzc_sf_tzsrg_r3_end_msb</td></tr><tr><td><code>RESERVED_27</code></td><td>27</td><td>1</td><td>rsvd</td><td>0x0</td><td>[27] reserved_27</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSRG_R3_START_MSB</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] tzc_sf_tzsrg_r3_start_msb</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r300">
+  <h4>0x300 — tzc_mm_bmx_tzmid</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_MMCPU_TZMID</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] tzc_mmcpu_tzmid</td></tr><tr><td><code>TZC_SEC_TZC_BLAI_TZMID</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] tzc_blai_tzmid</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_TZMID</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] tzc_codec_tzmid</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_SUBSYS_TZMID</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] tzc_dsp2_subsys_tzmid</td></tr><tr><td><code>TZC_SEC_TZC_X2DDMA_TZMID</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] tzc_x2ddma_tzmid</td></tr><tr><td><code>TZC_SEC_TZC_XDMA_TZMID</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] tzc_xdma_tzmid</td></tr><tr><td><code>RESERVED_6_15</code></td><td>15:6</td><td>10</td><td>rsvd</td><td>0x0</td><td>[15: 6] reserved_6_15</td></tr><tr><td><code>TZC_SEC_TZC_MMCPU_TZMID_SEL</code></td><td>16</td><td>1</td><td>r/w</td><td>0x1</td><td>[16] tzc_mmcpu_tzmid_sel</td></tr><tr><td><code>TZC_SEC_TZC_BLAI_TZMID_SEL</code></td><td>17</td><td>1</td><td>r/w</td><td>0x1</td><td>[17] tzc_blai_tzmid_sel</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_TZMID_SEL</code></td><td>18</td><td>1</td><td>r/w</td><td>0x1</td><td>[18] tzc_codec_tzmid_sel</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_SUBSYS_TZMID_SEL</code></td><td>19</td><td>1</td><td>r/w</td><td>0x1</td><td>[19] tzc_dsp2_subsys_tzmid_sel</td></tr><tr><td><code>TZC_SEC_TZC_X2DDMA_TZMID_SEL</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] tzc_x2ddma_tzmid_sel</td></tr><tr><td><code>TZC_SEC_TZC_XDMA_TZMID_SEL</code></td><td>21</td><td>1</td><td>r/w</td><td>0x1</td><td>[21] tzc_xdma_tzmid_sel</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r304">
+  <h4>0x304 — tzc_mm_bmx_tzmid_lock</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_MMCPU_TZMID_LOCK</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] tzc_mmcpu_tzmid_lock</td></tr><tr><td><code>TZC_SEC_TZC_BLAI_TZMID_LOCK</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] tzc_blai_tzmid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_TZMID_LOCK</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] tzc_codec_tzmid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_SUBSYS_TZMID_LOCK</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] tzc_dsp2_subsys_tzmid_lock</td></tr><tr><td><code>TZC_SEC_TZC_X2DDMA_TZMID_LOCK</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] tzc_x2ddma_tzmid_lock</td></tr><tr><td><code>TZC_SEC_TZC_XDMA_TZMID_LOCK</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] tzc_xdma_tzmid_lock</td></tr><tr><td><code>RESERVED_6_31</code></td><td>31:6</td><td>26</td><td>rsvd</td><td>0x0</td><td>[31: 6] reserved_6_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r308">
+  <h4>0x308 — tzc_mm_bmx_s0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_MMPERI_S10_TZSID_EN</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x3</td><td>[1: 0] tzc_mmperi_s10_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S11_TZSID_EN</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x3</td><td>[3: 2] tzc_mmperi_s11_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S12_TZSID_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x3</td><td>[5: 4] tzc_mmperi_s12_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S13_TZSID_EN</code></td><td>7:6</td><td>2</td><td>r/w</td><td>0x3</td><td>[7: 6] tzc_mmperi_s13_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S14_TZSID_EN</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x3</td><td>[9: 8] tzc_mmperi_s14_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S15_TZSID_EN</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x3</td><td>[11:10] tzc_mmperi_s15_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S16_TZSID_EN</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x3</td><td>[13:12] tzc_mmperi_s16_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S17_TZSID_EN</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x3</td><td>[15:14] tzc_mmperi_s17_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S18_TZSID_EN</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x3</td><td>[17:16] tzc_mmperi_s18_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S19_TZSID_EN</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x3</td><td>[19:18] tzc_mmperi_s19_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S1A_TZSID_EN</code></td><td>21:20</td><td>2</td><td>r/w</td><td>0x3</td><td>[21:20] tzc_mmperi_s1a_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S1B_TZSID_EN</code></td><td>23:22</td><td>2</td><td>r/w</td><td>0x3</td><td>[23:22] tzc_mmperi_s1b_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S1C_TZSID_EN</code></td><td>25:24</td><td>2</td><td>r/w</td><td>0x3</td><td>[25:24] tzc_mmperi_s1c_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S1D_TZSID_EN</code></td><td>27:26</td><td>2</td><td>r/w</td><td>0x3</td><td>[27:26] tzc_mmperi_s1d_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S1E_TZSID_EN</code></td><td>29:28</td><td>2</td><td>r/w</td><td>0x3</td><td>[29:28] tzc_mmperi_s1e_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S1F_TZSID_EN</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x3</td><td>[31:30] tzc_mmperi_s1f_tzsid_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30c">
+  <h4>0x30C — tzc_mm_bmx_s1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_DSP2_S10_TZSID_EN</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x3</td><td>[1: 0] tzc_dsp2_s10_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S11_TZSID_EN</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x3</td><td>[3: 2] tzc_dsp2_s11_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S12_TZSID_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x3</td><td>[5: 4] tzc_dsp2_s12_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S13_TZSID_EN</code></td><td>7:6</td><td>2</td><td>r/w</td><td>0x3</td><td>[7: 6] tzc_dsp2_s13_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S14_TZSID_EN</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x3</td><td>[9: 8] tzc_dsp2_s14_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S15_TZSID_EN</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x3</td><td>[11:10] tzc_dsp2_s15_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S16_TZSID_EN</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x3</td><td>[13:12] tzc_dsp2_s16_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S17_TZSID_EN</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x3</td><td>[15:14] tzc_dsp2_s17_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S18_TZSID_EN</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x3</td><td>[17:16] tzc_dsp2_s18_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S19_TZSID_EN</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x3</td><td>[19:18] tzc_dsp2_s19_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S1A_TZSID_EN</code></td><td>21:20</td><td>2</td><td>r/w</td><td>0x3</td><td>[21:20] tzc_dsp2_s1a_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S1B_TZSID_EN</code></td><td>23:22</td><td>2</td><td>r/w</td><td>0x3</td><td>[23:22] tzc_dsp2_s1b_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S1C_TZSID_EN</code></td><td>25:24</td><td>2</td><td>r/w</td><td>0x3</td><td>[25:24] tzc_dsp2_s1c_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S1D_TZSID_EN</code></td><td>27:26</td><td>2</td><td>r/w</td><td>0x3</td><td>[27:26] tzc_dsp2_s1d_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S1E_TZSID_EN</code></td><td>29:28</td><td>2</td><td>r/w</td><td>0x3</td><td>[29:28] tzc_dsp2_s1e_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S1F_TZSID_EN</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x3</td><td>[31:30] tzc_dsp2_s1f_tzsid_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r310">
+  <h4>0x310 — tzc_mm_bmx_s2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_CODEC_S10_TZSID_EN</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x3</td><td>[1: 0] tzc_codec_s10_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S11_TZSID_EN</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x3</td><td>[3: 2] tzc_codec_s11_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S12_TZSID_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x3</td><td>[5: 4] tzc_codec_s12_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S13_TZSID_EN</code></td><td>7:6</td><td>2</td><td>r/w</td><td>0x3</td><td>[7: 6] tzc_codec_s13_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S14_TZSID_EN</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x3</td><td>[9: 8] tzc_codec_s14_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S15_TZSID_EN</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x3</td><td>[11:10] tzc_codec_s15_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S16_TZSID_EN</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x3</td><td>[13:12] tzc_codec_s16_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S17_TZSID_EN</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x3</td><td>[15:14] tzc_codec_s17_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S18_TZSID_EN</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x3</td><td>[17:16] tzc_codec_s18_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S19_TZSID_EN</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x3</td><td>[19:18] tzc_codec_s19_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S1A_TZSID_EN</code></td><td>21:20</td><td>2</td><td>r/w</td><td>0x3</td><td>[21:20] tzc_codec_s1a_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S1B_TZSID_EN</code></td><td>23:22</td><td>2</td><td>r/w</td><td>0x3</td><td>[23:22] tzc_codec_s1b_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S1C_TZSID_EN</code></td><td>25:24</td><td>2</td><td>r/w</td><td>0x3</td><td>[25:24] tzc_codec_s1c_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S1D_TZSID_EN</code></td><td>27:26</td><td>2</td><td>r/w</td><td>0x3</td><td>[27:26] tzc_codec_s1d_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S1E_TZSID_EN</code></td><td>29:28</td><td>2</td><td>r/w</td><td>0x3</td><td>[29:28] tzc_codec_s1e_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S1F_TZSID_EN</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x3</td><td>[31:30] tzc_codec_s1f_tzsid_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r314">
+  <h4>0x314 — tzc_mm_bmx_s_lock0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_MMPERI_S10_TZSID_LOCK</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] tzc_mmperi_s10_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S11_TZSID_LOCK</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] tzc_mmperi_s11_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S12_TZSID_LOCK</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] tzc_mmperi_s12_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S13_TZSID_LOCK</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] tzc_mmperi_s13_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S14_TZSID_LOCK</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] tzc_mmperi_s14_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S15_TZSID_LOCK</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] tzc_mmperi_s15_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S16_TZSID_LOCK</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] tzc_mmperi_s16_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S17_TZSID_LOCK</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] tzc_mmperi_s17_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S18_TZSID_LOCK</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] tzc_mmperi_s18_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S19_TZSID_LOCK</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] tzc_mmperi_s19_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S1A_TZSID_LOCK</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] tzc_mmperi_s1a_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S1B_TZSID_LOCK</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] tzc_mmperi_s1b_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S1C_TZSID_LOCK</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] tzc_mmperi_s1c_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S1D_TZSID_LOCK</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] tzc_mmperi_s1d_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S1E_TZSID_LOCK</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] tzc_mmperi_s1e_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MMPERI_S1F_TZSID_LOCK</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] tzc_mmperi_s1f_tzsid_lock</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r318">
+  <h4>0x318 — tzc_mm_bmx_s_lock1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_CODEC_S10_TZSID_LOCK</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] tzc_codec_s10_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S11_TZSID_LOCK</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] tzc_codec_s11_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S12_TZSID_LOCK</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] tzc_codec_s12_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S13_TZSID_LOCK</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] tzc_codec_s13_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S14_TZSID_LOCK</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] tzc_codec_s14_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S15_TZSID_LOCK</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] tzc_codec_s15_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S16_TZSID_LOCK</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] tzc_codec_s16_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S17_TZSID_LOCK</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] tzc_codec_s17_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S18_TZSID_LOCK</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] tzc_codec_s18_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S19_TZSID_LOCK</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] tzc_codec_s19_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S1A_TZSID_LOCK</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] tzc_codec_s1a_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S1B_TZSID_LOCK</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] tzc_codec_s1b_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S1C_TZSID_LOCK</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] tzc_codec_s1c_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S1D_TZSID_LOCK</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] tzc_codec_s1d_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S1E_TZSID_LOCK</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] tzc_codec_s1e_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_CODEC_S1F_TZSID_LOCK</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] tzc_codec_s1f_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S10_TZSID_LOCK</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_dsp2_s10_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S11_TZSID_LOCK</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] tzc_dsp2_s11_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S12_TZSID_LOCK</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] tzc_dsp2_s12_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S13_TZSID_LOCK</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] tzc_dsp2_s13_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S14_TZSID_LOCK</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] tzc_dsp2_s14_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S15_TZSID_LOCK</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] tzc_dsp2_s15_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S16_TZSID_LOCK</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] tzc_dsp2_s16_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S17_TZSID_LOCK</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] tzc_dsp2_s17_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S18_TZSID_LOCK</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] tzc_dsp2_s18_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S19_TZSID_LOCK</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] tzc_dsp2_s19_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S1A_TZSID_LOCK</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] tzc_dsp2_s1a_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S1B_TZSID_LOCK</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] tzc_dsp2_s1b_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S1C_TZSID_LOCK</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] tzc_dsp2_s1c_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S1D_TZSID_LOCK</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] tzc_dsp2_s1d_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S1E_TZSID_LOCK</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] tzc_dsp2_s1e_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_DSP2_S1F_TZSID_LOCK</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] tzc_dsp2_s1f_tzsid_lock</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r340">
+  <h4>0x340 — tzc_l2sram_tzsrg_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_L2SRAM_TZSRG_R0_ID_EN</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x3</td><td>[1: 0] tzc_l2sram_tzsrg_r0_id_en</td></tr><tr><td><code>TZC_SEC_TZC_L2SRAM_TZSRG_R1_ID_EN</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x3</td><td>[3: 2] tzc_l2sram_tzsrg_r1_id_en</td></tr><tr><td><code>TZC_SEC_TZC_L2SRAM_TZSRG_R2_ID_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x3</td><td>[5: 4] tzc_l2sram_tzsrg_r2_id_en</td></tr><tr><td><code>RESERVED_6_15</code></td><td>15:6</td><td>10</td><td>rsvd</td><td>0x0</td><td>[15: 6] reserved_6_15</td></tr><tr><td><code>TZC_SEC_TZC_L2SRAM_TZSRG_R0_EN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_l2sram_tzsrg_r0_en</td></tr><tr><td><code>TZC_SEC_TZC_L2SRAM_TZSRG_R1_EN</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] tzc_l2sram_tzsrg_r1_en</td></tr><tr><td><code>TZC_SEC_TZC_L2SRAM_TZSRG_R2_EN</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] tzc_l2sram_tzsrg_r2_en</td></tr><tr><td><code>RESERVED_19_23</code></td><td>23:19</td><td>5</td><td>rsvd</td><td>0x0</td><td>[23:19] reserved_19_23</td></tr><tr><td><code>TZC_SEC_TZC_L2SRAM_TZSRG_R0_LOCK</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] tzc_l2sram_tzsrg_r0_lock</td></tr><tr><td><code>TZC_SEC_TZC_L2SRAM_TZSRG_R1_LOCK</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] tzc_l2sram_tzsrg_r1_lock</td></tr><tr><td><code>TZC_SEC_TZC_L2SRAM_TZSRG_R2_LOCK</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] tzc_l2sram_tzsrg_r2_lock</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r344">
+  <h4>0x344 — tzc_l2sram_tzsrg_adr_mask</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_L2SRAM_TZSRG_ADR_MASK</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x0</td><td>[9: 0] tzc_l2sram_tzsrg_adr_mask</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_L2SRAM_TZSRG_ADR_MASK_LOCK</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_l2sram_tzsrg_adr_mask_lock</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r348">
+  <h4>0x348 — tzc_l2sram_tzsrg_r0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_L2SRAM_TZSRG_R0_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_l2sram_tzsrg_r0_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_L2SRAM_TZSRG_R0_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_l2sram_tzsrg_r0_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34c">
+  <h4>0x34C — tzc_l2sram_tzsrg_r1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_L2SRAM_TZSRG_R1_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_l2sram_tzsrg_r1_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_L2SRAM_TZSRG_R1_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_l2sram_tzsrg_r1_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r350">
+  <h4>0x350 — tzc_l2sram_tzsrg_r2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_L2SRAM_TZSRG_R2_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_l2sram_tzsrg_r2_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_L2SRAM_TZSRG_R2_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_l2sram_tzsrg_r2_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r354">
+  <h4>0x354 — tzc_l2sram_tzsrg_r3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r360">
+  <h4>0x360 — tzc_vram_tzsrg_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_VRAM_TZSRG_R0_ID_EN</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x3</td><td>[1: 0] tzc_vram_tzsrg_r0_id_en</td></tr><tr><td><code>TZC_SEC_TZC_VRAM_TZSRG_R1_ID_EN</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x3</td><td>[3: 2] tzc_vram_tzsrg_r1_id_en</td></tr><tr><td><code>TZC_SEC_TZC_VRAM_TZSRG_R2_ID_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x3</td><td>[5: 4] tzc_vram_tzsrg_r2_id_en</td></tr><tr><td><code>RESERVED_6_15</code></td><td>15:6</td><td>10</td><td>rsvd</td><td>0x0</td><td>[15: 6] reserved_6_15</td></tr><tr><td><code>TZC_SEC_TZC_VRAM_TZSRG_R0_EN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_vram_tzsrg_r0_en</td></tr><tr><td><code>TZC_SEC_TZC_VRAM_TZSRG_R1_EN</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] tzc_vram_tzsrg_r1_en</td></tr><tr><td><code>TZC_SEC_TZC_VRAM_TZSRG_R2_EN</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] tzc_vram_tzsrg_r2_en</td></tr><tr><td><code>RESERVED_19_23</code></td><td>23:19</td><td>5</td><td>rsvd</td><td>0x0</td><td>[23:19] reserved_19_23</td></tr><tr><td><code>TZC_SEC_TZC_VRAM_TZSRG_R0_LOCK</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] tzc_vram_tzsrg_r0_lock</td></tr><tr><td><code>TZC_SEC_TZC_VRAM_TZSRG_R1_LOCK</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] tzc_vram_tzsrg_r1_lock</td></tr><tr><td><code>TZC_SEC_TZC_VRAM_TZSRG_R2_LOCK</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] tzc_vram_tzsrg_r2_lock</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r364">
+  <h4>0x364 — tzc_vram_tzsrg_adr_mask</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_VRAM_TZSRG_ADR_MASK</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x0</td><td>[9: 0] tzc_vram_tzsrg_adr_mask</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_VRAM_TZSRG_ADR_MASK_LOCK</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_vram_tzsrg_adr_mask_lock</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r368">
+  <h4>0x368 — tzc_vram_tzsrg_r0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_VRAM_TZSRG_R0_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_vram_tzsrg_r0_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_VRAM_TZSRG_R0_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_vram_tzsrg_r0_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r36c">
+  <h4>0x36C — tzc_vram_tzsrg_r1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_VRAM_TZSRG_R1_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_vram_tzsrg_r1_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_VRAM_TZSRG_R1_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_vram_tzsrg_r1_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r370">
+  <h4>0x370 — tzc_vram_tzsrg_r2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_VRAM_TZSRG_R2_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_vram_tzsrg_r2_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_VRAM_TZSRG_R2_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_vram_tzsrg_r2_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r374">
+  <h4>0x374 — tzc_vram_tzsrg_r3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r380">
+  <h4>0x380 — tzc_psrama_tzsrg_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_PSRAMA_TZSRG_R0_ID_EN</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x3</td><td>[1: 0] tzc_psrama_tzsrg_r0_id_en</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMA_TZSRG_R1_ID_EN</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x3</td><td>[3: 2] tzc_psrama_tzsrg_r1_id_en</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMA_TZSRG_R2_ID_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x3</td><td>[5: 4] tzc_psrama_tzsrg_r2_id_en</td></tr><tr><td><code>RESERVED_6_15</code></td><td>15:6</td><td>10</td><td>rsvd</td><td>0x0</td><td>[15: 6] reserved_6_15</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMA_TZSRG_R0_EN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_psrama_tzsrg_r0_en</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMA_TZSRG_R1_EN</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] tzc_psrama_tzsrg_r1_en</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMA_TZSRG_R2_EN</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] tzc_psrama_tzsrg_r2_en</td></tr><tr><td><code>RESERVED_19_23</code></td><td>23:19</td><td>5</td><td>rsvd</td><td>0x0</td><td>[23:19] reserved_19_23</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMA_TZSRG_R0_LOCK</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] tzc_psrama_tzsrg_r0_lock</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMA_TZSRG_R1_LOCK</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] tzc_psrama_tzsrg_r1_lock</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMA_TZSRG_R2_LOCK</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] tzc_psrama_tzsrg_r2_lock</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r384">
+  <h4>0x384 — tzc_psrama_tzsrg_adr_mask</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_PSRAMA_TZSRG_ADR_MASK</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] tzc_psrama_tzsrg_adr_mask</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMA_TZSRG_ADR_MASK_LOCK</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_psrama_tzsrg_adr_mask_lock</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r388">
+  <h4>0x388 — tzc_psrama_tzsrg_r0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_PSRAMA_TZSRG_R0_END</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xffff</td><td>[15: 0] tzc_psrama_tzsrg_r0_end</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMA_TZSRG_R0_START</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] tzc_psrama_tzsrg_r0_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r38c">
+  <h4>0x38C — tzc_psrama_tzsrg_r1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_PSRAMA_TZSRG_R1_END</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xffff</td><td>[15: 0] tzc_psrama_tzsrg_r1_end</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMA_TZSRG_R1_START</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] tzc_psrama_tzsrg_r1_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r390">
+  <h4>0x390 — tzc_psrama_tzsrg_r2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_PSRAMA_TZSRG_R2_END</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xffff</td><td>[15: 0] tzc_psrama_tzsrg_r2_end</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMA_TZSRG_R2_START</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] tzc_psrama_tzsrg_r2_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r394">
+  <h4>0x394 — tzc_psrama_tzsrg_r3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3a0">
+  <h4>0x3A0 — tzc_psramb_tzsrg_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_PSRAMB_TZSRG_R0_ID_EN</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x3</td><td>[1: 0] tzc_psramb_tzsrg_r0_id_en</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMB_TZSRG_R1_ID_EN</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x3</td><td>[3: 2] tzc_psramb_tzsrg_r1_id_en</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMB_TZSRG_R2_ID_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x3</td><td>[5: 4] tzc_psramb_tzsrg_r2_id_en</td></tr><tr><td><code>RESERVED_6_15</code></td><td>15:6</td><td>10</td><td>rsvd</td><td>0x0</td><td>[15: 6] reserved_6_15</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMB_TZSRG_R0_EN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_psramb_tzsrg_r0_en</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMB_TZSRG_R1_EN</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] tzc_psramb_tzsrg_r1_en</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMB_TZSRG_R2_EN</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] tzc_psramb_tzsrg_r2_en</td></tr><tr><td><code>RESERVED_19_23</code></td><td>23:19</td><td>5</td><td>rsvd</td><td>0x0</td><td>[23:19] reserved_19_23</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMB_TZSRG_R0_LOCK</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] tzc_psramb_tzsrg_r0_lock</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMB_TZSRG_R1_LOCK</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] tzc_psramb_tzsrg_r1_lock</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMB_TZSRG_R2_LOCK</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] tzc_psramb_tzsrg_r2_lock</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3a4">
+  <h4>0x3A4 — tzc_psramb_tzsrg_adr_mask</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_PSRAMB_TZSRG_ADR_MASK</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] tzc_psramb_tzsrg_adr_mask</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMB_TZSRG_ADR_MASK_LOCK</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_psramb_tzsrg_adr_mask_lock</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3a8">
+  <h4>0x3A8 — tzc_psramb_tzsrg_r0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_PSRAMB_TZSRG_R0_END</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xffff</td><td>[15: 0] tzc_psramb_tzsrg_r0_end</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMB_TZSRG_R0_START</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] tzc_psramb_tzsrg_r0_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3ac">
+  <h4>0x3AC — tzc_psramb_tzsrg_r1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_PSRAMB_TZSRG_R1_END</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xffff</td><td>[15: 0] tzc_psramb_tzsrg_r1_end</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMB_TZSRG_R1_START</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] tzc_psramb_tzsrg_r1_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3b0">
+  <h4>0x3B0 — tzc_psramb_tzsrg_r2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_PSRAMB_TZSRG_R2_END</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xffff</td><td>[15: 0] tzc_psramb_tzsrg_r2_end</td></tr><tr><td><code>TZC_SEC_TZC_PSRAMB_TZSRG_R2_START</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] tzc_psramb_tzsrg_r2_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3b4">
+  <h4>0x3B4 — tzc_psramb_tzsrg_r3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c0">
+  <h4>0x3C0 — tzc_xram_tzsrg_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_XRAM_TZSRG_R0_ID_EN</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x3</td><td>[1: 0] tzc_xram_tzsrg_r0_id_en</td></tr><tr><td><code>TZC_SEC_TZC_XRAM_TZSRG_R1_ID_EN</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x3</td><td>[3: 2] tzc_xram_tzsrg_r1_id_en</td></tr><tr><td><code>TZC_SEC_TZC_XRAM_TZSRG_R2_ID_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x3</td><td>[5: 4] tzc_xram_tzsrg_r2_id_en</td></tr><tr><td><code>RESERVED_6_15</code></td><td>15:6</td><td>10</td><td>rsvd</td><td>0x0</td><td>[15: 6] reserved_6_15</td></tr><tr><td><code>TZC_SEC_TZC_XRAM_TZSRG_R0_EN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_xram_tzsrg_r0_en</td></tr><tr><td><code>TZC_SEC_TZC_XRAM_TZSRG_R1_EN</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] tzc_xram_tzsrg_r1_en</td></tr><tr><td><code>TZC_SEC_TZC_XRAM_TZSRG_R2_EN</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] tzc_xram_tzsrg_r2_en</td></tr><tr><td><code>RESERVED_19_23</code></td><td>23:19</td><td>5</td><td>rsvd</td><td>0x0</td><td>[23:19] reserved_19_23</td></tr><tr><td><code>TZC_SEC_TZC_XRAM_TZSRG_R0_LOCK</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] tzc_xram_tzsrg_r0_lock</td></tr><tr><td><code>TZC_SEC_TZC_XRAM_TZSRG_R1_LOCK</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] tzc_xram_tzsrg_r1_lock</td></tr><tr><td><code>TZC_SEC_TZC_XRAM_TZSRG_R2_LOCK</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] tzc_xram_tzsrg_r2_lock</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c4">
+  <h4>0x3C4 — tzc_xram_tzsrg_adr_mask</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_XRAM_TZSRG_ADR_MASK</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x0</td><td>[9: 0] tzc_xram_tzsrg_adr_mask</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_XRAM_TZSRG_ADR_MASK_LOCK</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_xram_tzsrg_adr_mask_lock</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c8">
+  <h4>0x3C8 — tzc_xram_tzsrg_r0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_XRAM_TZSRG_R0_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_xram_tzsrg_r0_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_XRAM_TZSRG_R0_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_xram_tzsrg_r0_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3cc">
+  <h4>0x3CC — tzc_xram_tzsrg_r1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_XRAM_TZSRG_R1_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_xram_tzsrg_r1_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_XRAM_TZSRG_R1_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_xram_tzsrg_r1_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3d0">
+  <h4>0x3D0 — tzc_xram_tzsrg_r2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_XRAM_TZSRG_R2_END</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x3ff</td><td>[9: 0] tzc_xram_tzsrg_r2_end</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>TZC_SEC_TZC_XRAM_TZSRG_R2_START</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] tzc_xram_tzsrg_r2_start</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3d4">
+  <h4>0x3D4 — tzc_xram_tzsrg_r3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf00">
+  <h4>0xF00 — tzc_glb_ctrl_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_GLB_PWRON_RST_TZSID_EN</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x3</td><td>[1: 0] tzc_glb_pwron_rst_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_GLB_CPU_RESET_TZSID_EN</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x3</td><td>[3: 2] tzc_glb_cpu_reset_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_GLB_SYS_RESET_TZSID_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x3</td><td>[5: 4] tzc_glb_sys_reset_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_GLB_CPU2_RESET_TZSID_EN</code></td><td>7:6</td><td>2</td><td>r/w</td><td>0x3</td><td>[7: 6] tzc_glb_cpu2_reset_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_GLB_MISC_TZSID_EN</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x3</td><td>[9: 8] tzc_glb_misc_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_GLB_SRAM_TZSID_EN</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x3</td><td>[11:10] tzc_glb_sram_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_GLB_SWRST_TZSID_EN</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x3</td><td>[13:12] tzc_glb_swrst_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_GLB_BMX_TZSID_EN</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x3</td><td>[15:14] tzc_glb_bmx_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_GLB_DBG_TZSID_EN</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x3</td><td>[17:16] tzc_glb_dbg_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_GLB_MBIST_TZSID_EN</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x3</td><td>[19:18] tzc_glb_mbist_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_GLB_CLK_TZSID_EN</code></td><td>21:20</td><td>2</td><td>r/w</td><td>0x3</td><td>[21:20] tzc_glb_clk_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_GLB_INT_TZSID_EN</code></td><td>23:22</td><td>2</td><td>r/w</td><td>0x3</td><td>[23:22] tzc_glb_int_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_GLB_PWR_TZSID_EN</code></td><td>25:24</td><td>2</td><td>r/w</td><td>0x3</td><td>[25:24] tzc_glb_pwr_tzsid_en</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf04">
+  <h4>0xF04 — tzc_glb_ctrl_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf08">
+  <h4>0xF08 — tzc_glb_ctrl_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_GLB_PWRON_RST_TZSID_LOCK</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] tzc_glb_pwron_rst_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_GLB_CPU_RESET_TZSID_LOCK</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] tzc_glb_cpu_reset_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_GLB_SYS_RESET_TZSID_LOCK</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] tzc_glb_sys_reset_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_GLB_CPU2_RESET_TZSID_LOCK</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] tzc_glb_cpu2_reset_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_GLB_MISC_TZSID_LOCK</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] tzc_glb_misc_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_GLB_SRAM_TZSID_LOCK</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] tzc_glb_sram_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_GLB_SWRST_TZSID_LOCK</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] tzc_glb_swrst_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_GLB_BMX_TZSID_LOCK</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] tzc_glb_bmx_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_GLB_DBG_TZSID_LOCK</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] tzc_glb_dbg_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_GLB_MBIST_TZSID_LOCK</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] tzc_glb_mbist_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_GLB_CLK_TZSID_LOCK</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] tzc_glb_clk_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_GLB_INT_TZSID_LOCK</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] tzc_glb_int_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_GLB_PWR_TZSID_LOCK</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] tzc_glb_pwr_tzsid_lock</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf20">
+  <h4>0xF20 — tzc_mm_ctrl_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_MM_PWRON_RST_TZSID_EN</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x3</td><td>[1: 0] tzc_mm_pwron_rst_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MM_CPU0_RESET_TZSID_EN</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x3</td><td>[3: 2] tzc_mm_cpu0_reset_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MM_SYS_RESET_TZSID_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x3</td><td>[5: 4] tzc_mm_sys_reset_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MM_CPU0_TZSID_EN</code></td><td>7:6</td><td>2</td><td>r/w</td><td>0x3</td><td>[7: 6] tzc_mm_cpu0_tzsid_en</td></tr><tr><td><code>RESERVED_8_9</code></td><td>9:8</td><td>2</td><td>rsvd</td><td>0x0</td><td>[9: 8] reserved_8_9</td></tr><tr><td><code>TZC_SEC_TZC_MM_SRAM_TZSID_EN</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x3</td><td>[11:10] tzc_mm_sram_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_MM_SWRST_TZSID_EN</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x3</td><td>[13:12] tzc_mm_swrst_tzsid_en</td></tr><tr><td><code>RESERVED_14_19</code></td><td>19:14</td><td>6</td><td>rsvd</td><td>0x0</td><td>[19:14] reserved_14_19</td></tr><tr><td><code>TZC_SEC_TZC_MM_CLK_TZSID_EN</code></td><td>21:20</td><td>2</td><td>r/w</td><td>0x3</td><td>[21:20] tzc_mm_clk_tzsid_en</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf24">
+  <h4>0xF24 — tzc_mm_ctrl_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf28">
+  <h4>0xF28 — tzc_mm_ctrl_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_MM_PWRON_RST_TZSID_LOCK</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] tzc_mm_pwron_rst_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MM_CPU0_RESET_TZSID_LOCK</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] tzc_mm_cpu0_reset_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MM_SYS_RESET_TZSID_LOCK</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] tzc_mm_sys_reset_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MM_CPU0_TZSID_LOCK</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] tzc_mm_cpu0_tzsid_lock</td></tr><tr><td><code>RESERVED_4</code></td><td>4</td><td>1</td><td>rsvd</td><td>0x0</td><td>[4] reserved_4</td></tr><tr><td><code>TZC_SEC_TZC_MM_SRAM_TZSID_LOCK</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] tzc_mm_sram_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_MM_SWRST_TZSID_LOCK</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] tzc_mm_swrst_tzsid_lock</td></tr><tr><td><code>RESERVED_7_9</code></td><td>9:7</td><td>3</td><td>rsvd</td><td>0x0</td><td>[9: 7] reserved_7_9</td></tr><tr><td><code>TZC_SEC_TZC_MM_CLK_TZSID_LOCK</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] tzc_mm_clk_tzsid_lock</td></tr><tr><td><code>RESERVED_11_31</code></td><td>31:11</td><td>21</td><td>rsvd</td><td>0x0</td><td>[31:11] reserved_11_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf40">
+  <h4>0xF40 — tzc_se_ctrl_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_SE_SHA_TZSID_EN</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x3</td><td>[1: 0] tzc_se_sha_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_SE_AES_TZSID_EN</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x3</td><td>[3: 2] tzc_se_aes_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_SE_TRNG_TZSID_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x3</td><td>[5: 4] tzc_se_trng_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_SE_PKA_TZSID_EN</code></td><td>7:6</td><td>2</td><td>r/w</td><td>0x3</td><td>[7: 6] tzc_se_pka_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_SE_CDET_TZSID_EN</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x3</td><td>[9: 8] tzc_se_cdet_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_SE_GMAC_TZSID_EN</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x3</td><td>[11:10] tzc_se_gmac_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_SE_TZSID_CRMD</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] tzc_se_tzsid_crmd</td></tr><tr><td><code>RESERVED_13_15</code></td><td>15:13</td><td>3</td><td>rsvd</td><td>0x0</td><td>[15:13] reserved_13_15</td></tr><tr><td><code>TZC_SEC_TZC_SE_WDT_DLY</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x5</td><td>[31:16] tzc_se_wdt_dly</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf44">
+  <h4>0xF44 — tzc_se_ctrl_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_SF_CR_TZSID_EN</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x3</td><td>[1: 0] tzc_sf_cr_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_SF_SEC_TZSID_EN</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x3</td><td>[3: 2] tzc_sf_sec_tzsid_en</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSID_CRMD</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] tzc_sf_tzsid_crmd</td></tr><tr><td><code>RESERVED_5_31</code></td><td>31:5</td><td>27</td><td>rsvd</td><td>0x0</td><td>[31: 5] reserved_5_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf48">
+  <h4>0xF48 — tzc_se_ctrl_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TZC_SEC_TZC_SE_SHA_TZSID_LOCK</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] tzc_se_sha_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_SE_AES_TZSID_LOCK</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] tzc_se_aes_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_SE_TRNG_TZSID_LOCK</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] tzc_se_trng_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_SE_PKA_TZSID_LOCK</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] tzc_se_pka_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_SE_CDET_TZSID_LOCK</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] tzc_se_cdet_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_SE_GMAC_TZSID_LOCK</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] tzc_se_gmac_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_SE_TZSID_CRMD_LOCK</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] tzc_se_tzsid_crmd_lock</td></tr><tr><td><code>RESERVED_7_15</code></td><td>15:7</td><td>9</td><td>rsvd</td><td>0x0</td><td>[15: 7] reserved_7_15</td></tr><tr><td><code>TZC_SEC_TZC_SF_CR_TZSID_LOCK</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] tzc_sf_cr_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_SF_SEC_TZSID_LOCK</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] tzc_sf_sec_tzsid_lock</td></tr><tr><td><code>TZC_SEC_TZC_SF_TZSID_CRMD_LOCK</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] tzc_sf_tzsid_crmd_lock</td></tr><tr><td><code>RESERVED_19_31</code></td><td>31:19</td><td>13</td><td>rsvd</td><td>0x0</td><td>[31:19] reserved_19_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>tzc_sec_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

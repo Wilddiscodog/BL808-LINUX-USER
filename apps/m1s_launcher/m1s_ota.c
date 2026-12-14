@@ -20,7 +20,7 @@
 
 #define OTA_PSRAM_BASE   0x53200000UL
 #define OTA_PSRAM_SIZE   (12UL * 1024UL * 1024UL)
-#define OTA_FLASH_MEDIA  0x001C0000UL
+#define OTA_FLASH_MEDIA  0x00230000UL
 
 /* Copy from RAM staging buffer into PSRAM in small bursts, with a short pause
  * between bursts so the uncached (O_SYNC) write stream never saturates the bus
@@ -466,7 +466,7 @@ static const char *OTA_HTML_PAGE =
     "button{background:#2563eb;color:#fff;border:none;padding:12px 24px;border-radius:8px;font-size:16px;cursor:pointer;margin-top:14px}"
     "progress{width:100%;height:22px;margin-top:16px}</style></head><body><div class='card'>"
     "<h2>Sipeed M1s (BL808) Wireless OTA</h2>"
-    "<p>Select <b>whole_img_d0.bin</b> (max 12 MB) to flash into SPI Flash <code>0x120000</code>:</p>"
+    "<p>Select <b>whole_img_d0.bin</b> (max 12 MB) to flash into SPI Flash <code>0x230000</code>:</p>"
     "<input type='file' id='f' accept='.bin'><br>"
     "<button onclick='go()'>Upload &amp; Flash</button>"
     "<progress id='p' value='0' max='100'></progress><pre id='log'>Ready.</pre></div>"
@@ -628,7 +628,7 @@ static int do_ota_serve(int port, uint32_t flash_addr)
         }
 
         send_http_reply(cfd, 200, "OK", "text/plain",
-                        "Upload complete & header verified!\nHanding off to E907 to flash 0x120000 and reboot SoC...\n");
+                        "Upload complete & header verified!\nHanding off to E907 to flash 0x230000 and reboot SoC...\n");
         close(cfd);
 
         int rc = verify_and_trigger_e907(img, content_len, flash_addr);
@@ -730,7 +730,7 @@ static int do_ota_direct(void)
         case M1S_DIRECT_PHASE_FLASHING:
             state = "FLASHING";
             flashing_seen = true;
-            snprintf(msg, sizeof(msg), "E907 writing Flash 0x1C0000 (Linux halted by design)");
+            snprintf(msg, sizeof(msg), "E907 writing Flash 0x230000 (Linux halted by design)");
             break;
         case M1S_DIRECT_PHASE_ERROR:
             state = "ERROR";

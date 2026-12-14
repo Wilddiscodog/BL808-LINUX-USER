@@ -5146,8 +5146,41 @@ static irqreturn_t fotg210_irq(struct usb_hcd *hcd)
 	masked_status = status & (INTR_MASK | STS_FLR);
 
 	/* Shared IRQ? */
-	if (!masked_status ||
-			unlikely(fotg210->rh_state == FOTG210_RH_HALTED)) {
+	if (!masked_status) {
+		/*
+		 * No host status bits, but the m0ic line is level-triggered:
+		 * acknowledge any leftover OTG/global sources so the trigger
+		 * can deassert before handle_level_irq() unmasks it again.
+		 */
+		u32 otg = fotg210_readl(fotg210, &fotg210->regs->otgisr);
+		u32 glb = fotg210_readl(fotg210, &fotg210->regs->glb_isr);
+		static unsigned int spurious_logged;
+
+		if (otg)
+			fotg210_writel(fotg210, otg, &fotg210->regs->otgisr);
+		if (glb)
+			fotg210_writel(fotg210, glb, &fotg210->regs->glb_isr);
+		if (spurious_logged++ < 3)
+			fotg210_info(fotg210,
+				"spurious irq: USBSTS=%08x USBINTR=%08x OTG_ISR=%08x GLB_ISR=%08x rh_state=%d\n",
+				     status,
+				     fotg210_readl(fotg210,
+						&fotg210->regs->intr_enable),
+				     otg, glb, fotg210->rh_state);
+		spin_unlock(&fotg210->lock);
+		return IRQ_NONE;
+	}
+
+	if (unlikely(fotg210->rh_state == FOTG210_RH_HALTED)) {
+		/*
+		 * IRQ arrived while the controller is halted. On BL808 this IRQ
+		 * is level-triggered and routed through the MCU interrupt
+		 * aggregator, which re-asserts the line as soon as it is
+		 * unmasked. Clear the pending status bits, otherwise the
+		 * handler keeps returning IRQ_NONE, the interrupt storm builds
+		 * up and the kernel disables the IRQ for good.
+		 */
+		fotg210_writel(fotg210, masked_status, &fotg210->regs->status);
 		spin_unlock(&fotg210->lock);
 		return IRQ_NONE;
 	}
@@ -5553,7 +5586,38 @@ static const struct hc_driver fotg210_fotg210_hc_driver = {
 
 static void fotg210_init(struct fotg210_hcd *fotg210)
 {
-	u32 value;
+	u32 value, sts, intr, otgisr, otgier, glb_isr, gmir;
+
+	/*
+	 * BL808 (M1s Dock): the USB interrupt goes through the MCU interrupt
+	 * aggregator (m0ic, hwirq 21).  Its hardware state machine is
+	 * level-triggered -- "unmask retriggers level interrupts".
+	 * usb_add_hcd() calls request_irq() (which unmasks the m0ic line)
+	 * BEFORE start() turns the host interrupt sources on.  Any pending
+	 * status left behind by the E907/M0 firmware then keeps the line
+	 * asserted while fotg210_irq() sees masked_status == 0 and returns
+	 * IRQ_NONE; the generic IRQ core counts 100000 unhandled interrupts
+	 * and disables IRQ 21 for good ("irq 21: nobody cared").
+	 *
+	 * Quiesce every interrupt source *before* the line is unmasked.
+	 */
+	sts     = fotg210_readl(fotg210, &fotg210->regs->status);
+	intr    = fotg210_readl(fotg210, &fotg210->regs->intr_enable);
+	otgisr  = fotg210_readl(fotg210, &fotg210->regs->otgisr);
+	otgier  = fotg210_readl(fotg210, &fotg210->regs->otgier);
+	glb_isr = fotg210_readl(fotg210, &fotg210->regs->glb_isr);
+	gmir    = fotg210_readl(fotg210, &fotg210->regs->gmir);
+
+	fotg210_info(fotg210,
+		"BL808 irq quiesce: USBSTS=%08x USBINTR=%08x OTG_ISR=%08x OTG_IER=%08x GLB_ISR=%08x GMIR=%08x\n",
+		     sts, intr, otgisr, otgier, glb_isr, gmir);
+
+	fotg210_writel(fotg210, 0, &fotg210->regs->intr_enable);
+	fotg210_writel(fotg210, sts & (INTR_MASK | STS_FLR),
+			&fotg210->regs->status);       /* W1C */
+	fotg210_writel(fotg210, 0, &fotg210->regs->otgier);
+	fotg210_writel(fotg210, otgisr, &fotg210->regs->otgisr);  /* W1C */
+	fotg210_writel(fotg210, glb_isr, &fotg210->regs->glb_isr); /* W1C */
 
 	iowrite32(GMIR_MDEV_INT | GMIR_MOTG_INT | GMIR_INT_POLARITY,
 			&fotg210->regs->gmir);

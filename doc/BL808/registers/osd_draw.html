@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSD Draw 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">OSD Draw</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html" class="active">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>OSD Draw</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>osd_draw_reg.h</code></div>
+  <div><strong>基址</strong>：OSD</div>
+  <div><strong>寄存器数</strong>：51　<strong>位域数</strong>：218</div>
+  <div><strong>M1s 使用</strong>：OSD 绘制。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r0">osd_draw_config</a> <a href="#r4">draw_partial_yuv_config0</a> <a href="#r8">draw_partial_x_config0</a> <a href="#rc">draw_partial_y_config0</a> <a href="#r10">draw_partial_yuv_config1</a> <a href="#r14">draw_partial_x_config1</a> <a href="#r18">draw_partial_y_config1</a> <a href="#r1c">draw_partial_yuv_config2</a> <a href="#r20">draw_partial_x_config2</a> <a href="#r24">draw_partial_y_config2</a> <a href="#r28">draw_partial_yuv_config3</a> <a href="#r2c">draw_partial_x_config3</a> <a href="#r30">draw_partial_y_config3</a> <a href="#r34">draw_partial_yuv_config4</a> <a href="#r38">draw_partial_x_config4</a> <a href="#r3c">draw_partial_y_config4</a> <a href="#r40">draw_partial_yuv_config5</a> <a href="#r44">draw_partial_x_config5</a> <a href="#r48">draw_partial_y_config5</a> <a href="#r4c">draw_partial_yuv_config6</a> <a href="#r50">draw_partial_x_config6</a> <a href="#r54">draw_partial_y_config6</a> <a href="#r58">draw_partial_yuv_config7</a> <a href="#r5c">draw_partial_x_config7</a> <a href="#r60">draw_partial_y_config7</a> <a href="#r64">draw_partial_yuv_config8</a> <a href="#r68">draw_partial_x_config8</a> <a href="#r6c">draw_partial_y_config8</a> <a href="#r70">draw_partial_yuv_config9</a> <a href="#r74">draw_partial_x_config9</a> <a href="#r78">draw_partial_y_config9</a> <a href="#r7c">draw_partial_yuv_configa</a> <a href="#r80">draw_partial_x_configa</a> <a href="#r84">draw_partial_y_configa</a> <a href="#r88">draw_partial_yuv_configb</a> <a href="#r8c">draw_partial_x_configb</a> <a href="#r90">draw_partial_y_configb</a> <a href="#r94">draw_partial_yuv_configc</a> <a href="#r98">draw_partial_x_configc</a> <a href="#r9c">draw_partial_y_configc</a> <a href="#ra0">draw_partial_yuv_configd</a> <a href="#ra4">draw_partial_x_configd</a> <a href="#ra8">draw_partial_y_configd</a> <a href="#rac">draw_partial_yuv_confige</a> <a href="#rb0">draw_partial_x_confige</a> <a href="#rb4">draw_partial_y_confige</a> <a href="#rb8">draw_partial_yuv_configf</a> <a href="#rbc">draw_partial_x_configf</a> <a href="#rc0">draw_partial_y_configf</a> <a href="#rf8">osd_int_sts</a> <a href="#rfc">osd_misc</a></p>
+
+<section id="r0">
+  <h4>0x000 — osd_draw_config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_EN_L</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] reg_draw_en_l</td></tr><tr><td><code>OSD_REG_DRAW_TYPE_L</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] reg_draw_type_l</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — draw_partial_yuv_config0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_TH_00</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_draw_th_00</td></tr><tr><td><code>OSD_REG_DRAW_V_00</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_draw_v_00</td></tr><tr><td><code>OSD_REG_DRAW_U_00</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_draw_u_00</td></tr><tr><td><code>OSD_REG_DRAW_Y_00</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_draw_y_00</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — draw_partial_x_config0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_X_MIN_00</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_x_min_00</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_X_MAX_00</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_x_max_00</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — draw_partial_y_config0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_Y_MIN_00</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_y_min_00</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_Y_MAX_00</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_y_max_00</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — draw_partial_yuv_config1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_TH_01</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_draw_th_01</td></tr><tr><td><code>OSD_REG_DRAW_V_01</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_draw_v_01</td></tr><tr><td><code>OSD_REG_DRAW_U_01</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_draw_u_01</td></tr><tr><td><code>OSD_REG_DRAW_Y_01</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_draw_y_01</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — draw_partial_x_config1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_X_MIN_01</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_x_min_01</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_X_MAX_01</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_x_max_01</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — draw_partial_y_config1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_Y_MIN_01</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_y_min_01</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_Y_MAX_01</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_y_max_01</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — draw_partial_yuv_config2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_TH_02</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_draw_th_02</td></tr><tr><td><code>OSD_REG_DRAW_V_02</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_draw_v_02</td></tr><tr><td><code>OSD_REG_DRAW_U_02</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_draw_u_02</td></tr><tr><td><code>OSD_REG_DRAW_Y_02</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_draw_y_02</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — draw_partial_x_config2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_X_MIN_02</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_x_min_02</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_X_MAX_02</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_x_max_02</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — draw_partial_y_config2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_Y_MIN_02</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_y_min_02</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_Y_MAX_02</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_y_max_02</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — draw_partial_yuv_config3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_TH_03</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_draw_th_03</td></tr><tr><td><code>OSD_REG_DRAW_V_03</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_draw_v_03</td></tr><tr><td><code>OSD_REG_DRAW_U_03</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_draw_u_03</td></tr><tr><td><code>OSD_REG_DRAW_Y_03</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_draw_y_03</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — draw_partial_x_config3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_X_MIN_03</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_x_min_03</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_X_MAX_03</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_x_max_03</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — draw_partial_y_config3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_Y_MIN_03</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_y_min_03</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_Y_MAX_03</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_y_max_03</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34">
+  <h4>0x034 — draw_partial_yuv_config4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_TH_04</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_draw_th_04</td></tr><tr><td><code>OSD_REG_DRAW_V_04</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_draw_v_04</td></tr><tr><td><code>OSD_REG_DRAW_U_04</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_draw_u_04</td></tr><tr><td><code>OSD_REG_DRAW_Y_04</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_draw_y_04</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r38">
+  <h4>0x038 — draw_partial_x_config4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_X_MIN_04</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_x_min_04</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_X_MAX_04</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_x_max_04</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c">
+  <h4>0x03C — draw_partial_y_config4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_Y_MIN_04</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_y_min_04</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_Y_MAX_04</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_y_max_04</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — draw_partial_yuv_config5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_TH_05</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_draw_th_05</td></tr><tr><td><code>OSD_REG_DRAW_V_05</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_draw_v_05</td></tr><tr><td><code>OSD_REG_DRAW_U_05</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_draw_u_05</td></tr><tr><td><code>OSD_REG_DRAW_Y_05</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_draw_y_05</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — draw_partial_x_config5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_X_MIN_05</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_x_min_05</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_X_MAX_05</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_x_max_05</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — draw_partial_y_config5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_Y_MIN_05</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_y_min_05</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_Y_MAX_05</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_y_max_05</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4c">
+  <h4>0x04C — draw_partial_yuv_config6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_TH_06</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_draw_th_06</td></tr><tr><td><code>OSD_REG_DRAW_V_06</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_draw_v_06</td></tr><tr><td><code>OSD_REG_DRAW_U_06</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_draw_u_06</td></tr><tr><td><code>OSD_REG_DRAW_Y_06</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_draw_y_06</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50">
+  <h4>0x050 — draw_partial_x_config6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_X_MIN_06</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_x_min_06</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_X_MAX_06</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_x_max_06</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r54">
+  <h4>0x054 — draw_partial_y_config6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_Y_MIN_06</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_y_min_06</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_Y_MAX_06</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_y_max_06</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r58">
+  <h4>0x058 — draw_partial_yuv_config7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_TH_07</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_draw_th_07</td></tr><tr><td><code>OSD_REG_DRAW_V_07</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_draw_v_07</td></tr><tr><td><code>OSD_REG_DRAW_U_07</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_draw_u_07</td></tr><tr><td><code>OSD_REG_DRAW_Y_07</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_draw_y_07</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r5c">
+  <h4>0x05C — draw_partial_x_config7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_X_MIN_07</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_x_min_07</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_X_MAX_07</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_x_max_07</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r60">
+  <h4>0x060 — draw_partial_y_config7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_Y_MIN_07</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_y_min_07</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_Y_MAX_07</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_y_max_07</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r64">
+  <h4>0x064 — draw_partial_yuv_config8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_TH_08</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_draw_th_08</td></tr><tr><td><code>OSD_REG_DRAW_V_08</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_draw_v_08</td></tr><tr><td><code>OSD_REG_DRAW_U_08</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_draw_u_08</td></tr><tr><td><code>OSD_REG_DRAW_Y_08</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_draw_y_08</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r68">
+  <h4>0x068 — draw_partial_x_config8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_X_MIN_08</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_x_min_08</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_X_MAX_08</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_x_max_08</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r6c">
+  <h4>0x06C — draw_partial_y_config8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_Y_MIN_08</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_y_min_08</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_Y_MAX_08</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_y_max_08</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r70">
+  <h4>0x070 — draw_partial_yuv_config9</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_TH_09</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_draw_th_09</td></tr><tr><td><code>OSD_REG_DRAW_V_09</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_draw_v_09</td></tr><tr><td><code>OSD_REG_DRAW_U_09</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_draw_u_09</td></tr><tr><td><code>OSD_REG_DRAW_Y_09</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_draw_y_09</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r74">
+  <h4>0x074 — draw_partial_x_config9</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_X_MIN_09</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_x_min_09</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_X_MAX_09</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_x_max_09</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r78">
+  <h4>0x078 — draw_partial_y_config9</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_Y_MIN_09</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_y_min_09</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_Y_MAX_09</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_y_max_09</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7c">
+  <h4>0x07C — draw_partial_yuv_configa</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_TH_0A</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_draw_th_0a</td></tr><tr><td><code>OSD_REG_DRAW_V_0A</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_draw_v_0a</td></tr><tr><td><code>OSD_REG_DRAW_U_0A</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_draw_u_0a</td></tr><tr><td><code>OSD_REG_DRAW_Y_0A</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_draw_y_0a</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r80">
+  <h4>0x080 — draw_partial_x_configa</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_X_MIN_0A</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_x_min_0a</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_X_MAX_0A</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_x_max_0a</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r84">
+  <h4>0x084 — draw_partial_y_configa</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_Y_MIN_0A</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_y_min_0a</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_Y_MAX_0A</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_y_max_0a</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r88">
+  <h4>0x088 — draw_partial_yuv_configb</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_TH_0B</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_draw_th_0b</td></tr><tr><td><code>OSD_REG_DRAW_V_0B</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_draw_v_0b</td></tr><tr><td><code>OSD_REG_DRAW_U_0B</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_draw_u_0b</td></tr><tr><td><code>OSD_REG_DRAW_Y_0B</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_draw_y_0b</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8c">
+  <h4>0x08C — draw_partial_x_configb</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_X_MIN_0B</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_x_min_0b</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_X_MAX_0B</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_x_max_0b</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r90">
+  <h4>0x090 — draw_partial_y_configb</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_Y_MIN_0B</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_y_min_0b</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_Y_MAX_0B</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_y_max_0b</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r94">
+  <h4>0x094 — draw_partial_yuv_configc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_TH_0C</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_draw_th_0c</td></tr><tr><td><code>OSD_REG_DRAW_V_0C</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_draw_v_0c</td></tr><tr><td><code>OSD_REG_DRAW_U_0C</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_draw_u_0c</td></tr><tr><td><code>OSD_REG_DRAW_Y_0C</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_draw_y_0c</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r98">
+  <h4>0x098 — draw_partial_x_configc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_X_MIN_0C</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_x_min_0c</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_X_MAX_0C</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_x_max_0c</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r9c">
+  <h4>0x09C — draw_partial_y_configc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_Y_MIN_0C</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_y_min_0c</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_Y_MAX_0C</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_y_max_0c</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra0">
+  <h4>0x0A0 — draw_partial_yuv_configd</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_TH_0D</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_draw_th_0d</td></tr><tr><td><code>OSD_REG_DRAW_V_0D</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_draw_v_0d</td></tr><tr><td><code>OSD_REG_DRAW_U_0D</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_draw_u_0d</td></tr><tr><td><code>OSD_REG_DRAW_Y_0D</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_draw_y_0d</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra4">
+  <h4>0x0A4 — draw_partial_x_configd</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_X_MIN_0D</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_x_min_0d</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_X_MAX_0D</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_x_max_0d</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra8">
+  <h4>0x0A8 — draw_partial_y_configd</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_Y_MIN_0D</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_y_min_0d</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_Y_MAX_0D</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_y_max_0d</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rac">
+  <h4>0x0AC — draw_partial_yuv_confige</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_TH_0E</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_draw_th_0e</td></tr><tr><td><code>OSD_REG_DRAW_V_0E</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_draw_v_0e</td></tr><tr><td><code>OSD_REG_DRAW_U_0E</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_draw_u_0e</td></tr><tr><td><code>OSD_REG_DRAW_Y_0E</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_draw_y_0e</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rb0">
+  <h4>0x0B0 — draw_partial_x_confige</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_X_MIN_0E</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_x_min_0e</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_X_MAX_0E</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_x_max_0e</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rb4">
+  <h4>0x0B4 — draw_partial_y_confige</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_Y_MIN_0E</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_y_min_0e</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_Y_MAX_0E</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_y_max_0e</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rb8">
+  <h4>0x0B8 — draw_partial_yuv_configf</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_TH_0F</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_draw_th_0f</td></tr><tr><td><code>OSD_REG_DRAW_V_0F</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_draw_v_0f</td></tr><tr><td><code>OSD_REG_DRAW_U_0F</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_draw_u_0f</td></tr><tr><td><code>OSD_REG_DRAW_Y_0F</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_draw_y_0f</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rbc">
+  <h4>0x0BC — draw_partial_x_configf</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_X_MIN_0F</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_x_min_0f</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_X_MAX_0F</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_x_max_0f</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc0">
+  <h4>0x0C0 — draw_partial_y_configf</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_REG_DRAW_Y_MIN_0F</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_draw_y_min_0f</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_REG_DRAW_Y_MAX_0F</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_draw_y_max_0f</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf8">
+  <h4>0x0F8 — osd_int_sts</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_DRAW_REG_SEOF_INT_CLR_W</code></td><td>0</td><td>1</td><td>w1p</td><td>0x0</td><td>[0] reg_seof_int_clr_w</td></tr><tr><td><code>OSD_DRAW_REG_SEOF_INT_MASK_W</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] reg_seof_int_mask_w</td></tr><tr><td><code>OSD_DRAW_REG_SEOF_INT_EDGE_W</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] reg_seof_int_edge_w</td></tr><tr><td><code>RESERVED_3_15</code></td><td>15:3</td><td>13</td><td>rsvd</td><td>0x0</td><td>[15: 3] reserved_3_15</td></tr><tr><td><code>OSD_DRAW_STS_DRAIN_INT_R</code></td><td>19:16</td><td>4</td><td>r</td><td>0x0</td><td>[19:16] sts_drain_int_r</td></tr><tr><td><code>OSD_DRAW_STS_SEOF_INT_R</code></td><td>20</td><td>1</td><td>r</td><td>0x0</td><td>[20] sts_seof_int_r</td></tr><tr><td><code>RESERVED_21_31</code></td><td>31:21</td><td>11</td><td>rsvd</td><td>0x0</td><td>[31:21] reserved_21_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rfc">
+  <h4>0x0FC — osd_misc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_DRAW_REG_BUS_STRT_W</code></td><td>0</td><td>1</td><td>w1p</td><td>0x0</td><td>[0] reg_bus_strt_w</td></tr><tr><td><code>OSD_DRAW_REG_FIFO_AUTO_CLR_W</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] reg_fifo_auto_clr_w</td></tr><tr><td><code>RESERVED_2_3</code></td><td>3:2</td><td>2</td><td>rsvd</td><td>0x0</td><td>[3: 2] reserved_2_3</td></tr><tr><td><code>OSD_DRAW_REG_QOS_SW_MODE_W</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] reg_qos_sw_mode_w</td></tr><tr><td><code>OSD_DRAW_REG_QOS_SW_W</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] reg_qos_sw_w</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>OSD_DRAW_REG_OSTD_MAX_W</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x3</td><td>[9: 8] reg_ostd_max_w</td></tr><tr><td><code>RESERVED_10_11</code></td><td>11:10</td><td>2</td><td>rsvd</td><td>0x0</td><td>[11:10] reserved_10_11</td></tr><tr><td><code>OSD_DRAW_REG_XLEN_W</code></td><td>14:12</td><td>3</td><td>r/w</td><td>0x4</td><td>[14:12] reg_xlen_w</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>OSD_DRAW_STS_L0_CMD_IDLE_R</code></td><td>16</td><td>1</td><td>r</td><td>0x0</td><td>[16] sts_l0_cmd_idle_r</td></tr><tr><td><code>OSD_DRAW_STS_L1_CMD_IDLE_R</code></td><td>17</td><td>1</td><td>r</td><td>0x0</td><td>[17] sts_l1_cmd_idle_r</td></tr><tr><td><code>OSD_DRAW_STS_L2_CMD_IDLE_R</code></td><td>18</td><td>1</td><td>r</td><td>0x0</td><td>[18] sts_l2_cmd_idle_r</td></tr><tr><td><code>OSD_DRAW_STS_L3_CMD_IDLE_R</code></td><td>19</td><td>1</td><td>r</td><td>0x0</td><td>[19] sts_l3_cmd_idle_r</td></tr><tr><td><code>OSD_DRAW_STS_AXI_IDLE_R</code></td><td>20</td><td>1</td><td>r</td><td>0x0</td><td>[20] sts_axi_idle_r</td></tr><tr><td><code>RESERVED_21_23</code></td><td>23:21</td><td>3</td><td>rsvd</td><td>0x0</td><td>[23:21] reserved_21_23</td></tr><tr><td><code>OSD_DRAW_REG_PCLK_FORCE_ON_W</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_pclk_force_on_w</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>osd_draw_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

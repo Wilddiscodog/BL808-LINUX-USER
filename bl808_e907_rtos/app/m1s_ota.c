@@ -48,7 +48,7 @@ static volatile uint32_t g_direct_total  = 0;
 
 static int ota_validate_image_magic(uint32_t psram_addr, uint32_t flash_addr, uint32_t img_len)
 {
-    /* Only enforce whole_img_d0.bin layout checks when flashing the media partition @ 0x120000 */
+    /* Only enforce whole_img_d0.bin layout checks when flashing the media partition @ 0x230000 */
     if (flash_addr != M1S_OTA_FLASH_MEDIA) {
         return 0;
     }
@@ -625,7 +625,7 @@ static const char OTA_WEB_PAGE[] =
     "<h2>M1s BL808 无线升级</h2>"
     "<p>E907 当前版本: <b>v" M1S_E907_FW_VERSION "</b>（支持升级与降级，无版本限制）</p>"
     "<label>升级目标：</label><select id='t'>"
-    "<option value='/ota'>C906 Linux 固件 (whole_img_d0.bin -> Flash 0x1C0000)</option>"
+    "<option value='/ota'>C906 Linux 固件 (whole_img_d0.bin -> Flash 0x230000)</option>"
     "<option value='/ota_e907'>E907 RTOS 固件 (e907_rtos_m0.bin -> A/B 双槽)</option>"
     "</select><br>"
     "<input type='file' id='f' accept='.bin'><br>"
@@ -639,7 +639,7 @@ static const char OTA_WEB_PAGE[] =
     "var log=document.getElementById('log');var p=document.getElementById('p');"
     "if(!f){alert('请先选择固件文件 (.bin)');return;}"
     "if(ep=='/ota'&&f.size>12*1024*1024){alert('C906 固件超过 12 MB');return;}"
-    "if(ep=='/ota_e907'&&f.size>800*1024){alert('E907 固件超过 800 KB');return;}"
+    "if(ep=='/ota_e907'&&f.size>1024*1024){alert('E907 固件超过 1 MB');return;}"
     "if(f.size==0){alert('文件为空');return;}"
     "var b=document.getElementById('b');b.disabled=true;"
     "var x=new XMLHttpRequest();x.open('POST',ep,true);"
@@ -790,19 +790,20 @@ static void handle_rescue_client(int cfd)
             send_http_text(cfd, 400, "Bad Request", "CRC32 mismatch\n");
             return;
         }
-        send_http_text(cfd, 200, "OK", "E907 image received! Writing A/B backup slot and rebooting SoC...\n");
-        shutdown(cfd, SHUT_WR);
-
         char err_msg[160] = "E907 A/B flash failed\n";
         g_ota_progress = 0;
         g_direct_phase = M1S_DIRECT_PHASE_FLASHING;
+        /* Flash first — only then ACK; oversized images used to get HTTP 200 then fail silently */
         if (ota_flash_e907_ab(dst, content_len, err_msg, sizeof(err_msg)) == 0) {
+            send_http_text(cfd, 200, "OK", "E907 A/B write OK, rebooting SoC...\n");
+            shutdown(cfd, SHUT_WR);
             vTaskDelay(300);
             GLB_SW_POR_Reset();
             while (1) vTaskDelay(1000);
         }
         printf("[OTA-E907] ERROR: %s\r\n", err_msg);
         direct_fail(g_ota_last_err ? g_ota_last_err : M1S_OTA_ERR_WRITE);
+        send_http_text(cfd, 500, "Flash Failed", err_msg);
         return;
     }
 
@@ -819,7 +820,7 @@ static void handle_rescue_client(int cfd)
         return;
     }
 
-    send_http_text(cfd, 200, "OK", "Image verified! Flashing 0x120000 and rebooting SoC...\n");
+    send_http_text(cfd, 200, "OK", "Image verified! Flashing 0x230000 and rebooting SoC...\n");
     shutdown(cfd, SHUT_WR);
 
     ota_job_t rescue_job = {

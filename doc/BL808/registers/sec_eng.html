@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEC_ENG 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">SEC_ENG</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html" class="active">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>SEC_ENG</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>sec_eng_reg.h</code></div>
+  <div><strong>基址</strong>：SEC_ENG_BASE 0x20004000</div>
+  <div><strong>寄存器数</strong>：80　<strong>位域数</strong>：208</div>
+  <div><strong>M1s 使用</strong>：AES/SHA/PKA 等安全引擎。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/SEC_ENG.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">se_sha_0_ctrl</a> <a href="#r4">se_sha_0_msa</a> <a href="#r8">se_sha_0_status</a> <a href="#rc">se_sha_0_endian</a> <a href="#r10">se_sha_0_hash_l_0</a> <a href="#r14">se_sha_0_hash_l_1</a> <a href="#r18">se_sha_0_hash_l_2</a> <a href="#r1c">se_sha_0_hash_l_3</a> <a href="#r20">se_sha_0_hash_l_4</a> <a href="#r24">se_sha_0_hash_l_5</a> <a href="#r28">se_sha_0_hash_l_6</a> <a href="#r2c">se_sha_0_hash_l_7</a> <a href="#r30">se_sha_0_hash_h_0</a> <a href="#r34">se_sha_0_hash_h_1</a> <a href="#r38">se_sha_0_hash_h_2</a> <a href="#r3c">se_sha_0_hash_h_3</a> <a href="#r40">se_sha_0_hash_h_4</a> <a href="#r44">se_sha_0_hash_h_5</a> <a href="#r48">se_sha_0_hash_h_6</a> <a href="#r4c">se_sha_0_hash_h_7</a> <a href="#r50">se_sha_0_link</a> <a href="#rfc">se_sha_0_ctrl_prot</a> <a href="#r100">se_aes_0_ctrl</a> <a href="#r104">se_aes_0_msa</a> <a href="#r108">se_aes_0_mda</a> <a href="#r10c">se_aes_0_status</a> <a href="#r110">se_aes_0_iv_0</a> <a href="#r114">se_aes_0_iv_1</a> <a href="#r118">se_aes_0_iv_2</a> <a href="#r11c">se_aes_0_iv_3</a> <a href="#r120">se_aes_0_key_0</a> <a href="#r124">se_aes_0_key_1</a> <a href="#r128">se_aes_0_key_2</a> <a href="#r12c">se_aes_0_key_3</a> <a href="#r130">se_aes_0_key_4</a> <a href="#r134">se_aes_0_key_5</a> <a href="#r138">se_aes_0_key_6</a> <a href="#r13c">se_aes_0_key_7</a> <a href="#r140">se_aes_0_key_sel</a> <a href="#r144">se_aes_1_key_sel</a> <a href="#r148">se_aes_0_endian</a> <a href="#r14c">se_aes_sboot</a> <a href="#r150">se_aes_0_link</a> <a href="#r1fc">se_aes_0_ctrl_prot</a> <a href="#r200">se_trng_0_ctrl_0</a> <a href="#r204">se_trng_0_status</a> <a href="#r208">se_trng_0_dout_0</a> <a href="#r20c">se_trng_0_dout_1</a> <a href="#r210">se_trng_0_dout_2</a> <a href="#r214">se_trng_0_dout_3</a> <a href="#r218">se_trng_0_dout_4</a> <a href="#r21c">se_trng_0_dout_5</a> <a href="#r220">se_trng_0_dout_6</a> <a href="#r224">se_trng_0_dout_7</a> <a href="#r228">se_trng_0_test</a> <a href="#r22c">se_trng_0_ctrl_1</a> <a href="#r230">se_trng_0_ctrl_2</a> <a href="#r234">se_trng_0_ctrl_3</a> <a href="#r240">se_trng_0_test_out_0</a> <a href="#r244">se_trng_0_test_out_1</a> <a href="#r248">se_trng_0_test_out_2</a> <a href="#r24c">se_trng_0_test_out_3</a> <a href="#r2fc">se_trng_0_ctrl_prot</a> <a href="#r300">se_pka_0_ctrl_0</a> <a href="#r30c">se_pka_0_seed</a> <a href="#r310">se_pka_0_ctrl_1</a> <a href="#r340">se_pka_0_rw</a> <a href="#r360">se_pka_0_rw_burst</a> <a href="#r3fc">se_pka_0_ctrl_prot</a> <a href="#r400">se_cdet_0_ctrl_0</a> <a href="#r404">se_cdet_0_ctrl_1</a> <a href="#r4fc">se_cdet_0_ctrl_prot</a> <a href="#r500">se_gmac_0_ctrl_0</a> <a href="#r504">se_gmac_0_lca</a> <a href="#r508">se_gmac_0_status</a> <a href="#r5fc">se_gmac_0_ctrl_prot</a> <a href="#rf00">se_ctrl_prot_rd</a> <a href="#rf04">se_ctrl_reserved_0</a> <a href="#rf08">se_ctrl_reserved_1</a> <a href="#rf0c">se_ctrl_reserved_2</a></p>
+
+<section id="r0">
+  <h4>0x000 — se_sha_0_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_BUSY</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] se_sha_0_busy</td></tr><tr><td><code>SEC_ENG_SE_SHA_0_TRIG_1T</code></td><td>1</td><td>1</td><td>w1p</td><td>0x0</td><td>[1] se_sha_0_trig_1t</td></tr><tr><td><code>SEC_ENG_SE_SHA_0_MODE</code></td><td>4:2</td><td>3</td><td>r/w</td><td>0x0</td><td>[4: 2] se_sha_0_mode</td></tr><tr><td><code>SEC_ENG_SE_SHA_0_EN</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] se_sha_0_en</td></tr><tr><td><code>SEC_ENG_SE_SHA_0_HASH_SEL</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] se_sha_0_hash_sel</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>SEC_ENG_SE_SHA_0_INT</code></td><td>8</td><td>1</td><td>r</td><td>0x0</td><td>[8] se_sha_0_int</td></tr><tr><td><code>SEC_ENG_SE_SHA_0_INT_CLR_1T</code></td><td>9</td><td>1</td><td>w1p</td><td>0x0</td><td>[9] se_sha_0_int_clr_1t</td></tr><tr><td><code>SEC_ENG_SE_SHA_0_INT_SET_1T</code></td><td>10</td><td>1</td><td>w1p</td><td>0x0</td><td>[10] se_sha_0_int_set_1t</td></tr><tr><td><code>SEC_ENG_SE_SHA_0_INT_MASK</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] se_sha_0_int_mask</td></tr><tr><td><code>SEC_ENG_SE_SHA_0_MODE_EXT</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x0</td><td>[13:12] se_sha_0_mode_ext</td></tr><tr><td><code>RESERVED_14</code></td><td>14</td><td>1</td><td>rsvd</td><td>0x0</td><td>[14] reserved_14</td></tr><tr><td><code>SEC_ENG_SE_SHA_0_LINK_MODE</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] se_sha_0_link_mode</td></tr><tr><td><code>SEC_ENG_SE_SHA_0_MSG_LEN</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] se_sha_0_msg_len</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — se_sha_0_msa</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_MSA</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_sha_0_msa</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — se_sha_0_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_STATUS</code></td><td>31:0</td><td>32</td><td>r</td><td>0x41</td><td>[31: 0] se_sha_0_status</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — se_sha_0_endian</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_DOUT_ENDIAN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] se_sha_0_dout_endian</td></tr><tr><td><code>RESERVED_1_31</code></td><td>31:1</td><td>31</td><td>rsvd</td><td>0x0</td><td>[31: 1] reserved_1_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — se_sha_0_hash_l_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_HASH_L_0</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_sha_0_hash_l_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — se_sha_0_hash_l_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_HASH_L_1</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_sha_0_hash_l_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — se_sha_0_hash_l_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_HASH_L_2</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_sha_0_hash_l_2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — se_sha_0_hash_l_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_HASH_L_3</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_sha_0_hash_l_3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — se_sha_0_hash_l_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_HASH_L_4</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_sha_0_hash_l_4</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — se_sha_0_hash_l_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_HASH_L_5</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_sha_0_hash_l_5</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — se_sha_0_hash_l_6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_HASH_L_6</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_sha_0_hash_l_6</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — se_sha_0_hash_l_7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_HASH_L_7</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_sha_0_hash_l_7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — se_sha_0_hash_h_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_HASH_H_0</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_sha_0_hash_h_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34">
+  <h4>0x034 — se_sha_0_hash_h_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_HASH_H_1</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_sha_0_hash_h_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r38">
+  <h4>0x038 — se_sha_0_hash_h_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_HASH_H_2</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_sha_0_hash_h_2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c">
+  <h4>0x03C — se_sha_0_hash_h_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_HASH_H_3</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_sha_0_hash_h_3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — se_sha_0_hash_h_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_HASH_H_4</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_sha_0_hash_h_4</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — se_sha_0_hash_h_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_HASH_H_5</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_sha_0_hash_h_5</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — se_sha_0_hash_h_6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_HASH_H_6</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_sha_0_hash_h_6</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4c">
+  <h4>0x04C — se_sha_0_hash_h_7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_HASH_H_7</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_sha_0_hash_h_7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50">
+  <h4>0x050 — se_sha_0_link</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_0_LCA</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_sha_0_lca</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rfc">
+  <h4>0x0FC — se_sha_0_ctrl_prot</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>SEC_ENG_SE_SHA_ID0_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] se_sha_id0_en</td></tr><tr><td><code>SEC_ENG_SE_SHA_ID1_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] se_sha_id1_en</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r100">
+  <h4>0x100 — se_aes_0_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_BUSY</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] se_aes_0_busy</td></tr><tr><td><code>SEC_ENG_SE_AES_0_TRIG_1T</code></td><td>1</td><td>1</td><td>w1p</td><td>0x0</td><td>[1] se_aes_0_trig_1t</td></tr><tr><td><code>SEC_ENG_SE_AES_0_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] se_aes_0_en</td></tr><tr><td><code>SEC_ENG_SE_AES_0_MODE</code></td><td>4:3</td><td>2</td><td>r/w</td><td>0x0</td><td>[4: 3] se_aes_0_mode</td></tr><tr><td><code>SEC_ENG_SE_AES_0_DEC_EN</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] se_aes_0_dec_en</td></tr><tr><td><code>SEC_ENG_SE_AES_0_DEC_KEY_SEL</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] se_aes_0_dec_key_sel</td></tr><tr><td><code>SEC_ENG_SE_AES_0_HW_KEY_EN</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] se_aes_0_hw_key_en</td></tr><tr><td><code>SEC_ENG_SE_AES_0_INT</code></td><td>8</td><td>1</td><td>r</td><td>0x0</td><td>[8] se_aes_0_int</td></tr><tr><td><code>SEC_ENG_SE_AES_0_INT_CLR_1T</code></td><td>9</td><td>1</td><td>w1p</td><td>0x0</td><td>[9] se_aes_0_int_clr_1t</td></tr><tr><td><code>SEC_ENG_SE_AES_0_INT_SET_1T</code></td><td>10</td><td>1</td><td>w1p</td><td>0x0</td><td>[10] se_aes_0_int_set_1t</td></tr><tr><td><code>SEC_ENG_SE_AES_0_INT_MASK</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] se_aes_0_int_mask</td></tr><tr><td><code>SEC_ENG_SE_AES_0_BLOCK_MODE</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x0</td><td>[13:12] se_aes_0_block_mode</td></tr><tr><td><code>SEC_ENG_SE_AES_0_IV_SEL</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] se_aes_0_iv_sel</td></tr><tr><td><code>SEC_ENG_SE_AES_0_LINK_MODE</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] se_aes_0_link_mode</td></tr><tr><td><code>SEC_ENG_SE_AES_0_MSG_LEN</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] se_aes_0_msg_len</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r104">
+  <h4>0x104 — se_aes_0_msa</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_MSA</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_aes_0_msa</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r108">
+  <h4>0x108 — se_aes_0_mda</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_MDA</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_aes_0_mda</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10c">
+  <h4>0x10C — se_aes_0_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_STATUS</code></td><td>31:0</td><td>32</td><td>r</td><td>0x4100</td><td>[31: 0] se_aes_0_status</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r110">
+  <h4>0x110 — se_aes_0_iv_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_IV_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_aes_0_iv_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r114">
+  <h4>0x114 — se_aes_0_iv_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_IV_1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_aes_0_iv_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r118">
+  <h4>0x118 — se_aes_0_iv_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_IV_2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_aes_0_iv_2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r11c">
+  <h4>0x11C — se_aes_0_iv_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_IV_3</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_aes_0_iv_3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r120">
+  <h4>0x120 — se_aes_0_key_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_KEY_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_aes_0_key_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r124">
+  <h4>0x124 — se_aes_0_key_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_KEY_1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_aes_0_key_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r128">
+  <h4>0x128 — se_aes_0_key_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_KEY_2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_aes_0_key_2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r12c">
+  <h4>0x12C — se_aes_0_key_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_KEY_3</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_aes_0_key_3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r130">
+  <h4>0x130 — se_aes_0_key_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_KEY_4</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_aes_0_key_4</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r134">
+  <h4>0x134 — se_aes_0_key_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_KEY_5</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_aes_0_key_5</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r138">
+  <h4>0x138 — se_aes_0_key_6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_KEY_6</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_aes_0_key_6</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r13c">
+  <h4>0x13C — se_aes_0_key_7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_KEY_7</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_aes_0_key_7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r140">
+  <h4>0x140 — se_aes_0_key_sel</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_KEY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] se_aes_0_key_sel</td></tr><tr><td><code>RESERVED_2_31</code></td><td>31:2</td><td>30</td><td>rsvd</td><td>0x0</td><td>[31: 2] reserved_2_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r144">
+  <h4>0x144 — se_aes_1_key_sel</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_1_KEY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] se_aes_1_key_sel</td></tr><tr><td><code>RESERVED_2_31</code></td><td>31:2</td><td>30</td><td>rsvd</td><td>0x0</td><td>[31: 2] reserved_2_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r148">
+  <h4>0x148 — se_aes_0_endian</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_DOUT_ENDIAN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] se_aes_0_dout_endian</td></tr><tr><td><code>SEC_ENG_SE_AES_0_DIN_ENDIAN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] se_aes_0_din_endian</td></tr><tr><td><code>SEC_ENG_SE_AES_0_KEY_ENDIAN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] se_aes_0_key_endian</td></tr><tr><td><code>SEC_ENG_SE_AES_0_IV_ENDIAN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x1</td><td>[3] se_aes_0_iv_endian</td></tr><tr><td><code>SEC_ENG_SE_AES_0_TWK_ENDIAN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] se_aes_0_twk_endian</td></tr><tr><td><code>RESERVED_5_29</code></td><td>29:5</td><td>25</td><td>rsvd</td><td>0x0</td><td>[29: 5] reserved_5_29</td></tr><tr><td><code>SEC_ENG_SE_AES_0_CTR_LEN</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x0</td><td>[31:30] se_aes_0_ctr_len</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14c">
+  <h4>0x14C — se_aes_sboot</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_SBOOT_KEY_SEL</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] se_aes_sboot_key_sel</td></tr><tr><td><code>RESERVED_1_14</code></td><td>14:1</td><td>14</td><td>rsvd</td><td>0x0</td><td>[14: 1] reserved_1_14</td></tr><tr><td><code>SEC_ENG_SE_AES_0_XTS_MODE</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] se_aes_0_xts_mode</td></tr><tr><td><code>SEC_ENG_SE_AES_0_UNI_LEN</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x2</td><td>[31:16] se_aes_0_uni_len</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r150">
+  <h4>0x150 — se_aes_0_link</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_AES_0_LCA</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_aes_0_lca</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1fc">
+  <h4>0x1FC — se_aes_0_ctrl_prot</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>SEC_ENG_SE_AES_ID0_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] se_aes_id0_en</td></tr><tr><td><code>SEC_ENG_SE_AES_ID1_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] se_aes_id1_en</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r200">
+  <h4>0x200 — se_trng_0_ctrl_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_BUSY</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] se_trng_0_busy</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_TRIG_1T</code></td><td>1</td><td>1</td><td>w1p</td><td>0x0</td><td>[1] se_trng_0_trig_1t</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] se_trng_0_en</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_DOUT_CLR_1T</code></td><td>3</td><td>1</td><td>w1p</td><td>0x0</td><td>[3] se_trng_0_dout_clr_1t</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_HT_ERROR</code></td><td>4</td><td>1</td><td>r</td><td>0x0</td><td>[4] se_trng_0_ht_error</td></tr><tr><td><code>RESERVED_5_7</code></td><td>7:5</td><td>3</td><td>rsvd</td><td>0x0</td><td>[7: 5] reserved_5_7</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_INT</code></td><td>8</td><td>1</td><td>r</td><td>0x0</td><td>[8] se_trng_0_int</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_INT_CLR_1T</code></td><td>9</td><td>1</td><td>w1p</td><td>0x0</td><td>[9] se_trng_0_int_clr_1t</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_INT_SET_1T</code></td><td>10</td><td>1</td><td>w1p</td><td>0x0</td><td>[10] se_trng_0_int_set_1t</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_INT_MASK</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] se_trng_0_int_mask</td></tr><tr><td><code>RESERVED_12</code></td><td>12</td><td>1</td><td>rsvd</td><td>0x0</td><td>[12] reserved_12</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_MANUAL_FUN_SEL</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] se_trng_0_manual_fun_sel</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_MANUAL_RESEED</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] se_trng_0_manual_reseed</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_MANUAL_EN</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] se_trng_0_manual_en</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r204">
+  <h4>0x204 — se_trng_0_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_STATUS</code></td><td>31:0</td><td>32</td><td>r</td><td>0x100020</td><td>[31: 0] se_trng_0_status</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r208">
+  <h4>0x208 — se_trng_0_dout_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_DOUT_0</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_trng_0_dout_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20c">
+  <h4>0x20C — se_trng_0_dout_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_DOUT_1</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_trng_0_dout_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r210">
+  <h4>0x210 — se_trng_0_dout_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_DOUT_2</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_trng_0_dout_2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r214">
+  <h4>0x214 — se_trng_0_dout_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_DOUT_3</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_trng_0_dout_3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r218">
+  <h4>0x218 — se_trng_0_dout_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_DOUT_4</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_trng_0_dout_4</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r21c">
+  <h4>0x21C — se_trng_0_dout_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_DOUT_5</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_trng_0_dout_5</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r220">
+  <h4>0x220 — se_trng_0_dout_6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_DOUT_6</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_trng_0_dout_6</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r224">
+  <h4>0x224 — se_trng_0_dout_7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_DOUT_7</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_trng_0_dout_7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r228">
+  <h4>0x228 — se_trng_0_test</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_TEST_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] se_trng_0_test_en</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_CP_TEST_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] se_trng_0_cp_test_en</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_CP_BYPASS</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] se_trng_0_cp_bypass</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_HT_DIS</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] se_trng_0_ht_dis</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_HT_ALARM_N</code></td><td>11:4</td><td>8</td><td>r/w</td><td>0x0</td><td>[11: 4] se_trng_0_ht_alarm_n</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r22c">
+  <h4>0x22C — se_trng_0_ctrl_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_RESEED_N_LSB</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffff</td><td>[31: 0] se_trng_0_reseed_n_lsb</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r230">
+  <h4>0x230 — se_trng_0_ctrl_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_RESEED_N_MSB</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xff</td><td>[15: 0] se_trng_0_reseed_n_msb</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r234">
+  <h4>0x234 — se_trng_0_ctrl_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_CP_RATIO</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x3</td><td>[7: 0] se_trng_0_cp_ratio</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_HT_RCT_C</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x42</td><td>[15: 8] se_trng_0_ht_rct_c</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_HT_APT_C</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x37a</td><td>[25:16] se_trng_0_ht_apt_c</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_HT_OD_EN</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] se_trng_0_ht_od_en</td></tr><tr><td><code>RESERVED_27_30</code></td><td>30:27</td><td>4</td><td>rsvd</td><td>0x0</td><td>[30:27] reserved_27_30</td></tr><tr><td><code>SEC_ENG_SE_TRNG_0_ROSC_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] se_trng_0_rosc_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r240">
+  <h4>0x240 — se_trng_0_test_out_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_TEST_OUT_0</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_trng_0_test_out_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r244">
+  <h4>0x244 — se_trng_0_test_out_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_TEST_OUT_1</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_trng_0_test_out_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r248">
+  <h4>0x248 — se_trng_0_test_out_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_TEST_OUT_2</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_trng_0_test_out_2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24c">
+  <h4>0x24C — se_trng_0_test_out_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_TRNG_0_TEST_OUT_3</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_trng_0_test_out_3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2fc">
+  <h4>0x2FC — se_trng_0_ctrl_prot</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>SEC_ENG_SE_TRNG_ID0_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] se_trng_id0_en</td></tr><tr><td><code>SEC_ENG_SE_TRNG_ID1_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] se_trng_id1_en</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r300">
+  <h4>0x300 — se_pka_0_ctrl_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_PKA_0_DONE</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] se_pka_0_done</td></tr><tr><td><code>SEC_ENG_SE_PKA_0_DONE_CLR_1T</code></td><td>1</td><td>1</td><td>w1p</td><td>0x0</td><td>[1] se_pka_0_done_clr_1t</td></tr><tr><td><code>SEC_ENG_SE_PKA_0_BUSY</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] se_pka_0_busy</td></tr><tr><td><code>SEC_ENG_SE_PKA_0_EN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] se_pka_0_en</td></tr><tr><td><code>SEC_ENG_SE_PKA_0_PROT_MD</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0x0</td><td>[7: 4] se_pka_0_prot_md</td></tr><tr><td><code>SEC_ENG_SE_PKA_0_INT</code></td><td>8</td><td>1</td><td>r</td><td>0x0</td><td>[8] se_pka_0_int</td></tr><tr><td><code>SEC_ENG_SE_PKA_0_INT_CLR_1T</code></td><td>9</td><td>1</td><td>w1p</td><td>0x0</td><td>[9] se_pka_0_int_clr_1t</td></tr><tr><td><code>SEC_ENG_SE_PKA_0_INT_SET</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] se_pka_0_int_set</td></tr><tr><td><code>SEC_ENG_SE_PKA_0_INT_MASK</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] se_pka_0_int_mask</td></tr><tr><td><code>SEC_ENG_SE_PKA_0_ENDIAN</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] se_pka_0_endian</td></tr><tr><td><code>SEC_ENG_SE_PKA_0_RAM_CLR_MD</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] se_pka_0_ram_clr_md</td></tr><tr><td><code>RESERVED_14</code></td><td>14</td><td>1</td><td>rsvd</td><td>0x0</td><td>[14] reserved_14</td></tr><tr><td><code>SEC_ENG_SE_PKA_0_STATUS_CLR_1T</code></td><td>15</td><td>1</td><td>w1p</td><td>0x0</td><td>[15] se_pka_0_status_clr_1t</td></tr><tr><td><code>SEC_ENG_SE_PKA_0_STATUS</code></td><td>31:16</td><td>16</td><td>r</td><td>0x0</td><td>[31:16] se_pka_0_status</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30c">
+  <h4>0x30C — se_pka_0_seed</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_PKA_0_SEED</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_pka_0_seed</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r310">
+  <h4>0x310 — se_pka_0_ctrl_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_PKA_0_HBURST</code></td><td>2:0</td><td>3</td><td>r/w</td><td>0x5</td><td>[2: 0] se_pka_0_hburst</td></tr><tr><td><code>SEC_ENG_SE_PKA_0_HBYPASS</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] se_pka_0_hbypass</td></tr><tr><td><code>RESERVED_4_31</code></td><td>31:4</td><td>28</td><td>rsvd</td><td>0x0</td><td>[31: 4] reserved_4_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r340">
+  <h4>0x340 — se_pka_0_rw</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r360">
+  <h4>0x360 — se_pka_0_rw_burst</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3fc">
+  <h4>0x3FC — se_pka_0_ctrl_prot</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>SEC_ENG_SE_PKA_ID0_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] se_pka_id0_en</td></tr><tr><td><code>SEC_ENG_SE_PKA_ID1_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] se_pka_id1_en</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r400">
+  <h4>0x400 — se_cdet_0_ctrl_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_CDET_0_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] se_cdet_0_en</td></tr><tr><td><code>SEC_ENG_SE_CDET_0_ERROR</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] se_cdet_0_error</td></tr><tr><td><code>SEC_ENG_SE_CDET_0_STATUS</code></td><td>15:2</td><td>14</td><td>r</td><td>0x1</td><td>[15: 2] se_cdet_0_status</td></tr><tr><td><code>SEC_ENG_SE_CDET_0_G_LOOP_MAX</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x64</td><td>[23:16] se_cdet_0_g_loop_max</td></tr><tr><td><code>SEC_ENG_SE_CDET_0_G_LOOP_MIN</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x21</td><td>[31:24] se_cdet_0_g_loop_min</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r404">
+  <h4>0x404 — se_cdet_0_ctrl_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_CDET_0_T_LOOP_N</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x32</td><td>[7: 0] se_cdet_0_t_loop_n</td></tr><tr><td><code>SEC_ENG_SE_CDET_0_T_DLY_N</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x3</td><td>[15: 8] se_cdet_0_t_dly_n</td></tr><tr><td><code>SEC_ENG_SE_CDET_0_G_SLP_N</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xff</td><td>[23:16] se_cdet_0_g_slp_n</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4fc">
+  <h4>0x4FC — se_cdet_0_ctrl_prot</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_CDET_PROT_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] se_cdet_prot_en</td></tr><tr><td><code>SEC_ENG_SE_CDET_ID0_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] se_cdet_id0_en</td></tr><tr><td><code>SEC_ENG_SE_CDET_ID1_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] se_cdet_id1_en</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r500">
+  <h4>0x500 — se_gmac_0_ctrl_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_GMAC_0_BUSY</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] se_gmac_0_busy</td></tr><tr><td><code>SEC_ENG_SE_GMAC_0_TRIG_1T</code></td><td>1</td><td>1</td><td>w1p</td><td>0x0</td><td>[1] se_gmac_0_trig_1t</td></tr><tr><td><code>SEC_ENG_SE_GMAC_0_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] se_gmac_0_en</td></tr><tr><td><code>RESERVED_3_7</code></td><td>7:3</td><td>5</td><td>rsvd</td><td>0x0</td><td>[7: 3] reserved_3_7</td></tr><tr><td><code>SEC_ENG_SE_GMAC_0_INT</code></td><td>8</td><td>1</td><td>r</td><td>0x0</td><td>[8] se_gmac_0_int</td></tr><tr><td><code>SEC_ENG_SE_GMAC_0_INT_CLR_1T</code></td><td>9</td><td>1</td><td>w1p</td><td>0x0</td><td>[9] se_gmac_0_int_clr_1t</td></tr><tr><td><code>SEC_ENG_SE_GMAC_0_INT_SET_1T</code></td><td>10</td><td>1</td><td>w1p</td><td>0x0</td><td>[10] se_gmac_0_int_set_1t</td></tr><tr><td><code>SEC_ENG_SE_GMAC_0_INT_MASK</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] se_gmac_0_int_mask</td></tr><tr><td><code>SEC_ENG_SE_GMAC_0_T_ENDIAN</code></td><td>12</td><td>1</td><td>r/w</td><td>0x1</td><td>[12] se_gmac_0_t_endian</td></tr><tr><td><code>SEC_ENG_SE_GMAC_0_H_ENDIAN</code></td><td>13</td><td>1</td><td>r/w</td><td>0x1</td><td>[13] se_gmac_0_h_endian</td></tr><tr><td><code>SEC_ENG_SE_GMAC_0_X_ENDIAN</code></td><td>14</td><td>1</td><td>r/w</td><td>0x1</td><td>[14] se_gmac_0_x_endian</td></tr><tr><td><code>RESERVED_15_31</code></td><td>31:15</td><td>17</td><td>rsvd</td><td>0x0</td><td>[31:15] reserved_15_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r504">
+  <h4>0x504 — se_gmac_0_lca</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_GMAC_0_LCA</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_gmac_0_lca</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r508">
+  <h4>0x508 — se_gmac_0_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_GMAC_0_STATUS</code></td><td>31:0</td><td>32</td><td>r</td><td>0xf1000000</td><td>[31: 0] se_gmac_0_status</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r5fc">
+  <h4>0x5FC — se_gmac_0_ctrl_prot</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>SEC_ENG_SE_GMAC_ID0_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] se_gmac_id0_en</td></tr><tr><td><code>SEC_ENG_SE_GMAC_ID1_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] se_gmac_id1_en</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf00">
+  <h4>0xF00 — se_ctrl_prot_rd</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_SHA_ID0_EN_RD</code></td><td>0</td><td>1</td><td>r</td><td>0x1</td><td>[0] se_sha_id0_en_rd</td></tr><tr><td><code>SEC_ENG_SE_SHA_ID1_EN_RD</code></td><td>1</td><td>1</td><td>r</td><td>0x1</td><td>[1] se_sha_id1_en_rd</td></tr><tr><td><code>SEC_ENG_SE_AES_ID0_EN_RD</code></td><td>2</td><td>1</td><td>r</td><td>0x1</td><td>[2] se_aes_id0_en_rd</td></tr><tr><td><code>SEC_ENG_SE_AES_ID1_EN_RD</code></td><td>3</td><td>1</td><td>r</td><td>0x1</td><td>[3] se_aes_id1_en_rd</td></tr><tr><td><code>SEC_ENG_SE_TRNG_ID0_EN_RD</code></td><td>4</td><td>1</td><td>r</td><td>0x1</td><td>[4] se_trng_id0_en_rd</td></tr><tr><td><code>SEC_ENG_SE_TRNG_ID1_EN_RD</code></td><td>5</td><td>1</td><td>r</td><td>0x1</td><td>[5] se_trng_id1_en_rd</td></tr><tr><td><code>SEC_ENG_SE_PKA_ID0_EN_RD</code></td><td>6</td><td>1</td><td>r</td><td>0x1</td><td>[6] se_pka_id0_en_rd</td></tr><tr><td><code>SEC_ENG_SE_PKA_ID1_EN_RD</code></td><td>7</td><td>1</td><td>r</td><td>0x1</td><td>[7] se_pka_id1_en_rd</td></tr><tr><td><code>SEC_ENG_SE_CDET_ID0_EN_RD</code></td><td>8</td><td>1</td><td>r</td><td>0x1</td><td>[8] se_cdet_id0_en_rd</td></tr><tr><td><code>SEC_ENG_SE_CDET_ID1_EN_RD</code></td><td>9</td><td>1</td><td>r</td><td>0x1</td><td>[9] se_cdet_id1_en_rd</td></tr><tr><td><code>SEC_ENG_SE_GMAC_ID0_EN_RD</code></td><td>10</td><td>1</td><td>r</td><td>0x1</td><td>[10] se_gmac_id0_en_rd</td></tr><tr><td><code>SEC_ENG_SE_GMAC_ID1_EN_RD</code></td><td>11</td><td>1</td><td>r</td><td>0x1</td><td>[11] se_gmac_id1_en_rd</td></tr><tr><td><code>RESERVED_12_30</code></td><td>30:12</td><td>19</td><td>rsvd</td><td>0x0</td><td>[30:12] reserved_12_30</td></tr><tr><td><code>SEC_ENG_SE_DBG_DIS</code></td><td>31</td><td>1</td><td>r</td><td>0x0</td><td>[31] se_dbg_dis</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf04">
+  <h4>0xF04 — se_ctrl_reserved_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_CTRL_RESERVED_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] se_ctrl_reserved_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf08">
+  <h4>0xF08 — se_ctrl_reserved_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_CTRL_RESERVED_1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffffffff</td><td>[31: 0] se_ctrl_reserved_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf0c">
+  <h4>0xF0C — se_ctrl_reserved_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SEC_ENG_SE_CTRL_RESERVED_2</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] se_ctrl_reserved_2</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>sec_eng_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

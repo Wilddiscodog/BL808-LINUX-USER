@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USB 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">USB</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html" class="active">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>USB</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>usb_reg.h</code></div>
+  <div><strong>基址</strong>：USB_BASE 0x20072000</div>
+  <div><strong>寄存器数</strong>：100　<strong>位域数</strong>：821</div>
+  <div><strong>M1s 使用</strong>：Linux FOTG210 host；IRQ21 相关补丁见内核。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/USB.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">HCCAP</a> <a href="#r4">HCSPARAMS</a> <a href="#r8">HCCPARAMS</a> <a href="#r10">USBCMD</a> <a href="#r14">USBSTS</a> <a href="#r18">USBINTR</a> <a href="#r1c">FRINDEX</a> <a href="#r24">PERIODICLISTBASE</a> <a href="#r28">ASYNCLISTADDR</a> <a href="#r30">PORTSC</a> <a href="#r40">HCMISC</a> <a href="#r44">FS_EOF</a> <a href="#r48">HS_EOF</a> <a href="#r80">OTG_CSR</a> <a href="#r84">OTG_ISR</a> <a href="#r88">OTG_IER</a> <a href="#rc0">GLB_ISR</a> <a href="#rc4">GLB_INT</a> <a href="#re0">REVISION</a> <a href="#re4">FEATURE</a> <a href="#re8">AXI_CR</a> <a href="#r100">DEV_CTL</a> <a href="#r104">DEV_ADR</a> <a href="#r108">DEV_TST</a> <a href="#r10c">DEV_SFN</a> <a href="#r110">DEV_SMT</a> <a href="#r114">PHY_TST</a> <a href="#r118">DEV_VCTL</a> <a href="#r11c">DEV_CXCFG</a> <a href="#r120">DEV_CXCFE</a> <a href="#r124">DEV_ICR</a> <a href="#r130">DEV_MIGR</a> <a href="#r134">DEV_MISG0</a> <a href="#r138">DEV_MISG1</a> <a href="#r13c">DEV_MISG2</a> <a href="#r140">DEV_IGR</a> <a href="#r144">DEV_ISG0</a> <a href="#r148">DEV_ISG1</a> <a href="#r14c">DEV_ISG2</a> <a href="#r150">DEV_RXZ</a> <a href="#r154">DEV_TXZ</a> <a href="#r158">DEV_ISE</a> <a href="#r160">DEV_INMPS1</a> <a href="#r164">DEV_INMPS2</a> <a href="#r168">DEV_INMPS3</a> <a href="#r16c">DEV_INMPS4</a> <a href="#r170">DEV_INMPS5</a> <a href="#r174">DEV_INMPS6</a> <a href="#r178">DEV_INMPS7</a> <a href="#r17c">DEV_INMPS8</a> <a href="#r180">DEV_OUTMPS1</a> <a href="#r184">DEV_OUTMPS2</a> <a href="#r188">DEV_OUTMPS3</a> <a href="#r18c">DEV_OUTMPS4</a> <a href="#r190">DEV_OUTMPS5</a> <a href="#r194">DEV_OUTMPS6</a> <a href="#r198">DEV_OUTMPS7</a> <a href="#r19c">DEV_OUTMPS8</a> <a href="#r1a0">DEV_EPMAP08</a> <a href="#r1a4">DEV_EPMAP1</a> <a href="#r1a8">DEV_FMAP</a> <a href="#r1ac">DEV_FCFG</a> <a href="#r1b0">DEV_FIBC0</a> <a href="#r1b4">DEV_FIBC1</a> <a href="#r1b8">DEV_FIBC2</a> <a href="#r1bc">DEV_FIBC3</a> <a href="#r1c0">DMA_TFN</a> <a href="#r1c4">DMA_CPS0</a> <a href="#r1c8">DMA_CPS1</a> <a href="#r1cc">DMA_CPS2</a> <a href="#r1d0">DMA_CPS3</a> <a href="#r1d4">DMA_CPS4</a> <a href="#r1d8">DEV_FMAP2</a> <a href="#r1dc">DEV_FCFG2</a> <a href="#r1e0">DEV_FMAP3</a> <a href="#r1e4">DEV_FCFG3</a> <a href="#r1e8">DEV_FMAP4</a> <a href="#r1ec">DEV_FCFG4</a> <a href="#r1f0">DEV_FIBC4</a> <a href="#r1f4">DEV_FIBC5</a> …</p>
+
+<section id="r0">
+  <h4>0x000 — HCCAP</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_CAPLENGTH</code></td><td>7:0</td><td>8</td><td>None</td><td>0x0</td><td>[7: 0] CAPLENGTH</td></tr><tr><td><code>RESERVED_8_15</code></td><td>15:8</td><td>8</td><td>rsvd</td><td>0x0</td><td>[15: 8] reserved_8_15</td></tr><tr><td><code>USB_HCIVERSION</code></td><td>31:16</td><td>16</td><td>None</td><td>0x0</td><td>[31:16] HCIVERSION</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — HCSPARAMS</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_N_PORTS</code></td><td>3:0</td><td>4</td><td>None</td><td>0x0</td><td>[3: 0] N_PORTS</td></tr><tr><td><code>RESERVED_4_31</code></td><td>31:4</td><td>28</td><td>rsvd</td><td>0x0</td><td>[31: 4] reserved_4_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — HCCPARAMS</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>USB_PROG_FR_LIST_FLAG</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] PROG_FR_LIST_FLAG</td></tr><tr><td><code>USB_ASYN_SCH_PARK_CAP</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] ASYN_SCH_PARK_CAP</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — USBCMD</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_RS</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] RS</td></tr><tr><td><code>USB_HC_RESET</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] HC_RESET</td></tr><tr><td><code>USB_FRL_SIZE</code></td><td>3:2</td><td>2</td><td>None</td><td>0x0</td><td>[3: 2] FRL_SIZE</td></tr><tr><td><code>USB_PSCH_EN</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] PSCH_EN</td></tr><tr><td><code>USB_ASCH_EN</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] ASCH_EN</td></tr><tr><td><code>USB_INT_OAAD</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] INT_OAAD</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>USB_ASYN_PK_CNT</code></td><td>9:8</td><td>2</td><td>None</td><td>0x0</td><td>[9: 8] ASYN_PK_CNT</td></tr><tr><td><code>RESERVED_10</code></td><td>10</td><td>1</td><td>rsvd</td><td>0x0</td><td>[10] reserved_10</td></tr><tr><td><code>USB_ASYN_PK_EN</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] ASYN_PK_EN</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>USB_INT_THRC</code></td><td>23:16</td><td>8</td><td>None</td><td>0x0</td><td>[23:16] INT_THRC</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — USBSTS</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_INT</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] USB_INT</td></tr><tr><td><code>USBERR_INT</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] USBERR_INT</td></tr><tr><td><code>USB_PO_CHG_DET</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] PO_CHG_DET</td></tr><tr><td><code>USB_FRL_ROL</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] FRL_ROL</td></tr><tr><td><code>USB_H_SYSERR</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] H_SYSERR</td></tr><tr><td><code>USB_INT_OAA</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] INT_OAA</td></tr><tr><td><code>RESERVED_6_11</code></td><td>11:6</td><td>6</td><td>rsvd</td><td>0x0</td><td>[11: 6] reserved_6_11</td></tr><tr><td><code>USB_HCHALTED</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] HCHalted</td></tr><tr><td><code>USB_RECLAMATION</code></td><td>13</td><td>1</td><td>None</td><td>0x0</td><td>[13] Reclamation</td></tr><tr><td><code>USB_PSCH_STS</code></td><td>14</td><td>1</td><td>None</td><td>0x0</td><td>[14] PSCH_STS</td></tr><tr><td><code>USB_ASCH_STS</code></td><td>15</td><td>1</td><td>None</td><td>0x0</td><td>[15] ASCH_STS</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — USBINTR</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_INT_EN</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] USB_INT_EN</td></tr><tr><td><code>USBERR_INT_EN</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] USBERR_INT_EN</td></tr><tr><td><code>USB_PO_CHG_INT_EN</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] PO_CHG_INT_EN</td></tr><tr><td><code>USB_FRL_ROL_EN</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] FRL_ROL_EN</td></tr><tr><td><code>USB_H_SYSERR_EN</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] H_SYSERR_EN</td></tr><tr><td><code>USB_INT_OAA_EN</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] INT_OAA_EN</td></tr><tr><td><code>RESERVED_6_31</code></td><td>31:6</td><td>26</td><td>rsvd</td><td>0x0</td><td>[31: 6] reserved_6_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — FRINDEX</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_FRINDEX</code></td><td>13:0</td><td>14</td><td>None</td><td>0x0</td><td>[13: 0] FRINDEX</td></tr><tr><td><code>RESERVED_14_31</code></td><td>31:14</td><td>18</td><td>rsvd</td><td>0x0</td><td>[31:14] reserved_14_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — PERIODICLISTBASE</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_11</code></td><td>11:0</td><td>12</td><td>rsvd</td><td>0x0</td><td>[11: 0] reserved_0_11</td></tr><tr><td><code>USB_PERI_BASADR</code></td><td>31:12</td><td>20</td><td>None</td><td>0x0</td><td>[31:12] PERI_BASADR</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — ASYNCLISTADDR</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_4</code></td><td>4:0</td><td>5</td><td>rsvd</td><td>0x0</td><td>[4: 0] reserved_0_4</td></tr><tr><td><code>USB_ASYNC_LADR</code></td><td>31:5</td><td>27</td><td>None</td><td>0x0</td><td>[31: 5] Async_ladr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — PORTSC</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_CONN_STS</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] CONN_STS</td></tr><tr><td><code>USB_CONN_CHG</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] CONN_CHG</td></tr><tr><td><code>USB_PO_EN</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] PO_EN</td></tr><tr><td><code>USB_PO_EN_CHG</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] PO_EN_CHG</td></tr><tr><td><code>RESERVED_4_5</code></td><td>5:4</td><td>2</td><td>rsvd</td><td>0x0</td><td>[5: 4] reserved_4_5</td></tr><tr><td><code>USB_F_PO_RESM</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] F_PO_RESM</td></tr><tr><td><code>USB_PO_SUSP</code></td><td>7</td><td>1</td><td>None</td><td>0x0</td><td>[7] PO_SUSP</td></tr><tr><td><code>USB_PO_RESET</code></td><td>8</td><td>1</td><td>None</td><td>0x0</td><td>[8] PO_RESET</td></tr><tr><td><code>RESERVED_9</code></td><td>9</td><td>1</td><td>rsvd</td><td>0x0</td><td>[9] reserved_9</td></tr><tr><td><code>USB_LINE_STS</code></td><td>11:10</td><td>2</td><td>None</td><td>0x0</td><td>[11:10] LINE_STS</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>USB_PORT_TEST</code></td><td>19:16</td><td>4</td><td>None</td><td>0x0</td><td>[19:16] PORT_TEST</td></tr><tr><td><code>USB_HC_TST_PKDONE</code></td><td>20</td><td>1</td><td>None</td><td>0x0</td><td>[20] HC_TST_PKDONE</td></tr><tr><td><code>RESERVED_21_31</code></td><td>31:21</td><td>11</td><td>rsvd</td><td>0x0</td><td>[31:21] reserved_21_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — HCMISC</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_ASYN_SCH_SLPT</code></td><td>1:0</td><td>2</td><td>None</td><td>0x0</td><td>[1: 0] ASYN_SCH_SLPT</td></tr><tr><td><code>USB_EOF1_TIME</code></td><td>3:2</td><td>2</td><td>None</td><td>0x0</td><td>[3: 2] EOF1_Time</td></tr><tr><td><code>USB_EOF2_TIME</code></td><td>5:4</td><td>2</td><td>None</td><td>0x0</td><td>[5: 4] EOF2_Time</td></tr><tr><td><code>USB_HOSTPHY_SUSPEND</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] HostPhy_Suspend</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>USB_HC_WKP_DET_EN</code></td><td>8</td><td>1</td><td>None</td><td>0x0</td><td>[8] HC_WKP_DET_EN</td></tr><tr><td><code>USB_HC_CONN_DET_EN</code></td><td>9</td><td>1</td><td>None</td><td>0x0</td><td>[9] HC_CONN_DET_EN</td></tr><tr><td><code>RESERVED_10_31</code></td><td>31:10</td><td>22</td><td>rsvd</td><td>0x0</td><td>[31:10] reserved_10_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — FS_EOF</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_FS_EOF1_TIME</code></td><td>11:0</td><td>12</td><td>None</td><td>0x0</td><td>[11: 0] FS_EOF1_Time</td></tr><tr><td><code>USB_FS_EOF1_TIME_125US</code></td><td>14:12</td><td>3</td><td>None</td><td>0x0</td><td>[14:12] FS_EOF1_Time_125us</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>USB_ITDDMASM</code></td><td>19:16</td><td>4</td><td>None</td><td>0x0</td><td>[19:16] iTDdmaSM</td></tr><tr><td><code>USB_ITDTRAVSM</code></td><td>21:20</td><td>2</td><td>None</td><td>0x0</td><td>[21:20] iTDTravSM</td></tr><tr><td><code>USB_DMADMSM</code></td><td>25:22</td><td>4</td><td>None</td><td>0x0</td><td>[25:22] DMAdmSM</td></tr><tr><td><code>USB_QHTTRSM</code></td><td>28:26</td><td>3</td><td>None</td><td>0x0</td><td>[28:26] QHTtrSM</td></tr><tr><td><code>USB_QHTRAVSM</code></td><td>31:29</td><td>3</td><td>None</td><td>0x0</td><td>[31:29] QHTravSM</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — HS_EOF</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_HS_EOF1_TIME</code></td><td>11:0</td><td>12</td><td>None</td><td>0x0</td><td>[11: 0] HS_EOF1_Time</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>USB_SITDDMASM</code></td><td>19:16</td><td>4</td><td>None</td><td>0x0</td><td>[19:16] siTDdmaSM</td></tr><tr><td><code>USB_SITDTRAVSM</code></td><td>21:20</td><td>2</td><td>None</td><td>0x0</td><td>[21:20] siTDTravSM</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r80">
+  <h4>0x080 — OTG_CSR</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_B_BUS_REQ</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] B_BUS_REQ</td></tr><tr><td><code>USB_B_HNP_EN</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] B_HNP_EN</td></tr><tr><td><code>USB_B_DSCHRG_VBUS</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] B_DSCHRG_VBUS</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>USB_A_BUS_REQ_HOV</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] A_BUS_REQ_HOV</td></tr><tr><td><code>USB_A_BUS_DROP_HOV</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] A_BUS_DROP_HOV</td></tr><tr><td><code>USB_A_SET_B_HNP_EN</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] A_SET_B_HNP_EN</td></tr><tr><td><code>USB_A_SRP_DET_EN</code></td><td>7</td><td>1</td><td>None</td><td>0x0</td><td>[7] A_SRP_DET_EN</td></tr><tr><td><code>USB_A_SRP_RESP_TYP</code></td><td>8</td><td>1</td><td>None</td><td>0x0</td><td>[8] A_SRP_RESP_TYP</td></tr><tr><td><code>USB_ID_FLT_SEL</code></td><td>9</td><td>1</td><td>None</td><td>0x0</td><td>[9] ID_FLT_SEL</td></tr><tr><td><code>USB_VBUS_FLT_SEL_HOV_POV</code></td><td>10</td><td>1</td><td>None</td><td>0x0</td><td>[10] VBUS_FLT_SEL_HOV_POV</td></tr><tr><td><code>USB_HDISCON_FLT_SEL_HOV</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] HDISCON_FLT_SEL_HOV</td></tr><tr><td><code>RESERVED_12</code></td><td>12</td><td>1</td><td>rsvd</td><td>0x0</td><td>[12] reserved_12</td></tr><tr><td><code>USB_IDPULUP_HOV_POV</code></td><td>13</td><td>1</td><td>None</td><td>0x0</td><td>[13] IDPULUP_HOV_POV</td></tr><tr><td><code>RESERVED_14_15</code></td><td>15:14</td><td>2</td><td>rsvd</td><td>0x0</td><td>[15:14] reserved_14_15</td></tr><tr><td><code>USB_B_SESS_END_POV</code></td><td>16</td><td>1</td><td>None</td><td>0x0</td><td>[16] B_SESS_END_POV</td></tr><tr><td><code>USB_B_SESS_VLD_POV</code></td><td>17</td><td>1</td><td>None</td><td>0x0</td><td>[17] B_SESS_VLD_POV</td></tr><tr><td><code>USB_A_SESS_VLD</code></td><td>18</td><td>1</td><td>None</td><td>0x0</td><td>[18] A_SESS_VLD</td></tr><tr><td><code>USB_VBUS_VLD_HOV</code></td><td>19</td><td>1</td><td>None</td><td>0x0</td><td>[19] VBUS_VLD_HOV</td></tr><tr><td><code>USB_CROLE_HOV_POV</code></td><td>20</td><td>1</td><td>None</td><td>0x0</td><td>[20] CROLE_HOV_POV</td></tr><tr><td><code>USB_ID_HOV_POV</code></td><td>21</td><td>1</td><td>None</td><td>0x0</td><td>[21] ID_HOV_POV</td></tr><tr><td><code>USB_SPD_TYP_HOV_POV</code></td><td>23:22</td><td>2</td><td>None</td><td>0x0</td><td>[23:22] SPD_TYP_HOV_POV</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r84">
+  <h4>0x084 — OTG_ISR</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_B_SRP_DN</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] B_SRP_DN</td></tr><tr><td><code>RESERVED_1_3</code></td><td>3:1</td><td>3</td><td>rsvd</td><td>0x0</td><td>[3: 1] reserved_1_3</td></tr><tr><td><code>USB_A_SRP_DET</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] A_SRP_DET</td></tr><tr><td><code>USB_A_VBUS_ERR_HOV</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] A_VBUS_ERR_HOV</td></tr><tr><td><code>USB_B_SESS_END_INT_POV</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] B_SESS_END_POV</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>USB_RLCHG</code></td><td>8</td><td>1</td><td>None</td><td>0x0</td><td>[8] RLCHG</td></tr><tr><td><code>USB_IDCHG</code></td><td>9</td><td>1</td><td>None</td><td>0x0</td><td>[9] IDCHG</td></tr><tr><td><code>USB_OVC_HOV</code></td><td>10</td><td>1</td><td>None</td><td>0x0</td><td>[10] OVC_HOV</td></tr><tr><td><code>USB_A_WAIT_CON_HOV</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] A_WAIT_CON_HOV</td></tr><tr><td><code>USB_APLGRMV</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] APLGRMV</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r88">
+  <h4>0x088 — OTG_IER</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_B_SRP_DN_EN</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] B_SRP_DN_EN</td></tr><tr><td><code>RESERVED_1_3</code></td><td>3:1</td><td>3</td><td>rsvd</td><td>0x0</td><td>[3: 1] reserved_1_3</td></tr><tr><td><code>USB_A_SRP_DET_INT_EN</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] A_SRP_DET_EN</td></tr><tr><td><code>USB_A_VBUS_ERR_EN_HOV</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] A_VBUS_ERR_EN_HOV</td></tr><tr><td><code>USB_B_SESS_END_EN_POV</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] B_SESS_END_EN_POV</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>USB_RLCHG_EN</code></td><td>8</td><td>1</td><td>None</td><td>0x0</td><td>[8] RLCHG_EN</td></tr><tr><td><code>USB_IDCHG_EN</code></td><td>9</td><td>1</td><td>None</td><td>0x0</td><td>[9] IDCHG_EN</td></tr><tr><td><code>USB_OVC_EN_HOV</code></td><td>10</td><td>1</td><td>None</td><td>0x0</td><td>[10] OVC_EN_HOV</td></tr><tr><td><code>USB_A_WAIT_CON_EN_HOV</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] A_WAIT_CON_EN_HOV</td></tr><tr><td><code>USB_APLGRMV_EN</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] APLGRMV_EN</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc0">
+  <h4>0x0C0 — GLB_ISR</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_DEV_INT</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] DEV_INT</td></tr><tr><td><code>USB_OTG_INT</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] OTG_INT</td></tr><tr><td><code>USB_HC_INT</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] HC_INT</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc4">
+  <h4>0x0C4 — GLB_INT</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MDEV_INT</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] MDEV_INT</td></tr><tr><td><code>USB_MOTG_INT</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] MOTG_INT</td></tr><tr><td><code>USB_MHC_INT</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] MHC_INT</td></tr><tr><td><code>USB_INT_POLARITY</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] INT_POLARITY</td></tr><tr><td><code>RESERVED_4_31</code></td><td>31:4</td><td>28</td><td>rsvd</td><td>0x0</td><td>[31: 4] reserved_4_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="re0">
+  <h4>0x0E0 — REVISION</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_REVISION</code></td><td>31:0</td><td>32</td><td>None</td><td>0x0</td><td>[31: 0] REVISION</td></tr></tbody>
+  </table>
+</section>
+
+<section id="re4">
+  <h4>0x0E4 — FEATURE</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_DMABUFSIZE</code></td><td>4:0</td><td>5</td><td>None</td><td>0x0</td><td>[4: 0] DMABUFSIZE</td></tr><tr><td><code>USB_FIFO_NUM</code></td><td>9:5</td><td>5</td><td>None</td><td>0x0</td><td>[9: 5] FIFO_NUM</td></tr><tr><td><code>USB_EP_NUM</code></td><td>14:10</td><td>5</td><td>None</td><td>0x0</td><td>[14:10] EP_NUM</td></tr><tr><td><code>USB_DEV_ONLY</code></td><td>15</td><td>1</td><td>None</td><td>0x0</td><td>[15] DEV_ONLY</td></tr><tr><td><code>USB_HOST_ONLY</code></td><td>16</td><td>1</td><td>None</td><td>0x0</td><td>[16] HOST_ONLY</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="re8">
+  <h4>0x0E8 — AXI_CR</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_AXI_SGLBST</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] AXI_SGLBST</td></tr><tr><td><code>RESERVED_1_31</code></td><td>31:1</td><td>31</td><td>rsvd</td><td>0x0</td><td>[31: 1] reserved_1_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r100">
+  <h4>0x100 — DEV_CTL</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_CAP_RMWAKUP</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] CAP_RMWAKUP</td></tr><tr><td><code>USB_HALF_SPEED_HOV</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] HALF_SPEED_HOV</td></tr><tr><td><code>USB_GLINT_EN_HOV</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] GLINT_EN_HOV</td></tr><tr><td><code>USB_GOSUSP</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] GOSUSP</td></tr><tr><td><code>USB_SFRST_HOV</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] SFRST_HOV</td></tr><tr><td><code>USB_CHIP_EN_HOV</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] CHIP_EN_HOV</td></tr><tr><td><code>USB_HS_EN_HOV</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] HS_EN_HOV</td></tr><tr><td><code>USB_SYSBUS_WIDTH_HOV</code></td><td>7</td><td>1</td><td>None</td><td>0x0</td><td>[7] SYSBUS_WIDTH_HOV</td></tr><tr><td><code>RESERVED_8</code></td><td>8</td><td>1</td><td>rsvd</td><td>0x0</td><td>[8] reserved_8</td></tr><tr><td><code>USB_FORCE_FS</code></td><td>9</td><td>1</td><td>None</td><td>0x0</td><td>[9] FORCE_FS</td></tr><tr><td><code>USB_IDLE_DEGLITCH_HOV</code></td><td>11:10</td><td>2</td><td>None</td><td>0x0</td><td>[11:10] IDLE_DEGLITCH_HOV</td></tr><tr><td><code>USB_LPM_BESL_MAX</code></td><td>15:12</td><td>4</td><td>None</td><td>0x0</td><td>[15:12] LPM_BESL_MAX</td></tr><tr><td><code>USB_LPM_BESL_MIN</code></td><td>19:16</td><td>4</td><td>None</td><td>0x0</td><td>[19:16] LPM_BESL_MIN</td></tr><tr><td><code>USB_LPM_BESL</code></td><td>23:20</td><td>4</td><td>None</td><td>0x0</td><td>[23:20] LPM_BESL</td></tr><tr><td><code>RESERVED_24</code></td><td>24</td><td>1</td><td>rsvd</td><td>0x0</td><td>[24] reserved_24</td></tr><tr><td><code>USB_LPM_EN</code></td><td>25</td><td>1</td><td>None</td><td>0x0</td><td>[25] LPM_EN</td></tr><tr><td><code>USB_LPM_ACCEPT</code></td><td>26</td><td>1</td><td>None</td><td>0x0</td><td>[26] LPM_ACCEPT</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r104">
+  <h4>0x104 — DEV_ADR</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_DEVADR</code></td><td>6:0</td><td>7</td><td>None</td><td>0x0</td><td>[6: 0] DEVADR</td></tr><tr><td><code>USB_AFT_CONF</code></td><td>7</td><td>1</td><td>None</td><td>0x0</td><td>[7] AFT_CONF</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r108">
+  <h4>0x108 — DEV_TST</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_TST_CLRFF_HOV</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] TST_CLRFF_HOV</td></tr><tr><td><code>USB_TST_LPCX</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] TST_LPCX</td></tr><tr><td><code>USB_TST_CLREA</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] TST_CLREA</td></tr><tr><td><code>RSVD_3</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] rsvd_3</td></tr><tr><td><code>USB_TST_DISTO_HOV</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] TST_DISTO_HOV</td></tr><tr><td><code>USB_TST_MOD_HOV</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] TST_MOD_HOV</td></tr><tr><td><code>USB_DISGENSOF</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] DISGENSOF</td></tr><tr><td><code>USB_TST_MOD_TYP_HOV</code></td><td>7</td><td>1</td><td>None</td><td>0x0</td><td>[7] TST_MOD_TYP_HOV</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10c">
+  <h4>0x10C — DEV_SFN</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_SOFN</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] SOFN</td></tr><tr><td><code>USB_USOFN</code></td><td>13:11</td><td>3</td><td>None</td><td>0x0</td><td>[13:11] USOFN</td></tr><tr><td><code>RESERVED_14_31</code></td><td>31:14</td><td>18</td><td>rsvd</td><td>0x0</td><td>[31:14] reserved_14_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r110">
+  <h4>0x110 — DEV_SMT</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_SOFMT</code></td><td>15:0</td><td>16</td><td>None</td><td>0x0</td><td>[15: 0] SOFMT</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r114">
+  <h4>0x114 — PHY_TST</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_UNPLUG</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] UNPLUG</td></tr><tr><td><code>USB_TST_JSTA</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] TST_JSTA</td></tr><tr><td><code>USB_TST_KSTA</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] TST_KSTA</td></tr><tr><td><code>USB_TST_SE0NAK</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] TST_SE0NAK</td></tr><tr><td><code>USB_TST_PKT</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] TST_PKT</td></tr><tr><td><code>RESERVED_5_31</code></td><td>31:5</td><td>27</td><td>rsvd</td><td>0x0</td><td>[31: 5] reserved_5_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r118">
+  <h4>0x118 — DEV_VCTL</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_VCTL_HOV</code></td><td>4:0</td><td>5</td><td>None</td><td>0x0</td><td>[4: 0] VCTL_HOV</td></tr><tr><td><code>USB_VCTLOAD_N_HOV</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] VCTLOAD_N_HOV</td></tr><tr><td><code>RESERVED_6_31</code></td><td>31:6</td><td>26</td><td>rsvd</td><td>0x0</td><td>[31: 6] reserved_6_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r11c">
+  <h4>0x11C — DEV_CXCFG</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_VSTA_HOV</code></td><td>7:0</td><td>8</td><td>None</td><td>0x0</td><td>[7: 0] VSTA_HOV</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r120">
+  <h4>0x120 — DEV_CXCFE</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_CX_DONE</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] CX_DONE</td></tr><tr><td><code>USB_TST_PKDONE</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] TST_PKDONE</td></tr><tr><td><code>USB_CX_STL</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] CX_STL</td></tr><tr><td><code>USB_CX_CLR</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] CX_CLR</td></tr><tr><td><code>USB_CX_FUL</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] CX_FUL</td></tr><tr><td><code>USB_CX_EMP</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] CX_EMP</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>USB_F0_EMP</code></td><td>8</td><td>1</td><td>None</td><td>0x0</td><td>[8] F0_EMP</td></tr><tr><td><code>USB_F1_EMP</code></td><td>9</td><td>1</td><td>None</td><td>0x0</td><td>[9] F1_EMP</td></tr><tr><td><code>USB_F2_EMP</code></td><td>10</td><td>1</td><td>None</td><td>0x0</td><td>[10] F2_EMP</td></tr><tr><td><code>USB_F3_EMP</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] F3_EMP</td></tr><tr><td><code>USB_F4_EMP</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] F4_EMP</td></tr><tr><td><code>USB_F5_EMP</code></td><td>13</td><td>1</td><td>None</td><td>0x0</td><td>[13] F5_EMP</td></tr><tr><td><code>USB_F6_EMP</code></td><td>14</td><td>1</td><td>None</td><td>0x0</td><td>[14] F6_EMP</td></tr><tr><td><code>USB_F7_EMP</code></td><td>15</td><td>1</td><td>None</td><td>0x0</td><td>[15] F7_EMP</td></tr><tr><td><code>USB_F8_EMP</code></td><td>16</td><td>1</td><td>None</td><td>0x0</td><td>[16] F8_EMP</td></tr><tr><td><code>USB_F9_EMP</code></td><td>17</td><td>1</td><td>None</td><td>0x0</td><td>[17] F9_EMP</td></tr><tr><td><code>USB_F10_EMP</code></td><td>18</td><td>1</td><td>None</td><td>0x0</td><td>[18] F10_EMP</td></tr><tr><td><code>USB_F11_EMP</code></td><td>19</td><td>1</td><td>None</td><td>0x0</td><td>[19] F11_EMP</td></tr><tr><td><code>USB_F12_EMP</code></td><td>20</td><td>1</td><td>None</td><td>0x0</td><td>[20] F12_EMP</td></tr><tr><td><code>USB_F13_EMP</code></td><td>21</td><td>1</td><td>None</td><td>0x0</td><td>[21] F13_EMP</td></tr><tr><td><code>USB_F14_EMP</code></td><td>22</td><td>1</td><td>None</td><td>0x0</td><td>[22] F14_EMP</td></tr><tr><td><code>USB_F15_EMP</code></td><td>23</td><td>1</td><td>None</td><td>0x0</td><td>[23] F15_EMP</td></tr><tr><td><code>USB_CX_FNT</code></td><td>30:24</td><td>7</td><td>None</td><td>0x0</td><td>[30:24] CX_FNT</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r124">
+  <h4>0x124 — DEV_ICR</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_IDLE_CNT</code></td><td>2:0</td><td>3</td><td>None</td><td>0x0</td><td>[2: 0] IDLE_CNT</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r130">
+  <h4>0x130 — DEV_MIGR</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MINT_G0</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] MINT_G0</td></tr><tr><td><code>USB_MINT_G1</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] MINT_G1</td></tr><tr><td><code>USB_MINT_G2</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] MINT_G2</td></tr><tr><td><code>USB_MINT_G3</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] MINT_G3</td></tr><tr><td><code>USB_MINT_G4</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] MINT_G4</td></tr><tr><td><code>RESERVED_5_31</code></td><td>31:5</td><td>27</td><td>rsvd</td><td>0x0</td><td>[31: 5] reserved_5_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r134">
+  <h4>0x134 — DEV_MISG0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MCX_SETUP_INT</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] MCX_SETUP_INT</td></tr><tr><td><code>USB_MCX_IN_INT</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] MCX_IN_INT</td></tr><tr><td><code>USB_MCX_OUT_INT</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] MCX_OUT_INT</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>USB_MCX_COMFAIL_INT</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] MCX_COMFAIL_INT</td></tr><tr><td><code>USB_MCX_COMABORT_INT</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] MCX_COMABORT_INT</td></tr><tr><td><code>RESERVED_6_31</code></td><td>31:6</td><td>26</td><td>rsvd</td><td>0x0</td><td>[31: 6] reserved_6_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r138">
+  <h4>0x138 — DEV_MISG1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MF0_OUT_INT</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] MF0_OUT_INT</td></tr><tr><td><code>USB_MF0_SPK_INT</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] MF0_SPK_INT</td></tr><tr><td><code>USB_MF1_OUT_INT</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] MF1_OUT_INT</td></tr><tr><td><code>USB_MF1_SPK_INT</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] MF1_SPK_INT</td></tr><tr><td><code>USB_MF2_OUT_INT</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] MF2_OUT_INT</td></tr><tr><td><code>USB_MF2_SPK_INT</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] MF2_SPK_INT</td></tr><tr><td><code>USB_MF3_OUT_INT</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] MF3_OUT_INT</td></tr><tr><td><code>USB_MF3_SPK_INT</code></td><td>7</td><td>1</td><td>None</td><td>0x0</td><td>[7] MF3_SPK_INT</td></tr><tr><td><code>USB_MF4_OUT_INT</code></td><td>8</td><td>1</td><td>None</td><td>0x0</td><td>[8] MF4_OUT_INT</td></tr><tr><td><code>USB_MF4_SPK_INT</code></td><td>9</td><td>1</td><td>None</td><td>0x0</td><td>[9] MF4_SPK_INT</td></tr><tr><td><code>USB_MF5_OUT_INT</code></td><td>10</td><td>1</td><td>None</td><td>0x0</td><td>[10] MF5_OUT_INT</td></tr><tr><td><code>USB_MF5_SPK_INT</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] MF5_SPK_INT</td></tr><tr><td><code>USB_MF6_OUT_INT</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] MF6_OUT_INT</td></tr><tr><td><code>USB_MF6_SPK_INT</code></td><td>13</td><td>1</td><td>None</td><td>0x0</td><td>[13] MF6_SPK_INT</td></tr><tr><td><code>USB_MF7_OUT_INT</code></td><td>14</td><td>1</td><td>None</td><td>0x0</td><td>[14] MF7_OUT_INT</td></tr><tr><td><code>USB_MF7_SPK_INT</code></td><td>15</td><td>1</td><td>None</td><td>0x0</td><td>[15] MF7_SPK_INT</td></tr><tr><td><code>USB_MF0_IN_INT</code></td><td>16</td><td>1</td><td>None</td><td>0x0</td><td>[16] MF0_IN_INT</td></tr><tr><td><code>USB_MF1_IN_INT</code></td><td>17</td><td>1</td><td>None</td><td>0x0</td><td>[17] MF1_IN_INT</td></tr><tr><td><code>USB_MF2_IN_INT</code></td><td>18</td><td>1</td><td>None</td><td>0x0</td><td>[18] MF2_IN_INT</td></tr><tr><td><code>USB_MF3_IN_INT</code></td><td>19</td><td>1</td><td>None</td><td>0x0</td><td>[19] MF3_IN_INT</td></tr><tr><td><code>USB_MF4_IN_INT</code></td><td>20</td><td>1</td><td>None</td><td>0x0</td><td>[20] MF4_IN_INT</td></tr><tr><td><code>USB_MF5_IN_INT</code></td><td>21</td><td>1</td><td>None</td><td>0x0</td><td>[21] MF5_IN_INT</td></tr><tr><td><code>USB_MF6_IN_INT</code></td><td>22</td><td>1</td><td>None</td><td>0x0</td><td>[22] MF6_IN_INT</td></tr><tr><td><code>USB_MF7_IN_INT</code></td><td>23</td><td>1</td><td>None</td><td>0x0</td><td>[23] MF7_IN_INT</td></tr><tr><td><code>USB_MF8_IN_INT</code></td><td>24</td><td>1</td><td>None</td><td>0x0</td><td>[24] MF8_IN_INT</td></tr><tr><td><code>USB_MF9_IN_INT</code></td><td>25</td><td>1</td><td>None</td><td>0x0</td><td>[25] MF9_IN_INT</td></tr><tr><td><code>USB_MF10_IN_INT</code></td><td>26</td><td>1</td><td>None</td><td>0x0</td><td>[26] MF10_IN_INT</td></tr><tr><td><code>USB_MF11_IN_INT</code></td><td>27</td><td>1</td><td>None</td><td>0x0</td><td>[27] MF11_IN_INT</td></tr><tr><td><code>USB_MF12_IN_INT</code></td><td>28</td><td>1</td><td>None</td><td>0x0</td><td>[28] MF12_IN_INT</td></tr><tr><td><code>USB_MF13_IN_INT</code></td><td>29</td><td>1</td><td>None</td><td>0x0</td><td>[29] MF13_IN_INT</td></tr><tr><td><code>USB_MF14_IN_INT</code></td><td>30</td><td>1</td><td>None</td><td>0x0</td><td>[30] MF14_IN_INT</td></tr><tr><td><code>USB_MF15_IN_INT</code></td><td>31</td><td>1</td><td>None</td><td>0x0</td><td>[31] MF15_IN_INT</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r13c">
+  <h4>0x13C — DEV_MISG2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MUSBRST_INT</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] MUSBRST_INT</td></tr><tr><td><code>USB_MSUSP_INT</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] MSUSP_INT</td></tr><tr><td><code>USB_MRESM_INT</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] MRESM_INT</td></tr><tr><td><code>USB_MSEQ_ERR_INT</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] MSEQ_ERR_INT</td></tr><tr><td><code>USB_MSEQ_ABORT_INT</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] MSEQ_ABORT_INT</td></tr><tr><td><code>USB_MTX0BYTE_INT</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] MTX0BYTE_INT</td></tr><tr><td><code>USB_MRX0BYTE_INT</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] MRX0BYTE_INT</td></tr><tr><td><code>USB_MDMA_CMPLT_HOV</code></td><td>7</td><td>1</td><td>None</td><td>0x0</td><td>[7] MDMA_CMPLT_HOV</td></tr><tr><td><code>USB_MDMA_ERROR_HOV</code></td><td>8</td><td>1</td><td>None</td><td>0x0</td><td>[8] MDMA_ERROR_HOV</td></tr><tr><td><code>USB_MDEV_IDLE_HOV</code></td><td>9</td><td>1</td><td>None</td><td>0x0</td><td>[9] MDev_Idle_HOV</td></tr><tr><td><code>USB_MDEV_WAKEUP_BYVBUS</code></td><td>10</td><td>1</td><td>None</td><td>0x0</td><td>[10] MDev_Wakeup_byVBUS</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>USB_MF8_OUT_INT</code></td><td>16</td><td>1</td><td>None</td><td>0x0</td><td>[16] MF8_OUT_INT</td></tr><tr><td><code>USB_MF8_SPK_INT</code></td><td>17</td><td>1</td><td>None</td><td>0x0</td><td>[17] MF8_SPK_INT</td></tr><tr><td><code>USB_MF9_OUT_INT</code></td><td>18</td><td>1</td><td>None</td><td>0x0</td><td>[18] MF9_OUT_INT</td></tr><tr><td><code>USB_MF9_SPK_INT</code></td><td>19</td><td>1</td><td>None</td><td>0x0</td><td>[19] MF9_SPK_INT</td></tr><tr><td><code>USB_MF10_OUT_INT</code></td><td>20</td><td>1</td><td>None</td><td>0x0</td><td>[20] MF10_OUT_INT</td></tr><tr><td><code>USB_MF10_SPK_INT</code></td><td>21</td><td>1</td><td>None</td><td>0x0</td><td>[21] MF10_SPK_INT</td></tr><tr><td><code>USB_MF11_OUT_INT</code></td><td>22</td><td>1</td><td>None</td><td>0x0</td><td>[22] MF11_OUT_INT</td></tr><tr><td><code>USB_MF11_SPK_INT</code></td><td>23</td><td>1</td><td>None</td><td>0x0</td><td>[23] MF11_SPK_INT</td></tr><tr><td><code>USB_MF12_OUT_INT</code></td><td>24</td><td>1</td><td>None</td><td>0x0</td><td>[24] MF12_OUT_INT</td></tr><tr><td><code>USB_MF12_SPK_INT</code></td><td>25</td><td>1</td><td>None</td><td>0x0</td><td>[25] MF12_SPK_INT</td></tr><tr><td><code>USB_MF13_OUT_INT</code></td><td>26</td><td>1</td><td>None</td><td>0x0</td><td>[26] MF13_OUT_INT</td></tr><tr><td><code>USB_MF13_SPK_INT</code></td><td>27</td><td>1</td><td>None</td><td>0x0</td><td>[27] MF13_SPK_INT</td></tr><tr><td><code>USB_MF14_OUT_INT</code></td><td>28</td><td>1</td><td>None</td><td>0x0</td><td>[28] MF14_OUT_INT</td></tr><tr><td><code>USB_MF14_SPK_INT</code></td><td>29</td><td>1</td><td>None</td><td>0x0</td><td>[29] MF14_SPK_INT</td></tr><tr><td><code>USB_MF15_OUT_INT</code></td><td>30</td><td>1</td><td>None</td><td>0x0</td><td>[30] MF15_OUT_INT</td></tr><tr><td><code>USB_MF15_SPK_INT</code></td><td>31</td><td>1</td><td>None</td><td>0x0</td><td>[31] MF15_SPK_INT</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r140">
+  <h4>0x140 — DEV_IGR</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_INT_G0</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] INT_G0</td></tr><tr><td><code>USB_INT_G1</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] INT_G1</td></tr><tr><td><code>USB_INT_G2_HOV</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] INT_G2_HOV</td></tr><tr><td><code>USB_INT_G3</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] INT_G3</td></tr><tr><td><code>USB_INT_G4</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] INT_G4</td></tr><tr><td><code>RESERVED_5_31</code></td><td>31:5</td><td>27</td><td>rsvd</td><td>0x0</td><td>[31: 5] reserved_5_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r144">
+  <h4>0x144 — DEV_ISG0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_CX_SETUP_INT</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] CX_SETUP_INT</td></tr><tr><td><code>USB_CX_IN_INT</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] CX_IN_INT</td></tr><tr><td><code>USB_CX_OUT_INT</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] CX_OUT_INT</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>USB_CX_COMFAIL_INT</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] CX_COMFAIL_INT</td></tr><tr><td><code>USB_CX_COMABT_INT</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] CX_COMABT_INT</td></tr><tr><td><code>RESERVED_6_31</code></td><td>31:6</td><td>26</td><td>rsvd</td><td>0x0</td><td>[31: 6] reserved_6_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r148">
+  <h4>0x148 — DEV_ISG1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_F0_OUT_INT</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] F0_OUT_INT</td></tr><tr><td><code>USB_F0_SPK_INT</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] F0_SPK_INT</td></tr><tr><td><code>USB_F1_OUT_INT</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] F1_OUT_INT</td></tr><tr><td><code>USB_F1_SPK_INT</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] F1_SPK_INT</td></tr><tr><td><code>USB_F2_OUT_INT</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] F2_OUT_INT</td></tr><tr><td><code>USB_F2_SPK_INT</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] F2_SPK_INT</td></tr><tr><td><code>USB_F3_OUT_INT</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] F3_OUT_INT</td></tr><tr><td><code>USB_F3_SPK_INT</code></td><td>7</td><td>1</td><td>None</td><td>0x0</td><td>[7] F3_SPK_INT</td></tr><tr><td><code>USB_F4_OUT_INT</code></td><td>8</td><td>1</td><td>None</td><td>0x0</td><td>[8] F4_OUT_INT</td></tr><tr><td><code>USB_F4_SPK_INT</code></td><td>9</td><td>1</td><td>None</td><td>0x0</td><td>[9] F4_SPK_INT</td></tr><tr><td><code>USB_F5_OUT_INT</code></td><td>10</td><td>1</td><td>None</td><td>0x0</td><td>[10] F5_OUT_INT</td></tr><tr><td><code>USB_F5_SPK_INT</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] F5_SPK_INT</td></tr><tr><td><code>USB_F6_OUT_INT</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] F6_OUT_INT</td></tr><tr><td><code>USB_F6_SPK_INT</code></td><td>13</td><td>1</td><td>None</td><td>0x0</td><td>[13] F6_SPK_INT</td></tr><tr><td><code>USB_F7_OUT_INT</code></td><td>14</td><td>1</td><td>None</td><td>0x0</td><td>[14] F7_OUT_INT</td></tr><tr><td><code>USB_F7_SPK_INT</code></td><td>15</td><td>1</td><td>None</td><td>0x0</td><td>[15] F7_SPK_INT</td></tr><tr><td><code>USB_F0_IN_INT</code></td><td>16</td><td>1</td><td>None</td><td>0x0</td><td>[16] F0_IN_INT</td></tr><tr><td><code>USB_F1_IN_INT</code></td><td>17</td><td>1</td><td>None</td><td>0x0</td><td>[17] F1_IN_INT</td></tr><tr><td><code>USB_F2_IN_INT</code></td><td>18</td><td>1</td><td>None</td><td>0x0</td><td>[18] F2_IN_INT</td></tr><tr><td><code>USB_F3_IN_INT</code></td><td>19</td><td>1</td><td>None</td><td>0x0</td><td>[19] F3_IN_INT</td></tr><tr><td><code>USB_F4_IN_INT</code></td><td>20</td><td>1</td><td>None</td><td>0x0</td><td>[20] F4_IN_INT</td></tr><tr><td><code>USB_F5_IN_INT</code></td><td>21</td><td>1</td><td>None</td><td>0x0</td><td>[21] F5_IN_INT</td></tr><tr><td><code>USB_F6_IN_INT</code></td><td>22</td><td>1</td><td>None</td><td>0x0</td><td>[22] F6_IN_INT</td></tr><tr><td><code>USB_F7_IN_INT</code></td><td>23</td><td>1</td><td>None</td><td>0x0</td><td>[23] F7_IN_INT</td></tr><tr><td><code>USB_F8_IN_INT</code></td><td>24</td><td>1</td><td>None</td><td>0x0</td><td>[24] F8_IN_INT</td></tr><tr><td><code>USB_F9_IN_INT</code></td><td>25</td><td>1</td><td>None</td><td>0x0</td><td>[25] F9_IN_INT</td></tr><tr><td><code>USB_F10_IN_INT</code></td><td>26</td><td>1</td><td>None</td><td>0x0</td><td>[26] F10_IN_INT</td></tr><tr><td><code>USB_F11_IN_INT</code></td><td>27</td><td>1</td><td>None</td><td>0x0</td><td>[27] F11_IN_INT</td></tr><tr><td><code>USB_F12_IN_INT</code></td><td>28</td><td>1</td><td>None</td><td>0x0</td><td>[28] F12_IN_INT</td></tr><tr><td><code>USB_F13_IN_INT</code></td><td>29</td><td>1</td><td>None</td><td>0x0</td><td>[29] F13_IN_INT</td></tr><tr><td><code>USB_F14_IN_INT</code></td><td>30</td><td>1</td><td>None</td><td>0x0</td><td>[30] F14_IN_INT</td></tr><tr><td><code>USB_F15_IN_INT</code></td><td>31</td><td>1</td><td>None</td><td>0x0</td><td>[31] F15_IN_INT</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14c">
+  <h4>0x14C — DEV_ISG2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USBRST_INT</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] USBRST_INT</td></tr><tr><td><code>USB_SUSP_INT</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] SUSP_INT</td></tr><tr><td><code>USB_RESM_INT</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] RESM_INT</td></tr><tr><td><code>USB_ISO_SEQ_ERR_INT</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] ISO_SEQ_ERR_INT</td></tr><tr><td><code>USB_ISO_SEQ_ABORT_INT</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] ISO_SEQ_ABORT_INT</td></tr><tr><td><code>USB_TX0BYTE_INT</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] TX0BYTE_INT</td></tr><tr><td><code>USB_RX0BYTE_INT</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] RX0BYTE_INT</td></tr><tr><td><code>USB_DMA_CMPLT_HOV</code></td><td>7</td><td>1</td><td>None</td><td>0x0</td><td>[7] DMA_CMPLT_HOV</td></tr><tr><td><code>USB_DMA_ERROR_HOV</code></td><td>8</td><td>1</td><td>None</td><td>0x0</td><td>[8] DMA_ERROR_HOV</td></tr><tr><td><code>USB_DEV_IDLE_HOV</code></td><td>9</td><td>1</td><td>None</td><td>0x0</td><td>[9] Dev_Idle_HOV</td></tr><tr><td><code>USB_DEV_WAKEUP_BYVBUS</code></td><td>10</td><td>1</td><td>None</td><td>0x0</td><td>[10] Dev_Wakeup_byVBUS</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>USB_F8_OUT_INT</code></td><td>16</td><td>1</td><td>None</td><td>0x0</td><td>[16] F8_OUT_INT</td></tr><tr><td><code>USB_F8_SPK_INT</code></td><td>17</td><td>1</td><td>None</td><td>0x0</td><td>[17] F8_SPK_INT</td></tr><tr><td><code>USB_F9_OUT_INT</code></td><td>18</td><td>1</td><td>None</td><td>0x0</td><td>[18] F9_OUT_INT</td></tr><tr><td><code>USB_F9_SPK_INT</code></td><td>19</td><td>1</td><td>None</td><td>0x0</td><td>[19] F9_SPK_INT</td></tr><tr><td><code>USB_F10_OUT_INT</code></td><td>20</td><td>1</td><td>None</td><td>0x0</td><td>[20] F10_OUT_INT</td></tr><tr><td><code>USB_F10_SPK_INT</code></td><td>21</td><td>1</td><td>None</td><td>0x0</td><td>[21] F10_SPK_INT</td></tr><tr><td><code>USB_F11_OUT_INT</code></td><td>22</td><td>1</td><td>None</td><td>0x0</td><td>[22] F11_OUT_INT</td></tr><tr><td><code>USB_F11_SPK_INT</code></td><td>23</td><td>1</td><td>None</td><td>0x0</td><td>[23] F11_SPK_INT</td></tr><tr><td><code>USB_F12_OUT_INT</code></td><td>24</td><td>1</td><td>None</td><td>0x0</td><td>[24] F12_OUT_INT</td></tr><tr><td><code>USB_F12_SPK_INT</code></td><td>25</td><td>1</td><td>None</td><td>0x0</td><td>[25] F12_SPK_INT</td></tr><tr><td><code>USB_F13_OUT_INT</code></td><td>26</td><td>1</td><td>None</td><td>0x0</td><td>[26] F13_OUT_INT</td></tr><tr><td><code>USB_F13_SPK_INT</code></td><td>27</td><td>1</td><td>None</td><td>0x0</td><td>[27] F13_SPK_INT</td></tr><tr><td><code>USB_F14_OUT_INT</code></td><td>28</td><td>1</td><td>None</td><td>0x0</td><td>[28] F14_OUT_INT</td></tr><tr><td><code>USB_F14_SPK_INT</code></td><td>29</td><td>1</td><td>None</td><td>0x0</td><td>[29] F14_SPK_INT</td></tr><tr><td><code>USB_F15_OUT_INT</code></td><td>30</td><td>1</td><td>None</td><td>0x0</td><td>[30] F15_OUT_INT</td></tr><tr><td><code>USB_F15_SPK_INT</code></td><td>31</td><td>1</td><td>None</td><td>0x0</td><td>[31] F15_SPK_INT</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r150">
+  <h4>0x150 — DEV_RXZ</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_RX0BYTE_EP1</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] RX0BYTE_EP1</td></tr><tr><td><code>USB_RX0BYTE_EP2</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] RX0BYTE_EP2</td></tr><tr><td><code>USB_RX0BYTE_EP3</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] RX0BYTE_EP3</td></tr><tr><td><code>USB_RX0BYTE_EP4</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] RX0BYTE_EP4</td></tr><tr><td><code>USB_RX0BYTE_EP5</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] RX0BYTE_EP5</td></tr><tr><td><code>USB_RX0BYTE_EP6</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] RX0BYTE_EP6</td></tr><tr><td><code>USB_RX0BYTE_EP7</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] RX0BYTE_EP7</td></tr><tr><td><code>USB_RX0BYTE_EP8</code></td><td>7</td><td>1</td><td>None</td><td>0x0</td><td>[7] RX0BYTE_EP8</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r154">
+  <h4>0x154 — DEV_TXZ</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_TX0BYTE_EP1</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] TX0BYTE_EP1</td></tr><tr><td><code>USB_TX0BYTE_EP2</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] TX0BYTE_EP2</td></tr><tr><td><code>USB_TX0BYTE_EP3</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] TX0BYTE_EP3</td></tr><tr><td><code>USB_TX0BYTE_EP4</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] TX0BYTE_EP4</td></tr><tr><td><code>USB_TX0BYTE_EP5</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] TX0BYTE_EP5</td></tr><tr><td><code>USB_TX0BYTE_EP6</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] TX0BYTE_EP6</td></tr><tr><td><code>USB_TX0BYTE_EP7</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] TX0BYTE_EP7</td></tr><tr><td><code>USB_TX0BYTE_EP8</code></td><td>7</td><td>1</td><td>None</td><td>0x0</td><td>[7] TX0BYTE_EP8</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r158">
+  <h4>0x158 — DEV_ISE</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_ISO_ABT_ERR_EP1</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] ISO_ABT_ERR_EP1</td></tr><tr><td><code>USB_ISO_ABT_ERR_EP2</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] ISO_ABT_ERR_EP2</td></tr><tr><td><code>USB_ISO_ABT_ERR_EP3</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] ISO_ABT_ERR_EP3</td></tr><tr><td><code>USB_ISO_ABT_ERR_EP4</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] ISO_ABT_ERR_EP4</td></tr><tr><td><code>USB_ISO_ABT_ERR_EP5</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] ISO_ABT_ERR_EP5</td></tr><tr><td><code>USB_ISO_ABT_ERR_EP6</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] ISO_ABT_ERR_EP6</td></tr><tr><td><code>USB_ISO_ABT_ERR_EP7</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] ISO_ABT_ERR_EP7</td></tr><tr><td><code>USB_ISO_ABT_ERR_EP8</code></td><td>7</td><td>1</td><td>None</td><td>0x0</td><td>[7] ISO_ABT_ERR_EP8</td></tr><tr><td><code>RESERVED_8_15</code></td><td>15:8</td><td>8</td><td>rsvd</td><td>0x0</td><td>[15: 8] reserved_8_15</td></tr><tr><td><code>USB_ISO_SEQ_ERR_EP1</code></td><td>16</td><td>1</td><td>None</td><td>0x0</td><td>[16] ISO_SEQ_ERR_EP1</td></tr><tr><td><code>USB_ISO_SEQ_ERR_EP2</code></td><td>17</td><td>1</td><td>None</td><td>0x0</td><td>[17] ISO_SEQ_ERR_EP2</td></tr><tr><td><code>USB_ISO_SEQ_ERR_EP3</code></td><td>18</td><td>1</td><td>None</td><td>0x0</td><td>[18] ISO_SEQ_ERR_EP3</td></tr><tr><td><code>USB_ISO_SEQ_ERR_EP4</code></td><td>19</td><td>1</td><td>None</td><td>0x0</td><td>[19] ISO_SEQ_ERR_EP4</td></tr><tr><td><code>USB_ISO_SEQ_ERR_EP5</code></td><td>20</td><td>1</td><td>None</td><td>0x0</td><td>[20] ISO_SEQ_ERR_EP5</td></tr><tr><td><code>USB_ISO_SEQ_ERR_EP6</code></td><td>21</td><td>1</td><td>None</td><td>0x0</td><td>[21] ISO_SEQ_ERR_EP6</td></tr><tr><td><code>USB_ISO_SEQ_ERR_EP7</code></td><td>22</td><td>1</td><td>None</td><td>0x0</td><td>[22] ISO_SEQ_ERR_EP7</td></tr><tr><td><code>USB_ISO_SEQ_ERR_EP8</code></td><td>23</td><td>1</td><td>None</td><td>0x0</td><td>[23] ISO_SEQ_ERR_EP8</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r160">
+  <h4>0x160 — DEV_INMPS1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MAXPS_IEP1</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] MAXPS_IEP1</td></tr><tr><td><code>USB_STL_IEP1</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] STL_IEP1</td></tr><tr><td><code>USB_RSTG_IEP1</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] RSTG_IEP1</td></tr><tr><td><code>USB_TX_NUM_HBW_IEP1</code></td><td>14:13</td><td>2</td><td>None</td><td>0x0</td><td>[14:13] TX_NUM_HBW_IEP1</td></tr><tr><td><code>USB_TX0BYTE_IEP1</code></td><td>15</td><td>1</td><td>None</td><td>0x0</td><td>[15] TX0BYTE_IEP1</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r164">
+  <h4>0x164 — DEV_INMPS2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MAXPS_IEP2</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] MAXPS_IEP2</td></tr><tr><td><code>USB_STL_IEP2</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] STL_IEP2</td></tr><tr><td><code>USB_RSTG_IEP2</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] RSTG_IEP2</td></tr><tr><td><code>USB_TX_NUM_HBW_IEP2</code></td><td>14:13</td><td>2</td><td>None</td><td>0x0</td><td>[14:13] TX_NUM_HBW_IEP2</td></tr><tr><td><code>USB_TX0BYTE_IEP2</code></td><td>15</td><td>1</td><td>None</td><td>0x0</td><td>[15] TX0BYTE_IEP2</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r168">
+  <h4>0x168 — DEV_INMPS3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MAXPS_IEP3</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] MAXPS_IEP3</td></tr><tr><td><code>USB_STL_IEP3</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] STL_IEP3</td></tr><tr><td><code>USB_RSTG_IEP3</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] RSTG_IEP3</td></tr><tr><td><code>USB_TX_NUM_HBW_IEP3</code></td><td>14:13</td><td>2</td><td>None</td><td>0x0</td><td>[14:13] TX_NUM_HBW_IEP3</td></tr><tr><td><code>USB_TX0BYTE_IEP3</code></td><td>15</td><td>1</td><td>None</td><td>0x0</td><td>[15] TX0BYTE_IEP3</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r16c">
+  <h4>0x16C — DEV_INMPS4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MAXPS_IEP4</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] MAXPS_IEP4</td></tr><tr><td><code>USB_STL_IEP4</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] STL_IEP4</td></tr><tr><td><code>USB_RSTG_IEP4</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] RSTG_IEP4</td></tr><tr><td><code>USB_TX_NUM_HBW_IEP4</code></td><td>14:13</td><td>2</td><td>None</td><td>0x0</td><td>[14:13] TX_NUM_HBW_IEP4</td></tr><tr><td><code>USB_TX0BYTE_IEP4</code></td><td>15</td><td>1</td><td>None</td><td>0x0</td><td>[15] TX0BYTE_IEP4</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r170">
+  <h4>0x170 — DEV_INMPS5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MAXPS_IEP5</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] MAXPS_IEP5</td></tr><tr><td><code>USB_STL_IEP5</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] STL_IEP5</td></tr><tr><td><code>USB_RSTG_IEP5</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] RSTG_IEP5</td></tr><tr><td><code>USB_TX_NUM_HBW_IEP5</code></td><td>14:13</td><td>2</td><td>None</td><td>0x0</td><td>[14:13] TX_NUM_HBW_IEP5</td></tr><tr><td><code>USB_TX0BYTE_IEP5</code></td><td>15</td><td>1</td><td>None</td><td>0x0</td><td>[15] TX0BYTE_IEP5</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r174">
+  <h4>0x174 — DEV_INMPS6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MAXPS_IEP6</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] MAXPS_IEP6</td></tr><tr><td><code>USB_STL_IEP6</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] STL_IEP6</td></tr><tr><td><code>USB_RSTG_IEP6</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] RSTG_IEP6</td></tr><tr><td><code>USB_TX_NUM_HBW_IEP6</code></td><td>14:13</td><td>2</td><td>None</td><td>0x0</td><td>[14:13] TX_NUM_HBW_IEP6</td></tr><tr><td><code>USB_TX0BYTE_IEP6</code></td><td>15</td><td>1</td><td>None</td><td>0x0</td><td>[15] TX0BYTE_IEP6</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r178">
+  <h4>0x178 — DEV_INMPS7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MAXPS_IEP7</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] MAXPS_IEP7</td></tr><tr><td><code>USB_STL_IEP7</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] STL_IEP7</td></tr><tr><td><code>USB_RSTG_IEP7</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] RSTG_IEP7</td></tr><tr><td><code>USB_TX_NUM_HBW_IEP7</code></td><td>14:13</td><td>2</td><td>None</td><td>0x0</td><td>[14:13] TX_NUM_HBW_IEP7</td></tr><tr><td><code>USB_TX0BYTE_IEP7</code></td><td>15</td><td>1</td><td>None</td><td>0x0</td><td>[15] TX0BYTE_IEP7</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r17c">
+  <h4>0x17C — DEV_INMPS8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MAXPS_IEP8</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] MAXPS_IEP8</td></tr><tr><td><code>USB_STL_IEP8</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] STL_IEP8</td></tr><tr><td><code>USB_RSTG_IEP8</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] RSTG_IEP8</td></tr><tr><td><code>USB_TX_NUM_HBW_IEP8</code></td><td>14:13</td><td>2</td><td>None</td><td>0x0</td><td>[14:13] TX_NUM_HBW_IEP8</td></tr><tr><td><code>USB_TX0BYTE_IEP8</code></td><td>15</td><td>1</td><td>None</td><td>0x0</td><td>[15] TX0BYTE_IEP8</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r180">
+  <h4>0x180 — DEV_OUTMPS1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MAXPS_OEP1</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] MAXPS_OEP1</td></tr><tr><td><code>USB_STL_OEP1</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] STL_OEP1</td></tr><tr><td><code>USB_RSTG_OEP1</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] RSTG_OEP1</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r184">
+  <h4>0x184 — DEV_OUTMPS2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MAXPS_OEP2</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] MAXPS_OEP2</td></tr><tr><td><code>USB_STL_OEP2</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] STL_OEP2</td></tr><tr><td><code>USB_RSTG_OEP2</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] RSTG_OEP2</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r188">
+  <h4>0x188 — DEV_OUTMPS3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MAXPS_OEP3</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] MAXPS_OEP3</td></tr><tr><td><code>USB_STL_OEP3</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] STL_OEP3</td></tr><tr><td><code>USB_RSTG_OEP3</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] RSTG_OEP3</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18c">
+  <h4>0x18C — DEV_OUTMPS4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MAXPS_OEP4</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] MAXPS_OEP4</td></tr><tr><td><code>USB_STL_OEP4</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] STL_OEP4</td></tr><tr><td><code>USB_RSTG_OEP4</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] RSTG_OEP4</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r190">
+  <h4>0x190 — DEV_OUTMPS5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MAXPS_OEP5</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] MAXPS_OEP5</td></tr><tr><td><code>USB_STL_OEP5</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] STL_OEP5</td></tr><tr><td><code>USB_RSTG_OEP5</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] RSTG_OEP5</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r194">
+  <h4>0x194 — DEV_OUTMPS6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MAXPS_OEP6</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] MAXPS_OEP6</td></tr><tr><td><code>USB_STL_OEP6</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] STL_OEP6</td></tr><tr><td><code>USB_RSTG_OEP6</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] RSTG_OEP6</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r198">
+  <h4>0x198 — DEV_OUTMPS7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MAXPS_OEP7</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] MAXPS_OEP7</td></tr><tr><td><code>USB_STL_OEP7</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] STL_OEP7</td></tr><tr><td><code>USB_RSTG_OEP7</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] RSTG_OEP7</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r19c">
+  <h4>0x19C — DEV_OUTMPS8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MAXPS_OEP8</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] MAXPS_OEP8</td></tr><tr><td><code>USB_STL_OEP8</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] STL_OEP8</td></tr><tr><td><code>USB_RSTG_OEP8</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] RSTG_OEP8</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1a0">
+  <h4>0x1A0 — DEV_EPMAP08</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_FNO_IEP1</code></td><td>3:0</td><td>4</td><td>None</td><td>0x0</td><td>[3: 0] FNO_IEP1</td></tr><tr><td><code>USB_FNO_OEP1</code></td><td>7:4</td><td>4</td><td>None</td><td>0x0</td><td>[7: 4] FNO_OEP1</td></tr><tr><td><code>USB_FNO_IEP2</code></td><td>11:8</td><td>4</td><td>None</td><td>0x0</td><td>[11: 8] FNO_IEP2</td></tr><tr><td><code>USB_FNO_OEP2</code></td><td>15:12</td><td>4</td><td>None</td><td>0x0</td><td>[15:12] FNO_OEP2</td></tr><tr><td><code>USB_FNO_IEP3</code></td><td>19:16</td><td>4</td><td>None</td><td>0x0</td><td>[19:16] FNO_IEP3</td></tr><tr><td><code>USB_FNO_OEP3</code></td><td>23:20</td><td>4</td><td>None</td><td>0x0</td><td>[23:20] FNO_OEP3</td></tr><tr><td><code>USB_FNO_IEP4</code></td><td>27:24</td><td>4</td><td>None</td><td>0x0</td><td>[27:24] FNO_IEP4</td></tr><tr><td><code>USB_FNO_OEP4</code></td><td>31:28</td><td>4</td><td>None</td><td>0x0</td><td>[31:28] FNO_OEP4</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1a4">
+  <h4>0x1A4 — DEV_EPMAP1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_FNO_IEP5</code></td><td>3:0</td><td>4</td><td>None</td><td>0x0</td><td>[3: 0] FNO_IEP5</td></tr><tr><td><code>USB_FNO_OEP5</code></td><td>7:4</td><td>4</td><td>None</td><td>0x0</td><td>[7: 4] FNO_OEP5</td></tr><tr><td><code>USB_FNO_IEP6</code></td><td>11:8</td><td>4</td><td>None</td><td>0x0</td><td>[11: 8] FNO_IEP6</td></tr><tr><td><code>USB_FNO_OEP6</code></td><td>15:12</td><td>4</td><td>None</td><td>0x0</td><td>[15:12] FNO_OEP6</td></tr><tr><td><code>USB_FNO_IEP7</code></td><td>19:16</td><td>4</td><td>None</td><td>0x0</td><td>[19:16] FNO_IEP7</td></tr><tr><td><code>USB_FNO_OEP7</code></td><td>23:20</td><td>4</td><td>None</td><td>0x0</td><td>[23:20] FNO_OEP7</td></tr><tr><td><code>USB_FNO_IEP8</code></td><td>27:24</td><td>4</td><td>None</td><td>0x0</td><td>[27:24] FNO_IEP8</td></tr><tr><td><code>USB_FNO_OEP8</code></td><td>31:28</td><td>4</td><td>None</td><td>0x0</td><td>[31:28] FNO_OEP8</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1a8">
+  <h4>0x1A8 — DEV_FMAP</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_EPNO_FIFO0</code></td><td>3:0</td><td>4</td><td>None</td><td>0x0</td><td>[3: 0] EPNO_FIFO0</td></tr><tr><td><code>USB_DIR_FIFO0</code></td><td>5:4</td><td>2</td><td>None</td><td>0x0</td><td>[5: 4] Dir_FIFO0</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>USB_EPNO_FIFO1</code></td><td>11:8</td><td>4</td><td>None</td><td>0x0</td><td>[11: 8] EPNO_FIFO1</td></tr><tr><td><code>USB_DIR_FIFO1</code></td><td>13:12</td><td>2</td><td>None</td><td>0x0</td><td>[13:12] Dir_FIFO1</td></tr><tr><td><code>RESERVED_14_15</code></td><td>15:14</td><td>2</td><td>rsvd</td><td>0x0</td><td>[15:14] reserved_14_15</td></tr><tr><td><code>USB_EPNO_FIFO2</code></td><td>19:16</td><td>4</td><td>None</td><td>0x0</td><td>[19:16] EPNO_FIFO2</td></tr><tr><td><code>USB_DIR_FIFO2</code></td><td>21:20</td><td>2</td><td>None</td><td>0x0</td><td>[21:20] Dir_FIFO2</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>USB_EPNO_FIFO3</code></td><td>27:24</td><td>4</td><td>None</td><td>0x0</td><td>[27:24] EPNO_FIFO3</td></tr><tr><td><code>USB_DIR_FIFO3</code></td><td>29:28</td><td>2</td><td>None</td><td>0x0</td><td>[29:28] Dir_FIFO3</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1ac">
+  <h4>0x1AC — DEV_FCFG</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_BLK_TYP_F0</code></td><td>1:0</td><td>2</td><td>None</td><td>0x0</td><td>[1: 0] BLK_TYP_F0</td></tr><tr><td><code>USB_BLKNO_F0</code></td><td>3:2</td><td>2</td><td>None</td><td>0x0</td><td>[3: 2] BLKNO_F0</td></tr><tr><td><code>USB_BLKSZ_F0</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] BLKSZ_F0</td></tr><tr><td><code>USB_EN_F0</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] EN_F0</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>USB_BLK_TYP_F1</code></td><td>9:8</td><td>2</td><td>None</td><td>0x0</td><td>[9: 8] BLK_TYP_F1</td></tr><tr><td><code>USB_BLKNO_F1</code></td><td>11:10</td><td>2</td><td>None</td><td>0x0</td><td>[11:10] BLKNO_F1</td></tr><tr><td><code>USB_BLKSZ_F1</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] BLKSZ_F1</td></tr><tr><td><code>USB_EN_F1</code></td><td>13</td><td>1</td><td>None</td><td>0x0</td><td>[13] EN_F1</td></tr><tr><td><code>RESERVED_14_15</code></td><td>15:14</td><td>2</td><td>rsvd</td><td>0x0</td><td>[15:14] reserved_14_15</td></tr><tr><td><code>USB_BLK_TYP_F2</code></td><td>17:16</td><td>2</td><td>None</td><td>0x0</td><td>[17:16] BLK_TYP_F2</td></tr><tr><td><code>USB_BLKNO_F2</code></td><td>19:18</td><td>2</td><td>None</td><td>0x0</td><td>[19:18] BLKNO_F2</td></tr><tr><td><code>USB_BLKSZ_F2</code></td><td>20</td><td>1</td><td>None</td><td>0x0</td><td>[20] BLKSZ_F2</td></tr><tr><td><code>USB_EN_F2</code></td><td>21</td><td>1</td><td>None</td><td>0x0</td><td>[21] EN_F2</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>USB_BLK_TYP_F3</code></td><td>25:24</td><td>2</td><td>None</td><td>0x0</td><td>[25:24] BLK_TYP_F3</td></tr><tr><td><code>USB_BLKNO_F3</code></td><td>27:26</td><td>2</td><td>None</td><td>0x0</td><td>[27:26] BLKNO_F3</td></tr><tr><td><code>USB_BLKSZ_F3</code></td><td>28</td><td>1</td><td>None</td><td>0x0</td><td>[28] BLKSZ_F3</td></tr><tr><td><code>USB_EN_F3</code></td><td>29</td><td>1</td><td>None</td><td>0x0</td><td>[29] EN_F3</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1b0">
+  <h4>0x1B0 — DEV_FIBC0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_BC_F0</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] BC_F0</td></tr><tr><td><code>RSVDP</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] rsvdp</td></tr><tr><td><code>USB_FFRST0_HOV</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] FFRST0_HOV</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1b4">
+  <h4>0x1B4 — DEV_FIBC1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_BC_F1</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] BC_F1</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>USB_FFRST1_HOV</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] FFRST1_HOV</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1b8">
+  <h4>0x1B8 — DEV_FIBC2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_BC_F2</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] BC_F2</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>USB_FFRST2_HOV</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] FFRST2_HOV</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1bc">
+  <h4>0x1BC — DEV_FIBC3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_BC_F3</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] BC_F3</td></tr><tr><td><code>RSVDP</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] rsvdp</td></tr><tr><td><code>USB_FFRST3_HOV</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] FFRST3_HOV</td></tr><tr><td><code>RSVD_31_13</code></td><td>31:13</td><td>19</td><td>None</td><td>0x0</td><td>[31:13] rsvd_31_13</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c0">
+  <h4>0x1C0 — DMA_TFN</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_ACC_F0_HOV</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] ACC_F0_HOV</td></tr><tr><td><code>USB_ACC_F1_HOV</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] ACC_F1_HOV</td></tr><tr><td><code>USB_ACC_F2_HOV</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] ACC_F2_HOV</td></tr><tr><td><code>USB_ACC_F3_HOV</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] ACC_F3_HOV</td></tr><tr><td><code>USB_ACC_CXF_HOV</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] ACC_CXF_HOV</td></tr><tr><td><code>USB_ACC_F4_HOV</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] ACC_F4_HOV</td></tr><tr><td><code>USB_ACC_F5_HOV</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] ACC_F5_HOV</td></tr><tr><td><code>USB_ACC_F6_HOV</code></td><td>7</td><td>1</td><td>None</td><td>0x0</td><td>[7] ACC_F6_HOV</td></tr><tr><td><code>USB_ACC_F7_HOV</code></td><td>8</td><td>1</td><td>None</td><td>0x0</td><td>[8] ACC_F7_HOV</td></tr><tr><td><code>USB_ACC_F8_HOV</code></td><td>9</td><td>1</td><td>None</td><td>0x0</td><td>[9] ACC_F8_HOV</td></tr><tr><td><code>USB_ACC_F9_HOV</code></td><td>10</td><td>1</td><td>None</td><td>0x0</td><td>[10] ACC_F9_HOV</td></tr><tr><td><code>USB_ACC_F10_HOV</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] ACC_F10_HOV</td></tr><tr><td><code>USB_ACC_F11_HOV</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] ACC_F11_HOV</td></tr><tr><td><code>USB_ACC_F12_HOV</code></td><td>13</td><td>1</td><td>None</td><td>0x0</td><td>[13] ACC_F12_HOV</td></tr><tr><td><code>USB_ACC_F13_HOV</code></td><td>14</td><td>1</td><td>None</td><td>0x0</td><td>[14] ACC_F13_HOV</td></tr><tr><td><code>USB_ACC_F14_HOV</code></td><td>15</td><td>1</td><td>None</td><td>0x0</td><td>[15] ACC_F14_HOV</td></tr><tr><td><code>USB_ACC_F15_HOV</code></td><td>16</td><td>1</td><td>None</td><td>0x0</td><td>[16] ACC_F15_HOV</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c4">
+  <h4>0x1C4 — DMA_CPS0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_AWCHACHE_HOV</code></td><td>3:0</td><td>4</td><td>None</td><td>0x0</td><td>[3: 0] AWCHACHE_HOV</td></tr><tr><td><code>USB_AWPORT_HOV</code></td><td>6:4</td><td>3</td><td>None</td><td>0x0</td><td>[6: 4] AWPORT_HOV</td></tr><tr><td><code>USB_AWLOCK_HOV</code></td><td>8:7</td><td>2</td><td>None</td><td>0x0</td><td>[8: 7] AWLOCK_HOV</td></tr><tr><td><code>USB_ARCACHE_HOV</code></td><td>12:9</td><td>4</td><td>None</td><td>0x0</td><td>[12: 9] ARCACHE_HOV</td></tr><tr><td><code>USB_ARPORT_HOV</code></td><td>15:13</td><td>3</td><td>None</td><td>0x0</td><td>[15:13] ARPORT_HOV</td></tr><tr><td><code>USB_ARLOCK_HOV</code></td><td>17:16</td><td>2</td><td>None</td><td>0x0</td><td>[17:16] ARLOCK_HOV</td></tr><tr><td><code>USB_BUF_LD_EN_HOV</code></td><td>18</td><td>1</td><td>None</td><td>0x0</td><td>[18] BUF_LD_EN_HOV</td></tr><tr><td><code>USB_DST_WD_HOV</code></td><td>19</td><td>1</td><td>None</td><td>0x0</td><td>[19] DST_WD_HOV</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c8">
+  <h4>0x1C8 — DMA_CPS1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_DMA_START_HOV</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] DMA_START_HOV</td></tr><tr><td><code>USB_DMA_TYPE_HOV</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] DMA_TYPE_HOV</td></tr><tr><td><code>USB_DMA_IO_HOV</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] DMA_IO_HOV</td></tr><tr><td><code>USB_DMA_ABORT_HOV</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] DMA_ABORT_HOV</td></tr><tr><td><code>USB_CLRFIFO_DMAABORT_HOV</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] CLRFIFO_DMAABORT_HOV</td></tr><tr><td><code>RESERVED_5_7</code></td><td>7:5</td><td>3</td><td>rsvd</td><td>0x0</td><td>[7: 5] reserved_5_7</td></tr><tr><td><code>USB_DMA_LEN_HOV</code></td><td>24:8</td><td>17</td><td>None</td><td>0x0</td><td>[24: 8] DMA_LEN_HOV</td></tr><tr><td><code>USB_R_HPORT_HOV</code></td><td>28:25</td><td>4</td><td>None</td><td>0x0</td><td>[28:25] R_HPORT_HOV</td></tr><tr><td><code>USB_UNDEF_LEN_BURST_HOV</code></td><td>29</td><td>1</td><td>None</td><td>0x0</td><td>[29] UNDEF_LEN_BURST_HOV</td></tr><tr><td><code>USB_L1_WAKEUP</code></td><td>30</td><td>1</td><td>None</td><td>0x0</td><td>[30] L1_WAKEUP</td></tr><tr><td><code>USB_DEVPHY_SUSPEND_HOV</code></td><td>31</td><td>1</td><td>None</td><td>0x0</td><td>[31] DevPhy_Suspend_HOV</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1cc">
+  <h4>0x1CC — DMA_CPS2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_DMA_MADDR_HOV</code></td><td>31:0</td><td>32</td><td>None</td><td>0x0</td><td>[31: 0] DMA_MADDR_HOV</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1d0">
+  <h4>0x1D0 — DMA_CPS3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_SETUP_CMD_RPORT</code></td><td>31:0</td><td>32</td><td>None</td><td>0x0</td><td>[31: 0] SETUP_CMD_RPORT</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1d4">
+  <h4>0x1D4 — DMA_CPS4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1d8">
+  <h4>0x1D8 — DEV_FMAP2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_EPNO_FIFO4</code></td><td>3:0</td><td>4</td><td>None</td><td>0x0</td><td>[3: 0] EPNO_FIFO4</td></tr><tr><td><code>USB_DIR_FIFO4</code></td><td>5:4</td><td>2</td><td>None</td><td>0x0</td><td>[5: 4] Dir_FIFO4</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>USB_EPNO_FIFO5</code></td><td>11:8</td><td>4</td><td>None</td><td>0x0</td><td>[11: 8] EPNO_FIFO5</td></tr><tr><td><code>USB_DIR_FIFO5</code></td><td>13:12</td><td>2</td><td>None</td><td>0x0</td><td>[13:12] Dir_FIFO5</td></tr><tr><td><code>RESERVED_14_15</code></td><td>15:14</td><td>2</td><td>rsvd</td><td>0x0</td><td>[15:14] reserved_14_15</td></tr><tr><td><code>USB_EPNO_FIFO6</code></td><td>19:16</td><td>4</td><td>None</td><td>0x0</td><td>[19:16] EPNO_FIFO6</td></tr><tr><td><code>USB_DIR_FIFO6</code></td><td>21:20</td><td>2</td><td>None</td><td>0x0</td><td>[21:20] Dir_FIFO6</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>USB_EPNO_FIFO7</code></td><td>27:24</td><td>4</td><td>None</td><td>0x0</td><td>[27:24] EPNO_FIFO7</td></tr><tr><td><code>USB_DIR_FIFO7</code></td><td>29:28</td><td>2</td><td>None</td><td>0x0</td><td>[29:28] Dir_FIFO7</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1dc">
+  <h4>0x1DC — DEV_FCFG2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_BLK_TYP_F4</code></td><td>1:0</td><td>2</td><td>None</td><td>0x0</td><td>[1: 0] BLK_TYP_F4</td></tr><tr><td><code>USB_BLKNO_F4</code></td><td>3:2</td><td>2</td><td>None</td><td>0x0</td><td>[3: 2] BLKNO_F4</td></tr><tr><td><code>USB_BLKSZ_F4</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] BLKSZ_F4</td></tr><tr><td><code>USB_EN_F4</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] EN_F4</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>USB_BLK_TYP_F5</code></td><td>9:8</td><td>2</td><td>None</td><td>0x0</td><td>[9: 8] BLK_TYP_F5</td></tr><tr><td><code>USB_BLKNO_F5</code></td><td>11:10</td><td>2</td><td>None</td><td>0x0</td><td>[11:10] BLKNO_F5</td></tr><tr><td><code>USB_BLKSZ_F5</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] BLKSZ_F5</td></tr><tr><td><code>USB_EN_F5</code></td><td>13</td><td>1</td><td>None</td><td>0x0</td><td>[13] EN_F5</td></tr><tr><td><code>RESERVED_14_15</code></td><td>15:14</td><td>2</td><td>rsvd</td><td>0x0</td><td>[15:14] reserved_14_15</td></tr><tr><td><code>USB_BLK_TYP_F6</code></td><td>17:16</td><td>2</td><td>None</td><td>0x0</td><td>[17:16] BLK_TYP_F6</td></tr><tr><td><code>USB_BLKNO_F6</code></td><td>19:18</td><td>2</td><td>None</td><td>0x0</td><td>[19:18] BLKNO_F6</td></tr><tr><td><code>USB_BLKSZ_F6</code></td><td>20</td><td>1</td><td>None</td><td>0x0</td><td>[20] BLKSZ_F6</td></tr><tr><td><code>USB_EN_F6</code></td><td>21</td><td>1</td><td>None</td><td>0x0</td><td>[21] EN_F6</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>USB_BLK_TYP_F7</code></td><td>25:24</td><td>2</td><td>None</td><td>0x0</td><td>[25:24] BLK_TYP_F7</td></tr><tr><td><code>USB_BLKNO_F7</code></td><td>27:26</td><td>2</td><td>None</td><td>0x0</td><td>[27:26] BLKNO_F7</td></tr><tr><td><code>USB_BLKSZ_F7</code></td><td>28</td><td>1</td><td>None</td><td>0x0</td><td>[28] BLKSZ_F7</td></tr><tr><td><code>USB_EN_F7</code></td><td>29</td><td>1</td><td>None</td><td>0x0</td><td>[29] EN_F7</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1e0">
+  <h4>0x1E0 — DEV_FMAP3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_EPNO_FIFO8</code></td><td>3:0</td><td>4</td><td>None</td><td>0x0</td><td>[3: 0] EPNO_FIFO8</td></tr><tr><td><code>USB_DIR_FIFO8</code></td><td>5:4</td><td>2</td><td>None</td><td>0x0</td><td>[5: 4] Dir_FIFO8</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>USB_EPNO_FIFO9</code></td><td>11:8</td><td>4</td><td>None</td><td>0x0</td><td>[11: 8] EPNO_FIFO9</td></tr><tr><td><code>USB_DIR_FIFO9</code></td><td>13:12</td><td>2</td><td>None</td><td>0x0</td><td>[13:12] Dir_FIFO9</td></tr><tr><td><code>RESERVED_14_15</code></td><td>15:14</td><td>2</td><td>rsvd</td><td>0x0</td><td>[15:14] reserved_14_15</td></tr><tr><td><code>USB_EPNO_FIFO10</code></td><td>19:16</td><td>4</td><td>None</td><td>0x0</td><td>[19:16] EPNO_FIFO10</td></tr><tr><td><code>USB_DIR_FIFO10</code></td><td>21:20</td><td>2</td><td>None</td><td>0x0</td><td>[21:20] Dir_FIFO10</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>USB_EPNO_FIFO11</code></td><td>27:24</td><td>4</td><td>None</td><td>0x0</td><td>[27:24] EPNO_FIFO11</td></tr><tr><td><code>USB_DIR_FIFO11</code></td><td>29:28</td><td>2</td><td>None</td><td>0x0</td><td>[29:28] Dir_FIFO11</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1e4">
+  <h4>0x1E4 — DEV_FCFG3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_BLK_TYP_F8</code></td><td>1:0</td><td>2</td><td>None</td><td>0x0</td><td>[1: 0] BLK_TYP_F8</td></tr><tr><td><code>USB_BLKNO_F8</code></td><td>3:2</td><td>2</td><td>None</td><td>0x0</td><td>[3: 2] BLKNO_F8</td></tr><tr><td><code>USB_BLKSZ_F8</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] BLKSZ_F8</td></tr><tr><td><code>USB_EN_F8</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] EN_F8</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>USB_BLK_TYP_F9</code></td><td>9:8</td><td>2</td><td>None</td><td>0x0</td><td>[9: 8] BLK_TYP_F9</td></tr><tr><td><code>USB_BLKNO_F9</code></td><td>11:10</td><td>2</td><td>None</td><td>0x0</td><td>[11:10] BLKNO_F9</td></tr><tr><td><code>USB_BLKSZ_F9</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] BLKSZ_F9</td></tr><tr><td><code>USB_EN_F9</code></td><td>13</td><td>1</td><td>None</td><td>0x0</td><td>[13] EN_F9</td></tr><tr><td><code>RESERVED_14_15</code></td><td>15:14</td><td>2</td><td>rsvd</td><td>0x0</td><td>[15:14] reserved_14_15</td></tr><tr><td><code>USB_BLK_TYP_F10</code></td><td>17:16</td><td>2</td><td>None</td><td>0x0</td><td>[17:16] BLK_TYP_F10</td></tr><tr><td><code>USB_BLKNO_F10</code></td><td>19:18</td><td>2</td><td>None</td><td>0x0</td><td>[19:18] BLKNO_F10</td></tr><tr><td><code>USB_BLKSZ_F10</code></td><td>20</td><td>1</td><td>None</td><td>0x0</td><td>[20] BLKSZ_F10</td></tr><tr><td><code>USB_EN_F10</code></td><td>21</td><td>1</td><td>None</td><td>0x0</td><td>[21] EN_F10</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>USB_BLK_TYP_F11</code></td><td>25:24</td><td>2</td><td>None</td><td>0x0</td><td>[25:24] BLK_TYP_F11</td></tr><tr><td><code>USB_BLKNO_F11</code></td><td>27:26</td><td>2</td><td>None</td><td>0x0</td><td>[27:26] BLKNO_F11</td></tr><tr><td><code>USB_BLKSZ_F11</code></td><td>28</td><td>1</td><td>None</td><td>0x0</td><td>[28] BLKSZ_F11</td></tr><tr><td><code>USB_EN_F11</code></td><td>29</td><td>1</td><td>None</td><td>0x0</td><td>[29] EN_F11</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1e8">
+  <h4>0x1E8 — DEV_FMAP4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_EPNO_FIFO12</code></td><td>3:0</td><td>4</td><td>None</td><td>0x0</td><td>[3: 0] EPNO_FIFO12</td></tr><tr><td><code>USB_DIR_FIFO12</code></td><td>5:4</td><td>2</td><td>None</td><td>0x0</td><td>[5: 4] Dir_FIFO12</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>USB_EPNO_FIFO13</code></td><td>11:8</td><td>4</td><td>None</td><td>0x0</td><td>[11: 8] EPNO_FIFO13</td></tr><tr><td><code>USB_DIR_FIFO13</code></td><td>13:12</td><td>2</td><td>None</td><td>0x0</td><td>[13:12] Dir_FIFO13</td></tr><tr><td><code>RESERVED_14_15</code></td><td>15:14</td><td>2</td><td>rsvd</td><td>0x0</td><td>[15:14] reserved_14_15</td></tr><tr><td><code>USB_EPNO_FIFO14</code></td><td>19:16</td><td>4</td><td>None</td><td>0x0</td><td>[19:16] EPNO_FIFO14</td></tr><tr><td><code>USB_DIR_FIFO14</code></td><td>21:20</td><td>2</td><td>None</td><td>0x0</td><td>[21:20] Dir_FIFO14</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>USB_EPNO_FIFO15</code></td><td>27:24</td><td>4</td><td>None</td><td>0x0</td><td>[27:24] EPNO_FIFO15</td></tr><tr><td><code>USB_DIR_FIFO15</code></td><td>29:28</td><td>2</td><td>None</td><td>0x0</td><td>[29:28] Dir_FIFO15</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1ec">
+  <h4>0x1EC — DEV_FCFG4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_BLK_TYP_F12</code></td><td>1:0</td><td>2</td><td>None</td><td>0x0</td><td>[1: 0] BLK_TYP_F12</td></tr><tr><td><code>USB_BLKNO_F12</code></td><td>3:2</td><td>2</td><td>None</td><td>0x0</td><td>[3: 2] BLKNO_F12</td></tr><tr><td><code>USB_BLKSZ_F12</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] BLKSZ_F12</td></tr><tr><td><code>USB_EN_F12</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] EN_F12</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>USB_BLK_TYP_F13</code></td><td>9:8</td><td>2</td><td>None</td><td>0x0</td><td>[9: 8] BLK_TYP_F13</td></tr><tr><td><code>USB_BLKNO_F13</code></td><td>11:10</td><td>2</td><td>None</td><td>0x0</td><td>[11:10] BLKNO_F13</td></tr><tr><td><code>USB_BLKSZ_F13</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] BLKSZ_F13</td></tr><tr><td><code>USB_EN_F13</code></td><td>13</td><td>1</td><td>None</td><td>0x0</td><td>[13] EN_F13</td></tr><tr><td><code>RESERVED_14_15</code></td><td>15:14</td><td>2</td><td>rsvd</td><td>0x0</td><td>[15:14] reserved_14_15</td></tr><tr><td><code>USB_BLK_TYP_F14</code></td><td>17:16</td><td>2</td><td>None</td><td>0x0</td><td>[17:16] BLK_TYP_F14</td></tr><tr><td><code>USB_BLKNO_F14</code></td><td>19:18</td><td>2</td><td>None</td><td>0x0</td><td>[19:18] BLKNO_F14</td></tr><tr><td><code>USB_BLKSZ_F14</code></td><td>20</td><td>1</td><td>None</td><td>0x0</td><td>[20] BLKSZ_F14</td></tr><tr><td><code>USB_EN_F14</code></td><td>21</td><td>1</td><td>None</td><td>0x0</td><td>[21] EN_F14</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>USB_BLK_TYP_F15</code></td><td>25:24</td><td>2</td><td>None</td><td>0x0</td><td>[25:24] BLK_TYP_F15</td></tr><tr><td><code>USB_BLKNO_F15</code></td><td>27:26</td><td>2</td><td>None</td><td>0x0</td><td>[27:26] BLKNO_F15</td></tr><tr><td><code>USB_BLKSZ_F15</code></td><td>28</td><td>1</td><td>None</td><td>0x0</td><td>[28] BLKSZ_F15</td></tr><tr><td><code>USB_EN_F15</code></td><td>29</td><td>1</td><td>None</td><td>0x0</td><td>[29] EN_F15</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1f0">
+  <h4>0x1F0 — DEV_FIBC4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_BC_F4</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] BC_F4</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>USB_FFRST4_HOV</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] FFRST4_HOV</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1f4">
+  <h4>0x1F4 — DEV_FIBC5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_BC_F5</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] BC_F5</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>USB_FFRST5_HOV</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] FFRST5_HOV</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1f8">
+  <h4>0x1F8 — DEV_FIBC6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_BC_F6</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] BC_F6</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>USB_FFRST6_HOV</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] FFRST6_HOV</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1fc">
+  <h4>0x1FC — DEV_FIBC7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_BC_F7</code></td><td>10:0</td><td>11</td><td>None</td><td>0x0</td><td>[10: 0] BC_F7</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>USB_FFRST7_HOV</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] FFRST7_HOV</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r300">
+  <h4>0x300 — VDMA_CXFPS1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_VDMA_START_CXF</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] VDMA_START_CXF</td></tr><tr><td><code>USB_VDMA_TYPE_CXF</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] VDMA_TYPE_CXF</td></tr><tr><td><code>USB_VDMA_IO_CXF</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] VDMA_IO_CXF</td></tr><tr><td><code>RESERVED_3_7</code></td><td>7:3</td><td>5</td><td>rsvd</td><td>0x0</td><td>[7: 3] reserved_3_7</td></tr><tr><td><code>USB_VDMA_LEN_CXF</code></td><td>24:8</td><td>17</td><td>None</td><td>0x0</td><td>[24: 8] VDMA_LEN_CXF</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r304">
+  <h4>0x304 — None</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_VDMA_MADDR_CXF</code></td><td>31:0</td><td>32</td><td>None</td><td>0x0</td><td>[31: 0] VDMA_MADDR_CXF</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r308">
+  <h4>0x308 — None</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_VDMA_START_F0</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] VDMA_START_F0</td></tr><tr><td><code>USB_VDMA_TYPE_F0</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] VDMA_TYPE_F0</td></tr><tr><td><code>USB_VDMA_IO_F0</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] VDMA_IO_F0</td></tr><tr><td><code>RESERVED_3_7</code></td><td>7:3</td><td>5</td><td>rsvd</td><td>0x0</td><td>[7: 3] reserved_3_7</td></tr><tr><td><code>USB_VDMA_LEN_F0</code></td><td>24:8</td><td>17</td><td>None</td><td>0x0</td><td>[24: 8] VDMA_LEN_F0</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30c">
+  <h4>0x30C — VDMA_F0PS2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_VDMA_MADDR_F0</code></td><td>31:0</td><td>32</td><td>None</td><td>0x0</td><td>[31: 0] VDMA_MADDR_F0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r310">
+  <h4>0x310 — VDMA_F1PS1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_VDMA_START_F1</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] VDMA_START_F1</td></tr><tr><td><code>USB_VDMA_TYPE_F1</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] VDMA_TYPE_F1</td></tr><tr><td><code>USB_VDMA_IO_F1</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] VDMA_IO_F1</td></tr><tr><td><code>RESERVED_3_7</code></td><td>7:3</td><td>5</td><td>rsvd</td><td>0x0</td><td>[7: 3] reserved_3_7</td></tr><tr><td><code>USB_VDMA_LEN_F1</code></td><td>24:8</td><td>17</td><td>None</td><td>0x0</td><td>[24: 8] VDMA_LEN_F1</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r314">
+  <h4>0x314 — VDMA_F1PS2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_VDMA_MADDR_F1</code></td><td>31:0</td><td>32</td><td>None</td><td>0x0</td><td>[31: 0] VDMA_MADDR_F1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r318">
+  <h4>0x318 — VDMA_F2PS1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_VDMA_START_F2</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] VDMA_START_F2</td></tr><tr><td><code>USB_VDMA_TYPE_F2</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] VDMA_TYPE_F2</td></tr><tr><td><code>USB_VDMA_IO_F2</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] VDMA_IO_F2</td></tr><tr><td><code>RESERVED_3_7</code></td><td>7:3</td><td>5</td><td>rsvd</td><td>0x0</td><td>[7: 3] reserved_3_7</td></tr><tr><td><code>USB_VDMA_LEN_F2</code></td><td>24:8</td><td>17</td><td>None</td><td>0x0</td><td>[24: 8] VDMA_LEN_F2</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r31c">
+  <h4>0x31C — VDMA_F2PS2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_VDMA_MADDR_F2</code></td><td>31:0</td><td>32</td><td>None</td><td>0x0</td><td>[31: 0] VDMA_MADDR_F2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r320">
+  <h4>0x320 — VDMA_F3PS1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_VDMA_START_F3</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] VDMA_START_F3</td></tr><tr><td><code>USB_VDMA_TYPE_F3</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] VDMA_TYPE_F3</td></tr><tr><td><code>USB_VDMA_IO_F3</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] VDMA_IO_F3</td></tr><tr><td><code>RESERVED_3_7</code></td><td>7:3</td><td>5</td><td>rsvd</td><td>0x0</td><td>[7: 3] reserved_3_7</td></tr><tr><td><code>USB_VDMA_LEN_F3</code></td><td>24:8</td><td>17</td><td>None</td><td>0x0</td><td>[24: 8] VDMA_LEN_F3</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r324">
+  <h4>0x324 — VDMA_F3PS2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_VDMA_MADDR_F3</code></td><td>31:0</td><td>32</td><td>None</td><td>0x0</td><td>[31: 0] VDMA_MADDR_F3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r328">
+  <h4>0x328 — DEV_ISG3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_VDMA_CMPLT_CXF</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] VDMA_CMPLT_CXF</td></tr><tr><td><code>USB_VDMA_CMPLT_F0</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] VDMA_CMPLT_F0</td></tr><tr><td><code>USB_VDMA_CMPLT_F1</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] VDMA_CMPLT_F1</td></tr><tr><td><code>USB_VDMA_CMPLT_F2</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] VDMA_CMPLT_F2</td></tr><tr><td><code>USB_VDMA_CMPLT_F3</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] VDMA_CMPLT_F3</td></tr><tr><td><code>USB_VDMA_CMPLT_F4</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] VDMA_CMPLT_F4</td></tr><tr><td><code>USB_VDMA_CMPLT_F5</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] VDMA_CMPLT_F5</td></tr><tr><td><code>USB_VDMA_CMPLT_F6</code></td><td>7</td><td>1</td><td>None</td><td>0x0</td><td>[7] VDMA_CMPLT_F6</td></tr><tr><td><code>USB_VDMA_CMPLT_F7</code></td><td>8</td><td>1</td><td>None</td><td>0x0</td><td>[8] VDMA_CMPLT_F7</td></tr><tr><td><code>USB_VDMA_CMPLT_F8</code></td><td>9</td><td>1</td><td>None</td><td>0x0</td><td>[9] VDMA_CMPLT_F8</td></tr><tr><td><code>USB_VDMA_CMPLT_F9</code></td><td>10</td><td>1</td><td>None</td><td>0x0</td><td>[10] VDMA_CMPLT_F9</td></tr><tr><td><code>USB_VDMA_CMPLT_F10</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] VDMA_CMPLT_F10</td></tr><tr><td><code>USB_VDMA_CMPLT_F11</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] VDMA_CMPLT_F11</td></tr><tr><td><code>USB_VDMA_CMPLT_F12</code></td><td>13</td><td>1</td><td>None</td><td>0x0</td><td>[13] VDMA_CMPLT_F12</td></tr><tr><td><code>USB_VDMA_CMPLT_F13</code></td><td>14</td><td>1</td><td>None</td><td>0x0</td><td>[14] VDMA_CMPLT_F13</td></tr><tr><td><code>USB_VDMA_CMPLT_F14</code></td><td>15</td><td>1</td><td>None</td><td>0x0</td><td>[15] VDMA_CMPLT_F14</td></tr><tr><td><code>USB_VDMA_ERROR_CXF</code></td><td>16</td><td>1</td><td>None</td><td>0x0</td><td>[16] VDMA_ERROR_CXF</td></tr><tr><td><code>USB_VDMA_ERROR_F0</code></td><td>17</td><td>1</td><td>None</td><td>0x0</td><td>[17] VDMA_ERROR_F0</td></tr><tr><td><code>USB_VDMA_ERROR_F1</code></td><td>18</td><td>1</td><td>None</td><td>0x0</td><td>[18] VDMA_ERROR_F1</td></tr><tr><td><code>USB_VDMA_ERROR_F2</code></td><td>19</td><td>1</td><td>None</td><td>0x0</td><td>[19] VDMA_ERROR_F2</td></tr><tr><td><code>USB_VDMA_ERROR_F3</code></td><td>20</td><td>1</td><td>None</td><td>0x0</td><td>[20] VDMA_ERROR_F3</td></tr><tr><td><code>USB_VDMA_ERROR_F4</code></td><td>21</td><td>1</td><td>None</td><td>0x0</td><td>[21] VDMA_ERROR_F4</td></tr><tr><td><code>USB_VDMA_ERROR_F5</code></td><td>22</td><td>1</td><td>None</td><td>0x0</td><td>[22] VDMA_ERROR_F5</td></tr><tr><td><code>USB_VDMA_ERROR_F6</code></td><td>23</td><td>1</td><td>None</td><td>0x0</td><td>[23] VDMA_ERROR_F6</td></tr><tr><td><code>USB_VDMA_ERROR_F7</code></td><td>24</td><td>1</td><td>None</td><td>0x0</td><td>[24] VDMA_ERROR_F7</td></tr><tr><td><code>USB_VDMA_ERROR_F8</code></td><td>25</td><td>1</td><td>None</td><td>0x0</td><td>[25] VDMA_ERROR_F8</td></tr><tr><td><code>USB_VDMA_ERROR_F9</code></td><td>26</td><td>1</td><td>None</td><td>0x0</td><td>[26] VDMA_ERROR_F9</td></tr><tr><td><code>USB_VDMA_ERROR_F10</code></td><td>27</td><td>1</td><td>None</td><td>0x0</td><td>[27] VDMA_ERROR_F10</td></tr><tr><td><code>USB_VDMA_ERROR_F11</code></td><td>28</td><td>1</td><td>None</td><td>0x0</td><td>[28] VDMA_ERROR_F11</td></tr><tr><td><code>USB_VDMA_ERROR_F12</code></td><td>29</td><td>1</td><td>None</td><td>0x0</td><td>[29] VDMA_ERROR_F12</td></tr><tr><td><code>USB_VDMA_ERROR_F13</code></td><td>30</td><td>1</td><td>None</td><td>0x0</td><td>[30] VDMA_ERROR_F13</td></tr><tr><td><code>USB_VDMA_ERROR_F14</code></td><td>31</td><td>1</td><td>None</td><td>0x0</td><td>[31] VDMA_ERROR_F14</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r32c">
+  <h4>0x32C — DEV_MISG3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_MVDMA_CMPLT_CXF</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] MVDMA_CMPLT_CXF</td></tr><tr><td><code>USB_MVDMA_CMPLT_F0</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] MVDMA_CMPLT_F0</td></tr><tr><td><code>USB_MVDMA_CMPLT_F1</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] MVDMA_CMPLT_F1</td></tr><tr><td><code>USB_MVDMA_CMPLT_F2</code></td><td>3</td><td>1</td><td>None</td><td>0x0</td><td>[3] MVDMA_CMPLT_F2</td></tr><tr><td><code>USB_MVDMA_CMPLT_F3</code></td><td>4</td><td>1</td><td>None</td><td>0x0</td><td>[4] MVDMA_CMPLT_F3</td></tr><tr><td><code>USB_MVDMA_CMPLT_F4</code></td><td>5</td><td>1</td><td>None</td><td>0x0</td><td>[5] MVDMA_CMPLT_F4</td></tr><tr><td><code>USB_MVDMA_CMPLT_F5</code></td><td>6</td><td>1</td><td>None</td><td>0x0</td><td>[6] MVDMA_CMPLT_F5</td></tr><tr><td><code>USB_MVDMA_CMPLT_F6</code></td><td>7</td><td>1</td><td>None</td><td>0x0</td><td>[7] MVDMA_CMPLT_F6</td></tr><tr><td><code>USB_MVDMA_CMPLT_F7</code></td><td>8</td><td>1</td><td>None</td><td>0x0</td><td>[8] MVDMA_CMPLT_F7</td></tr><tr><td><code>USB_MVDMA_CMPLT_F8</code></td><td>9</td><td>1</td><td>None</td><td>0x0</td><td>[9] MVDMA_CMPLT_F8</td></tr><tr><td><code>USB_MVDMA_CMPLT_F9</code></td><td>10</td><td>1</td><td>None</td><td>0x0</td><td>[10] MVDMA_CMPLT_F9</td></tr><tr><td><code>USB_MVDMA_CMPLT_F10</code></td><td>11</td><td>1</td><td>None</td><td>0x0</td><td>[11] MVDMA_CMPLT_F10</td></tr><tr><td><code>USB_MVDMA_CMPLT_F11</code></td><td>12</td><td>1</td><td>None</td><td>0x0</td><td>[12] MVDMA_CMPLT_F11</td></tr><tr><td><code>USB_MVDMA_CMPLT_F12</code></td><td>13</td><td>1</td><td>None</td><td>0x0</td><td>[13] MVDMA_CMPLT_F12</td></tr><tr><td><code>USB_MVDMA_CMPLT_F13</code></td><td>14</td><td>1</td><td>None</td><td>0x0</td><td>[14] MVDMA_CMPLT_F13</td></tr><tr><td><code>USB_MVDMA_CMPLT_F14</code></td><td>15</td><td>1</td><td>None</td><td>0x0</td><td>[15] MVDMA_CMPLT_F14</td></tr><tr><td><code>USB_MVDMA_ERROR_CXF</code></td><td>16</td><td>1</td><td>None</td><td>0x0</td><td>[16] MVDMA_ERROR_CXF</td></tr><tr><td><code>USB_MVDMA_ERROR_F0</code></td><td>17</td><td>1</td><td>None</td><td>0x0</td><td>[17] MVDMA_ERROR_F0</td></tr><tr><td><code>USB_MVDMA_ERROR_F1</code></td><td>18</td><td>1</td><td>None</td><td>0x0</td><td>[18] MVDMA_ERROR_F1</td></tr><tr><td><code>USB_MVDMA_ERROR_F2</code></td><td>19</td><td>1</td><td>None</td><td>0x0</td><td>[19] MVDMA_ERROR_F2</td></tr><tr><td><code>USB_MVDMA_ERROR_F3</code></td><td>20</td><td>1</td><td>None</td><td>0x0</td><td>[20] MVDMA_ERROR_F3</td></tr><tr><td><code>USB_MVDMA_ERROR_F4</code></td><td>21</td><td>1</td><td>None</td><td>0x0</td><td>[21] MVDMA_ERROR_F4</td></tr><tr><td><code>USB_MVDMA_ERROR_F5</code></td><td>22</td><td>1</td><td>None</td><td>0x0</td><td>[22] MVDMA_ERROR_F5</td></tr><tr><td><code>USB_MVDMA_ERROR_F6</code></td><td>23</td><td>1</td><td>None</td><td>0x0</td><td>[23] MVDMA_ERROR_F6</td></tr><tr><td><code>USB_MVDMA_ERROR_F7</code></td><td>24</td><td>1</td><td>None</td><td>0x0</td><td>[24] MVDMA_ERROR_F7</td></tr><tr><td><code>USB_MVDMA_ERROR_F8</code></td><td>25</td><td>1</td><td>None</td><td>0x0</td><td>[25] MVDMA_ERROR_F8</td></tr><tr><td><code>USB_MVDMA_ERROR_F9</code></td><td>26</td><td>1</td><td>None</td><td>0x0</td><td>[26] MVDMA_ERROR_F9</td></tr><tr><td><code>USB_MVDMA_ERROR_F10</code></td><td>27</td><td>1</td><td>None</td><td>0x0</td><td>[27] MVDMA_ERROR_F10</td></tr><tr><td><code>USB_MVDMA_ERROR_F11</code></td><td>28</td><td>1</td><td>None</td><td>0x0</td><td>[28] MVDMA_ERROR_F11</td></tr><tr><td><code>USB_MVDMA_ERROR_F12</code></td><td>29</td><td>1</td><td>None</td><td>0x0</td><td>[29] MVDMA_ERROR_F12</td></tr><tr><td><code>USB_MVDMA_ERROR_F13</code></td><td>30</td><td>1</td><td>None</td><td>0x0</td><td>[30] MVDMA_ERROR_F13</td></tr><tr><td><code>USB_MVDMA_ERROR_F14</code></td><td>31</td><td>1</td><td>None</td><td>0x0</td><td>[31] MVDMA_ERROR_F14</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r330">
+  <h4>0x330 — VDMA_CTRL</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_VDMA_EN</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] VDMA_EN</td></tr><tr><td><code>RESERVED_1_31</code></td><td>31:1</td><td>31</td><td>rsvd</td><td>0x0</td><td>[31: 1] reserved_1_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r334">
+  <h4>0x334 — LPM_CAP</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_LPM_WAKEUP_EN</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] LPM_WAKEUP_EN</td></tr><tr><td><code>RESERVED_1_31</code></td><td>31:1</td><td>31</td><td>rsvd</td><td>0x0</td><td>[31: 1] reserved_1_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r338">
+  <h4>0x338 — DEV_ISG4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_L1_INT</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] L1_INT</td></tr><tr><td><code>RESERVED_1_15</code></td><td>15:1</td><td>15</td><td>rsvd</td><td>0x0</td><td>[15: 1] reserved_1_15</td></tr><tr><td><code>USB_VDMA_CMPLT_F15</code></td><td>16</td><td>1</td><td>None</td><td>0x0</td><td>[16] VDMA_CMPLT_F15</td></tr><tr><td><code>RESERVED_17_23</code></td><td>23:17</td><td>7</td><td>rsvd</td><td>0x0</td><td>[23:17] reserved_17_23</td></tr><tr><td><code>USB_VDMA_ERROR_F15</code></td><td>24</td><td>1</td><td>None</td><td>0x0</td><td>[24] VDMA_ERROR_F15</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r33c">
+  <h4>0x33C — DEV_MISG4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_ML1_INT</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] ML1_INT</td></tr><tr><td><code>RESERVED_1_15</code></td><td>15:1</td><td>15</td><td>rsvd</td><td>0x0</td><td>[15: 1] reserved_1_15</td></tr><tr><td><code>USB_MVDMA_CMPLT_F15</code></td><td>16</td><td>1</td><td>None</td><td>0x0</td><td>[16] MVDMA_CMPLT_F15</td></tr><tr><td><code>RESERVED_17_23</code></td><td>23:17</td><td>7</td><td>rsvd</td><td>0x0</td><td>[23:17] reserved_17_23</td></tr><tr><td><code>USB_MVDMA_ERROR_F15</code></td><td>24</td><td>1</td><td>None</td><td>0x0</td><td>[24] MVDMA_ERROR_F15</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r350">
+  <h4>0x350 — VDMA_FnPS1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_VDMA_START_FN</code></td><td>0</td><td>1</td><td>None</td><td>0x0</td><td>[0] VDMA_START_Fn</td></tr><tr><td><code>USB_VDMA_TYPE_FN</code></td><td>1</td><td>1</td><td>None</td><td>0x0</td><td>[1] VDMA_TYPE_Fn</td></tr><tr><td><code>USB_VDMA_IO_FN</code></td><td>2</td><td>1</td><td>None</td><td>0x0</td><td>[2] VDMA_IO_Fn</td></tr><tr><td><code>RESERVED_3_7</code></td><td>7:3</td><td>5</td><td>rsvd</td><td>0x0</td><td>[7: 3] reserved_3_7</td></tr><tr><td><code>USB_VDMA_LEN_FN</code></td><td>24:8</td><td>17</td><td>None</td><td>0x0</td><td>[24: 8] VDMA_LEN_Fn</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r354">
+  <h4>0x354 — VDMA_FnPS2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>USB_VDMA_MADDR_FN</code></td><td>31:0</td><td>32</td><td>None</td><td>0x0</td><td>[31: 0] VDMA_MADDR_Fn</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>usb_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

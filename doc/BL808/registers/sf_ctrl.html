@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SF_CTRL / Flash 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">SF_CTRL / Flash</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html" class="active">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>SF_CTRL / Flash</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>sf_ctrl_reg.h</code></div>
+  <div><strong>基址</strong>：SF_CTRL_BASE 0x2000b000</div>
+  <div><strong>寄存器数</strong>：94　<strong>位域数</strong>：431</div>
+  <div><strong>M1s 使用</strong>：XIP Flash 控制器；Boot2 / OTA 写 Flash。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r0">sf_aes_key_0</a> <a href="#r4">sf_aes_key_1</a> <a href="#r8">sf_aes_key_2</a> <a href="#rc">sf_aes_key_3</a> <a href="#r10">sf_aes_key_4</a> <a href="#r14">sf_aes_key_5</a> <a href="#r18">sf_aes_key_6</a> <a href="#r1c">sf_aes_key_7</a> <a href="#r20">sf_aes_iv_w0</a> <a href="#r24">sf_aes_iv_w1</a> <a href="#r28">sf_aes_iv_w2</a> <a href="#r2c">sf_aes_iv_w3</a> <a href="#r30">sf_aes_start</a> <a href="#r34">sf_aes_end</a> <a href="#r38">sf_if_io_dly_2</a> <a href="#r3c">sf_if_io_dly_3</a> <a href="#r40">sf_if_io_dly_4</a> <a href="#r44">sf_reserved</a> <a href="#r48">sf2_if_io_dly_0</a> <a href="#r4c">sf2_if_io_dly_1</a> <a href="#r50">sf2_if_io_dly_2</a> <a href="#r54">sf2_if_io_dly_3</a> <a href="#r58">sf2_if_io_dly_4</a> <a href="#r5c">sf3_if_io_dly_0</a> <a href="#r60">sf3_if_io_dly_1</a> <a href="#r64">sf3_if_io_dly_2</a> <a href="#r68">sf3_if_io_dly_3</a> <a href="#r6c">sf3_if_io_dly_4</a> <a href="#r70">sf_ctrl_2</a> <a href="#r74">sf_ctrl_3</a> <a href="#r78">sf_if_iahb_3</a> <a href="#r7c">sf_if_iahb_4</a> <a href="#r80">sf_if_iahb_5</a> <a href="#r84">sf_if_iahb_6</a> <a href="#r88">sf_if_iahb_7</a> <a href="#r8c">sf_if_iahb_8</a> <a href="#r90">sf_if_iahb_9</a> <a href="#r94">sf_if_iahb_10</a> <a href="#r98">sf_if_iahb_11</a> <a href="#r9c">sf_if_iahb_12</a> <a href="#ra0">sf_id0_offset</a> <a href="#ra4">sf_id1_offset</a> <a href="#ra8">sf_bk2_id0_offset</a> <a href="#rac">sf_bk2_id1_offset</a> <a href="#rb0">sf_dbg</a> <a href="#rc0">sf_if2_ctrl_0</a> <a href="#rc4">sf_if2_ctrl_1</a> <a href="#rc8">sf_if2_sahb_0</a> <a href="#rcc">sf_if2_sahb_1</a> <a href="#rd0">sf_if2_sahb_2</a> <a href="#r100">sf_ctrl_prot_en_rd</a> <a href="#r104">sf_ctrl_prot_en</a> <a href="#r200">sf_aes_key_r0_0</a> <a href="#r204">sf_aes_key_r0_1</a> <a href="#r208">sf_aes_key_r0_2</a> <a href="#r20c">sf_aes_key_r0_3</a> <a href="#r210">sf_aes_key_r0_4</a> <a href="#r214">sf_aes_key_r0_5</a> <a href="#r218">sf_aes_key_r0_6</a> <a href="#r21c">sf_aes_key_r0_7</a> <a href="#r220">sf_aes_iv_r0_w0</a> <a href="#r224">sf_aes_iv_r0_w1</a> <a href="#r228">sf_aes_iv_r0_w2</a> <a href="#r22c">sf_aes_iv_r0_w3</a> <a href="#r230">sf_aes_r0_start</a> <a href="#r234">sf_aes_r0_end</a> <a href="#r280">sf_aes_key_r1_0</a> <a href="#r284">sf_aes_key_r1_1</a> <a href="#r288">sf_aes_key_r1_2</a> <a href="#r28c">sf_aes_key_r1_3</a> <a href="#r290">sf_aes_key_r1_4</a> <a href="#r294">sf_aes_key_r1_5</a> <a href="#r298">sf_aes_key_r1_6</a> <a href="#r29c">sf_aes_key_r1_7</a> <a href="#r2a0">sf_aes_iv_r1_w0</a> <a href="#r2a4">sf_aes_iv_r1_w1</a> <a href="#r2a8">sf_aes_iv_r1_w2</a> <a href="#r2ac">sf_aes_iv_r1_w3</a> <a href="#r2b0">sf_aes_r1_start</a> <a href="#r2b4">sf_aes_r1_end</a> …</p>
+
+<section id="r0">
+  <h4>0x000 — sf_aes_key_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_IF_BUSY</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] if_busy</td></tr><tr><td><code>SF_CTRL_CS_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] cs_dly_sel</td></tr><tr><td><code>SF_CTRL_SF_AES_KEY_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_0</td></tr><tr><td><code>SF_CTRL_IF_0_TRIG</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] if_0_trig</td></tr><tr><td><code>SF_CTRL_SF_CLK_SF_RX_INV_SEL</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] sf_clk_sf_rx_inv_sel</td></tr><tr><td><code>SF_CTRL_IF_0_DAT_BYTE</code></td><td>11:2</td><td>10</td><td>r/w</td><td>0xff</td><td>[11: 2] if_0_dat_byte</td></tr><tr><td><code>SF_CTRL_CS2_DLY_SEL</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x0</td><td>[3: 2] cs2_dly_sel</td></tr><tr><td><code>SF_CTRL_SF_CLK_OUT_GATE_EN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x1</td><td>[3] sf_clk_out_gate_en</td></tr><tr><td><code>SF_CTRL_SF_CLK_OUT_INV_SEL</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] sf_clk_out_inv_sel</td></tr><tr><td><code>RESERVED_4_7</code></td><td>7:4</td><td>4</td><td>rsvd</td><td>0x0</td><td>[7: 4] reserved_4_7</td></tr><tr><td><code>RESERVED_5_7</code></td><td>7:5</td><td>3</td><td>rsvd</td><td>0x0</td><td>[7: 5] reserved_5_7</td></tr><tr><td><code>SF_CTRL_SF_IF_READ_DLY_N</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x0</td><td>[10: 8] sf_if_read_dly_n</td></tr><tr><td><code>SF_CTRL_CLK_OUT_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] clk_out_dly_sel</td></tr><tr><td><code>RESERVED_10_25</code></td><td>25:10</td><td>16</td><td>rsvd</td><td>0x0</td><td>[25:10] reserved_10_25</td></tr><tr><td><code>SF_CTRL_SF_IF_READ_DLY_EN</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] sf_if_read_dly_en</td></tr><tr><td><code>SF_CTRL_IF_0_DMY_BYTE</code></td><td>16:12</td><td>5</td><td>r/w</td><td>0x0</td><td>[16:12] if_0_dmy_byte</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>SF_CTRL_SF_IF_INT</code></td><td>16</td><td>1</td><td>r</td><td>0x0</td><td>[16] sf_if_int</td></tr><tr><td><code>SF_CTRL_SF_IF_INT_CLR</code></td><td>17</td><td>1</td><td>r/w</td><td>0x1</td><td>[17] sf_if_int_clr</td></tr><tr><td><code>SF_CTRL_IF_0_ADR_BYTE</code></td><td>19:17</td><td>3</td><td>r/w</td><td>0x2</td><td>[19:17] if_0_adr_byte</td></tr><tr><td><code>SF_CTRL_SF_IF_INT_SET</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] sf_if_int_set</td></tr><tr><td><code>SF_CTRL_SF_IF_32B_ADR_EN</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] sf_if_32b_adr_en</td></tr><tr><td><code>SF_CTRL_SF_AES_DOUT_ENDIAN</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] sf_aes_dout_endian</td></tr><tr><td><code>SF_CTRL_IF_0_CMD_BYTE</code></td><td>22:20</td><td>3</td><td>r/w</td><td>0x0</td><td>[22:20] if_0_cmd_byte</td></tr><tr><td><code>SF_CTRL_SF_AES_DIN_ENDIAN</code></td><td>21</td><td>1</td><td>r/w</td><td>0x1</td><td>[21] sf_aes_din_endian</td></tr><tr><td><code>SF_CTRL_SF_AES_KEY_ENDIAN</code></td><td>22</td><td>1</td><td>r/w</td><td>0x1</td><td>[22] sf_aes_key_endian</td></tr><tr><td><code>SF_CTRL_SF_AES_IV_ENDIAN</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] if_0_dat_rw</td></tr><tr><td><code>SF_CTRL_IF_0_DAT_RW</code></td><td>23</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SF_CTRL_SF_ID</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1a</td><td>[31:24] sf_id</td></tr><tr><td><code>SF_CTRL_IF_0_DAT_EN</code></td><td>24</td><td>1</td><td>r/w</td><td>0x1</td><td>[24] if_0_dat_en</td></tr><tr><td><code>SF_CTRL_IF_0_DMY_EN</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] if_0_dmy_en</td></tr><tr><td><code>SF_CTRL_IF_0_ADR_EN</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] if_0_adr_en</td></tr><tr><td><code>SF_CTRL_DQS_OE_DLY_SEL</code></td><td>27:26</td><td>2</td><td>r/w</td><td>0x0</td><td>[27:26] dqs_oe_dly_sel</td></tr><tr><td><code>SF_CTRL_IF_0_CMD_EN</code></td><td>27</td><td>1</td><td>r/w</td><td>0x1</td><td>[27] if_0_cmd_en</td></tr><tr><td><code>SF_CTRL_IF_0_SPI_MODE</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] if_0_spi_mode</td></tr><tr><td><code>SF_CTRL_DQS_DI_DLY_SEL</code></td><td>29:28</td><td>2</td><td>r/w</td><td>0x0</td><td>[29:28] dqs_di_dly_sel</td></tr><tr><td><code>SF_CTRL_DQS_DO_DLY_SEL</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x0</td><td>[31:30] dqs_do_dly_sel</td></tr><tr><td><code>SF_CTRL_IF_0_QPI_MODE_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] if_0_qpi_mode_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — sf_aes_key_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF_SR_PAT_MASK</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] sf_if_sr_pat_mask</td></tr><tr><td><code>SF_CTRL_IF_0_CMD_BUF_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_1</td></tr><tr><td><code>SF_CTRL_IO_0_OE_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] io_0_oe_dly_sel</td></tr><tr><td><code>SF_CTRL_SF_AES_KEY_1</code></td><td>31:0</td><td>32</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>RESERVED_2_7</code></td><td>7:2</td><td>6</td><td>rsvd</td><td>0x0</td><td>[7: 2] reserved_2_7</td></tr><tr><td><code>SF_CTRL_SF_IF_SR_PAT</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] sf_if_sr_pat</td></tr><tr><td><code>SF_CTRL_IO_0_DI_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] io_0_di_dly_sel</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>SF_CTRL_SF_IF_SR_INT</code></td><td>16</td><td>1</td><td>r</td><td>0x0</td><td>[16] sf_if_sr_int</td></tr><tr><td><code>SF_CTRL_IO_0_DO_DLY_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] io_0_do_dly_sel</td></tr><tr><td><code>SF_CTRL_SF_IF_SR_INT_EN</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] sf_if_sr_int_en</td></tr><tr><td><code>SF_CTRL_SF_IF_SR_INT_SET</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] sf_if_sr_int_set</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr><tr><td><code>RESERVED_19</code></td><td>19</td><td>1</td><td>rsvd</td><td>0x0</td><td>[19] reserved_19</td></tr><tr><td><code>SF_CTRL_SF_IF_0_ACK_LAT</code></td><td>22:20</td><td>3</td><td>r/w</td><td>0x6</td><td>[22:20] sf_if_0_ack_lat</td></tr><tr><td><code>SF_CTRL_SF_AHB2SIF_DISWRAP</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] sf_ahb2sif_diswrap</td></tr><tr><td><code>SF_CTRL_SF_IF_REG_HOLD</code></td><td>24</td><td>1</td><td>r/w</td><td>0x1</td><td>[24] sf_if_reg_hold</td></tr><tr><td><code>SF_CTRL_SF_IF_REG_WP</code></td><td>25</td><td>1</td><td>r/w</td><td>0x1</td><td>[25] sf_if_reg_wp</td></tr><tr><td><code>SF_CTRL_SF_AHB2SIF_STOPPED</code></td><td>26</td><td>1</td><td>r</td><td>0x0</td><td>[26] sf_ahb2sif_stopped</td></tr><tr><td><code>SF_CTRL_SF_AHB2SIF_STOP</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] sf_ahb2sif_stop</td></tr><tr><td><code>SF_CTRL_SF_IF_FN_SEL</code></td><td>28</td><td>1</td><td>r/w</td><td>0x1</td><td>[28] sf_if_fn_sel</td></tr><tr><td><code>SF_CTRL_SF_IF_EN</code></td><td>29</td><td>1</td><td>r/w</td><td>0x1</td><td>[29] sf_if_en</td></tr><tr><td><code>SF_CTRL_SF_AHB2SIF_EN</code></td><td>30</td><td>1</td><td>r/w</td><td>0x1</td><td>[30] sf_ahb2sif_en</td></tr><tr><td><code>SF_CTRL_SF_AHB2SRAM_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x1</td><td>[31] sf_ahb2sram_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — sf_aes_key_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF_BUSY</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] sf_if_busy</td></tr><tr><td><code>SF_CTRL_IF_0_CMD_BUF_1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_2</td></tr><tr><td><code>SF_CTRL_IO_1_OE_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] io_1_oe_dly_sel</td></tr><tr><td><code>SF_CTRL_SF_AES_KEY_2</code></td><td>31:0</td><td>32</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SF_CTRL_SF_IF_0_TRIG</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] sf_if_0_trig</td></tr><tr><td><code>SF_CTRL_SF_IF_0_DAT_BYTE</code></td><td>11:2</td><td>10</td><td>r/w</td><td>0xff</td><td>[11: 2] sf_if_0_dat_byte</td></tr><tr><td><code>RESERVED_2_7</code></td><td>7:2</td><td>6</td><td>rsvd</td><td>0x0</td><td>[7: 2] reserved_2_7</td></tr><tr><td><code>SF_CTRL_IO_1_DI_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] io_1_di_dly_sel</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>SF_CTRL_SF_IF_0_DMY_BYTE</code></td><td>16:12</td><td>5</td><td>r/w</td><td>0x0</td><td>[16:12] sf_if_0_dmy_byte</td></tr><tr><td><code>SF_CTRL_IO_1_DO_DLY_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] io_1_do_dly_sel</td></tr><tr><td><code>SF_CTRL_SF_IF_0_ADR_BYTE</code></td><td>19:17</td><td>3</td><td>r/w</td><td>0x2</td><td>[19:17] sf_if_0_adr_byte</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr><tr><td><code>SF_CTRL_SF_IF_0_CMD_BYTE</code></td><td>22:20</td><td>3</td><td>r/w</td><td>0x0</td><td>[22:20] sf_if_0_cmd_byte</td></tr><tr><td><code>SF_CTRL_SF_IF_0_DAT_RW</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] sf_if_0_dat_rw</td></tr><tr><td><code>SF_CTRL_SF_IF_0_DAT_EN</code></td><td>24</td><td>1</td><td>r/w</td><td>0x1</td><td>[24] sf_if_0_dat_en</td></tr><tr><td><code>SF_CTRL_SF_IF_0_DMY_EN</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] sf_if_0_dmy_en</td></tr><tr><td><code>SF_CTRL_SF_IF_0_ADR_EN</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] sf_if_0_adr_en</td></tr><tr><td><code>SF_CTRL_SF_IF_0_CMD_EN</code></td><td>27</td><td>1</td><td>r/w</td><td>0x1</td><td>[27] sf_if_0_cmd_en</td></tr><tr><td><code>SF_CTRL_SF_IF_0_SPI_MODE</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] sf_if_0_spi_mode</td></tr><tr><td><code>SF_CTRL_SF_IF_0_QPI_MODE_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] sf_if_0_qpi_mode_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — sf_aes_key_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF_0_CMD_BUF_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_3</td></tr><tr><td><code>SF_CTRL_IO_2_OE_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] io_2_oe_dly_sel</td></tr><tr><td><code>SF_CTRL_SF_AES_KEY_3</code></td><td>31:0</td><td>32</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>RESERVED_2_7</code></td><td>7:2</td><td>6</td><td>rsvd</td><td>0x0</td><td>[7: 2] reserved_2_7</td></tr><tr><td><code>SF_CTRL_IO_2_DI_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] io_2_di_dly_sel</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>SF_CTRL_IO_2_DO_DLY_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] io_2_do_dly_sel</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — sf_aes_key_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF_0_CMD_BUF_1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_4</td></tr><tr><td><code>SF_CTRL_IO_3_OE_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] io_3_oe_dly_sel</td></tr><tr><td><code>SF_CTRL_SF_AES_KEY_4</code></td><td>31:0</td><td>32</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>RESERVED_2_7</code></td><td>7:2</td><td>6</td><td>rsvd</td><td>0x0</td><td>[7: 2] reserved_2_7</td></tr><tr><td><code>SF_CTRL_IO_3_DI_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] io_3_di_dly_sel</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>SF_CTRL_IO_3_DO_DLY_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] io_3_do_dly_sel</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — sf_aes_key_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_5</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_5</td></tr><tr><td><code>RESERVED_0_11</code></td><td>11:0</td><td>12</td><td>rsvd</td><td>0x0</td><td>[11: 0] reserved_0_11</td></tr><tr><td><code>SF_CTRL_SF_IF_1_DMY_BYTE</code></td><td>16:12</td><td>5</td><td>r/w</td><td>0x0</td><td>[16:12] sf_if_1_dmy_byte</td></tr><tr><td><code>SF_CTRL_SF_IF_1_ADR_BYTE</code></td><td>19:17</td><td>3</td><td>r/w</td><td>0x2</td><td>[19:17] sf_if_1_adr_byte</td></tr><tr><td><code>SF_CTRL_SF_IF_1_CMD_BYTE</code></td><td>22:20</td><td>3</td><td>r/w</td><td>0x0</td><td>[22:20] sf_if_1_cmd_byte</td></tr><tr><td><code>SF_CTRL_SF_IF_1_DAT_RW</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] sf_if_1_dat_rw</td></tr><tr><td><code>SF_CTRL_SF_IF_1_DAT_EN</code></td><td>24</td><td>1</td><td>r/w</td><td>0x1</td><td>[24] sf_if_1_dat_en</td></tr><tr><td><code>SF_CTRL_SF_IF_1_DMY_EN</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] sf_if_1_dmy_en</td></tr><tr><td><code>SF_CTRL_SF_IF_1_ADR_EN</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] sf_if_1_adr_en</td></tr><tr><td><code>SF_CTRL_SF_IF_1_CMD_EN</code></td><td>27</td><td>1</td><td>r/w</td><td>0x1</td><td>[27] sf_if_1_cmd_en</td></tr><tr><td><code>SF_CTRL_SF_IF_1_SPI_MODE</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] sf_if_1_spi_mode</td></tr><tr><td><code>SF_CTRL_SF_IF_1_QPI_MODE_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] sf_if_1_qpi_mode_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — sf_aes_key_6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF_1_CMD_BUF_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_6</td></tr><tr><td><code>SF_CTRL_SF_AES_KEY_6</code></td><td>31:0</td><td>32</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — sf_aes_key_7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF_1_CMD_BUF_1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_7</td></tr><tr><td><code>SF_CTRL_SF_AES_KEY_7</code></td><td>31:0</td><td>32</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — sf_aes_iv_w0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF_STATUS_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_iv_w0</td></tr><tr><td><code>SF_CTRL_SF_AES_IV_W0</code></td><td>31:0</td><td>32</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — sf_aes_iv_w1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF_STATUS_1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_iv_w1</td></tr><tr><td><code>SF_CTRL_SF_AES_IV_W1</code></td><td>31:0</td><td>32</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — sf_aes_iv_w2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] sf_aes_en</td></tr><tr><td><code>SF_CTRL_SF_AES_IV_W2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_iv_w2</td></tr><tr><td><code>SF_CTRL_SF_AES_MODE</code></td><td>2:1</td><td>2</td><td>r/w</td><td>0x0</td><td>[2: 1] sf_aes_mode</td></tr><tr><td><code>SF_CTRL_SF_AES_BLK_MODE</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] sf_aes_blk_mode</td></tr><tr><td><code>SF_CTRL_SF_AES_XTS_KEY_OPT</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] sf_aes_xts_key_opt</td></tr><tr><td><code>SF_CTRL_SF_AES_STATUS</code></td><td>31:5</td><td>27</td><td>r</td><td>0x2</td><td>[31: 5] sf_aes_status</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — sf_aes_iv_w3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AHB2SIF_STATUS</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_iv_w3</td></tr><tr><td><code>SF_CTRL_SF_AES_IV_W3</code></td><td>31:0</td><td>32</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — sf_aes_start</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_CS_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] sf_cs_dly_sel</td></tr><tr><td><code>SF_CTRL_SF_AES_REGION_START</code></td><td>18:0</td><td>19</td><td>r/w</td><td>0x0</td><td>[18: 0] sf_aes_region_start</td></tr><tr><td><code>SF_CTRL_SF_CS2_DLY_SEL</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x0</td><td>[3: 2] sf_cs2_dly_sel</td></tr><tr><td><code>RESERVED_4_7</code></td><td>7:4</td><td>4</td><td>rsvd</td><td>0x0</td><td>[7: 4] reserved_4_7</td></tr><tr><td><code>SF_CTRL_SF_CLK_OUT_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] sf_clk_out_dly_sel</td></tr><tr><td><code>RESERVED_10_25</code></td><td>25:10</td><td>16</td><td>rsvd</td><td>0x0</td><td>[25:10] reserved_10_25</td></tr><tr><td><code>RESERVED_19_28</code></td><td>28:19</td><td>10</td><td>rsvd</td><td>0x0</td><td>[28:19] reserved_19_28</td></tr><tr><td><code>SF_CTRL_SF_DQS_OE_DLY_SEL</code></td><td>27:26</td><td>2</td><td>r/w</td><td>0x0</td><td>[27:26] sf_dqs_oe_dly_sel</td></tr><tr><td><code>SF_CTRL_SF_DQS_DI_DLY_SEL</code></td><td>29:28</td><td>2</td><td>r/w</td><td>0x0</td><td>[29:28] sf_dqs_di_dly_sel</td></tr><tr><td><code>SF_CTRL_SF_AES_REGION_HW_KEY_EN</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] sf_aes_region_hw_key_en</td></tr><tr><td><code>SF_CTRL_SF_DQS_DO_DLY_SEL</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x0</td><td>[31:30] sf_dqs_do_dly_sel</td></tr><tr><td><code>SF_CTRL_SF_AES_REGION_EN</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] sf_aes_region_en</td></tr><tr><td><code>SF_CTRL_SF_AES_REGION_LOCK</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] sf_aes_region_lock</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34">
+  <h4>0x034 — sf_aes_end</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IO_0_OE_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] sf_io_0_oe_dly_sel</td></tr><tr><td><code>SF_CTRL_SF_AES_REGION_END</code></td><td>18:0</td><td>19</td><td>r/w</td><td>0x3fff</td><td>[18: 0] sf_aes_region_end</td></tr><tr><td><code>RESERVED_2_7</code></td><td>7:2</td><td>6</td><td>rsvd</td><td>0x0</td><td>[7: 2] reserved_2_7</td></tr><tr><td><code>SF_CTRL_SF_IO_0_DI_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] sf_io_0_di_dly_sel</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>SF_CTRL_SF_IO_0_DO_DLY_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] sf_io_0_do_dly_sel</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr><tr><td><code>RESERVED_19_31</code></td><td>31:19</td><td>13</td><td>rsvd</td><td>0x0</td><td>[31:19] reserved_19_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r38">
+  <h4>0x038 — sf_if_io_dly_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IO_1_OE_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] sf_io_1_oe_dly_sel</td></tr><tr><td><code>RESERVED_2_7</code></td><td>7:2</td><td>6</td><td>rsvd</td><td>0x0</td><td>[7: 2] reserved_2_7</td></tr><tr><td><code>SF_CTRL_SF_IO_1_DI_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] sf_io_1_di_dly_sel</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>SF_CTRL_SF_IO_1_DO_DLY_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] sf_io_1_do_dly_sel</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c">
+  <h4>0x03C — sf_if_io_dly_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IO_2_OE_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] sf_io_2_oe_dly_sel</td></tr><tr><td><code>RESERVED_2_7</code></td><td>7:2</td><td>6</td><td>rsvd</td><td>0x0</td><td>[7: 2] reserved_2_7</td></tr><tr><td><code>SF_CTRL_SF_IO_2_DI_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] sf_io_2_di_dly_sel</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>SF_CTRL_SF_IO_2_DO_DLY_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] sf_io_2_do_dly_sel</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — sf_if_io_dly_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IO_3_OE_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] sf_io_3_oe_dly_sel</td></tr><tr><td><code>RESERVED_2_7</code></td><td>7:2</td><td>6</td><td>rsvd</td><td>0x0</td><td>[7: 2] reserved_2_7</td></tr><tr><td><code>SF_CTRL_SF_IO_3_DI_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] sf_io_3_di_dly_sel</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>SF_CTRL_SF_IO_3_DO_DLY_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] sf_io_3_do_dly_sel</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — sf_reserved</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_RESERVED</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffff</td><td>[31: 0] sf_reserved</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — sf2_if_io_dly_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF2_CS_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] sf2_cs_dly_sel</td></tr><tr><td><code>SF_CTRL_SF2_CS2_DLY_SEL</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x0</td><td>[3: 2] sf2_cs2_dly_sel</td></tr><tr><td><code>RESERVED_4_7</code></td><td>7:4</td><td>4</td><td>rsvd</td><td>0x0</td><td>[7: 4] reserved_4_7</td></tr><tr><td><code>SF_CTRL_SF2_CLK_OUT_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] sf2_clk_out_dly_sel</td></tr><tr><td><code>RESERVED_10_25</code></td><td>25:10</td><td>16</td><td>rsvd</td><td>0x0</td><td>[25:10] reserved_10_25</td></tr><tr><td><code>SF_CTRL_SF2_DQS_OE_DLY_SEL</code></td><td>27:26</td><td>2</td><td>r/w</td><td>0x0</td><td>[27:26] sf2_dqs_oe_dly_sel</td></tr><tr><td><code>SF_CTRL_SF2_DQS_DI_DLY_SEL</code></td><td>29:28</td><td>2</td><td>r/w</td><td>0x0</td><td>[29:28] sf2_dqs_di_dly_sel</td></tr><tr><td><code>SF_CTRL_SF2_DQS_DO_DLY_SEL</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x0</td><td>[31:30] sf2_dqs_do_dly_sel</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4c">
+  <h4>0x04C — sf2_if_io_dly_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF2_IO_0_OE_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] sf2_io_0_oe_dly_sel</td></tr><tr><td><code>RESERVED_2_7</code></td><td>7:2</td><td>6</td><td>rsvd</td><td>0x0</td><td>[7: 2] reserved_2_7</td></tr><tr><td><code>SF_CTRL_SF2_IO_0_DI_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] sf2_io_0_di_dly_sel</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>SF_CTRL_SF2_IO_0_DO_DLY_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] sf2_io_0_do_dly_sel</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50">
+  <h4>0x050 — sf2_if_io_dly_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF2_IO_1_OE_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] sf2_io_1_oe_dly_sel</td></tr><tr><td><code>RESERVED_2_7</code></td><td>7:2</td><td>6</td><td>rsvd</td><td>0x0</td><td>[7: 2] reserved_2_7</td></tr><tr><td><code>SF_CTRL_SF2_IO_1_DI_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] sf2_io_1_di_dly_sel</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>SF_CTRL_SF2_IO_1_DO_DLY_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] sf2_io_1_do_dly_sel</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r54">
+  <h4>0x054 — sf2_if_io_dly_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF2_IO_2_OE_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] sf2_io_2_oe_dly_sel</td></tr><tr><td><code>RESERVED_2_7</code></td><td>7:2</td><td>6</td><td>rsvd</td><td>0x0</td><td>[7: 2] reserved_2_7</td></tr><tr><td><code>SF_CTRL_SF2_IO_2_DI_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] sf2_io_2_di_dly_sel</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>SF_CTRL_SF2_IO_2_DO_DLY_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] sf2_io_2_do_dly_sel</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r58">
+  <h4>0x058 — sf2_if_io_dly_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF2_IO_3_OE_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] sf2_io_3_oe_dly_sel</td></tr><tr><td><code>RESERVED_2_7</code></td><td>7:2</td><td>6</td><td>rsvd</td><td>0x0</td><td>[7: 2] reserved_2_7</td></tr><tr><td><code>SF_CTRL_SF2_IO_3_DI_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] sf2_io_3_di_dly_sel</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>SF_CTRL_SF2_IO_3_DO_DLY_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] sf2_io_3_do_dly_sel</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r5c">
+  <h4>0x05C — sf3_if_io_dly_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF3_CS_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] sf3_cs_dly_sel</td></tr><tr><td><code>SF_CTRL_SF3_CS2_DLY_SEL</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x0</td><td>[3: 2] sf3_cs2_dly_sel</td></tr><tr><td><code>RESERVED_4_7</code></td><td>7:4</td><td>4</td><td>rsvd</td><td>0x0</td><td>[7: 4] reserved_4_7</td></tr><tr><td><code>SF_CTRL_SF3_CLK_OUT_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] sf3_clk_out_dly_sel</td></tr><tr><td><code>RESERVED_10_25</code></td><td>25:10</td><td>16</td><td>rsvd</td><td>0x0</td><td>[25:10] reserved_10_25</td></tr><tr><td><code>SF_CTRL_SF3_DQS_OE_DLY_SEL</code></td><td>27:26</td><td>2</td><td>r/w</td><td>0x0</td><td>[27:26] sf3_dqs_oe_dly_sel</td></tr><tr><td><code>SF_CTRL_SF3_DQS_DI_DLY_SEL</code></td><td>29:28</td><td>2</td><td>r/w</td><td>0x0</td><td>[29:28] sf3_dqs_di_dly_sel</td></tr><tr><td><code>SF_CTRL_SF3_DQS_DO_DLY_SEL</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x0</td><td>[31:30] sf3_dqs_do_dly_sel</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r60">
+  <h4>0x060 — sf3_if_io_dly_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF3_IO_0_OE_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] sf3_io_0_oe_dly_sel</td></tr><tr><td><code>RESERVED_2_7</code></td><td>7:2</td><td>6</td><td>rsvd</td><td>0x0</td><td>[7: 2] reserved_2_7</td></tr><tr><td><code>SF_CTRL_SF3_IO_0_DI_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] sf3_io_0_di_dly_sel</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>SF_CTRL_SF3_IO_0_DO_DLY_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] sf3_io_0_do_dly_sel</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r64">
+  <h4>0x064 — sf3_if_io_dly_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF3_IO_1_OE_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] sf3_io_1_oe_dly_sel</td></tr><tr><td><code>RESERVED_2_7</code></td><td>7:2</td><td>6</td><td>rsvd</td><td>0x0</td><td>[7: 2] reserved_2_7</td></tr><tr><td><code>SF_CTRL_SF3_IO_1_DI_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] sf3_io_1_di_dly_sel</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>SF_CTRL_SF3_IO_1_DO_DLY_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] sf3_io_1_do_dly_sel</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r68">
+  <h4>0x068 — sf3_if_io_dly_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF3_IO_2_OE_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] sf3_io_2_oe_dly_sel</td></tr><tr><td><code>RESERVED_2_7</code></td><td>7:2</td><td>6</td><td>rsvd</td><td>0x0</td><td>[7: 2] reserved_2_7</td></tr><tr><td><code>SF_CTRL_SF3_IO_2_DI_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] sf3_io_2_di_dly_sel</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>SF_CTRL_SF3_IO_2_DO_DLY_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] sf3_io_2_do_dly_sel</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r6c">
+  <h4>0x06C — sf3_if_io_dly_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF3_IO_3_OE_DLY_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] sf3_io_3_oe_dly_sel</td></tr><tr><td><code>RESERVED_2_7</code></td><td>7:2</td><td>6</td><td>rsvd</td><td>0x0</td><td>[7: 2] reserved_2_7</td></tr><tr><td><code>SF_CTRL_SF3_IO_3_DI_DLY_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] sf3_io_3_di_dly_sel</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>SF_CTRL_SF3_IO_3_DO_DLY_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] sf3_io_3_do_dly_sel</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r70">
+  <h4>0x070 — sf_ctrl_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF_PAD_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] sf_if_pad_sel</td></tr><tr><td><code>RESERVED_2</code></td><td>2</td><td>1</td><td>rsvd</td><td>0x0</td><td>[2] reserved_2</td></tr><tr><td><code>SF_CTRL_SF_IF_PAD_SEL_LOCK</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] sf_if_pad_sel_lock</td></tr><tr><td><code>SF_CTRL_SF_IF_DTR_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] sf_if_dtr_en</td></tr><tr><td><code>SF_CTRL_SF_IF_DQS_EN</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] sf_if_dqs_en</td></tr><tr><td><code>SF_CTRL_SF_IF_TRIG_WR_PROT</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] sf_if_trig_wr_prot</td></tr><tr><td><code>SF_CTRL_SF_ID_OFFSET_LOCK</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] sf_id_offset_lock</td></tr><tr><td><code>RESERVED_8_24</code></td><td>24:8</td><td>17</td><td>rsvd</td><td>0x0</td><td>[24: 8] reserved_8_24</td></tr><tr><td><code>SF_CTRL_SF_AHB2SIF_REMAP_LOCK</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] sf_ahb2sif_remap_lock</td></tr><tr><td><code>SF_CTRL_SF_AHB2SIF_REMAP</code></td><td>27:26</td><td>2</td><td>r/w</td><td>0x0</td><td>[27:26] sf_ahb2sif_remap</td></tr><tr><td><code>SF_CTRL_SF_IF_BK_SWAP</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] sf_if_bk_swap</td></tr><tr><td><code>SF_CTRL_SF_IF_BK2_MODE</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] sf_if_bk2_mode</td></tr><tr><td><code>SF_CTRL_SF_IF_BK2_EN</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] sf_if_bk2_en</td></tr><tr><td><code>SF_CTRL_SF_IF_0_BK_SEL</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] sf_if_0_bk_sel</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r74">
+  <h4>0x074 — sf_ctrl_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_CMDS_2_WRAP_LEN</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x6</td><td>[3: 0] sf_cmds_2_wrap_len</td></tr><tr><td><code>SF_CTRL_SF_CMDS_2_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] sf_cmds_2_en</td></tr><tr><td><code>SF_CTRL_SF_CMDS_2_BT_DLY</code></td><td>7:5</td><td>3</td><td>r/w</td><td>0x2</td><td>[7: 5] sf_cmds_2_bt_dly</td></tr><tr><td><code>SF_CTRL_SF_CMDS_2_BT_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] sf_cmds_2_bt_en</td></tr><tr><td><code>SF_CTRL_SF_CMDS_2_WRAP_Q_INI</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] sf_cmds_2_wrap_q_ini</td></tr><tr><td><code>SF_CTRL_SF_CMDS_2_WRAP_MODE</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x0</td><td>[11:10] sf_cmds_2_wrap_mode</td></tr><tr><td><code>SF_CTRL_SF_CMDS_2_WRAP_Q</code></td><td>12</td><td>1</td><td>r</td><td>0x0</td><td>[12] sf_cmds_2_wrap_q</td></tr><tr><td><code>SF_CTRL_SF_CMDS_1_WRAP_LEN</code></td><td>16:13</td><td>4</td><td>r/w</td><td>0x6</td><td>[16:13] sf_cmds_1_wrap_len</td></tr><tr><td><code>SF_CTRL_SF_CMDS_1_EN</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] sf_cmds_1_en</td></tr><tr><td><code>SF_CTRL_SF_CMDS_1_WRAP_MODE</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x0</td><td>[19:18] sf_cmds_1_wrap_mode</td></tr><tr><td><code>SF_CTRL_SF_CMDS_CORE_EN</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] sf_cmds_core_en</td></tr><tr><td><code>RESERVED_21_28</code></td><td>28:21</td><td>8</td><td>rsvd</td><td>0x0</td><td>[28:21] reserved_21_28</td></tr><tr><td><code>SF_CTRL_SF_IF_1_ACK_LAT</code></td><td>31:29</td><td>3</td><td>r/w</td><td>0x1</td><td>[31:29] sf_if_1_ack_lat</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r78">
+  <h4>0x078 — sf_if_iahb_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_11</code></td><td>11:0</td><td>12</td><td>rsvd</td><td>0x0</td><td>[11: 0] reserved_0_11</td></tr><tr><td><code>SF_CTRL_SF_IF_2_DMY_BYTE</code></td><td>16:12</td><td>5</td><td>r/w</td><td>0x0</td><td>[16:12] sf_if_2_dmy_byte</td></tr><tr><td><code>SF_CTRL_SF_IF_2_ADR_BYTE</code></td><td>19:17</td><td>3</td><td>r/w</td><td>0x2</td><td>[19:17] sf_if_2_adr_byte</td></tr><tr><td><code>SF_CTRL_SF_IF_2_CMD_BYTE</code></td><td>22:20</td><td>3</td><td>r/w</td><td>0x0</td><td>[22:20] sf_if_2_cmd_byte</td></tr><tr><td><code>SF_CTRL_SF_IF_2_DAT_RW</code></td><td>23</td><td>1</td><td>r/w</td><td>0x1</td><td>[23] sf_if_2_dat_rw</td></tr><tr><td><code>SF_CTRL_SF_IF_2_DAT_EN</code></td><td>24</td><td>1</td><td>r/w</td><td>0x1</td><td>[24] sf_if_2_dat_en</td></tr><tr><td><code>SF_CTRL_SF_IF_2_DMY_EN</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] sf_if_2_dmy_en</td></tr><tr><td><code>SF_CTRL_SF_IF_2_ADR_EN</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] sf_if_2_adr_en</td></tr><tr><td><code>SF_CTRL_SF_IF_2_CMD_EN</code></td><td>27</td><td>1</td><td>r/w</td><td>0x1</td><td>[27] sf_if_2_cmd_en</td></tr><tr><td><code>SF_CTRL_SF_IF_2_SPI_MODE</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] sf_if_2_spi_mode</td></tr><tr><td><code>SF_CTRL_SF_IF_2_QPI_MODE_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x1</td><td>[31] sf_if_2_qpi_mode_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7c">
+  <h4>0x07C — sf_if_iahb_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF_2_CMD_BUF_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x38000000</td><td>[31: 0] sf_if_2_cmd_buf_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r80">
+  <h4>0x080 — sf_if_iahb_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF_2_CMD_BUF_1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_if_2_cmd_buf_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r84">
+  <h4>0x084 — sf_if_iahb_6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_16</code></td><td>16:0</td><td>17</td><td>rsvd</td><td>0x0</td><td>[16: 0] reserved_0_16</td></tr><tr><td><code>SF_CTRL_SF_IF_3_ADR_BYTE</code></td><td>19:17</td><td>3</td><td>r/w</td><td>0x0</td><td>[19:17] sf_if_3_adr_byte</td></tr><tr><td><code>SF_CTRL_SF_IF_3_CMD_BYTE</code></td><td>22:20</td><td>3</td><td>r/w</td><td>0x0</td><td>[22:20] sf_if_3_cmd_byte</td></tr><tr><td><code>RESERVED_23_25</code></td><td>25:23</td><td>3</td><td>rsvd</td><td>0x0</td><td>[25:23] reserved_23_25</td></tr><tr><td><code>SF_CTRL_SF_IF_3_ADR_EN</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] sf_if_3_adr_en</td></tr><tr><td><code>SF_CTRL_SF_IF_3_CMD_EN</code></td><td>27</td><td>1</td><td>r/w</td><td>0x1</td><td>[27] sf_if_3_cmd_en</td></tr><tr><td><code>SF_CTRL_SF_IF_3_SPI_MODE</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] sf_if_3_spi_mode</td></tr><tr><td><code>SF_CTRL_SF_IF_3_QPI_MODE_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x1</td><td>[31] sf_if_3_qpi_mode_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r88">
+  <h4>0x088 — sf_if_iahb_7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF_3_CMD_BUF_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xc0000000L</td><td>[31: 0] sf_if_3_cmd_buf_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8c">
+  <h4>0x08C — sf_if_iahb_8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF_3_CMD_BUF_1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_if_3_cmd_buf_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r90">
+  <h4>0x090 — sf_if_iahb_9</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_11</code></td><td>11:0</td><td>12</td><td>rsvd</td><td>0x0</td><td>[11: 0] reserved_0_11</td></tr><tr><td><code>SF_CTRL_SF_IF_4_DMY_BYTE</code></td><td>16:12</td><td>5</td><td>r/w</td><td>0x2</td><td>[16:12] sf_if_4_dmy_byte</td></tr><tr><td><code>SF_CTRL_SF_IF_4_ADR_BYTE</code></td><td>19:17</td><td>3</td><td>r/w</td><td>0x2</td><td>[19:17] sf_if_4_adr_byte</td></tr><tr><td><code>SF_CTRL_SF_IF_4_CMD_BYTE</code></td><td>22:20</td><td>3</td><td>r/w</td><td>0x0</td><td>[22:20] sf_if_4_cmd_byte</td></tr><tr><td><code>SF_CTRL_SF_IF_4_DAT_RW</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] sf_if_4_dat_rw</td></tr><tr><td><code>SF_CTRL_SF_IF_4_DAT_EN</code></td><td>24</td><td>1</td><td>r/w</td><td>0x1</td><td>[24] sf_if_4_dat_en</td></tr><tr><td><code>SF_CTRL_SF_IF_4_DMY_EN</code></td><td>25</td><td>1</td><td>r/w</td><td>0x1</td><td>[25] sf_if_4_dmy_en</td></tr><tr><td><code>SF_CTRL_SF_IF_4_ADR_EN</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] sf_if_4_adr_en</td></tr><tr><td><code>SF_CTRL_SF_IF_4_CMD_EN</code></td><td>27</td><td>1</td><td>r/w</td><td>0x1</td><td>[27] sf_if_4_cmd_en</td></tr><tr><td><code>SF_CTRL_SF_IF_4_SPI_MODE</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] sf_if_4_spi_mode</td></tr><tr><td><code>SF_CTRL_SF_IF_4_QPI_MODE_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x1</td><td>[31] sf_if_4_qpi_mode_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r94">
+  <h4>0x094 — sf_if_iahb_10</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF_4_CMD_BUF_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xeb000000L</td><td>[31: 0] sf_if_4_cmd_buf_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r98">
+  <h4>0x098 — sf_if_iahb_11</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF_4_CMD_BUF_1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_if_4_cmd_buf_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r9c">
+  <h4>0x09C — sf_if_iahb_12</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_1</code></td><td>1:0</td><td>2</td><td>rsvd</td><td>0x0</td><td>[1: 0] reserved_0_1</td></tr><tr><td><code>SF_CTRL_SF2_CLK_SF_RX_INV_SEL</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] sf2_clk_sf_rx_inv_sel</td></tr><tr><td><code>SF_CTRL_SF2_CLK_SF_RX_INV_SRC</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] sf2_clk_sf_rx_inv_src</td></tr><tr><td><code>SF_CTRL_SF2_CLK_OUT_INV_SEL</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] sf2_clk_out_inv_sel</td></tr><tr><td><code>SF_CTRL_SF3_CLK_OUT_INV_SEL</code></td><td>5</td><td>1</td><td>r/w</td><td>0x1</td><td>[5] sf3_clk_out_inv_sel</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>SF_CTRL_SF2_IF_READ_DLY_N</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x0</td><td>[10: 8] sf2_if_read_dly_n</td></tr><tr><td><code>SF_CTRL_SF2_IF_READ_DLY_EN</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] sf2_if_read_dly_en</td></tr><tr><td><code>SF_CTRL_SF2_IF_READ_DLY_SRC</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] sf2_if_read_dly_src</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra0">
+  <h4>0x0A0 — sf_id0_offset</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_ID0_OFFSET</code></td><td>27:0</td><td>28</td><td>r/w</td><td>0x0</td><td>[27: 0] sf_id0_offset</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra4">
+  <h4>0x0A4 — sf_id1_offset</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_ID1_OFFSET</code></td><td>27:0</td><td>28</td><td>r/w</td><td>0x0</td><td>[27: 0] sf_id1_offset</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra8">
+  <h4>0x0A8 — sf_bk2_id0_offset</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_BK2_ID0_OFFSET</code></td><td>27:0</td><td>28</td><td>r/w</td><td>0x0</td><td>[27: 0] sf_bk2_id0_offset</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rac">
+  <h4>0x0AC — sf_bk2_id1_offset</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_BK2_ID1_OFFSET</code></td><td>27:0</td><td>28</td><td>r/w</td><td>0x0</td><td>[27: 0] sf_bk2_id1_offset</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rb0">
+  <h4>0x0B0 — sf_dbg</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AUTOLOAD_ST</code></td><td>4:0</td><td>5</td><td>r</td><td>0x1</td><td>[4: 0] sf_autoload_st</td></tr><tr><td><code>SF_CTRL_SF_AUTOLOAD_ST_DONE</code></td><td>5</td><td>1</td><td>r</td><td>0x0</td><td>[5] sf_autoload_st_done</td></tr><tr><td><code>RESERVED_6_31</code></td><td>31:6</td><td>26</td><td>rsvd</td><td>0x0</td><td>[31: 6] reserved_6_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc0">
+  <h4>0x0C0 — sf_if2_ctrl_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_1</code></td><td>1:0</td><td>2</td><td>rsvd</td><td>0x0</td><td>[1: 0] reserved_0_1</td></tr><tr><td><code>SF_CTRL_SF_CLK_SF_IF2_RX_INV_SEL</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] sf_clk_sf_if2_rx_inv_sel</td></tr><tr><td><code>RESERVED_3_7</code></td><td>7:3</td><td>5</td><td>rsvd</td><td>0x0</td><td>[7: 3] reserved_3_7</td></tr><tr><td><code>SF_CTRL_SF_IF2_READ_DLY_N</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x0</td><td>[10: 8] sf_if2_read_dly_n</td></tr><tr><td><code>SF_CTRL_SF_IF2_READ_DLY_EN</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] sf_if2_read_dly_en</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>SF_CTRL_SF_IF2_INT</code></td><td>16</td><td>1</td><td>r</td><td>0x0</td><td>[16] sf_if2_int</td></tr><tr><td><code>SF_CTRL_SF_IF2_INT_CLR</code></td><td>17</td><td>1</td><td>r/w</td><td>0x1</td><td>[17] sf_if2_int_clr</td></tr><tr><td><code>SF_CTRL_SF_IF2_INT_SET</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] sf_if2_int_set</td></tr><tr><td><code>RESERVED_19_22</code></td><td>22:19</td><td>4</td><td>rsvd</td><td>0x0</td><td>[22:19] reserved_19_22</td></tr><tr><td><code>SF_CTRL_SF_IF2_REPLACE_SF1</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] sf_if2_replace_sf1</td></tr><tr><td><code>SF_CTRL_SF_IF2_REPLACE_SF2</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] sf_if2_replace_sf2</td></tr><tr><td><code>SF_CTRL_SF_IF2_REPLACE_SF3</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] sf_if2_replace_sf3</td></tr><tr><td><code>SF_CTRL_SF_IF2_PAD_SEL</code></td><td>27:26</td><td>2</td><td>r/w</td><td>0x0</td><td>[27:26] sf_if2_pad_sel</td></tr><tr><td><code>SF_CTRL_SF_IF2_BK_SWAP</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] sf_if2_bk_swap</td></tr><tr><td><code>SF_CTRL_SF_IF2_BK2_MODE</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] sf_if2_bk2_mode</td></tr><tr><td><code>SF_CTRL_SF_IF2_BK2_EN</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] sf_if2_bk2_en</td></tr><tr><td><code>SF_CTRL_SF_IF2_BK_SEL</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] sf_if2_bk_sel</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc4">
+  <h4>0x0C4 — sf_if2_ctrl_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF2_SR_PAT_MASK</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] sf_if2_sr_pat_mask</td></tr><tr><td><code>SF_CTRL_SF_IF2_SR_PAT</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] sf_if2_sr_pat</td></tr><tr><td><code>SF_CTRL_SF_IF2_SR_INT</code></td><td>16</td><td>1</td><td>r</td><td>0x0</td><td>[16] sf_if2_sr_int</td></tr><tr><td><code>SF_CTRL_SF_IF2_SR_INT_EN</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] sf_if2_sr_int_en</td></tr><tr><td><code>SF_CTRL_SF_IF2_SR_INT_SET</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] sf_if2_sr_int_set</td></tr><tr><td><code>RESERVED_19</code></td><td>19</td><td>1</td><td>rsvd</td><td>0x0</td><td>[19] reserved_19</td></tr><tr><td><code>SF_CTRL_SF_IF2_ACK_LAT</code></td><td>22:20</td><td>3</td><td>r/w</td><td>0x6</td><td>[22:20] sf_if2_ack_lat</td></tr><tr><td><code>RESERVED_23</code></td><td>23</td><td>1</td><td>rsvd</td><td>0x0</td><td>[23] reserved_23</td></tr><tr><td><code>SF_CTRL_SF_IF2_REG_HOLD</code></td><td>24</td><td>1</td><td>r/w</td><td>0x1</td><td>[24] sf_if2_reg_hold</td></tr><tr><td><code>SF_CTRL_SF_IF2_REG_WP</code></td><td>25</td><td>1</td><td>r/w</td><td>0x1</td><td>[25] sf_if2_reg_wp</td></tr><tr><td><code>RESERVED_26_27</code></td><td>27:26</td><td>2</td><td>rsvd</td><td>0x0</td><td>[27:26] reserved_26_27</td></tr><tr><td><code>SF_CTRL_SF_IF2_FN_SEL</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] sf_if2_fn_sel</td></tr><tr><td><code>SF_CTRL_SF_IF2_EN</code></td><td>29</td><td>1</td><td>r/w</td><td>0x1</td><td>[29] sf_if2_en</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc8">
+  <h4>0x0C8 — sf_if2_sahb_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF2_BUSY</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] sf_if2_busy</td></tr><tr><td><code>SF_CTRL_SF_IF2_0_TRIG</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] sf_if2_0_trig</td></tr><tr><td><code>SF_CTRL_SF_IF2_0_DAT_BYTE</code></td><td>11:2</td><td>10</td><td>r/w</td><td>0xff</td><td>[11: 2] sf_if2_0_dat_byte</td></tr><tr><td><code>SF_CTRL_SF_IF2_0_DMY_BYTE</code></td><td>16:12</td><td>5</td><td>r/w</td><td>0x0</td><td>[16:12] sf_if2_0_dmy_byte</td></tr><tr><td><code>SF_CTRL_SF_IF2_0_ADR_BYTE</code></td><td>19:17</td><td>3</td><td>r/w</td><td>0x2</td><td>[19:17] sf_if2_0_adr_byte</td></tr><tr><td><code>SF_CTRL_SF_IF2_0_CMD_BYTE</code></td><td>22:20</td><td>3</td><td>r/w</td><td>0x0</td><td>[22:20] sf_if2_0_cmd_byte</td></tr><tr><td><code>SF_CTRL_SF_IF2_0_DAT_RW</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] sf_if2_0_dat_rw</td></tr><tr><td><code>SF_CTRL_SF_IF2_0_DAT_EN</code></td><td>24</td><td>1</td><td>r/w</td><td>0x1</td><td>[24] sf_if2_0_dat_en</td></tr><tr><td><code>SF_CTRL_SF_IF2_0_DMY_EN</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] sf_if2_0_dmy_en</td></tr><tr><td><code>SF_CTRL_SF_IF2_0_ADR_EN</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] sf_if2_0_adr_en</td></tr><tr><td><code>SF_CTRL_SF_IF2_0_CMD_EN</code></td><td>27</td><td>1</td><td>r/w</td><td>0x1</td><td>[27] sf_if2_0_cmd_en</td></tr><tr><td><code>SF_CTRL_SF_IF2_0_SPI_MODE</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] sf_if2_0_spi_mode</td></tr><tr><td><code>SF_CTRL_SF_IF2_0_QPI_MODE_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] sf_if2_0_qpi_mode_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rcc">
+  <h4>0x0CC — sf_if2_sahb_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF2_0_CMD_BUF_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x3000000</td><td>[31: 0] sf_if2_0_cmd_buf_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rd0">
+  <h4>0x0D0 — sf_if2_sahb_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_IF2_0_CMD_BUF_1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_if2_0_cmd_buf_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r100">
+  <h4>0x100 — sf_ctrl_prot_en_rd</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>SF_CTRL_ID0_EN_RD</code></td><td>1</td><td>1</td><td>r</td><td>0x1</td><td>[1] sf_ctrl_id0_en_rd</td></tr><tr><td><code>SF_CTRL_ID1_EN_RD</code></td><td>2</td><td>1</td><td>r</td><td>0x1</td><td>[2] sf_ctrl_id1_en_rd</td></tr><tr><td><code>RESERVED_3_27</code></td><td>27:3</td><td>25</td><td>rsvd</td><td>0x0</td><td>[27: 3] reserved_3_27</td></tr><tr><td><code>SF_CTRL_SF_SEC_TZSID_LOCK</code></td><td>28</td><td>1</td><td>r</td><td>0x0</td><td>[28] sf_sec_tzsid_lock</td></tr><tr><td><code>SF_CTRL_SF_IF2_0_TRIG_WR_LOCK</code></td><td>29</td><td>1</td><td>r</td><td>0x0</td><td>[29] sf_if2_0_trig_wr_lock</td></tr><tr><td><code>SF_CTRL_SF_IF_0_TRIG_WR_LOCK</code></td><td>30</td><td>1</td><td>r</td><td>0x0</td><td>[30] sf_if_0_trig_wr_lock</td></tr><tr><td><code>SF_CTRL_SF_DBG_DIS</code></td><td>31</td><td>1</td><td>r</td><td>0x0</td><td>[31] sf_dbg_dis</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r104">
+  <h4>0x104 — sf_ctrl_prot_en</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>SF_CTRL_ID0_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] sf_ctrl_id0_en</td></tr><tr><td><code>SF_CTRL_ID1_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] sf_ctrl_id1_en</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r200">
+  <h4>0x200 — sf_aes_key_r0_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R0_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r0_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r204">
+  <h4>0x204 — sf_aes_key_r0_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R0_1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r0_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r208">
+  <h4>0x208 — sf_aes_key_r0_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R0_2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r0_2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20c">
+  <h4>0x20C — sf_aes_key_r0_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R0_3</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r0_3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r210">
+  <h4>0x210 — sf_aes_key_r0_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R0_4</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r0_4</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r214">
+  <h4>0x214 — sf_aes_key_r0_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R0_5</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r0_5</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r218">
+  <h4>0x218 — sf_aes_key_r0_6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R0_6</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r0_6</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r21c">
+  <h4>0x21C — sf_aes_key_r0_7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R0_7</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r0_7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r220">
+  <h4>0x220 — sf_aes_iv_r0_w0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_IV_R0_W0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_iv_r0_w0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r224">
+  <h4>0x224 — sf_aes_iv_r0_w1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_IV_R0_W1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_iv_r0_w1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r228">
+  <h4>0x228 — sf_aes_iv_r0_w2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_IV_R0_W2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_iv_r0_w2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r22c">
+  <h4>0x22C — sf_aes_iv_r0_w3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_IV_R0_W3</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_iv_r0_w3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r230">
+  <h4>0x230 — sf_aes_r0_start</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_REGION_R0_START</code></td><td>18:0</td><td>19</td><td>r/w</td><td>0x0</td><td>[18: 0] sf_aes_region_r0_start</td></tr><tr><td><code>RESERVED_19_28</code></td><td>28:19</td><td>10</td><td>rsvd</td><td>0x0</td><td>[28:19] reserved_19_28</td></tr><tr><td><code>SF_CTRL_SF_AES_REGION_R0_HW_KEY_EN</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] sf_aes_region_r0_hw_key_en</td></tr><tr><td><code>SF_CTRL_SF_AES_REGION_R0_EN</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] sf_aes_region_r0_en</td></tr><tr><td><code>SF_CTRL_SF_AES_REGION_R0_LOCK</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] sf_aes_region_r0_lock</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r234">
+  <h4>0x234 — sf_aes_r0_end</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_REGION_R0_END</code></td><td>18:0</td><td>19</td><td>r/w</td><td>0x3fff</td><td>[18: 0] sf_aes_region_r0_end</td></tr><tr><td><code>RESERVED_19_31</code></td><td>31:19</td><td>13</td><td>rsvd</td><td>0x0</td><td>[31:19] reserved_19_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r280">
+  <h4>0x280 — sf_aes_key_r1_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R1_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r1_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r284">
+  <h4>0x284 — sf_aes_key_r1_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R1_1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r1_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r288">
+  <h4>0x288 — sf_aes_key_r1_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R1_2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r1_2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28c">
+  <h4>0x28C — sf_aes_key_r1_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R1_3</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r1_3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r290">
+  <h4>0x290 — sf_aes_key_r1_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R1_4</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r1_4</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r294">
+  <h4>0x294 — sf_aes_key_r1_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R1_5</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r1_5</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r298">
+  <h4>0x298 — sf_aes_key_r1_6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R1_6</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r1_6</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r29c">
+  <h4>0x29C — sf_aes_key_r1_7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R1_7</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r1_7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2a0">
+  <h4>0x2A0 — sf_aes_iv_r1_w0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_IV_R1_W0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_iv_r1_w0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2a4">
+  <h4>0x2A4 — sf_aes_iv_r1_w1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_IV_R1_W1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_iv_r1_w1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2a8">
+  <h4>0x2A8 — sf_aes_iv_r1_w2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_IV_R1_W2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_iv_r1_w2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2ac">
+  <h4>0x2AC — sf_aes_iv_r1_w3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_IV_R1_W3</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_iv_r1_w3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2b0">
+  <h4>0x2B0 — sf_aes_r1_start</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_R1_START</code></td><td>18:0</td><td>19</td><td>r/w</td><td>0x0</td><td>[18: 0] sf_aes_r1_start</td></tr><tr><td><code>RESERVED_19_28</code></td><td>28:19</td><td>10</td><td>rsvd</td><td>0x0</td><td>[28:19] reserved_19_28</td></tr><tr><td><code>SF_CTRL_SF_AES_R1_HW_KEY_EN</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] sf_aes_r1_hw_key_en</td></tr><tr><td><code>SF_CTRL_SF_AES_R1_EN</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] sf_aes_r1_en</td></tr><tr><td><code>SF_CTRL_SF_AES_R1_LOCK</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] sf_aes_r1_lock</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2b4">
+  <h4>0x2B4 — sf_aes_r1_end</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_R1_END</code></td><td>18:0</td><td>19</td><td>r/w</td><td>0x3fff</td><td>[18: 0] sf_aes_r1_end</td></tr><tr><td><code>RESERVED_19_31</code></td><td>31:19</td><td>13</td><td>rsvd</td><td>0x0</td><td>[31:19] reserved_19_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r300">
+  <h4>0x300 — sf_aes_key_r2_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R2_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r2_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r304">
+  <h4>0x304 — sf_aes_key_r2_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R2_1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r2_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r308">
+  <h4>0x308 — sf_aes_key_r2_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R2_2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r2_2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30c">
+  <h4>0x30C — sf_aes_key_r2_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R2_3</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r2_3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r310">
+  <h4>0x310 — sf_aes_key_r2_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R2_4</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r2_4</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r314">
+  <h4>0x314 — sf_aes_key_r2_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R2_5</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r2_5</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r318">
+  <h4>0x318 — sf_aes_key_r2_6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R2_6</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r2_6</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r31c">
+  <h4>0x31C — sf_aes_key_r2_7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_KEY_R2_7</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_key_r2_7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r320">
+  <h4>0x320 — sf_aes_iv_r2_w0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_IV_R2_W0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_iv_r2_w0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r324">
+  <h4>0x324 — sf_aes_iv_r2_w1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_IV_R2_W1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_iv_r2_w1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r328">
+  <h4>0x328 — sf_aes_iv_r2_w2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_IV_R2_W2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_iv_r2_w2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r32c">
+  <h4>0x32C — sf_aes_iv_r2_w3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_IV_R2_W3</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] sf_aes_iv_r2_w3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r330">
+  <h4>0x330 — sf_aes_r2_start</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_R2_START</code></td><td>18:0</td><td>19</td><td>r/w</td><td>0x0</td><td>[18: 0] sf_aes_r2_start</td></tr><tr><td><code>RESERVED_19_28</code></td><td>28:19</td><td>10</td><td>rsvd</td><td>0x0</td><td>[28:19] reserved_19_28</td></tr><tr><td><code>SF_CTRL_SF_AES_R2_HW_KEY_EN</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] sf_aes_r2_hw_key_en</td></tr><tr><td><code>SF_CTRL_SF_AES_R2_EN</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] sf_aes_r2_en</td></tr><tr><td><code>SF_CTRL_SF_AES_R2_LOCK</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] sf_aes_r2_lock</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r334">
+  <h4>0x334 — sf_aes_r2_end</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SF_CTRL_SF_AES_R2_END</code></td><td>18:0</td><td>19</td><td>r/w</td><td>0x3fff</td><td>[18: 0] sf_aes_r2_end</td></tr><tr><td><code>RESERVED_19_31</code></td><td>31:19</td><td>13</td><td>rsvd</td><td>0x0</td><td>[31:19] reserved_19_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>sf_ctrl_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

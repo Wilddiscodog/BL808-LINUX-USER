@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSP2_MISC 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">DSP2_MISC</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html" class="active">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>DSP2_MISC</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>dsp2_misc_reg.h</code></div>
+  <div><strong>基址</strong>：DSP2_MISC_BASE 0x30010000</div>
+  <div><strong>寄存器数</strong>：133　<strong>位域数</strong>：578</div>
+  <div><strong>M1s 使用</strong>：ISP DSP2 杂项。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r0">config</a> <a href="#r4">pix_data_ctrl</a> <a href="#r8">dvp2bus_src_sel_1</a> <a href="#rc">dvp_frame_m_to_n</a> <a href="#r10">dsp2_id_bayer</a> <a href="#r14">dvp2bus_src_sel_2</a> <a href="#r20">int_clr</a> <a href="#r24">int_ctrl</a> <a href="#r28">dsp2_id_yuv</a> <a href="#r2c">dvp_reshape</a> <a href="#r40">scalerA_i_size</a> <a href="#r44">scalerA_o_size</a> <a href="#r48">scalerB_i_size</a> <a href="#r4c">scalerB_o_size</a> <a href="#r50">scalerC_i_size</a> <a href="#r54">scalerC_o_size</a> <a href="#r58">scalerD_i_size</a> <a href="#r5c">scalerD_o_size</a> <a href="#r60">disp_config</a> <a href="#r64">disp_dpi_config</a> <a href="#r68">disp_yuv_rgb_config_0</a> <a href="#r6c">disp_yuv_rgb_config_1</a> <a href="#r70">disp_yuv_rgb_config_2</a> <a href="#r74">disp_yuv_rgb_config_3</a> <a href="#r78">disp_yuv_rgb_config_4</a> <a href="#r7c">disp_yuv_rgb_config_5</a> <a href="#r80">dsp2_subsys_bus_ctrl</a> <a href="#ra0">osdA_i_ctrl</a> <a href="#ra4">osdB_i_ctrl</a> <a href="#ra8">osdC_i_ctrl</a> <a href="#rac">osdD_i_ctrl</a> <a href="#rc0">dsp2_subsys_dbg_sel</a> <a href="#rfc">DSP2_MISC_Dummy</a> <a href="#r100">adjA_ctrl_0</a> <a href="#r104">adjA_ctrl_1</a> <a href="#r108">adjA_ctrl_2</a> <a href="#r110">adjB_ctrl_0</a> <a href="#r114">adjB_ctrl_1</a> <a href="#r118">adjB_ctrl_2</a> <a href="#r120">adjC_ctrl_0</a> <a href="#r124">adjC_ctrl_1</a> <a href="#r128">adjC_ctrl_2</a> <a href="#r130">adjD_ctrl_0</a> <a href="#r134">adjD_ctrl_1</a> <a href="#r138">adjD_ctrl_2</a> <a href="#r160">y2rA_config_0</a> <a href="#r164">y2rA_config_1</a> <a href="#r168">y2rA_config_2</a> <a href="#r16c">y2rA_config_3</a> <a href="#r170">y2rA_config_4</a> <a href="#r174">y2rA_config_5</a> <a href="#r178">y2rA_config_6</a> <a href="#r17c">y2rA_config_7</a> <a href="#r180">disp_rgb2yuv_config_0</a> <a href="#r184">disp_rgb2yuv_config_1</a> <a href="#r188">disp_rgb2yuv_config_2</a> <a href="#r18c">disp_rgb2yuv_config_3</a> <a href="#r190">disp_rgb2yuv_config_4</a> <a href="#r194">disp_rgb2yuv_config_5</a> <a href="#r1c0">cropA_hsync</a> <a href="#r1c4">cropA_vsync</a> <a href="#r1c8">cropB_hsync</a> <a href="#r1cc">cropB_vsync</a> <a href="#r1d0">cropC_hsync</a> <a href="#r1d4">cropC_vsync</a> <a href="#r1d8">cropD_hsync</a> <a href="#r1dc">cropD_vsync</a> <a href="#r1e0">crop_enable</a> <a href="#r1fc">disp_gma_cfg</a> <a href="#r200">disp_gma_curve_00</a> <a href="#r204">disp_gma_curve_04</a> <a href="#r208">disp_gma_curve_08</a> <a href="#r20c">disp_gma_curve_0c</a> <a href="#r210">disp_gma_curve_10</a> <a href="#r214">disp_gma_curve_14</a> <a href="#r218">disp_gma_curve_18</a> <a href="#r21c">disp_gma_curve_1c</a> <a href="#r220">disp_gma_curve_20</a> <a href="#r224">disp_gma_curve_24</a> <a href="#r228">disp_gma_curve_28</a> …</p>
+
+<section id="r0">
+  <h4>0x000 — config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_DVPAS_ENABLE</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] rg_dvpas_enable</td></tr><tr><td><code>DSP2_MISC_RG_DVPAS_HS_INV</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] rg_dvpas_hs_inv</td></tr><tr><td><code>DSP2_MISC_RG_DVPAS_VS_INV</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] rg_dvpas_vs_inv</td></tr><tr><td><code>DSP2_MISC_RG_DVPAS_DA_ORDER</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] rg_dvpas_da_order</td></tr><tr><td><code>RESERVED_4_15</code></td><td>15:4</td><td>12</td><td>rsvd</td><td>0x0</td><td>[15: 4] reserved_4_15</td></tr><tr><td><code>DSP2_MISC_RG_DVPAS_FIFO_TH</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] rg_dvpas_fifo_th</td></tr><tr><td><code>RESERVED_27_29</code></td><td>29:27</td><td>3</td><td>rsvd</td><td>0x0</td><td>[29:27] reserved_27_29</td></tr><tr><td><code>DSP2_MISC_CR_DSP2_DE_AS_HSYNC</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] cr_dsp2_de_as_hsync</td></tr><tr><td><code>DSP2_MISC_REG_DSP2_PCLK_FORCE_ON</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] reg_dsp2_pclk_force_on</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — pix_data_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_PIX_DATA_CTRL</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0xfff</td><td>[11: 0] reg_pix_data_ctrl</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>DSP2_MISC_REG_PIX_DATA_SHT_BIT</code></td><td>19:16</td><td>4</td><td>r/w</td><td>0x0</td><td>[19:16] reg_pix_data_sht_bit</td></tr><tr><td><code>DSP2_MISC_REG_PIX_DATA_SHT_DIR</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] reg_pix_data_sht_dir</td></tr><tr><td><code>RESERVED_21_30</code></td><td>30:21</td><td>10</td><td>rsvd</td><td>0x0</td><td>[30:21] reserved_21_30</td></tr><tr><td><code>DSP2_MISC_REG_DSP2_DTSRC_SRC</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] reg_dsp2_dtsrc_src</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — dvp2bus_src_sel_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_D2B_DVP_SEL_A</code></td><td>5:0</td><td>6</td><td>r/w</td><td>0x0</td><td>[5: 0] rg_d2b_dvp_sel_a</td></tr><tr><td><code>RESERVED_6</code></td><td>6</td><td>1</td><td>rsvd</td><td>0x0</td><td>[6] reserved_6</td></tr><tr><td><code>DSP2_MISC_RG_D2X_ID_SEL_A</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] rg_d2x_id_sel_a</td></tr><tr><td><code>DSP2_MISC_RG_D2B_DVP_SEL_B</code></td><td>13:8</td><td>6</td><td>r/w</td><td>0x0</td><td>[13: 8] rg_d2b_dvp_sel_b</td></tr><tr><td><code>RESERVED_14</code></td><td>14</td><td>1</td><td>rsvd</td><td>0x0</td><td>[14] reserved_14</td></tr><tr><td><code>DSP2_MISC_RG_D2X_ID_SEL_B</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] rg_d2x_id_sel_b</td></tr><tr><td><code>DSP2_MISC_RG_D2B_DVP_SEL_C</code></td><td>21:16</td><td>6</td><td>r/w</td><td>0x0</td><td>[21:16] rg_d2b_dvp_sel_c</td></tr><tr><td><code>RESERVED_22</code></td><td>22</td><td>1</td><td>rsvd</td><td>0x0</td><td>[22] reserved_22</td></tr><tr><td><code>DSP2_MISC_RG_D2X_ID_SEL_C</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] rg_d2x_id_sel_c</td></tr><tr><td><code>DSP2_MISC_RG_D2B_DVP_SEL_D</code></td><td>29:24</td><td>6</td><td>r/w</td><td>0x0</td><td>[29:24] rg_d2b_dvp_sel_d</td></tr><tr><td><code>RESERVED_30</code></td><td>30</td><td>1</td><td>rsvd</td><td>0x0</td><td>[30] reserved_30</td></tr><tr><td><code>DSP2_MISC_RG_D2X_ID_SEL_D</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] rg_d2x_id_sel_d</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — dvp_frame_m_to_n</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_CR_FRAME_M_TO_N_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] cr_frame_m_to_n_en</td></tr><tr><td><code>RESERVED_1_3</code></td><td>3:1</td><td>3</td><td>rsvd</td><td>0x0</td><td>[3: 1] reserved_1_3</td></tr><tr><td><code>DSP2_MISC_CR_FRAME_INTERVAL</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0x0</td><td>[7: 4] cr_frame_interval</td></tr><tr><td><code>DSP2_MISC_CR_FRAME_CNT_N</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0x0</td><td>[11: 8] cr_frame_cnt_n</td></tr><tr><td><code>DSP2_MISC_CR_FRAME_CNT_M</code></td><td>15:12</td><td>4</td><td>r/w</td><td>0x0</td><td>[15:12] cr_frame_cnt_m</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — dsp2_id_bayer</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_BAYER_IDGEN_RST</code></td><td>0</td><td>1</td><td>w1p</td><td>0x0</td><td>[0] reg_bayer_idgen_rst</td></tr><tr><td><code>DSP2_MISC_REG_BAYER_IDGEN_EDGE</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] reg_bayer_idgen_edge</td></tr><tr><td><code>RESERVED_2_15</code></td><td>15:2</td><td>14</td><td>rsvd</td><td>0x0</td><td>[15: 2] reserved_2_15</td></tr><tr><td><code>DSP2_MISC_REG_BAYER_IDGEN_CNT_INCR</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] reg_bayer_idgen_cnt_incr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — dvp2bus_src_sel_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_D2B_DVP_SEL_E</code></td><td>5:0</td><td>6</td><td>r/w</td><td>0x0</td><td>[5: 0] rg_d2b_dvp_sel_e</td></tr><tr><td><code>RESERVED_6</code></td><td>6</td><td>1</td><td>rsvd</td><td>0x0</td><td>[6] reserved_6</td></tr><tr><td><code>DSP2_MISC_RG_D2X_ID_SEL_E</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] rg_d2x_id_sel_e</td></tr><tr><td><code>DSP2_MISC_RG_D2B_DVP_SEL_F</code></td><td>13:8</td><td>6</td><td>r/w</td><td>0x0</td><td>[13: 8] rg_d2b_dvp_sel_f</td></tr><tr><td><code>RESERVED_14</code></td><td>14</td><td>1</td><td>rsvd</td><td>0x0</td><td>[14] reserved_14</td></tr><tr><td><code>DSP2_MISC_RG_D2X_ID_SEL_F</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] rg_d2x_id_sel_f</td></tr><tr><td><code>DSP2_MISC_RG_D2B_DVP_SEL_G</code></td><td>21:16</td><td>6</td><td>r/w</td><td>0x0</td><td>[21:16] rg_d2b_dvp_sel_g</td></tr><tr><td><code>RESERVED_22</code></td><td>22</td><td>1</td><td>rsvd</td><td>0x0</td><td>[22] reserved_22</td></tr><tr><td><code>DSP2_MISC_RG_D2X_ID_SEL_G</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] rg_d2x_id_sel_g</td></tr><tr><td><code>DSP2_MISC_RG_D2B_DVP_SEL_H</code></td><td>29:24</td><td>6</td><td>r/w</td><td>0x0</td><td>[29:24] rg_d2b_dvp_sel_h</td></tr><tr><td><code>RESERVED_30</code></td><td>30</td><td>1</td><td>rsvd</td><td>0x0</td><td>[30] reserved_30</td></tr><tr><td><code>DSP2_MISC_RG_D2X_ID_SEL_H</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] rg_d2x_id_sel_h</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — int_clr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_AWB_INT_CLR</code></td><td>0</td><td>1</td><td>w1p</td><td>0x0</td><td>[0] rg_awb_int_clr</td></tr><tr><td><code>DSP2_MISC_RG_AE_INT_CLR</code></td><td>1</td><td>1</td><td>w1p</td><td>0x0</td><td>[1] rg_ae_int_clr</td></tr><tr><td><code>DSP2_MISC_RG_WDR_INT_CLR</code></td><td>2</td><td>1</td><td>w1p</td><td>0x0</td><td>[2] rg_wdr_int_clr</td></tr><tr><td><code>DSP2_MISC_RG_AWB2_INT_CLR</code></td><td>3</td><td>1</td><td>w1p</td><td>0x0</td><td>[3] rg_awb2_int_clr</td></tr><tr><td><code>DSP2_MISC_RG_OSD_PB_INT_CLR</code></td><td>4</td><td>1</td><td>w1p</td><td>0x0</td><td>[4] rg_osd_pb_int_clr</td></tr><tr><td><code>RESERVED_5_7</code></td><td>7:5</td><td>3</td><td>rsvd</td><td>0x0</td><td>[7: 5] reserved_5_7</td></tr><tr><td><code>DSP2_MISC_RG_SEOF1_INT_CLR</code></td><td>8</td><td>1</td><td>w1p</td><td>0x0</td><td>[8] rg_seof1_int_clr</td></tr><tr><td><code>DSP2_MISC_RG_SEOF2_INT_CLR</code></td><td>9</td><td>1</td><td>w1p</td><td>0x0</td><td>[9] rg_seof2_int_clr</td></tr><tr><td><code>DSP2_MISC_RG_SEOF3_INT_CLR</code></td><td>10</td><td>1</td><td>w1p</td><td>0x0</td><td>[10] rg_seof3_int_clr</td></tr><tr><td><code>DSP2_MISC_RG_AE_HIST_INT_CLR</code></td><td>11</td><td>1</td><td>w1p</td><td>0x0</td><td>[11] rg_ae_hist_int_clr</td></tr><tr><td><code>DSP2_MISC_RG_AWB3_INT_CLR</code></td><td>12</td><td>1</td><td>w1p</td><td>0x0</td><td>[12] rg_awb3_int_clr</td></tr><tr><td><code>DSP2_MISC_RG_DP_SEOF0_INT_CLR</code></td><td>13</td><td>1</td><td>w1p</td><td>0x0</td><td>[13] rg_dp_seof0_int_clr</td></tr><tr><td><code>DSP2_MISC_RG_SEOF4_INT_CLR</code></td><td>14</td><td>1</td><td>w1p</td><td>0x0</td><td>[14] rg_seof4_int_clr</td></tr><tr><td><code>RESERVED_15_31</code></td><td>31:15</td><td>17</td><td>rsvd</td><td>0x0</td><td>[31:15] reserved_15_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — int_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_AE_INT_MASK</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] rg_ae_int_mask</td></tr><tr><td><code>DSP2_MISC_RG_AWB_INT_MASK</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] rg_awb_int_mask</td></tr><tr><td><code>DSP2_MISC_RG_WDR_INT_MASK</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] rg_wdr_int_mask</td></tr><tr><td><code>DSP2_MISC_RG_AWB2_INT_MASK</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] rg_awb2_int_mask</td></tr><tr><td><code>DSP2_MISC_RG_OSD_PB_INT_MASK</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] rg_osd_pb_int_mask</td></tr><tr><td><code>RESERVED_5_7</code></td><td>7:5</td><td>3</td><td>rsvd</td><td>0x0</td><td>[7: 5] reserved_5_7</td></tr><tr><td><code>DSP2_MISC_RG_SEOF1_INT_MASK</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] rg_seof1_int_mask</td></tr><tr><td><code>DSP2_MISC_RG_SEOF1_INT_EDGE</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] rg_seof1_int_edge</td></tr><tr><td><code>DSP2_MISC_RG_SEOF1_INT_SRC</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x2</td><td>[11:10] rg_seof1_int_src</td></tr><tr><td><code>DSP2_MISC_RG_SEOF2_INT_MASK</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] rg_seof2_int_mask</td></tr><tr><td><code>DSP2_MISC_RG_SEOF2_INT_EDGE</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] rg_seof2_int_edge</td></tr><tr><td><code>DSP2_MISC_RG_SEOF2_INT_SRC</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x2</td><td>[15:14] rg_seof2_int_src</td></tr><tr><td><code>DSP2_MISC_RG_SEOF3_INT_MASK</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] rg_seof3_int_mask</td></tr><tr><td><code>DSP2_MISC_RG_SEOF3_INT_EDGE</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] rg_seof3_int_edge</td></tr><tr><td><code>DSP2_MISC_RG_SEOF3_INT_SRC</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x2</td><td>[19:18] rg_seof3_int_src</td></tr><tr><td><code>DSP2_MISC_RG_AE_HIST_INT_MASK</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] rg_ae_hist_int_mask</td></tr><tr><td><code>DSP2_MISC_RG_AWB3_INT_MASK</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] rg_awb3_int_mask</td></tr><tr><td><code>DSP2_MISC_RG_DP_SEOF0_INT_SRC</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] rg_dp_seof0_int_src</td></tr><tr><td><code>DSP2_MISC_RG_DP_SEOF0_INT_EDGE</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] rg_dp_seof0_int_edge</td></tr><tr><td><code>DSP2_MISC_RG_DP_SEOF0_INT_MASK</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] rg_dp_seof0_int_mask</td></tr><tr><td><code>RESERVED_25_27</code></td><td>27:25</td><td>3</td><td>rsvd</td><td>0x0</td><td>[27:25] reserved_25_27</td></tr><tr><td><code>DSP2_MISC_RG_SEOF4_INT_MASK</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] rg_seof4_int_mask</td></tr><tr><td><code>DSP2_MISC_RG_SEOF4_INT_EDGE</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] rg_seof4_int_edge</td></tr><tr><td><code>DSP2_MISC_RG_SEOF4_INT_SRC</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x2</td><td>[31:30] rg_seof4_int_src</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — dsp2_id_yuv</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_YUV_IDGEN_RST</code></td><td>0</td><td>1</td><td>w1p</td><td>0x0</td><td>[0] reg_yuv_idgen_rst</td></tr><tr><td><code>DSP2_MISC_REG_YUV_IDGEN_EDGE</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] reg_yuv_idgen_edge</td></tr><tr><td><code>RESERVED_2_15</code></td><td>15:2</td><td>14</td><td>rsvd</td><td>0x0</td><td>[15: 2] reserved_2_15</td></tr><tr><td><code>DSP2_MISC_REG_YUV_IDGEN_CNT_INCR</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] reg_yuv_idgen_cnt_incr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — dvp_reshape</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_RSHP_TGL_COUNT</code></td><td>4:0</td><td>5</td><td>r/w</td><td>0x0</td><td>[4: 0] reg_rshp_tgl_count</td></tr><tr><td><code>DSP2_MISC_REG_RSHP_HSYNC_INV</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] reg_rshp_hsync_inv</td></tr><tr><td><code>DSP2_MISC_REG_RSHP_VSYNC_INV</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] reg_rshp_vsync_inv</td></tr><tr><td><code>DSP2_MISC_REG_RSHP_CLR</code></td><td>7</td><td>1</td><td>w1p</td><td>0x0</td><td>[7] reg_rshp_clr</td></tr><tr><td><code>DSP2_MISC_REG_RSHP_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] reg_rshp_en</td></tr><tr><td><code>RESERVED_9_31</code></td><td>31:9</td><td>23</td><td>rsvd</td><td>0x0</td><td>[31: 9] reserved_9_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — scalerA_i_size</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_SCALERA_I_W</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x780</td><td>[10: 0] rg_scalerA_i_w</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>DSP2_MISC_RG_SCALERA_I_H</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x438</td><td>[26:16] rg_scalerA_i_h</td></tr><tr><td><code>DSP2_MISC_RG_SCLRA_SW_SH</code></td><td>27</td><td>1</td><td>w1p</td><td>0x0</td><td>[27] rg_sclrA_sw_sh</td></tr><tr><td><code>DSP2_MISC_RG_SCALERA_BYPASS</code></td><td>28</td><td>1</td><td>r/w</td><td>0x1</td><td>[28] rg_scalerA_bypass</td></tr><tr><td><code>DSP2_MISC_RG_SCALERA_SEL</code></td><td>31:29</td><td>3</td><td>r/w</td><td>0x0</td><td>[31:29] rg_scalerA_sel</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — scalerA_o_size</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_SCALERA_O_W</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x500</td><td>[10: 0] rg_scalerA_o_w</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>DSP2_MISC_RG_SCALERA_O_H</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x2d0</td><td>[26:16] rg_scalerA_o_h</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — scalerB_i_size</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_SCALERB_I_W</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x780</td><td>[10: 0] rg_scalerB_i_w</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>DSP2_MISC_RG_SCALERB_I_H</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x438</td><td>[26:16] rg_scalerB_i_h</td></tr><tr><td><code>DSP2_MISC_RG_SCLRB_SW_SH</code></td><td>27</td><td>1</td><td>w1p</td><td>0x0</td><td>[27] rg_sclrB_sw_sh</td></tr><tr><td><code>DSP2_MISC_RG_SCALERB_BYPASS</code></td><td>28</td><td>1</td><td>r/w</td><td>0x1</td><td>[28] rg_scalerB_bypass</td></tr><tr><td><code>DSP2_MISC_RG_SCALERB_SEL</code></td><td>31:29</td><td>3</td><td>r/w</td><td>0x0</td><td>[31:29] rg_scalerB_sel</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4c">
+  <h4>0x04C — scalerB_o_size</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_SCALERB_O_W</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x500</td><td>[10: 0] rg_scalerB_o_w</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>DSP2_MISC_RG_SCALERB_O_H</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x2d0</td><td>[26:16] rg_scalerB_o_h</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50">
+  <h4>0x050 — scalerC_i_size</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_SCALERC_I_W</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x780</td><td>[10: 0] rg_scalerC_i_w</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>DSP2_MISC_RG_SCALERC_I_H</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x438</td><td>[26:16] rg_scalerC_i_h</td></tr><tr><td><code>DSP2_MISC_RG_SCLRC_SW_SH</code></td><td>27</td><td>1</td><td>w1p</td><td>0x0</td><td>[27] rg_sclrC_sw_sh</td></tr><tr><td><code>DSP2_MISC_RG_SCALERC_BYPASS</code></td><td>28</td><td>1</td><td>r/w</td><td>0x1</td><td>[28] rg_scalerC_bypass</td></tr><tr><td><code>DSP2_MISC_RG_SCALERC_SEL</code></td><td>31:29</td><td>3</td><td>r/w</td><td>0x0</td><td>[31:29] rg_scalerC_sel</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r54">
+  <h4>0x054 — scalerC_o_size</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_SCALERC_O_W</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x500</td><td>[10: 0] rg_scalerC_o_w</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>DSP2_MISC_RG_SCALERC_O_H</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x2d0</td><td>[26:16] rg_scalerC_o_h</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r58">
+  <h4>0x058 — scalerD_i_size</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_SCALERD_I_W</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x780</td><td>[10: 0] rg_scalerD_i_w</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>DSP2_MISC_RG_SCALERD_I_H</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x438</td><td>[26:16] rg_scalerD_i_h</td></tr><tr><td><code>DSP2_MISC_RG_SCLRD_SW_SH</code></td><td>27</td><td>1</td><td>w1p</td><td>0x0</td><td>[27] rg_sclrD_sw_sh</td></tr><tr><td><code>DSP2_MISC_RG_SCALERD_BYPASS</code></td><td>28</td><td>1</td><td>r/w</td><td>0x1</td><td>[28] rg_scalerD_bypass</td></tr><tr><td><code>DSP2_MISC_RG_SCALERD_SEL</code></td><td>31:29</td><td>3</td><td>r/w</td><td>0x0</td><td>[31:29] rg_scalerD_sel</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r5c">
+  <h4>0x05C — scalerD_o_size</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_SCALERD_O_W</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x500</td><td>[10: 0] rg_scalerD_o_w</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>DSP2_MISC_RG_SCALERD_O_H</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x2d0</td><td>[26:16] rg_scalerD_o_h</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r60">
+  <h4>0x060 — disp_config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_3</code></td><td>3:0</td><td>4</td><td>rsvd</td><td>0x0</td><td>[3: 0] reserved_0_3</td></tr><tr><td><code>DSP2_MISC_RG_DISP_BT656_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] rg_disp_bt656_en</td></tr><tr><td><code>DSP2_MISC_RG_DISP_BT1120_EN</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] rg_disp_bt1120_en</td></tr><tr><td><code>DSP2_MISC_RG_DISP_DPI_EN</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] rg_disp_dpi_en</td></tr><tr><td><code>DSP2_MISC_RG_DISP_HDMI_EN</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] rg_disp_hdmi_en</td></tr><tr><td><code>DSP2_MISC_RG_DISP_MUX_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] rg_disp_mux_sel</td></tr><tr><td><code>RESERVED_10_11</code></td><td>11:10</td><td>2</td><td>rsvd</td><td>0x0</td><td>[11:10] reserved_10_11</td></tr><tr><td><code>DSP2_MISC_RG_OSDDP_SEL</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x0</td><td>[13:12] rg_osdDP_sel</td></tr><tr><td><code>RESERVED_14_30</code></td><td>30:14</td><td>17</td><td>rsvd</td><td>0x0</td><td>[30:14] reserved_14_30</td></tr><tr><td><code>DSP2_MISC_RG_DISP_CLKO_INV</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] rg_disp_clko_inv</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r64">
+  <h4>0x064 — disp_dpi_config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_DISP_DPI_HS_W</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x8</td><td>[7: 0] rg_disp_dpi_hs_w</td></tr><tr><td><code>DSP2_MISC_RG_DISP_DPI_HFP_W</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x10</td><td>[15: 8] rg_disp_dpi_hfp_w</td></tr><tr><td><code>DSP2_MISC_RG_DISP_DPI_VS_W</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x2</td><td>[23:16] rg_disp_dpi_vs_w</td></tr><tr><td><code>DSP2_MISC_RG_DISP_DPI_VFP_W</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x4</td><td>[31:24] rg_disp_dpi_vfp_w</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r68">
+  <h4>0x068 — disp_yuv_rgb_config_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_DISP_Y2R_PRE_0</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x0</td><td>[8: 0] rg_disp_y2r_pre_0</td></tr><tr><td><code>RESERVED_9</code></td><td>9</td><td>1</td><td>rsvd</td><td>0x0</td><td>[9] reserved_9</td></tr><tr><td><code>DSP2_MISC_RG_DISP_Y2R_PRE_1</code></td><td>18:10</td><td>9</td><td>r/w</td><td>0x0</td><td>[18:10] rg_disp_y2r_pre_1</td></tr><tr><td><code>RESERVED_19</code></td><td>19</td><td>1</td><td>rsvd</td><td>0x0</td><td>[19] reserved_19</td></tr><tr><td><code>DSP2_MISC_RG_DISP_Y2R_PRE_2</code></td><td>28:20</td><td>9</td><td>r/w</td><td>0x0</td><td>[28:20] rg_disp_y2r_pre_2</td></tr><tr><td><code>RESERVED_29_30</code></td><td>30:29</td><td>2</td><td>rsvd</td><td>0x0</td><td>[30:29] reserved_29_30</td></tr><tr><td><code>DSP2_MISC_RG_DISP_Y2R_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x1</td><td>[31] rg_disp_y2r_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r6c">
+  <h4>0x06C — disp_yuv_rgb_config_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_DISP_Y2R_POS_0</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x0</td><td>[8: 0] rg_disp_y2r_pos_0</td></tr><tr><td><code>RESERVED_9</code></td><td>9</td><td>1</td><td>rsvd</td><td>0x0</td><td>[9] reserved_9</td></tr><tr><td><code>DSP2_MISC_RG_DISP_Y2R_POS_1</code></td><td>18:10</td><td>9</td><td>r/w</td><td>0x0</td><td>[18:10] rg_disp_y2r_pos_1</td></tr><tr><td><code>RESERVED_19</code></td><td>19</td><td>1</td><td>rsvd</td><td>0x0</td><td>[19] reserved_19</td></tr><tr><td><code>DSP2_MISC_RG_DISP_Y2R_POS_2</code></td><td>28:20</td><td>9</td><td>r/w</td><td>0x0</td><td>[28:20] rg_disp_y2r_pos_2</td></tr><tr><td><code>RESERVED_29_31</code></td><td>31:29</td><td>3</td><td>rsvd</td><td>0x0</td><td>[31:29] reserved_29_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r70">
+  <h4>0x070 — disp_yuv_rgb_config_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_DISP_Y2R_MTX_00</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] rg_disp_y2r_mtx_00</td></tr><tr><td><code>DSP2_MISC_RG_DISP_Y2R_MTX_01</code></td><td>23:12</td><td>12</td><td>r/w</td><td>0x0</td><td>[23:12] rg_disp_y2r_mtx_01</td></tr><tr><td><code>DSP2_MISC_RG_DISP_Y2R_MTX_02_L</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] rg_disp_y2r_mtx_02_l</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r74">
+  <h4>0x074 — disp_yuv_rgb_config_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_DISP_Y2R_MTX_02_U</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x0</td><td>[3: 0] rg_disp_y2r_mtx_02_u</td></tr><tr><td><code>DSP2_MISC_RG_DISP_Y2R_MTX_10</code></td><td>15:4</td><td>12</td><td>r/w</td><td>0x0</td><td>[15: 4] rg_disp_y2r_mtx_10</td></tr><tr><td><code>DSP2_MISC_RG_DISP_Y2R_MTX_11</code></td><td>27:16</td><td>12</td><td>r/w</td><td>0x0</td><td>[27:16] rg_disp_y2r_mtx_11</td></tr><tr><td><code>DSP2_MISC_RG_DISP_Y2R_MTX_12_L</code></td><td>31:28</td><td>4</td><td>r/w</td><td>0x0</td><td>[31:28] rg_disp_y2r_mtx_12_l</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r78">
+  <h4>0x078 — disp_yuv_rgb_config_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_DISP_Y2R_MTX_12_U</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] rg_disp_y2r_mtx_12_u</td></tr><tr><td><code>DSP2_MISC_RG_DISP_Y2R_MTX_20</code></td><td>19:8</td><td>12</td><td>r/w</td><td>0x0</td><td>[19: 8] rg_disp_y2r_mtx_20</td></tr><tr><td><code>DSP2_MISC_RG_DISP_Y2R_MTX_21</code></td><td>31:20</td><td>12</td><td>r/w</td><td>0x0</td><td>[31:20] rg_disp_y2r_mtx_21</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7c">
+  <h4>0x07C — disp_yuv_rgb_config_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_DISP_Y2R_MTX_22</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] rg_disp_y2r_mtx_22</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r80">
+  <h4>0x080 — dsp2_subsys_bus_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_DSP2_SUB_PCLK_FORCE_ON</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] rg_dsp2_sub_pclk_force_on</td></tr><tr><td><code>DSP2_MISC_RG_DSP2_PERI_PCLK_FORCE_ON</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] rg_dsp2_peri_pclk_force_on</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra0">
+  <h4>0x0A0 — osdA_i_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_OSD_PB_SEL</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] rg_osd_pb_sel</td></tr><tr><td><code>RESERVED_1_28</code></td><td>28:1</td><td>28</td><td>rsvd</td><td>0x0</td><td>[28: 1] reserved_1_28</td></tr><tr><td><code>DSP2_MISC_RG_OSDA_SEL</code></td><td>31:29</td><td>3</td><td>r/w</td><td>0x0</td><td>[31:29] rg_osdA_sel</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra4">
+  <h4>0x0A4 — osdB_i_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_28</code></td><td>28:0</td><td>29</td><td>rsvd</td><td>0x0</td><td>[28: 0] reserved_0_28</td></tr><tr><td><code>DSP2_MISC_RG_OSDB_SEL</code></td><td>31:29</td><td>3</td><td>r/w</td><td>0x0</td><td>[31:29] rg_osdB_sel</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra8">
+  <h4>0x0A8 — osdC_i_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_28</code></td><td>28:0</td><td>29</td><td>rsvd</td><td>0x0</td><td>[28: 0] reserved_0_28</td></tr><tr><td><code>DSP2_MISC_RG_OSDC_SEL</code></td><td>31:29</td><td>3</td><td>r/w</td><td>0x0</td><td>[31:29] rg_osdC_sel</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rac">
+  <h4>0x0AC — osdD_i_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_28</code></td><td>28:0</td><td>29</td><td>rsvd</td><td>0x0</td><td>[28: 0] reserved_0_28</td></tr><tr><td><code>DSP2_MISC_RG_OSDD_SEL</code></td><td>31:29</td><td>3</td><td>r/w</td><td>0x0</td><td>[31:29] rg_osdD_sel</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc0">
+  <h4>0x0C0 — dsp2_subsys_dbg_sel</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DSP2_SUB_DBG_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_dsp2_sub_dbg_en</td></tr><tr><td><code>RESERVED_1_3</code></td><td>3:1</td><td>3</td><td>rsvd</td><td>0x0</td><td>[3: 1] reserved_1_3</td></tr><tr><td><code>DSP2_MISC_REG_DSP2_SUB_DBG_SEL</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0x0</td><td>[7: 4] reg_dsp2_sub_dbg_sel</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rfc">
+  <h4>0x0FC — DSP2_MISC_Dummy</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_DUMMY_REG</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffff0000</td><td>[31: 0] dummy_reg</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r100">
+  <h4>0x100 — adjA_ctrl_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_ADJA_ADJ_EB</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_adjA_adj_eb</td></tr><tr><td><code>DSP2_MISC_REG_ADJA_Y_LUMA</code></td><td>9:1</td><td>9</td><td>r/w</td><td>0x0</td><td>[9: 1] reg_adjA_y_luma</td></tr><tr><td><code>DSP2_MISC_REG_ADJA_Y_MUL0</code></td><td>20:10</td><td>11</td><td>r/w</td><td>0x380</td><td>[20:10] reg_adjA_y_mul0</td></tr><tr><td><code>DSP2_MISC_REG_ADJA_Y_MUL1</code></td><td>31:21</td><td>11</td><td>r/w</td><td>0x35e</td><td>[31:21] reg_adjA_y_mul1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r104">
+  <h4>0x104 — adjA_ctrl_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_ADJA_Y_MIN</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x10</td><td>[7: 0] reg_adjA_y_min</td></tr><tr><td><code>DSP2_MISC_REG_ADJA_Y_MAX</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xeb</td><td>[15: 8] reg_adjA_y_max</td></tr><tr><td><code>DSP2_MISC_REG_ADJA_UV_MIN</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x10</td><td>[23:16] reg_adjA_uv_min</td></tr><tr><td><code>DSP2_MISC_REG_ADJA_UV_MAX</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf0</td><td>[31:24] reg_adjA_uv_max</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r108">
+  <h4>0x108 — adjA_ctrl_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_ADJA_SEL</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x0</td><td>[3: 0] rg_adjA_sel</td></tr><tr><td><code>RESERVED_4_9</code></td><td>9:4</td><td>6</td><td>rsvd</td><td>0x0</td><td>[9: 4] reserved_4_9</td></tr><tr><td><code>DSP2_MISC_REG_ADJA_UV_MUL0</code></td><td>20:10</td><td>11</td><td>r/w</td><td>0x380</td><td>[20:10] reg_adjA_uv_mul0</td></tr><tr><td><code>DSP2_MISC_REG_ADJA_UV_MUL1</code></td><td>31:21</td><td>11</td><td>r/w</td><td>0x387</td><td>[31:21] reg_adjA_uv_mul1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r110">
+  <h4>0x110 — adjB_ctrl_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_ADJB_ADJ_EB</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_adjB_adj_eb</td></tr><tr><td><code>DSP2_MISC_REG_ADJB_Y_LUMA</code></td><td>9:1</td><td>9</td><td>r/w</td><td>0x0</td><td>[9: 1] reg_adjB_y_luma</td></tr><tr><td><code>DSP2_MISC_REG_ADJB_Y_MUL0</code></td><td>20:10</td><td>11</td><td>r/w</td><td>0x380</td><td>[20:10] reg_adjB_y_mul0</td></tr><tr><td><code>DSP2_MISC_REG_ADJB_Y_MUL1</code></td><td>31:21</td><td>11</td><td>r/w</td><td>0x35e</td><td>[31:21] reg_adjB_y_mul1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r114">
+  <h4>0x114 — adjB_ctrl_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_ADJB_Y_MIN</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x10</td><td>[7: 0] reg_adjB_y_min</td></tr><tr><td><code>DSP2_MISC_REG_ADJB_Y_MAX</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xeb</td><td>[15: 8] reg_adjB_y_max</td></tr><tr><td><code>DSP2_MISC_REG_ADJB_UV_MIN</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x10</td><td>[23:16] reg_adjB_uv_min</td></tr><tr><td><code>DSP2_MISC_REG_ADJB_UV_MAX</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf0</td><td>[31:24] reg_adjB_uv_max</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r118">
+  <h4>0x118 — adjB_ctrl_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_ADJB_SEL</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x0</td><td>[3: 0] rg_adjB_sel</td></tr><tr><td><code>RESERVED_4_9</code></td><td>9:4</td><td>6</td><td>rsvd</td><td>0x0</td><td>[9: 4] reserved_4_9</td></tr><tr><td><code>DSP2_MISC_REG_ADJB_UV_MUL0</code></td><td>20:10</td><td>11</td><td>r/w</td><td>0x380</td><td>[20:10] reg_adjB_uv_mul0</td></tr><tr><td><code>DSP2_MISC_REG_ADJB_UV_MUL1</code></td><td>31:21</td><td>11</td><td>r/w</td><td>0x387</td><td>[31:21] reg_adjB_uv_mul1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r120">
+  <h4>0x120 — adjC_ctrl_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_ADJC_ADJ_EB</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_adjC_adj_eb</td></tr><tr><td><code>DSP2_MISC_REG_ADJC_Y_LUMA</code></td><td>9:1</td><td>9</td><td>r/w</td><td>0x0</td><td>[9: 1] reg_adjC_y_luma</td></tr><tr><td><code>DSP2_MISC_REG_ADJC_Y_MUL0</code></td><td>20:10</td><td>11</td><td>r/w</td><td>0x380</td><td>[20:10] reg_adjC_y_mul0</td></tr><tr><td><code>DSP2_MISC_REG_ADJC_Y_MUL1</code></td><td>31:21</td><td>11</td><td>r/w</td><td>0x35e</td><td>[31:21] reg_adjC_y_mul1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r124">
+  <h4>0x124 — adjC_ctrl_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_ADJC_Y_MIN</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x10</td><td>[7: 0] reg_adjC_y_min</td></tr><tr><td><code>DSP2_MISC_REG_ADJC_Y_MAX</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xeb</td><td>[15: 8] reg_adjC_y_max</td></tr><tr><td><code>DSP2_MISC_REG_ADJC_UV_MIN</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x10</td><td>[23:16] reg_adjC_uv_min</td></tr><tr><td><code>DSP2_MISC_REG_ADJC_UV_MAX</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf0</td><td>[31:24] reg_adjC_uv_max</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r128">
+  <h4>0x128 — adjC_ctrl_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_ADJC_SEL</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x0</td><td>[3: 0] rg_adjC_sel</td></tr><tr><td><code>RESERVED_4_9</code></td><td>9:4</td><td>6</td><td>rsvd</td><td>0x0</td><td>[9: 4] reserved_4_9</td></tr><tr><td><code>DSP2_MISC_REG_ADJC_UV_MUL0</code></td><td>20:10</td><td>11</td><td>r/w</td><td>0x380</td><td>[20:10] reg_adjC_uv_mul0</td></tr><tr><td><code>DSP2_MISC_REG_ADJC_UV_MUL1</code></td><td>31:21</td><td>11</td><td>r/w</td><td>0x387</td><td>[31:21] reg_adjC_uv_mul1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r130">
+  <h4>0x130 — adjD_ctrl_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_ADJD_ADJ_EB</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_adjD_adj_eb</td></tr><tr><td><code>DSP2_MISC_REG_ADJD_Y_LUMA</code></td><td>9:1</td><td>9</td><td>r/w</td><td>0x0</td><td>[9: 1] reg_adjD_y_luma</td></tr><tr><td><code>DSP2_MISC_REG_ADJD_Y_MUL0</code></td><td>20:10</td><td>11</td><td>r/w</td><td>0x380</td><td>[20:10] reg_adjD_y_mul0</td></tr><tr><td><code>DSP2_MISC_REG_ADJD_Y_MUL1</code></td><td>31:21</td><td>11</td><td>r/w</td><td>0x35e</td><td>[31:21] reg_adjD_y_mul1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r134">
+  <h4>0x134 — adjD_ctrl_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_ADJD_Y_MIN</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x10</td><td>[7: 0] reg_adjD_y_min</td></tr><tr><td><code>DSP2_MISC_REG_ADJD_Y_MAX</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xeb</td><td>[15: 8] reg_adjD_y_max</td></tr><tr><td><code>DSP2_MISC_REG_ADJD_UV_MIN</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x10</td><td>[23:16] reg_adjD_uv_min</td></tr><tr><td><code>DSP2_MISC_REG_ADJD_UV_MAX</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf0</td><td>[31:24] reg_adjD_uv_max</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r138">
+  <h4>0x138 — adjD_ctrl_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_ADJD_SEL</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x0</td><td>[3: 0] rg_adjD_sel</td></tr><tr><td><code>RESERVED_4_9</code></td><td>9:4</td><td>6</td><td>rsvd</td><td>0x0</td><td>[9: 4] reserved_4_9</td></tr><tr><td><code>DSP2_MISC_REG_ADJD_UV_MUL0</code></td><td>20:10</td><td>11</td><td>r/w</td><td>0x380</td><td>[20:10] reg_adjD_uv_mul0</td></tr><tr><td><code>DSP2_MISC_REG_ADJD_UV_MUL1</code></td><td>31:21</td><td>11</td><td>r/w</td><td>0x387</td><td>[31:21] reg_adjD_uv_mul1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r160">
+  <h4>0x160 — y2rA_config_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_Y2RA_PRE_0</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x0</td><td>[8: 0] rg_y2rA_pre_0</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MISC_RG_Y2RA_POS_0</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x0</td><td>[24:16] rg_y2rA_pos_0</td></tr><tr><td><code>RESERVED_25_26</code></td><td>26:25</td><td>2</td><td>rsvd</td><td>0x0</td><td>[26:25] reserved_25_26</td></tr><tr><td><code>DSP2_MISC_RG_Y2RA_EN</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] rg_y2rA_en</td></tr><tr><td><code>DSP2_MISC_RG_Y2RA_SEL</code></td><td>31:28</td><td>4</td><td>r/w</td><td>0x0</td><td>[31:28] rg_y2rA_sel</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r164">
+  <h4>0x164 — y2rA_config_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_Y2RA_PRE_1</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x0</td><td>[8: 0] rg_y2rA_pre_1</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MISC_RG_Y2RA_POS_1</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x0</td><td>[24:16] rg_y2rA_pos_1</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r168">
+  <h4>0x168 — y2rA_config_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_Y2RA_PRE_2</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x0</td><td>[8: 0] rg_y2rA_pre_2</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MISC_RG_Y2RA_POS_2</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x0</td><td>[24:16] rg_y2rA_pos_2</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r16c">
+  <h4>0x16C — y2rA_config_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_Y2RA_MTX_00</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] rg_y2rA_mtx_00</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>DSP2_MISC_RG_Y2RA_MTX_01</code></td><td>27:16</td><td>12</td><td>r/w</td><td>0x0</td><td>[27:16] rg_y2rA_mtx_01</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r170">
+  <h4>0x170 — y2rA_config_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_Y2RA_MTX_02</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] rg_y2rA_mtx_02</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>DSP2_MISC_RG_Y2RA_MTX_10</code></td><td>27:16</td><td>12</td><td>r/w</td><td>0x0</td><td>[27:16] rg_y2rA_mtx_10</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r174">
+  <h4>0x174 — y2rA_config_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_Y2RA_MTX_11</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] rg_y2rA_mtx_11</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>DSP2_MISC_RG_Y2RA_MTX_12</code></td><td>27:16</td><td>12</td><td>r/w</td><td>0x0</td><td>[27:16] rg_y2rA_mtx_12</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r178">
+  <h4>0x178 — y2rA_config_6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_Y2RA_MTX_20</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] rg_y2rA_mtx_20</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>DSP2_MISC_RG_Y2RA_MTX_21</code></td><td>27:16</td><td>12</td><td>r/w</td><td>0x0</td><td>[27:16] rg_y2rA_mtx_21</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r17c">
+  <h4>0x17C — y2rA_config_7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_Y2RA_MTX_22</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] rg_y2rA_mtx_22</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r180">
+  <h4>0x180 — disp_rgb2yuv_config_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_DISP_R2Y_PRE_0</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x0</td><td>[8: 0] rg_disp_r2y_pre_0</td></tr><tr><td><code>RESERVED_9</code></td><td>9</td><td>1</td><td>rsvd</td><td>0x0</td><td>[9] reserved_9</td></tr><tr><td><code>DSP2_MISC_RG_DISP_R2Y_PRE_1</code></td><td>18:10</td><td>9</td><td>r/w</td><td>0x0</td><td>[18:10] rg_disp_r2y_pre_1</td></tr><tr><td><code>RESERVED_19</code></td><td>19</td><td>1</td><td>rsvd</td><td>0x0</td><td>[19] reserved_19</td></tr><tr><td><code>DSP2_MISC_RG_DISP_R2Y_PRE_2</code></td><td>28:20</td><td>9</td><td>r/w</td><td>0x0</td><td>[28:20] rg_disp_r2y_pre_2</td></tr><tr><td><code>RESERVED_29_30</code></td><td>30:29</td><td>2</td><td>rsvd</td><td>0x0</td><td>[30:29] reserved_29_30</td></tr><tr><td><code>DSP2_MISC_RG_DISP_R2Y_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x1</td><td>[31] rg_disp_r2y_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r184">
+  <h4>0x184 — disp_rgb2yuv_config_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_DISP_R2Y_POS_0</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x0</td><td>[8: 0] rg_disp_r2y_pos_0</td></tr><tr><td><code>RESERVED_9</code></td><td>9</td><td>1</td><td>rsvd</td><td>0x0</td><td>[9] reserved_9</td></tr><tr><td><code>DSP2_MISC_RG_DISP_R2Y_POS_1</code></td><td>18:10</td><td>9</td><td>r/w</td><td>0x80</td><td>[18:10] rg_disp_r2y_pos_1</td></tr><tr><td><code>RESERVED_19</code></td><td>19</td><td>1</td><td>rsvd</td><td>0x0</td><td>[19] reserved_19</td></tr><tr><td><code>DSP2_MISC_RG_DISP_R2Y_POS_2</code></td><td>28:20</td><td>9</td><td>r/w</td><td>0x80</td><td>[28:20] rg_disp_r2y_pos_2</td></tr><tr><td><code>RESERVED_29_31</code></td><td>31:29</td><td>3</td><td>rsvd</td><td>0x0</td><td>[31:29] reserved_29_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r188">
+  <h4>0x188 — disp_rgb2yuv_config_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_DISP_R2Y_MTX_00</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x99</td><td>[11: 0] rg_disp_r2y_mtx_00</td></tr><tr><td><code>DSP2_MISC_RG_DISP_R2Y_MTX_01</code></td><td>23:12</td><td>12</td><td>r/w</td><td>0x12d</td><td>[23:12] rg_disp_r2y_mtx_01</td></tr><tr><td><code>DSP2_MISC_RG_DISP_R2Y_MTX_02_L</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x3a</td><td>[31:24] rg_disp_r2y_mtx_02_l</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18c">
+  <h4>0x18C — disp_rgb2yuv_config_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_DISP_R2Y_MTX_02_U</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x0</td><td>[3: 0] rg_disp_r2y_mtx_02_u</td></tr><tr><td><code>DSP2_MISC_RG_DISP_R2Y_MTX_10</code></td><td>15:4</td><td>12</td><td>r/w</td><td>0xfa9</td><td>[15: 4] rg_disp_r2y_mtx_10</td></tr><tr><td><code>DSP2_MISC_RG_DISP_R2Y_MTX_11</code></td><td>27:16</td><td>12</td><td>r/w</td><td>0xf57</td><td>[27:16] rg_disp_r2y_mtx_11</td></tr><tr><td><code>DSP2_MISC_RG_DISP_R2Y_MTX_12_L</code></td><td>31:28</td><td>4</td><td>r/w</td><td>0x0</td><td>[31:28] rg_disp_r2y_mtx_12_l</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r190">
+  <h4>0x190 — disp_rgb2yuv_config_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_DISP_R2Y_MTX_12_U</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x10</td><td>[7: 0] rg_disp_r2y_mtx_12_u</td></tr><tr><td><code>DSP2_MISC_RG_DISP_R2Y_MTX_20</code></td><td>19:8</td><td>12</td><td>r/w</td><td>0x100</td><td>[19: 8] rg_disp_r2y_mtx_20</td></tr><tr><td><code>DSP2_MISC_RG_DISP_R2Y_MTX_21</code></td><td>31:20</td><td>12</td><td>r/w</td><td>0xf29</td><td>[31:20] rg_disp_r2y_mtx_21</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r194">
+  <h4>0x194 — disp_rgb2yuv_config_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_RG_DISP_R2Y_MTX_22</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0xfd7</td><td>[11: 0] rg_disp_r2y_mtx_22</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c0">
+  <h4>0x1C0 — cropA_hsync</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_CROPA_HSYNC_START</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] reg_cropA_hsync_start</td></tr><tr><td><code>DSP2_MISC_REG_CROPA_HSYNC_END</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0xffff</td><td>[31:16] reg_cropA_hsync_end</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c4">
+  <h4>0x1C4 — cropA_vsync</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_CROPA_VSYNC_START</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] reg_cropA_vsync_start</td></tr><tr><td><code>DSP2_MISC_REG_CROPA_VSYNC_END</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0xffff</td><td>[31:16] reg_cropA_vsync_end</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c8">
+  <h4>0x1C8 — cropB_hsync</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_CROPB_HSYNC_START</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] reg_cropB_hsync_start</td></tr><tr><td><code>DSP2_MISC_REG_CROPB_HSYNC_END</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0xffff</td><td>[31:16] reg_cropB_hsync_end</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1cc">
+  <h4>0x1CC — cropB_vsync</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_CROPB_VSYNC_START</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] reg_cropB_vsync_start</td></tr><tr><td><code>DSP2_MISC_REG_CROPB_VSYNC_END</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0xffff</td><td>[31:16] reg_cropB_vsync_end</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1d0">
+  <h4>0x1D0 — cropC_hsync</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_CROPC_HSYNC_START</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] reg_cropC_hsync_start</td></tr><tr><td><code>DSP2_MISC_REG_CROPC_HSYNC_END</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0xffff</td><td>[31:16] reg_cropC_hsync_end</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1d4">
+  <h4>0x1D4 — cropC_vsync</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_CROPC_VSYNC_START</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] reg_cropC_vsync_start</td></tr><tr><td><code>DSP2_MISC_REG_CROPC_VSYNC_END</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0xffff</td><td>[31:16] reg_cropC_vsync_end</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1d8">
+  <h4>0x1D8 — cropD_hsync</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_CROPD_HSYNC_START</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] reg_cropD_hsync_start</td></tr><tr><td><code>DSP2_MISC_REG_CROPD_HSYNC_END</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0xffff</td><td>[31:16] reg_cropD_hsync_end</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1dc">
+  <h4>0x1DC — cropD_vsync</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_CROPD_VSYNC_START</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] reg_cropD_vsync_start</td></tr><tr><td><code>DSP2_MISC_REG_CROPD_VSYNC_END</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0xffff</td><td>[31:16] reg_cropD_vsync_end</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1e0">
+  <h4>0x1E0 — crop_enable</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_CROPA_ENABLE</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_cropA_enable</td></tr><tr><td><code>DSP2_MISC_REG_CROPB_ENABLE</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] reg_cropB_enable</td></tr><tr><td><code>DSP2_MISC_REG_CROPC_ENABLE</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] reg_cropC_enable</td></tr><tr><td><code>DSP2_MISC_REG_CROPD_ENABLE</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] reg_cropD_enable</td></tr><tr><td><code>RESERVED_4_31</code></td><td>31:4</td><td>28</td><td>rsvd</td><td>0x0</td><td>[31: 4] reserved_4_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1fc">
+  <h4>0x1FC — disp_gma_cfg</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CH0_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] reg_dp_gma_ch0_en</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CH1_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] reg_dp_gma_ch1_en</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CH2_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] reg_dp_gma_ch2_en</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r200">
+  <h4>0x200 — disp_gma_curve_00</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_00</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_dp_gma_curve_00</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_01</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] reg_dp_gma_curve_01</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_02</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x2</td><td>[23:16] reg_dp_gma_curve_02</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_03</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x3</td><td>[31:24] reg_dp_gma_curve_03</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r204">
+  <h4>0x204 — disp_gma_curve_04</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_04</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x4</td><td>[7: 0] reg_dp_gma_curve_04</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_05</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x5</td><td>[15: 8] reg_dp_gma_curve_05</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_06</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x6</td><td>[23:16] reg_dp_gma_curve_06</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_07</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x7</td><td>[31:24] reg_dp_gma_curve_07</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r208">
+  <h4>0x208 — disp_gma_curve_08</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_08</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x8</td><td>[7: 0] reg_dp_gma_curve_08</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_09</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x9</td><td>[15: 8] reg_dp_gma_curve_09</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_0A</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xa</td><td>[23:16] reg_dp_gma_curve_0a</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_0B</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xb</td><td>[31:24] reg_dp_gma_curve_0b</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20c">
+  <h4>0x20C — disp_gma_curve_0c</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_0C</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xc</td><td>[7: 0] reg_dp_gma_curve_0c</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_0D</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xd</td><td>[15: 8] reg_dp_gma_curve_0d</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_0E</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xe</td><td>[23:16] reg_dp_gma_curve_0e</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_0F</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf</td><td>[31:24] reg_dp_gma_curve_0f</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r210">
+  <h4>0x210 — disp_gma_curve_10</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_10</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x10</td><td>[7: 0] reg_dp_gma_curve_10</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_11</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x11</td><td>[15: 8] reg_dp_gma_curve_11</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_12</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x12</td><td>[23:16] reg_dp_gma_curve_12</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_13</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x13</td><td>[31:24] reg_dp_gma_curve_13</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r214">
+  <h4>0x214 — disp_gma_curve_14</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_14</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x14</td><td>[7: 0] reg_dp_gma_curve_14</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_15</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x15</td><td>[15: 8] reg_dp_gma_curve_15</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_16</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x16</td><td>[23:16] reg_dp_gma_curve_16</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_17</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x17</td><td>[31:24] reg_dp_gma_curve_17</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r218">
+  <h4>0x218 — disp_gma_curve_18</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_18</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x18</td><td>[7: 0] reg_dp_gma_curve_18</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_19</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x19</td><td>[15: 8] reg_dp_gma_curve_19</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_1A</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1a</td><td>[23:16] reg_dp_gma_curve_1a</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_1B</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1b</td><td>[31:24] reg_dp_gma_curve_1b</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r21c">
+  <h4>0x21C — disp_gma_curve_1c</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_1C</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1c</td><td>[7: 0] reg_dp_gma_curve_1c</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_1D</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1d</td><td>[15: 8] reg_dp_gma_curve_1d</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_1E</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1e</td><td>[23:16] reg_dp_gma_curve_1e</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_1F</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1f</td><td>[31:24] reg_dp_gma_curve_1f</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r220">
+  <h4>0x220 — disp_gma_curve_20</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_20</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x20</td><td>[7: 0] reg_dp_gma_curve_20</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_21</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x21</td><td>[15: 8] reg_dp_gma_curve_21</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_22</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x22</td><td>[23:16] reg_dp_gma_curve_22</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_23</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x23</td><td>[31:24] reg_dp_gma_curve_23</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r224">
+  <h4>0x224 — disp_gma_curve_24</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_24</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x24</td><td>[7: 0] reg_dp_gma_curve_24</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_25</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x25</td><td>[15: 8] reg_dp_gma_curve_25</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_26</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x26</td><td>[23:16] reg_dp_gma_curve_26</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_27</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x27</td><td>[31:24] reg_dp_gma_curve_27</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r228">
+  <h4>0x228 — disp_gma_curve_28</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_28</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x28</td><td>[7: 0] reg_dp_gma_curve_28</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_29</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x29</td><td>[15: 8] reg_dp_gma_curve_29</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_2A</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x2a</td><td>[23:16] reg_dp_gma_curve_2a</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_2B</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x2b</td><td>[31:24] reg_dp_gma_curve_2b</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r22c">
+  <h4>0x22C — disp_gma_curve_2c</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_2C</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x2c</td><td>[7: 0] reg_dp_gma_curve_2c</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_2D</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x2d</td><td>[15: 8] reg_dp_gma_curve_2d</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_2E</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x2e</td><td>[23:16] reg_dp_gma_curve_2e</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_2F</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x2f</td><td>[31:24] reg_dp_gma_curve_2f</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r230">
+  <h4>0x230 — disp_gma_curve_30</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_30</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x30</td><td>[7: 0] reg_dp_gma_curve_30</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_31</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x31</td><td>[15: 8] reg_dp_gma_curve_31</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_32</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x32</td><td>[23:16] reg_dp_gma_curve_32</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_33</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x33</td><td>[31:24] reg_dp_gma_curve_33</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r234">
+  <h4>0x234 — disp_gma_curve_34</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_34</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x34</td><td>[7: 0] reg_dp_gma_curve_34</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_35</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x35</td><td>[15: 8] reg_dp_gma_curve_35</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_36</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x36</td><td>[23:16] reg_dp_gma_curve_36</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_37</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x37</td><td>[31:24] reg_dp_gma_curve_37</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r238">
+  <h4>0x238 — disp_gma_curve_38</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_38</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x38</td><td>[7: 0] reg_dp_gma_curve_38</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_39</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x39</td><td>[15: 8] reg_dp_gma_curve_39</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_3A</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x3a</td><td>[23:16] reg_dp_gma_curve_3a</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_3B</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x3b</td><td>[31:24] reg_dp_gma_curve_3b</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r23c">
+  <h4>0x23C — disp_gma_curve_3c</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_3C</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x3c</td><td>[7: 0] reg_dp_gma_curve_3c</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_3D</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x3d</td><td>[15: 8] reg_dp_gma_curve_3d</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_3E</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x3e</td><td>[23:16] reg_dp_gma_curve_3e</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_3F</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x3f</td><td>[31:24] reg_dp_gma_curve_3f</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r240">
+  <h4>0x240 — disp_gma_curve_40</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_40</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x40</td><td>[7: 0] reg_dp_gma_curve_40</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_41</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x41</td><td>[15: 8] reg_dp_gma_curve_41</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_42</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x42</td><td>[23:16] reg_dp_gma_curve_42</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_43</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x43</td><td>[31:24] reg_dp_gma_curve_43</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r244">
+  <h4>0x244 — disp_gma_curve_44</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_44</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x44</td><td>[7: 0] reg_dp_gma_curve_44</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_45</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x45</td><td>[15: 8] reg_dp_gma_curve_45</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_46</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x46</td><td>[23:16] reg_dp_gma_curve_46</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_47</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x47</td><td>[31:24] reg_dp_gma_curve_47</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r248">
+  <h4>0x248 — disp_gma_curve_48</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_48</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x48</td><td>[7: 0] reg_dp_gma_curve_48</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_49</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x49</td><td>[15: 8] reg_dp_gma_curve_49</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_4A</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x4a</td><td>[23:16] reg_dp_gma_curve_4a</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_4B</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x4b</td><td>[31:24] reg_dp_gma_curve_4b</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24c">
+  <h4>0x24C — disp_gma_curve_4c</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_4C</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x4c</td><td>[7: 0] reg_dp_gma_curve_4c</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_4D</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x4d</td><td>[15: 8] reg_dp_gma_curve_4d</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_4E</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x4e</td><td>[23:16] reg_dp_gma_curve_4e</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_4F</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x4f</td><td>[31:24] reg_dp_gma_curve_4f</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r250">
+  <h4>0x250 — disp_gma_curve_50</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_50</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x50</td><td>[7: 0] reg_dp_gma_curve_50</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_51</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x51</td><td>[15: 8] reg_dp_gma_curve_51</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_52</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x52</td><td>[23:16] reg_dp_gma_curve_52</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_53</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x53</td><td>[31:24] reg_dp_gma_curve_53</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r254">
+  <h4>0x254 — disp_gma_curve_54</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_54</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x54</td><td>[7: 0] reg_dp_gma_curve_54</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_55</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x55</td><td>[15: 8] reg_dp_gma_curve_55</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_56</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x56</td><td>[23:16] reg_dp_gma_curve_56</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_57</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x57</td><td>[31:24] reg_dp_gma_curve_57</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r258">
+  <h4>0x258 — disp_gma_curve_58</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_58</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x58</td><td>[7: 0] reg_dp_gma_curve_58</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_59</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x59</td><td>[15: 8] reg_dp_gma_curve_59</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_5A</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x5a</td><td>[23:16] reg_dp_gma_curve_5a</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_5B</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x5b</td><td>[31:24] reg_dp_gma_curve_5b</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r25c">
+  <h4>0x25C — disp_gma_curve_5c</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_5C</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x5c</td><td>[7: 0] reg_dp_gma_curve_5c</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_5D</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x5d</td><td>[15: 8] reg_dp_gma_curve_5d</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_5E</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x5e</td><td>[23:16] reg_dp_gma_curve_5e</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_5F</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x5f</td><td>[31:24] reg_dp_gma_curve_5f</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r260">
+  <h4>0x260 — disp_gma_curve_60</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_60</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x60</td><td>[7: 0] reg_dp_gma_curve_60</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_61</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x61</td><td>[15: 8] reg_dp_gma_curve_61</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_62</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x62</td><td>[23:16] reg_dp_gma_curve_62</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_63</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x63</td><td>[31:24] reg_dp_gma_curve_63</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r264">
+  <h4>0x264 — disp_gma_curve_64</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_64</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x64</td><td>[7: 0] reg_dp_gma_curve_64</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_65</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x65</td><td>[15: 8] reg_dp_gma_curve_65</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_66</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x66</td><td>[23:16] reg_dp_gma_curve_66</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_67</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x67</td><td>[31:24] reg_dp_gma_curve_67</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r268">
+  <h4>0x268 — disp_gma_curve_68</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_68</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x68</td><td>[7: 0] reg_dp_gma_curve_68</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_69</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x69</td><td>[15: 8] reg_dp_gma_curve_69</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_6A</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x6a</td><td>[23:16] reg_dp_gma_curve_6a</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_6B</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x6b</td><td>[31:24] reg_dp_gma_curve_6b</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r26c">
+  <h4>0x26C — disp_gma_curve_6c</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_6C</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x6c</td><td>[7: 0] reg_dp_gma_curve_6c</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_6D</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x6d</td><td>[15: 8] reg_dp_gma_curve_6d</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_6E</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x6e</td><td>[23:16] reg_dp_gma_curve_6e</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_6F</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x6f</td><td>[31:24] reg_dp_gma_curve_6f</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r270">
+  <h4>0x270 — disp_gma_curve_70</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_70</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x70</td><td>[7: 0] reg_dp_gma_curve_70</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_71</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x71</td><td>[15: 8] reg_dp_gma_curve_71</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_72</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x72</td><td>[23:16] reg_dp_gma_curve_72</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_73</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x73</td><td>[31:24] reg_dp_gma_curve_73</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r274">
+  <h4>0x274 — disp_gma_curve_74</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_74</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x74</td><td>[7: 0] reg_dp_gma_curve_74</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_75</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x75</td><td>[15: 8] reg_dp_gma_curve_75</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_76</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x76</td><td>[23:16] reg_dp_gma_curve_76</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_77</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x77</td><td>[31:24] reg_dp_gma_curve_77</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r278">
+  <h4>0x278 — disp_gma_curve_78</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_78</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x78</td><td>[7: 0] reg_dp_gma_curve_78</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_79</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x79</td><td>[15: 8] reg_dp_gma_curve_79</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_7A</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x7a</td><td>[23:16] reg_dp_gma_curve_7a</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_7B</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x7b</td><td>[31:24] reg_dp_gma_curve_7b</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r27c">
+  <h4>0x27C — disp_gma_curve_7c</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_7C</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x7c</td><td>[7: 0] reg_dp_gma_curve_7c</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_7D</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x7d</td><td>[15: 8] reg_dp_gma_curve_7d</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_7E</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x7e</td><td>[23:16] reg_dp_gma_curve_7e</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_7F</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x7f</td><td>[31:24] reg_dp_gma_curve_7f</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r280">
+  <h4>0x280 — disp_gma_curve_80</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_80</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x80</td><td>[7: 0] reg_dp_gma_curve_80</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_81</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x81</td><td>[15: 8] reg_dp_gma_curve_81</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_82</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x82</td><td>[23:16] reg_dp_gma_curve_82</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_83</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x83</td><td>[31:24] reg_dp_gma_curve_83</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r284">
+  <h4>0x284 — disp_gma_curve_84</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_84</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x84</td><td>[7: 0] reg_dp_gma_curve_84</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_85</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x85</td><td>[15: 8] reg_dp_gma_curve_85</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_86</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x86</td><td>[23:16] reg_dp_gma_curve_86</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_87</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x87</td><td>[31:24] reg_dp_gma_curve_87</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r288">
+  <h4>0x288 — disp_gma_curve_88</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_88</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x88</td><td>[7: 0] reg_dp_gma_curve_88</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_89</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x89</td><td>[15: 8] reg_dp_gma_curve_89</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_8A</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x8a</td><td>[23:16] reg_dp_gma_curve_8a</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_8B</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x8b</td><td>[31:24] reg_dp_gma_curve_8b</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28c">
+  <h4>0x28C — disp_gma_curve_8c</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_8C</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x8c</td><td>[7: 0] reg_dp_gma_curve_8c</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_8D</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x8d</td><td>[15: 8] reg_dp_gma_curve_8d</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_8E</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x8e</td><td>[23:16] reg_dp_gma_curve_8e</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_8F</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x8f</td><td>[31:24] reg_dp_gma_curve_8f</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r290">
+  <h4>0x290 — disp_gma_curve_90</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_90</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x90</td><td>[7: 0] reg_dp_gma_curve_90</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_91</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x91</td><td>[15: 8] reg_dp_gma_curve_91</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_92</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x92</td><td>[23:16] reg_dp_gma_curve_92</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_93</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x93</td><td>[31:24] reg_dp_gma_curve_93</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r294">
+  <h4>0x294 — disp_gma_curve_94</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_94</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x94</td><td>[7: 0] reg_dp_gma_curve_94</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_95</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x95</td><td>[15: 8] reg_dp_gma_curve_95</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_96</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x96</td><td>[23:16] reg_dp_gma_curve_96</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_97</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x97</td><td>[31:24] reg_dp_gma_curve_97</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r298">
+  <h4>0x298 — disp_gma_curve_98</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_98</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x98</td><td>[7: 0] reg_dp_gma_curve_98</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_99</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x99</td><td>[15: 8] reg_dp_gma_curve_99</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_9A</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x9a</td><td>[23:16] reg_dp_gma_curve_9a</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_9B</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x9b</td><td>[31:24] reg_dp_gma_curve_9b</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r29c">
+  <h4>0x29C — disp_gma_curve_9c</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_9C</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x9c</td><td>[7: 0] reg_dp_gma_curve_9c</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_9D</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x9d</td><td>[15: 8] reg_dp_gma_curve_9d</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_9E</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x9e</td><td>[23:16] reg_dp_gma_curve_9e</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_9F</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x9f</td><td>[31:24] reg_dp_gma_curve_9f</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2a0">
+  <h4>0x2A0 — disp_gma_curve_a0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_A0</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xa0</td><td>[7: 0] reg_dp_gma_curve_a0</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_A1</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xa1</td><td>[15: 8] reg_dp_gma_curve_a1</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_A2</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xa2</td><td>[23:16] reg_dp_gma_curve_a2</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_A3</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xa3</td><td>[31:24] reg_dp_gma_curve_a3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2a4">
+  <h4>0x2A4 — disp_gma_curve_a4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_A4</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xa4</td><td>[7: 0] reg_dp_gma_curve_a4</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_A5</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xa5</td><td>[15: 8] reg_dp_gma_curve_a5</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_A6</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xa6</td><td>[23:16] reg_dp_gma_curve_a6</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_A7</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xa7</td><td>[31:24] reg_dp_gma_curve_a7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2a8">
+  <h4>0x2A8 — disp_gma_curve_a8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_A8</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xa8</td><td>[7: 0] reg_dp_gma_curve_a8</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_A9</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xa9</td><td>[15: 8] reg_dp_gma_curve_a9</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_AA</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xaa</td><td>[23:16] reg_dp_gma_curve_aa</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_AB</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xab</td><td>[31:24] reg_dp_gma_curve_ab</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2ac">
+  <h4>0x2AC — disp_gma_curve_ac</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_AC</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xac</td><td>[7: 0] reg_dp_gma_curve_ac</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_AD</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xad</td><td>[15: 8] reg_dp_gma_curve_ad</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_AE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xae</td><td>[23:16] reg_dp_gma_curve_ae</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_AF</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xaf</td><td>[31:24] reg_dp_gma_curve_af</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2b0">
+  <h4>0x2B0 — disp_gma_curve_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_B0</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xb0</td><td>[7: 0] reg_dp_gma_curve_b0</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_B1</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xb1</td><td>[15: 8] reg_dp_gma_curve_b1</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_B2</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xb2</td><td>[23:16] reg_dp_gma_curve_b2</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_B3</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xb3</td><td>[31:24] reg_dp_gma_curve_b3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2b4">
+  <h4>0x2B4 — disp_gma_curve_b4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_B4</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xb4</td><td>[7: 0] reg_dp_gma_curve_b4</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_B5</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xb5</td><td>[15: 8] reg_dp_gma_curve_b5</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_B6</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xb6</td><td>[23:16] reg_dp_gma_curve_b6</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_B7</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xb7</td><td>[31:24] reg_dp_gma_curve_b7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2b8">
+  <h4>0x2B8 — disp_gma_curve_b8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_B8</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xb8</td><td>[7: 0] reg_dp_gma_curve_b8</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_B9</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xb9</td><td>[15: 8] reg_dp_gma_curve_b9</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_BA</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xba</td><td>[23:16] reg_dp_gma_curve_ba</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_BB</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xbb</td><td>[31:24] reg_dp_gma_curve_bb</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2bc">
+  <h4>0x2BC — disp_gma_curve_bc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_BC</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xbc</td><td>[7: 0] reg_dp_gma_curve_bc</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_BD</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xbd</td><td>[15: 8] reg_dp_gma_curve_bd</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_BE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xbe</td><td>[23:16] reg_dp_gma_curve_be</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_BF</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xbf</td><td>[31:24] reg_dp_gma_curve_bf</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c0">
+  <h4>0x2C0 — disp_gma_curve_c0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_C0</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xc0</td><td>[7: 0] reg_dp_gma_curve_c0</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_C1</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xc1</td><td>[15: 8] reg_dp_gma_curve_c1</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_C2</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xc2</td><td>[23:16] reg_dp_gma_curve_c2</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_C3</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xc3</td><td>[31:24] reg_dp_gma_curve_c3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c4">
+  <h4>0x2C4 — disp_gma_curve_c4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_C4</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xc4</td><td>[7: 0] reg_dp_gma_curve_c4</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_C5</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xc5</td><td>[15: 8] reg_dp_gma_curve_c5</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_C6</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xc6</td><td>[23:16] reg_dp_gma_curve_c6</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_C7</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xc7</td><td>[31:24] reg_dp_gma_curve_c7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c8">
+  <h4>0x2C8 — disp_gma_curve_c8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_C8</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xc8</td><td>[7: 0] reg_dp_gma_curve_c8</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_C9</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xc9</td><td>[15: 8] reg_dp_gma_curve_c9</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_CA</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xca</td><td>[23:16] reg_dp_gma_curve_ca</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_CB</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xcb</td><td>[31:24] reg_dp_gma_curve_cb</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2cc">
+  <h4>0x2CC — disp_gma_curve_cc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_CC</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xcc</td><td>[7: 0] reg_dp_gma_curve_cc</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_CD</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xcd</td><td>[15: 8] reg_dp_gma_curve_cd</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_CE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xce</td><td>[23:16] reg_dp_gma_curve_ce</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_CF</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xcf</td><td>[31:24] reg_dp_gma_curve_cf</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2d0">
+  <h4>0x2D0 — disp_gma_curve_d0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_D0</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xd0</td><td>[7: 0] reg_dp_gma_curve_d0</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_D1</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xd1</td><td>[15: 8] reg_dp_gma_curve_d1</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_D2</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xd2</td><td>[23:16] reg_dp_gma_curve_d2</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_D3</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xd3</td><td>[31:24] reg_dp_gma_curve_d3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2d4">
+  <h4>0x2D4 — disp_gma_curve_d4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_D4</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xd4</td><td>[7: 0] reg_dp_gma_curve_d4</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_D5</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xd5</td><td>[15: 8] reg_dp_gma_curve_d5</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_D6</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xd6</td><td>[23:16] reg_dp_gma_curve_d6</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_D7</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xd7</td><td>[31:24] reg_dp_gma_curve_d7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2d8">
+  <h4>0x2D8 — disp_gma_curve_d8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_D8</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xd8</td><td>[7: 0] reg_dp_gma_curve_d8</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_D9</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xd9</td><td>[15: 8] reg_dp_gma_curve_d9</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_DA</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xda</td><td>[23:16] reg_dp_gma_curve_da</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_DB</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xdb</td><td>[31:24] reg_dp_gma_curve_db</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2dc">
+  <h4>0x2DC — disp_gma_curve_dc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_DC</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xdc</td><td>[7: 0] reg_dp_gma_curve_dc</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_DD</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xdd</td><td>[15: 8] reg_dp_gma_curve_dd</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_DE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xde</td><td>[23:16] reg_dp_gma_curve_de</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_DF</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xdf</td><td>[31:24] reg_dp_gma_curve_df</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2e0">
+  <h4>0x2E0 — disp_gma_curve_e0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_E0</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xe0</td><td>[7: 0] reg_dp_gma_curve_e0</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_E1</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xe1</td><td>[15: 8] reg_dp_gma_curve_e1</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_E2</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xe2</td><td>[23:16] reg_dp_gma_curve_e2</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_E3</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xe3</td><td>[31:24] reg_dp_gma_curve_e3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2e4">
+  <h4>0x2E4 — disp_gma_curve_e4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_E4</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xe4</td><td>[7: 0] reg_dp_gma_curve_e4</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_E5</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xe5</td><td>[15: 8] reg_dp_gma_curve_e5</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_E6</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xe6</td><td>[23:16] reg_dp_gma_curve_e6</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_E7</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xe7</td><td>[31:24] reg_dp_gma_curve_e7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2e8">
+  <h4>0x2E8 — disp_gma_curve_e8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_E8</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xe8</td><td>[7: 0] reg_dp_gma_curve_e8</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_E9</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xe9</td><td>[15: 8] reg_dp_gma_curve_e9</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_EA</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xea</td><td>[23:16] reg_dp_gma_curve_ea</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_EB</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xeb</td><td>[31:24] reg_dp_gma_curve_eb</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2ec">
+  <h4>0x2EC — disp_gma_curve_ec</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_EC</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xec</td><td>[7: 0] reg_dp_gma_curve_ec</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_ED</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xed</td><td>[15: 8] reg_dp_gma_curve_ed</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_EE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xee</td><td>[23:16] reg_dp_gma_curve_ee</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_EF</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xef</td><td>[31:24] reg_dp_gma_curve_ef</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2f0">
+  <h4>0x2F0 — disp_gma_curve_f0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_F0</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xf0</td><td>[7: 0] reg_dp_gma_curve_f0</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_F1</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xf1</td><td>[15: 8] reg_dp_gma_curve_f1</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_F2</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xf2</td><td>[23:16] reg_dp_gma_curve_f2</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_F3</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf3</td><td>[31:24] reg_dp_gma_curve_f3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2f4">
+  <h4>0x2F4 — disp_gma_curve_f4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_F4</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xf4</td><td>[7: 0] reg_dp_gma_curve_f4</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_F5</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xf5</td><td>[15: 8] reg_dp_gma_curve_f5</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_F6</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xf6</td><td>[23:16] reg_dp_gma_curve_f6</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_F7</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf7</td><td>[31:24] reg_dp_gma_curve_f7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2f8">
+  <h4>0x2F8 — disp_gma_curve_f8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_F8</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xf8</td><td>[7: 0] reg_dp_gma_curve_f8</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_F9</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xf9</td><td>[15: 8] reg_dp_gma_curve_f9</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_FA</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xfa</td><td>[23:16] reg_dp_gma_curve_fa</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_FB</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xfb</td><td>[31:24] reg_dp_gma_curve_fb</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2fc">
+  <h4>0x2FC — disp_gma_curve_fc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_FC</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xfc</td><td>[7: 0] reg_dp_gma_curve_fc</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_FD</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xfd</td><td>[15: 8] reg_dp_gma_curve_fd</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_FE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xfe</td><td>[23:16] reg_dp_gma_curve_fe</td></tr><tr><td><code>DSP2_MISC_REG_DP_GMA_CURVE_FF</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xff</td><td>[31:24] reg_dp_gma_curve_ff</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>dsp2_misc_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

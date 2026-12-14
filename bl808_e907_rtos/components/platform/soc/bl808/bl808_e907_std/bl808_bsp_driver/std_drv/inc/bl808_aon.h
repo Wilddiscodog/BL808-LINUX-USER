@@ -63,6 +63,7 @@ typedef enum {
     AON_DCDC_LEVEL_1P075V = 7,  /*!< AON DCDC voltage 1.075V */
     AON_DCDC_LEVEL_1P100V = 8,  /*!< AON DCDC voltage 1.100V */
     AON_DCDC_LEVEL_1P125V = 9,  /*!< AON DCDC voltage 1.125V */
+    AON_DCDC_LEVEL_1P200V = 12, /*!< AON DCDC voltage 1.200V (0.900 + 12*0.025) */
     AON_DCDC_LEVEL_1P900V = 31, /*!< AON DCDC voltage 1.900V */
 } AON_DCDC_LEVEL_Type;
 
@@ -84,6 +85,7 @@ typedef enum {
                                       ((type) == AON_DCDC_LEVEL_1P075V) || \
                                       ((type) == AON_DCDC_LEVEL_1P100V) || \
                                       ((type) == AON_DCDC_LEVEL_1P125V) || \
+                                      ((type) == AON_DCDC_LEVEL_1P200V) || \
                                       ((type) == AON_DCDC_LEVEL_1P900V))
 
 /*@} end of group AON_Public_Macros */

@@ -60,3 +60,4 @@ obj-$(CONFIG_HISI_HIKEY_USB)	+= hisi_hikey_usb.o
 obj-m		+= sdh/
 obj-$(CONFIG_BFLB_MJPEG)	+= bflb_mjpeg.o
 obj-$(CONFIG_BFLB_H264)	+= bflb_h264.o
+obj-y			+= bflb_cam.o

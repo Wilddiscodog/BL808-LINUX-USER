@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MM_GLB / CLKRST（多媒体时钟） 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">MM_GLB / CLKRST（多媒体时钟）</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html" class="active">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>MM_GLB / CLKRST（多媒体时钟）</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>mm_glb_reg.h</code></div>
+  <div><strong>基址</strong>：MM_GLB_BASE / CLKRST_CTRL_BASE 0x30007000</div>
+  <div><strong>寄存器数</strong>：12　<strong>位域数</strong>：115</div>
+  <div><strong>M1s 使用</strong>：C906 域时钟：CPUPLL 400/480M、UART/I2C mux；见 mm_clk_config().</div>
+  <div><strong>手册</strong>：<a href="../rm/content/ResetAndClock.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">mm_clk_ctrl_cpu</a> <a href="#r4">mm_clk_cpu</a> <a href="#r8">dsp2_dp_clk</a> <a href="#rc">codec_clk</a> <a href="#r10">mm_clk_ctrl_peri</a> <a href="#r18">mm_clk_ctrl_peri3</a> <a href="#r40">mm_sw_sys_reset</a> <a href="#r44">sw_reset_mm_peri</a> <a href="#r48">sw_reset_dsp2_sub</a> <a href="#r4c">sw_reset_codec_sub</a> <a href="#r50">image_sensor_ctrl</a> <a href="#r60">tz_mm_clkrst</a></p>
+
+<section id="r0">
+  <h4>0x000 — mm_clk_ctrl_cpu</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_GLB_REG_PLL_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] reg_pll_en</td></tr><tr><td><code>MM_GLB_REG_CPU_CLK_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] reg_cpu_clk_en</td></tr><tr><td><code>MM_GLB_REG_BCLK_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] reg_bclk_en</td></tr><tr><td><code>MM_GLB_REG_MM_CPU_CLK_EN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x1</td><td>[3] reg_mm_cpu_clk_en</td></tr><tr><td><code>MM_GLB_REG_UART_CLK_SEL</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x0</td><td>[5: 4] reg_uart_clk_sel</td></tr><tr><td><code>MM_GLB_REG_I2C_CLK_SEL</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] reg_i2c_clk_sel</td></tr><tr><td><code>MM_GLB_REG_SPI_CLK_SEL</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] reg_spi_clk_sel</td></tr><tr><td><code>MM_GLB_REG_CPU_CLK_SEL</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] reg_cpu_clk_sel</td></tr><tr><td><code>MM_GLB_REG_XCLK_CLK_SEL</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] reg_xclk_clk_sel</td></tr><tr><td><code>MM_GLB_REG_CPU_ROOT_CLK_SEL</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] reg_cpu_root_clk_sel</td></tr><tr><td><code>MM_GLB_REG_MMCPU0_CLK_EN</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] reg_mmcpu0_clk_en</td></tr><tr><td><code>MM_GLB_REG_BCLK1X_SEL</code></td><td>14:13</td><td>2</td><td>r/w</td><td>0x0</td><td>[14:13] reg_bclk1x_sel</td></tr><tr><td><code>RESERVED_15_17</code></td><td>17:15</td><td>3</td><td>rsvd</td><td>0x0</td><td>[17:15] reserved_15_17</td></tr><tr><td><code>MM_GLB_REG_BCLK2X_DIV_ACT_PULSE</code></td><td>18</td><td>1</td><td>w1p</td><td>0x0</td><td>[18] reg_bclk2x_div_act_pulse</td></tr><tr><td><code>MM_GLB_REG_BCLK2X_DIV_BYPASS</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] reg_bclk2x_div_bypass</td></tr><tr><td><code>MM_GLB_STS_BCLK2X_PROT_DONE</code></td><td>20</td><td>1</td><td>r</td><td>0x1</td><td>[20] sts_bclk2x_prot_done</td></tr><tr><td><code>RESERVED_21_23</code></td><td>23:21</td><td>3</td><td>rsvd</td><td>0x0</td><td>[23:21] reserved_21_23</td></tr><tr><td><code>MM_GLB_REG_BCLK2X_SW_DONE_CNT</code></td><td>27:24</td><td>4</td><td>r/w</td><td>0x5</td><td>[27:24] reg_bclk2x_sw_done_cnt</td></tr><tr><td><code>MM_GLB_CPU_CLK_SW_STATE</code></td><td>30:28</td><td>3</td><td>r</td><td>0x0</td><td>[30:28] cpu_clk_sw_state</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — mm_clk_cpu</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_GLB_REG_CPU_CLK_DIV</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_cpu_clk_div</td></tr><tr><td><code>MM_GLB_REG_CNN_CLK_DIV_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] reg_cnn_clk_div_en</td></tr><tr><td><code>MM_GLB_REG_CNN_CLK_SEL</code></td><td>10:9</td><td>2</td><td>r/w</td><td>0x0</td><td>[10: 9] reg_cnn_clk_sel</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>MM_GLB_REG_CNN_CLK_DIV</code></td><td>14:12</td><td>3</td><td>r/w</td><td>0x0</td><td>[14:12] reg_cnn_clk_div</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>MM_GLB_REG_BCLK2X_DIV</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_bclk2x_div</td></tr><tr><td><code>MM_GLB_REG_BCLK1X_DIV</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_bclk1x_div</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — dsp2_dp_clk</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_GLB_REG_DSP2_CLK_DIV_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] reg_dsp2_clk_div_en</td></tr><tr><td><code>MM_GLB_REG_DSP2_CLK_SEL</code></td><td>2:1</td><td>2</td><td>r/w</td><td>0x0</td><td>[2: 1] reg_dsp2_clk_sel</td></tr><tr><td><code>RESERVED_3_7</code></td><td>7:3</td><td>5</td><td>rsvd</td><td>0x0</td><td>[7: 3] reserved_3_7</td></tr><tr><td><code>MM_GLB_REG_DSP2_CLK_DIV</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_dsp2_clk_div</td></tr><tr><td><code>MM_GLB_REG_DP_CLK_DIV_EN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x1</td><td>[16] reg_dp_clk_div_en</td></tr><tr><td><code>MM_GLB_REG_DP_CLK_SEL</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] reg_dp_clk_sel</td></tr><tr><td><code>RESERVED_18_19</code></td><td>19:18</td><td>2</td><td>rsvd</td><td>0x0</td><td>[19:18] reserved_18_19</td></tr><tr><td><code>MM_GLB_REG_DP_CLK_DIV</code></td><td>23:20</td><td>4</td><td>r/w</td><td>0x0</td><td>[23:20] reg_dp_clk_div</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — codec_clk</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_7</code></td><td>7:0</td><td>8</td><td>rsvd</td><td>0x0</td><td>[7: 0] reserved_0_7</td></tr><tr><td><code>MM_GLB_REG_H264_CLK_DIV_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] reg_h264_clk_div_en</td></tr><tr><td><code>MM_GLB_REG_H264_CLK_SEL</code></td><td>10:9</td><td>2</td><td>r/w</td><td>0x0</td><td>[10: 9] reg_h264_clk_sel</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>MM_GLB_REG_H264_CLK_DIV</code></td><td>14:12</td><td>3</td><td>r/w</td><td>0x0</td><td>[14:12] reg_h264_clk_div</td></tr><tr><td><code>RESERVED_15_31</code></td><td>31:15</td><td>17</td><td>rsvd</td><td>0x0</td><td>[31:15] reserved_15_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — mm_clk_ctrl_peri</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_GLB_REG_I2C0_CLK_DIV</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_i2c0_clk_div</td></tr><tr><td><code>MM_GLB_REG_I2C0_CLK_DIV_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] reg_i2c0_clk_div_en</td></tr><tr><td><code>MM_GLB_REG_I2C0_CLK_EN</code></td><td>9</td><td>1</td><td>r/w</td><td>0x1</td><td>[9] reg_i2c0_clk_en</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>MM_GLB_REG_UART0_CLK_DIV_EN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x1</td><td>[16] reg_uart0_clk_div_en</td></tr><tr><td><code>MM_GLB_REG_UART0_CLK_DIV</code></td><td>19:17</td><td>3</td><td>r/w</td><td>0x0</td><td>[19:17] reg_uart0_clk_div</td></tr><tr><td><code>RESERVED_20_22</code></td><td>22:20</td><td>3</td><td>rsvd</td><td>0x0</td><td>[22:20] reserved_20_22</td></tr><tr><td><code>MM_GLB_REG_SPI_CLK_DIV_EN</code></td><td>23</td><td>1</td><td>r/w</td><td>0x1</td><td>[23] reg_spi_clk_div_en</td></tr><tr><td><code>MM_GLB_REG_SPI_CLK_DIV</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_spi_clk_div</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — mm_clk_ctrl_peri3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_GLB_REG_I2C1_CLK_DIV</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_i2c1_clk_div</td></tr><tr><td><code>MM_GLB_REG_I2C1_CLK_DIV_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] reg_i2c1_clk_div_en</td></tr><tr><td><code>MM_GLB_REG_I2C1_CLK_EN</code></td><td>9</td><td>1</td><td>r/w</td><td>0x1</td><td>[9] reg_i2c1_clk_en</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>MM_GLB_REG_UART1_CLK_DIV_EN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x1</td><td>[16] reg_uart1_clk_div_en</td></tr><tr><td><code>MM_GLB_REG_UART1_CLK_DIV</code></td><td>19:17</td><td>3</td><td>r/w</td><td>0x0</td><td>[19:17] reg_uart1_clk_div</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — mm_sw_sys_reset</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_GLB_REG_CTRL_SYS_RESET</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_ctrl_sys_reset</td></tr><tr><td><code>RESERVED_1</code></td><td>1</td><td>1</td><td>rsvd</td><td>0x0</td><td>[1] reserved_1</td></tr><tr><td><code>MM_GLB_REG_CTRL_PWRON_RST</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] reg_ctrl_pwron_rst</td></tr><tr><td><code>RESERVED_3_7</code></td><td>7:3</td><td>5</td><td>rsvd</td><td>0x0</td><td>[7: 3] reserved_3_7</td></tr><tr><td><code>MM_GLB_REG_CTRL_MMCPU0_RESET</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] reg_ctrl_mmcpu0_reset</td></tr><tr><td><code>RESERVED_9_31</code></td><td>31:9</td><td>23</td><td>rsvd</td><td>0x0</td><td>[31: 9] reserved_9_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — sw_reset_mm_peri</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_GLB_SWRST_MM_MISC</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] swrst_mm_misc</td></tr><tr><td><code>MM_GLB_SWRST_DMA</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] swrst_dma</td></tr><tr><td><code>MM_GLB_SWRST_UART0</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] swrst_uart0</td></tr><tr><td><code>MM_GLB_SWRST_I2C0</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] swrst_i2c0</td></tr><tr><td><code>MM_GLB_SWRST_I2C1</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] swrst_i2c1</td></tr><tr><td><code>MM_GLB_SWRST_IPC</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] swrst_ipc</td></tr><tr><td><code>MM_GLB_SWRST_DMA2D</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] swrst_dma2d</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>MM_GLB_SWRST_SPI</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] swrst_spi</td></tr><tr><td><code>MM_GLB_SWRST_TIMER</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] swrst_timer</td></tr><tr><td><code>MM_GLB_SWRST_I2S0</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] swrst_i2s0</td></tr><tr><td><code>MM_GLB_SWRST_I2S1</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] swrst_i2s1</td></tr><tr><td><code>MM_GLB_SWRST_PDM0</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] swrst_pdm0</td></tr><tr><td><code>MM_GLB_SWRST_PDM1</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] swrst_pdm1</td></tr><tr><td><code>MM_GLB_SWRST_UART1</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] swrst_uart1</td></tr><tr><td><code>MM_GLB_SWRST_PUHS</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] swrst_pUHS</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — sw_reset_dsp2_sub</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_GLB_SWRST_DSP2_MISC</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] swrst_dsp2_misc</td></tr><tr><td><code>MM_GLB_SWRST_DSP2_MAIN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] swrst_dsp2_main</td></tr><tr><td><code>MM_GLB_SWRST_DSP2_TSRC</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] swrst_dsp2_tsrc</td></tr><tr><td><code>MM_GLB_SWRST_DP_TSRC</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] swrst_dp_tsrc</td></tr><tr><td><code>MM_GLB_SWRST_NR3D_CTRL</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] swrst_nr3d_ctrl</td></tr><tr><td><code>MM_GLB_SWRST_DVP2BUSA</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] swrst_dvp2busA</td></tr><tr><td><code>MM_GLB_SWRST_DVP2BUSB</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] swrst_dvp2busB</td></tr><tr><td><code>MM_GLB_SWRST_DVP2BUSC</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] swrst_dvp2busC</td></tr><tr><td><code>MM_GLB_SWRST_DVP2BUSD</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] swrst_dvp2busD</td></tr><tr><td><code>MM_GLB_SWRST_MIPI</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] swrst_mipi</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>MM_GLB_SWRST_DSP2_REG</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] swrst_dsp2_reg</td></tr><tr><td><code>MM_GLB_SWRST_DVP2BUSE</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] swrst_dvp2busE</td></tr><tr><td><code>MM_GLB_SWRST_DVP2BUSF</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] swrst_dvp2busF</td></tr><tr><td><code>MM_GLB_SWRST_DVP2BUSG</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] swrst_dvp2busG</td></tr><tr><td><code>MM_GLB_SWRST_DVP2BUSH</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] swrst_dvp2busH</td></tr><tr><td><code>RESERVED_21_31</code></td><td>31:21</td><td>11</td><td>rsvd</td><td>0x0</td><td>[31:21] reserved_21_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4c">
+  <h4>0x04C — sw_reset_codec_sub</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_GLB_SWRST_CODEC_MISC</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] swrst_codec_misc</td></tr><tr><td><code>MM_GLB_SWRST_MJPEG</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] swrst_mjpeg</td></tr><tr><td><code>MM_GLB_SWRST_H264</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] swrst_h264</td></tr><tr><td><code>MM_GLB_SWRST_MJPEG_DEC</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] swrst_mjpeg_dec</td></tr><tr><td><code>MM_GLB_SWRST_CNN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] swrst_cnn</td></tr><tr><td><code>RESERVED_5_15</code></td><td>15:5</td><td>11</td><td>rsvd</td><td>0x0</td><td>[15: 5] reserved_5_15</td></tr><tr><td><code>MM_GLB_SWRST_VRAM</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] swrst_vram</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50">
+  <h4>0x050 — image_sensor_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_GLB_RG_IS_RST_N</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] rg_is_rst_n</td></tr><tr><td><code>RESERVED_1_31</code></td><td>31:1</td><td>31</td><td>rsvd</td><td>0x0</td><td>[31: 1] reserved_1_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r60">
+  <h4>0x060 — tz_mm_clkrst</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_GLB_TZC_MM_SWRST_LOCK</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] tzc_mm_swrst_lock</td></tr><tr><td><code>MM_GLB_TZC_MM_SYS_RESET_LOCK</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] tzc_mm_sys_reset_lock</td></tr><tr><td><code>MM_GLB_TZC_MM_PWRON_RST_LOCK</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] tzc_mm_pwron_rst_lock</td></tr><tr><td><code>MM_GLB_TZC_MM_CPU0_RESET_LOCK</code></td><td>3</td><td>1</td><td>r</td><td>0x0</td><td>[3] tzc_mm_cpu0_reset_lock</td></tr><tr><td><code>MM_GLB_TZC_MM_CLK_LOCK</code></td><td>4</td><td>1</td><td>r</td><td>0x0</td><td>[4] tzc_mm_clk_lock</td></tr><tr><td><code>RESERVED_5_31</code></td><td>31:5</td><td>27</td><td>rsvd</td><td>0x0</td><td>[31: 5] reserved_5_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>mm_glb_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

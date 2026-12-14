@@ -3,7 +3,7 @@ TC_PREFIX := $(SDK_ROOT)/toolchain/linux_toolchain/bin/riscv64-unknown-linux-gnu
 CC        := $(TC_PREFIX)gcc
 STRIP     := $(TC_PREFIX)strip
 
-LVGL_DIR  := /home/100ask/m1s/M1s_BL808_SDK/components/lvgl/lvgl
+LVGL_DIR  := /home/100ask/m1s/upstream/M1s_BL808_SDK/components/lvgl/lvgl
 BUILD_DIR := build
 TARGET    := m1s_launcher
 CTL_BIN   := m1s_ctl
@@ -14,7 +14,7 @@ CFLAGS := -O2 -march=rv64gcxthead -mabi=lp64d -Wall -Wextra -Wno-unused-paramete
 TOOL_CFLAGS := -O2 -march=rv64gcxthead -mabi=lp64d -Wall -Wextra -Wno-unused-parameter -I.
 LDFLAGS := -march=rv64gcxthead -mabi=lp64d -lpthread
 
-APP_SRCS := main.c hal_linux.c m1s_xram_ctl.c wifi_mgr.c ui_home.c ui_settings.c ui_sysinfo.c ui_storage.c ui_touchtest.c
+APP_SRCS := main.c hal_linux.c m1s_xram_ctl.c wifi_mgr.c ui_home.c ui_settings.c ui_isp.c ui_sysinfo.c ui_storage.c ui_touchtest.c
 
 LVGL_SRCS := $(shell find $(LVGL_DIR)/src -name "*.c")
 

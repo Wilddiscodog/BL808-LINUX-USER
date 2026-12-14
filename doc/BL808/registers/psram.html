@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSRAM（普通） 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">PSRAM（普通）</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html" class="active">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>PSRAM（普通）</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>psram_reg.h</code></div>
+  <div><strong>基址</strong>：PSRAM_CTRL_BASE 0x20052000</div>
+  <div><strong>寄存器数</strong>：37　<strong>位域数</strong>：211</div>
+  <div><strong>M1s 使用</strong>：非 UHS 控制器路径。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/PSRAM.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">psram_configure</a> <a href="#r4">psram_manual_control</a> <a href="#r8">fifo_thres_control</a> <a href="#rc">psram_manual_control2</a> <a href="#r10">winbond_psram_configure</a> <a href="#r14">winbond_psram_status</a> <a href="#r18">winbond_psram_configure2</a> <a href="#r20">apmemory_psram_configure</a> <a href="#r24">apmemory_psram_status</a> <a href="#r30">psram_manual_control3</a> <a href="#r80">psram_intf_delay_ctrl0</a> <a href="#r84">psram_intf_delay_ctrl1</a> <a href="#r88">psram_intf_delay_ctrl2</a> <a href="#r8c">psram_intf_delay_ctrl3</a> <a href="#r90">psram_intf_delay_ctrl4</a> <a href="#r94">psram_intf_delay_ctrl5</a> <a href="#r98">psram_intf_delay_ctrl6</a> <a href="#r9c">psram_intf_delay_ctrl7</a> <a href="#ra0">psram_intf_delay_ctrl8</a> <a href="#ra4">psram_intf_delay_ctrl9</a> <a href="#ra8">psram_intf_delay_ctrlA</a> <a href="#rac">psram_intf_delay_ctrlB</a> <a href="#rc0">psram_dbg_sel</a> <a href="#rf0">psram_dummy_reg</a> <a href="#rf4">psram_timeout_reg</a> <a href="#r100">psram_rough_delay_ctrl0</a> <a href="#r104">psram_rough_delay_ctrl1</a> <a href="#r108">psram_rough_delay_ctrl2</a> <a href="#r10c">psram_rough_delay_ctrl3</a> <a href="#r110">psram_rough_delay_ctrl4</a> <a href="#r114">psram_rough_delay_ctrl5</a> <a href="#r118">psram_rough_delay_ctrl6</a> <a href="#r11c">psram_rough_delay_ctrl7</a> <a href="#r120">psram_rough_delay_ctrl8</a> <a href="#r124">psram_rough_delay_ctrl9</a> <a href="#r128">psram_rough_delay_ctrlA</a> <a href="#r12c">psram_rough_delay_ctrlB</a></p>
+
+<section id="r0">
+  <h4>0x000 — psram_configure</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_VENDOR_SEL</code></td><td>2:0</td><td>3</td><td>r/w</td><td>0x2</td><td>[2: 0] reg_vendor_sel</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>PSRAM_REG_AP_MR</code></td><td>6:4</td><td>3</td><td>r/w</td><td>0x0</td><td>[6: 4] reg_ap_mr</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>PSRAM_REG_WB_REG_SEL</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x0</td><td>[10: 8] reg_wb_reg_sel</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>PSRAM_REG_CONFIG_W_PUSLE</code></td><td>12</td><td>1</td><td>w1p</td><td>0x0</td><td>[12] reg_config_w_pusle</td></tr><tr><td><code>PSRAM_REG_CONFIG_R_PUSLE</code></td><td>13</td><td>1</td><td>w1p</td><td>0x0</td><td>[13] reg_config_r_pusle</td></tr><tr><td><code>PSRAM_STS_CONFIG_W_DONE</code></td><td>14</td><td>1</td><td>r</td><td>0x1</td><td>[14] sts_config_w_done</td></tr><tr><td><code>PSRAM_STS_CONFIG_R_DONE</code></td><td>15</td><td>1</td><td>r</td><td>0x1</td><td>[15] sts_config_r_done</td></tr><tr><td><code>PSRAM_REG_CONFIG_REQ</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] reg_config_req</td></tr><tr><td><code>PSRAM_REG_CONFIG_GNT</code></td><td>17</td><td>1</td><td>r</td><td>0x0</td><td>[17] reg_config_gnt</td></tr><tr><td><code>PSRAM_REG_X16_MODE</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] reg_x16_mode</td></tr><tr><td><code>PSRAM_REG_WB_HYPER3</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] reg_wb_hyper3</td></tr><tr><td><code>PSRAM_REG_PCK_S_DIV</code></td><td>22:20</td><td>3</td><td>r/w</td><td>0x0</td><td>[22:20] reg_pck_s_div</td></tr><tr><td><code>PSRAM_REG_CLKN_FREE</code></td><td>23</td><td>1</td><td>r/w</td><td>0x1</td><td>[23] reg_clkn_free</td></tr><tr><td><code>RESERVED_24_27</code></td><td>27:24</td><td>4</td><td>rsvd</td><td>0x0</td><td>[27:24] reserved_24_27</td></tr><tr><td><code>PSRAM_REG_LINEAR_BND_B</code></td><td>31:28</td><td>4</td><td>r/w</td><td>0xa</td><td>[31:28] reg_linear_bnd_b</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — psram_manual_control</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_WC_SW</code></td><td>6:0</td><td>7</td><td>r/w</td><td>0x0</td><td>[6: 0] reg_wc_sw</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>PSRAM_REG_WC_SW_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] reg_wc_sw_en</td></tr><tr><td><code>PSRAM_REG_STATE_HOLD_TICK</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] reg_state_hold_tick</td></tr><tr><td><code>PSRAM_REG_DQS_LATCH_INV</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] reg_dqs_latch_inv</td></tr><tr><td><code>PSRAM_REG_WB_BL2_MASK</code></td><td>11</td><td>1</td><td>r/w</td><td>0x1</td><td>[11] reg_wb_bl2_mask</td></tr><tr><td><code>PSRAM_REG_FORCE_CEB_LOW</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] reg_force_ceb_low</td></tr><tr><td><code>PSRAM_REG_FORCE_CEB_HIGH</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] reg_force_ceb_high</td></tr><tr><td><code>PSRAM_REG_PSRAM_RESETB</code></td><td>14</td><td>1</td><td>r/w</td><td>0x1</td><td>[14] reg_psram_resetb</td></tr><tr><td><code>PSRAM_REG_CK_EDGE_NALI</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] reg_ck_edge_nali</td></tr><tr><td><code>PSRAM_STS_CONFIG_READ</code></td><td>31:16</td><td>16</td><td>r</td><td>0x0</td><td>[31:16] sts_config_read</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — fifo_thres_control</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_MASK_W_FIFO_CNT</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] reg_mask_w_fifo_cnt</td></tr><tr><td><code>PSRAM_REG_MASK_R_FIFO_REM</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] reg_mask_r_fifo_rem</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — psram_manual_control2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_HOLD_CYCLE_SW</code></td><td>6:0</td><td>7</td><td>r/w</td><td>0x8</td><td>[6: 0] reg_hold_cycle_sw</td></tr><tr><td><code>PSRAM_REG_HC_SW_EN</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] reg_hc_sw_en</td></tr><tr><td><code>PSRAM_REG_DQS_REL_VAL</code></td><td>14:8</td><td>7</td><td>r/w</td><td>0x20</td><td>[14: 8] reg_dqs_rel_val</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>PSRAM_REG_PWRAP_SW_SHT_B</code></td><td>19:16</td><td>4</td><td>r/w</td><td>0x8</td><td>[19:16] reg_pwrap_sw_sht_b</td></tr><tr><td><code>RESERVED_20_22</code></td><td>22:20</td><td>3</td><td>rsvd</td><td>0x0</td><td>[22:20] reserved_20_22</td></tr><tr><td><code>PSRAM_REG_PWRAP_SW_EN</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] reg_pwrap_sw_en</td></tr><tr><td><code>PSRAM_REG_ADDR_MASK</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1f</td><td>[31:24] reg_addr_mask</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — winbond_psram_configure</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_WB_LATENCY</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x2</td><td>[3: 0] reg_wb_latency</td></tr><tr><td><code>PSRAM_REG_WB_DRIVE_ST</code></td><td>6:4</td><td>3</td><td>r/w</td><td>0x0</td><td>[6: 4] reg_wb_drive_st</td></tr><tr><td><code>PSRAM_REG_WB_HYBRID_EN</code></td><td>7</td><td>1</td><td>r/w</td><td>0x1</td><td>[7] reg_wb_hybrid_en</td></tr><tr><td><code>PSRAM_REG_WB_BURST_LENGTH</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x7</td><td>[10: 8] reg_wb_burst_length</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>PSRAM_REG_WB_FIX_LATENCY</code></td><td>12</td><td>1</td><td>r/w</td><td>0x1</td><td>[12] reg_wb_fix_latency</td></tr><tr><td><code>PSRAM_REG_WB_DPD_DIS</code></td><td>13</td><td>1</td><td>r/w</td><td>0x1</td><td>[13] reg_wb_dpd_dis</td></tr><tr><td><code>RESERVED_14_15</code></td><td>15:14</td><td>2</td><td>rsvd</td><td>0x0</td><td>[15:14] reserved_14_15</td></tr><tr><td><code>PSRAM_REG_WB_PASR</code></td><td>20:16</td><td>5</td><td>r/w</td><td>0x0</td><td>[20:16] reg_wb_pasr</td></tr><tr><td><code>RESERVED_21_23</code></td><td>23:21</td><td>3</td><td>rsvd</td><td>0x0</td><td>[23:21] reserved_21_23</td></tr><tr><td><code>PSRAM_REG_WB_HYBRID_SLP</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] reg_wb_hybrid_slp</td></tr><tr><td><code>PSRAM_REG_WB_LINEAR_DIS</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] reg_wb_linear_dis</td></tr><tr><td><code>RESERVED_26_28</code></td><td>28:26</td><td>3</td><td>rsvd</td><td>0x0</td><td>[28:26] reserved_26_28</td></tr><tr><td><code>PSRAM_REG_WB_IPD</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] reg_wb_ipd</td></tr><tr><td><code>PSRAM_REG_WB_MCLK_TYPE</code></td><td>30</td><td>1</td><td>r/w</td><td>0x1</td><td>[30] reg_wb_mclk_type</td></tr><tr><td><code>PSRAM_REG_WB_SW_RST</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] reg_wb_sw_rst</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — winbond_psram_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_STS_WB_LATENCY</code></td><td>3:0</td><td>4</td><td>r</td><td>0x2</td><td>[3: 0] sts_wb_latency</td></tr><tr><td><code>PSRAM_STS_WB_DRIVE_ST</code></td><td>6:4</td><td>3</td><td>r</td><td>0x0</td><td>[6: 4] sts_wb_drive_st</td></tr><tr><td><code>PSRAM_STS_WB_HYBRID_EN</code></td><td>7</td><td>1</td><td>r</td><td>0x1</td><td>[7] sts_wb_hybrid_en</td></tr><tr><td><code>PSRAM_STS_WB_BURST_LENGTH</code></td><td>10:8</td><td>3</td><td>r</td><td>0x3</td><td>[10: 8] sts_wb_burst_length</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>PSRAM_STS_WB_FIX_LATENCY</code></td><td>12</td><td>1</td><td>r</td><td>0x1</td><td>[12] sts_wb_fix_latency</td></tr><tr><td><code>PSRAM_STS_WB_DPD_DIS</code></td><td>13</td><td>1</td><td>r</td><td>0x1</td><td>[13] sts_wb_dpd_dis</td></tr><tr><td><code>RESERVED_14_15</code></td><td>15:14</td><td>2</td><td>rsvd</td><td>0x0</td><td>[15:14] reserved_14_15</td></tr><tr><td><code>PSRAM_STS_WB_PASR</code></td><td>20:16</td><td>5</td><td>r</td><td>0x0</td><td>[20:16] sts_wb_pasr</td></tr><tr><td><code>RESERVED_21_23</code></td><td>23:21</td><td>3</td><td>rsvd</td><td>0x0</td><td>[23:21] reserved_21_23</td></tr><tr><td><code>PSRAM_STS_WB_HYBRID_SLP</code></td><td>24</td><td>1</td><td>r</td><td>0x0</td><td>[24] sts_wb_hybrid_slp</td></tr><tr><td><code>RESERVED_25_29</code></td><td>29:25</td><td>5</td><td>rsvd</td><td>0x0</td><td>[29:25] reserved_25_29</td></tr><tr><td><code>PSRAM_STS_WB_MCLK_TYPE</code></td><td>30</td><td>1</td><td>r</td><td>0x1</td><td>[30] sts_wb_mclk_type</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — winbond_psram_configure2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_WB_ZQ_CODE</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x0</td><td>[3: 0] reg_wb_zq_code</td></tr><tr><td><code>RESERVED_4_31</code></td><td>31:4</td><td>28</td><td>rsvd</td><td>0x0</td><td>[31: 4] reserved_4_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — apmemory_psram_configure</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_AP_BURST_LENGTH</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x1</td><td>[1: 0] reg_ap_burst_length</td></tr><tr><td><code>RESERVED_2_3</code></td><td>3:2</td><td>2</td><td>rsvd</td><td>0x0</td><td>[3: 2] reserved_2_3</td></tr><tr><td><code>PSRAM_REG_AP_BURST_TYPE</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] reg_ap_burst_type</td></tr><tr><td><code>PSRAM_REG_AP_RBX</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] reg_ap_rbx</td></tr><tr><td><code>PSRAM_REG_AP_DPD</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] reg_ap_dpd</td></tr><tr><td><code>PSRAM_REG_AP_SLEEP</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] reg_ap_sleep</td></tr><tr><td><code>PSRAM_REG_AP_PASR</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x0</td><td>[10: 8] reg_ap_pasr</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>PSRAM_REG_AP_W_LATENCY_CODE</code></td><td>14:12</td><td>3</td><td>r/w</td><td>0x2</td><td>[14:12] reg_ap_w_latency_code</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>PSRAM_REG_AP_DRIVE_ST</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x1</td><td>[17:16] reg_ap_drive_st</td></tr><tr><td><code>PSRAM_REG_AP_RF</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x0</td><td>[19:18] reg_ap_rf</td></tr><tr><td><code>PSRAM_REG_AP_R_LATENCY_CODE</code></td><td>22:20</td><td>3</td><td>r/w</td><td>0x2</td><td>[22:20] reg_ap_r_latency_code</td></tr><tr><td><code>RESERVED_23</code></td><td>23</td><td>1</td><td>rsvd</td><td>0x0</td><td>[23] reserved_23</td></tr><tr><td><code>PSRAM_REG_AP_R_LATENCY_TYPE</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] reg_ap_r_latency_type</td></tr><tr><td><code>PSRAM_REG_AP_LINEAR_DIS</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] reg_ap_linear_dis</td></tr><tr><td><code>RESERVED_26_27</code></td><td>27:26</td><td>2</td><td>rsvd</td><td>0x0</td><td>[27:26] reserved_26_27</td></tr><tr><td><code>PSRAM_REG_GLB_RESET_PULSE</code></td><td>28</td><td>1</td><td>w1p</td><td>0x0</td><td>[28] reg_glb_reset_pulse</td></tr><tr><td><code>RESERVED_29_31</code></td><td>31:29</td><td>3</td><td>rsvd</td><td>0x0</td><td>[31:29] reserved_29_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — apmemory_psram_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_STS_AP_BURST_LENGTH</code></td><td>1:0</td><td>2</td><td>r</td><td>0x1</td><td>[1: 0] sts_ap_burst_length</td></tr><tr><td><code>RESERVED_2_3</code></td><td>3:2</td><td>2</td><td>rsvd</td><td>0x0</td><td>[3: 2] reserved_2_3</td></tr><tr><td><code>PSRAM_STS_AP_BURST_TYPE</code></td><td>4</td><td>1</td><td>r</td><td>0x1</td><td>[4] sts_ap_burst_type</td></tr><tr><td><code>PSRAM_STS_AP_RBX</code></td><td>5</td><td>1</td><td>r</td><td>0x0</td><td>[5] sts_ap_rbx</td></tr><tr><td><code>PSRAM_STS_AP_X16_MODE</code></td><td>6</td><td>1</td><td>r</td><td>0x0</td><td>[6] sts_ap_x16_mode</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>PSRAM_STS_AP_PASR</code></td><td>10:8</td><td>3</td><td>r</td><td>0x0</td><td>[10: 8] sts_ap_pasr</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>PSRAM_STS_AP_W_LATENCY_CODE</code></td><td>14:12</td><td>3</td><td>r</td><td>0x2</td><td>[14:12] sts_ap_w_latency_code</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>PSRAM_STS_AP_DRIVE_ST</code></td><td>17:16</td><td>2</td><td>r</td><td>0x1</td><td>[17:16] sts_ap_drive_st</td></tr><tr><td><code>PSRAM_STS_AP_RF</code></td><td>19:18</td><td>2</td><td>r</td><td>0x0</td><td>[19:18] sts_ap_rf</td></tr><tr><td><code>PSRAM_STS_AP_R_LATENCY_CODE</code></td><td>22:20</td><td>3</td><td>r</td><td>0x2</td><td>[22:20] sts_ap_r_latency_code</td></tr><tr><td><code>RESERVED_23</code></td><td>23</td><td>1</td><td>rsvd</td><td>0x0</td><td>[23] reserved_23</td></tr><tr><td><code>PSRAM_STS_AP_R_LATENCY_TYPE</code></td><td>24</td><td>1</td><td>r</td><td>0x0</td><td>[24] sts_ap_r_latency_type</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — psram_manual_control3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_ADQ_REL_VAL</code></td><td>6:0</td><td>7</td><td>r/w</td><td>0x20</td><td>[6: 0] reg_adq_rel_val</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>PSRAM_REG_WRAP2INCR_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] reg_wrap2incr_en</td></tr><tr><td><code>RESERVED_9_31</code></td><td>31:9</td><td>23</td><td>rsvd</td><td>0x0</td><td>[31: 9] reserved_9_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r80">
+  <h4>0x080 — psram_intf_delay_ctrl0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_DELAY_SEL_O_DQS_OEN0</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_delay_sel_o_dqs_oen0</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_CEB</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_delay_sel_o_ceb</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_CLK_N</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_delay_sel_o_clk_n</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_CLK</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_delay_sel_o_clk</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r84">
+  <h4>0x084 — psram_intf_delay_ctrl1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ1</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_delay_sel_o_adq1</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ0</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_delay_sel_o_adq0</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ_OEN0</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_delay_sel_o_adq_oen0</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_DQS0</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_delay_sel_o_dqs0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r88">
+  <h4>0x088 — psram_intf_delay_ctrl2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ5</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_delay_sel_o_adq5</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ4</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_delay_sel_o_adq4</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ3</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_delay_sel_o_adq3</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ2</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_delay_sel_o_adq2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8c">
+  <h4>0x08C — psram_intf_delay_ctrl3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_DELAY_SEL_I_ADQ1</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_delay_sel_i_adq1</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_I_ADQ0</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_delay_sel_i_adq0</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ7</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_delay_sel_o_adq7</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ6</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_delay_sel_o_adq6</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r90">
+  <h4>0x090 — psram_intf_delay_ctrl4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_DELAY_SEL_I_ADQ5</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_delay_sel_i_adq5</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_I_ADQ4</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_delay_sel_i_adq4</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_I_ADQ3</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_delay_sel_i_adq3</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_I_ADQ2</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_delay_sel_i_adq2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r94">
+  <h4>0x094 — psram_intf_delay_ctrl5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_DELAY_SEL_I_DQS0</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] reg_delay_sel_i_dqs0</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_I_ADQ7</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_delay_sel_i_adq7</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_I_ADQ6</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_delay_sel_i_adq6</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r98">
+  <h4>0x098 — psram_intf_delay_ctrl6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ9</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_delay_sel_o_adq9</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ8</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_delay_sel_o_adq8</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ_OEN1</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_delay_sel_o_adq_oen1</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_DQS1</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_delay_sel_o_dqs1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r9c">
+  <h4>0x09C — psram_intf_delay_ctrl7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ13</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_delay_sel_o_adq13</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ12</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_delay_sel_o_adq12</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ11</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_delay_sel_o_adq11</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ10</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_delay_sel_o_adq10</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra0">
+  <h4>0x0A0 — psram_intf_delay_ctrl8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_DELAY_SEL_I_ADQ9</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_delay_sel_i_adq9</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_I_ADQ8</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_delay_sel_i_adq8</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ15</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_delay_sel_o_adq15</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_ADQ14</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_delay_sel_o_adq14</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra4">
+  <h4>0x0A4 — psram_intf_delay_ctrl9</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_DELAY_SEL_I_ADQ13</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_delay_sel_i_adq13</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_I_ADQ12</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_delay_sel_i_adq12</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_I_ADQ11</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_delay_sel_i_adq11</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_I_ADQ10</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_delay_sel_i_adq10</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra8">
+  <h4>0x0A8 — psram_intf_delay_ctrlA</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_DELAY_SEL_I_DQS1</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] reg_delay_sel_i_dqs1</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_I_ADQ15</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_delay_sel_i_adq15</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_I_ADQ14</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_delay_sel_i_adq14</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rac">
+  <h4>0x0AC — psram_intf_delay_ctrlB</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_DELAY_SEL_O_DQS_MASK</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_delay_sel_o_dqs_mask</td></tr><tr><td><code>PSRAM_REG_DELAY_SEL_O_DQS_OEN1</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_delay_sel_o_dqs_oen1</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc0">
+  <h4>0x0C0 — psram_dbg_sel</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_PSRAM_DBG_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_psram_dbg_en</td></tr><tr><td><code>RESERVED_1_3</code></td><td>3:1</td><td>3</td><td>rsvd</td><td>0x0</td><td>[3: 1] reserved_1_3</td></tr><tr><td><code>PSRAM_REG_PSRAM_DBG_SEL</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0x0</td><td>[7: 4] reg_psram_dbg_sel</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf0">
+  <h4>0x0F0 — psram_dummy_reg</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_PSRAM_DUMMY_REG</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffff0000</td><td>[31: 0] reg_psram_dummy_reg</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf4">
+  <h4>0x0F4 — psram_timeout_reg</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_TIMEOUT_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_timeout_en</td></tr><tr><td><code>PSRAM_REG_TIMEOUT_CLR</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] reg_timeout_clr</td></tr><tr><td><code>PSRAM_STS_TIMEOUT</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] sts_timeout</td></tr><tr><td><code>RESERVED_3_15</code></td><td>15:3</td><td>13</td><td>rsvd</td><td>0x0</td><td>[15: 3] reserved_3_15</td></tr><tr><td><code>PSRAM_REG_TIMEOUT_CNT</code></td><td>27:16</td><td>12</td><td>r/w</td><td>0x100</td><td>[27:16] reg_timeout_cnt</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r100">
+  <h4>0x100 — psram_rough_delay_ctrl0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_ROUGH_SEL_O_DQS_OEN0</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_rough_sel_o_dqs_oen0</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_CEB</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_rough_sel_o_ceb</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_CLK_N</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_rough_sel_o_clk_n</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_CLK</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_rough_sel_o_clk</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r104">
+  <h4>0x104 — psram_rough_delay_ctrl1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ1</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_rough_sel_o_adq1</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ0</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_rough_sel_o_adq0</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ_OEN0</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_rough_sel_o_adq_oen0</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_DQS0</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_rough_sel_o_dqs0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r108">
+  <h4>0x108 — psram_rough_delay_ctrl2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ5</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_rough_sel_o_adq5</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ4</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_rough_sel_o_adq4</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ3</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_rough_sel_o_adq3</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ2</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_rough_sel_o_adq2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10c">
+  <h4>0x10C — psram_rough_delay_ctrl3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_ROUGH_SEL_I_ADQ1</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_rough_sel_i_adq1</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_I_ADQ0</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_rough_sel_i_adq0</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ7</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_rough_sel_o_adq7</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ6</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_rough_sel_o_adq6</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r110">
+  <h4>0x110 — psram_rough_delay_ctrl4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_ROUGH_SEL_I_ADQ5</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_rough_sel_i_adq5</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_I_ADQ4</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_rough_sel_i_adq4</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_I_ADQ3</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_rough_sel_i_adq3</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_I_ADQ2</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_rough_sel_i_adq2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r114">
+  <h4>0x114 — psram_rough_delay_ctrl5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_ROUGH_SEL_I_DQS0</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] reg_rough_sel_i_dqs0</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_I_ADQ7</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_rough_sel_i_adq7</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_I_ADQ6</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_rough_sel_i_adq6</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r118">
+  <h4>0x118 — psram_rough_delay_ctrl6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ9</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_rough_sel_o_adq9</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ8</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_rough_sel_o_adq8</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ_OEN1</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_rough_sel_o_adq_oen1</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_DQS1</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_rough_sel_o_dqs1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r11c">
+  <h4>0x11C — psram_rough_delay_ctrl7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ13</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_rough_sel_o_adq13</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ12</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_rough_sel_o_adq12</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ11</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_rough_sel_o_adq11</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ10</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_rough_sel_o_adq10</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r120">
+  <h4>0x120 — psram_rough_delay_ctrl8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_ROUGH_SEL_I_ADQ9</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_rough_sel_i_adq9</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_I_ADQ8</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_rough_sel_i_adq8</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ15</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_rough_sel_o_adq15</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_ADQ14</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_rough_sel_o_adq14</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r124">
+  <h4>0x124 — psram_rough_delay_ctrl9</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_ROUGH_SEL_I_ADQ13</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_rough_sel_i_adq13</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_I_ADQ12</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_rough_sel_i_adq12</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_I_ADQ11</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_rough_sel_i_adq11</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_I_ADQ10</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_rough_sel_i_adq10</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r128">
+  <h4>0x128 — psram_rough_delay_ctrlA</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_ROUGH_SEL_I_DQS1</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] reg_rough_sel_i_dqs1</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_I_ADQ15</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] reg_rough_sel_i_adq15</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_I_ADQ14</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] reg_rough_sel_i_adq14</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r12c">
+  <h4>0x12C — psram_rough_delay_ctrlB</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PSRAM_REG_ROUGH_SEL_O_DQS_MASK</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_rough_sel_o_dqs_mask</td></tr><tr><td><code>PSRAM_REG_ROUGH_SEL_O_DQS_OEN1</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] reg_rough_sel_o_dqs_oen1</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>psram_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

@@ -2,21 +2,8 @@
 /*
  * Bouffalo Lab BL808 hardware H.264 encoder driver (VIDEO block @0x30022000)
  *
- * Exposes /dev/bflb_h264. Userspace writes one NV12 frame (800x480) into the
- * mmap'ed input region, then calls BFLB_H264_IOC_ENCODE. The hardware encodes
- * one access unit (Annex-B NAL bytes, SPS/PPS/IDR on I frames) into the
- * bitstream region and the ioctl returns its offset and length.
- *
- * Register sequence follows the BL808 SDK reference
- * (mm_drv/bl808_h264.c and mm_hal/bl_venc.c), restricted to:
- *   - stream 0 only, SW (manual) frame mode, baseline profile
- *   - 800x480, CBR 1 Mbps, 10 fps, GOP 30
- *   - rate-control values precomputed from H264 bitrate generator
- * Completion is polled (VDO_INT FRM_DONE), no IRQ is requested.
- *
- * DMA buffers are allocated on the first open() (and the encoder configured
- * against them) and released on the last close(), so the memory is only held
- * while a user is encoding.
+ * /dev/bflb_h264 — configurable resolution (max 1280×720 NV12).
+ * Register sequence follows mm_drv/bl808_h264.c and mm_hal/bl_venc.c.
  */
 
 #include <linux/delay.h>
@@ -41,49 +28,64 @@
 
 #define H264_REG_BASE_PHYS	0x30022000U
 #define CLKRST_BASE_PHYS	0x30007000U
-#define CLKRST_CODEC_CLK	0x0C	/* reg_h264_clk_sel [10:9], div [14:12] */
-#define CLKRST_SW_RST_CODEC	0x4C	/* swrst_h264 bit 2 */
-#define CLKRST_H264_SRC_SEL	2	/* 320 MHz class, as in bl_venc_init() */
+#define CLKRST_CODEC_CLK	0x0C
+#define CLKRST_SW_RST_CODEC	0x4C
+#define CLKRST_H264_SRC_SEL	2
 #define SWRST_H264_BIT		BIT(2)
 
-#define H264_NUM_BS_BYTES_MAX	BFLB_H264_BS_SIZE
 #define H264_FRM_TIMEOUT_MS	3000
-
-/* Fixed encoder configuration, derived from bl_venc.c for 800x480 CBR 1 Mbps */
-#define H264_LSIZE		375	/* 25 * 15 32x32 blocks, luma */
-#define H264_UVSIZE		104	/* 13 * 8 32x32 blocks, per chroma plane */
-#define H264_LUVSIZE		583	/* lsize + 2 * uvsize */
-#define H264_XSIZE32		25
-#define H264_UVXSIZE32		13
-#define H264_MB_LINES		29	/* 480/16 - 1 */
-#define H264_Y_FRM_BYTES	(BFLB_H264_WIDTH * BFLB_H264_HEIGHT)
-#define H264_C_FRM_BYTES	(H264_Y_FRM_BYTES / 2)
-#define H264_REF_Y_SIZE	(H264_LSIZE << 10)	/* 384000 */
-#define H264_REF_UV_SIZE	(H264_UVSIZE << 10)	/* 106496 */
-#define H264_TGT_I_QP		25
-#define H264_TGT_P_QP		25
-#define H264_NUM_IMB_BITS	432
-#define H264_NUM_PMB_BITS	54
-#define H264_IFRAME_MIN_QP	19
-#define H264_IFRAME_MAX_QP	51
 #define H264_GOP_SIZE		30
-#define H264_VUI_TIME_SCALE	20000	/* 2 * 10 fps * 1000 / 1 */
 #define H264_VUI_NUM_UNITS	1000
 #define H264_PROFILE_BASELINE	0
+#define H264_IP_RATIO		8
+#define H264_BITRATE		1500000	/* ~1.5 Mbps CBR for 720p@10fps */
+#define H264_FPS_NUM		10
+#define H264_FPS_DEN		1
 
-#define CODEC_SW_MODE_MANUAL	2	/* VDO_CFG_CTRL_MODE: H264_CTRL_MODE_MANUAL */
-#define VDO_INT_FRM_DONE	BIT(0)	/* VDO_FRM_DONE_INT, pos 0 */
+#define CODEC_SW_MODE_MANUAL	2
+#define VDO_INT_FRM_DONE	BIT(0)
+
+struct h264_size_cfg {
+	u32 width;
+	u32 height;
+	u32 y_bytes;
+	u32 c_bytes;
+	u32 lsize;
+	u32 uvsize;
+	u32 luvsize;
+	u32 xsize32;
+	u32 uvxsize32;
+	u32 mb_lines;
+	u32 ref_y;
+	u32 ref_uv;
+	u32 num_imb_bits;
+	u32 num_pmb_bits;
+	u32 tgt_i_qp;
+	u32 tgt_p_qp;
+	u32 vui_time_scale;
+};
 
 struct bflb_h264 {
 	struct device *dev;
 	struct miscdevice misc;
 	void __iomem *regs;
 	void __iomem *clkrst;
-	void *buf_cpu;
-	dma_addr_t buf_dma;
+	/* Userspace-visible: NV12 input + bitstream */
+	void *usr_cpu;
+	dma_addr_t usr_dma;
+	/* Kernel-private reference frames + EXT */
+	void *ref0_cpu;
+	dma_addr_t ref0_dma;
+	void *ref1_cpu;
+	dma_addr_t ref1_dma;
+	void *ext_cpu;
+	dma_addr_t ext_dma;
+	size_t ref_slot_size;
+	size_t ext_size;
 	struct mutex lock;
-	int users;		/* open file count, guarded by lock */
+	int users;
 	bool ready;
+	struct h264_size_cfg cfg;
 };
 
 static inline void hw_set(struct bflb_h264 *h, struct bflb_h264_field f, u32 val)
@@ -111,17 +113,153 @@ static inline u32 hw_rd(struct bflb_h264 *h, u32 off)
 	return readl(h->regs + off);
 }
 
-/* Set sequence/picture level config common to all frames. */
+static int h264_calc_size(struct h264_size_cfg *c, u32 width, u32 height)
+{
+	u32 xsize, ysize, xsize32, ysize32, uvx, uvy;
+	u32 num_mbs, num_pframes;
+	u32 vui_scale;
+	u32 denom, mum_bits;
+
+	if (width < 16 || height < 16 ||
+	    width > BFLB_H264_MAX_WIDTH || height > BFLB_H264_MAX_HEIGHT ||
+	    (width & 15) || (height & 15))
+		return -EINVAL;
+
+	xsize = width;
+	ysize = height;
+
+	xsize32 = (xsize >> 5) + ((xsize & 0x1f) ? 1 : 0);
+	ysize32 = (ysize >> 5) + ((ysize & 0x1f) ? 1 : 0);
+	c->lsize = xsize32 * ysize32;
+	c->xsize32 = xsize32;
+
+	uvx = xsize >> 1;
+	uvy = ysize >> 1;
+	c->uvxsize32 = (uvx >> 5) + ((uvx & 0x1f) ? 1 : 0);
+	uvy = (uvy >> 5) + ((uvy & 0x1f) ? 1 : 0);
+	c->uvsize = c->uvxsize32 * uvy;
+	c->luvsize = c->lsize + 2 * c->uvsize;
+
+	c->width = width;
+	c->height = height;
+	c->y_bytes = width * height;
+	c->c_bytes = c->y_bytes / 2;
+	c->mb_lines = (height / 16) - 1;
+	c->ref_y = c->lsize << 10;
+	c->ref_uv = c->uvsize << 10;
+
+	/*
+	 * Integer CBR (bl_venc generate_h264_bitrate_cfg), no soft-float:
+	 * mum = bitrate / (mbs * (ip_ratio*iframe_rate + pframe_rate))
+	 * with iframe_rate = fps/gop, pframe_rate = (gop-1)*fps/gop
+	 * => denom = mbs * fps * (ip_ratio + gop - 1) / gop
+	 */
+	num_mbs = (width / 16) * (height / 16);
+	num_pframes = H264_GOP_SIZE - 1;
+	denom = num_mbs * H264_FPS_NUM * (H264_IP_RATIO + num_pframes);
+	denom = (denom + H264_GOP_SIZE / 2) / H264_GOP_SIZE;
+	if (!denom)
+		denom = 1;
+	mum_bits = (H264_BITRATE + denom / 2) / denom;
+	if (mum_bits < 1)
+		mum_bits = 1;
+	c->num_pmb_bits = mum_bits;
+	c->num_imb_bits = mum_bits * H264_IP_RATIO;
+	c->tgt_i_qp = 25;
+	c->tgt_p_qp = 25;
+
+	vui_scale = 2U * H264_FPS_NUM * H264_VUI_NUM_UNITS / H264_FPS_DEN;
+	c->vui_time_scale = vui_scale;
+	return 0;
+}
+
+static void h264_free_bufs(struct bflb_h264 *h)
+{
+	if (h->usr_cpu) {
+		dma_free_coherent(h->dev, BFLB_H264_BUF_SIZE, h->usr_cpu, h->usr_dma);
+		h->usr_cpu = NULL;
+	}
+	if (h->ref0_cpu) {
+		dma_free_coherent(h->dev, h->ref_slot_size, h->ref0_cpu, h->ref0_dma);
+		h->ref0_cpu = NULL;
+	}
+	if (h->ref1_cpu) {
+		dma_free_coherent(h->dev, h->ref_slot_size, h->ref1_cpu, h->ref1_dma);
+		h->ref1_cpu = NULL;
+	}
+	if (h->ext_cpu) {
+		dma_free_coherent(h->dev, h->ext_size, h->ext_cpu, h->ext_dma);
+		h->ext_cpu = NULL;
+	}
+	h->ref_slot_size = 0;
+	h->ext_size = 0;
+}
+
+static int h264_alloc_refs(struct bflb_h264 *h)
+{
+	struct h264_size_cfg maxcfg;
+	size_t ref_sz, ext_sz;
+
+	if (h->ref0_cpu)
+		return 0;
+
+	if (h264_calc_size(&maxcfg, BFLB_H264_MAX_WIDTH, BFLB_H264_MAX_HEIGHT))
+		return -EINVAL;
+	ref_sz = PAGE_ALIGN((size_t)maxcfg.luvsize << 10);
+	ext_sz = PAGE_ALIGN((size_t)(BFLB_H264_MAX_WIDTH >> 4) << 6);
+	if (ext_sz < PAGE_SIZE)
+		ext_sz = PAGE_SIZE;
+
+	h->ref0_cpu = dma_alloc_coherent(h->dev, ref_sz, &h->ref0_dma, GFP_KERNEL);
+	if (!h->ref0_cpu) {
+		dev_err(h->dev, "ref0 dma_alloc(%zu) failed\n", ref_sz);
+		return -ENOMEM;
+	}
+	h->ref1_cpu = dma_alloc_coherent(h->dev, ref_sz, &h->ref1_dma, GFP_KERNEL);
+	if (!h->ref1_cpu) {
+		dev_err(h->dev, "ref1 dma_alloc(%zu) failed\n", ref_sz);
+		dma_free_coherent(h->dev, ref_sz, h->ref0_cpu, h->ref0_dma);
+		h->ref0_cpu = NULL;
+		return -ENOMEM;
+	}
+	h->ext_cpu = dma_alloc_coherent(h->dev, ext_sz, &h->ext_dma, GFP_KERNEL);
+	if (!h->ext_cpu) {
+		dev_err(h->dev, "ext dma_alloc(%zu) failed\n", ext_sz);
+		dma_free_coherent(h->dev, ref_sz, h->ref1_cpu, h->ref1_dma);
+		dma_free_coherent(h->dev, ref_sz, h->ref0_cpu, h->ref0_dma);
+		h->ref0_cpu = h->ref1_cpu = NULL;
+		return -ENOMEM;
+	}
+	h->ref_slot_size = ref_sz;
+	h->ext_size = ext_sz;
+	dev_info(h->dev, "h264 refs ready: slot=%zuKB x2 + ext=%zuKB\n",
+		 ref_sz / 1024, ext_sz / 1024);
+	return 0;
+}
+
+static int h264_alloc_usr(struct bflb_h264 *h)
+{
+	if (h->usr_cpu)
+		return 0;
+	h->usr_cpu = dma_alloc_coherent(h->dev, BFLB_H264_BUF_SIZE, &h->usr_dma, GFP_KERNEL);
+	if (!h->usr_cpu) {
+		dev_err(h->dev, "usr dma_alloc(%u) failed\n", BFLB_H264_BUF_SIZE);
+		return -ENOMEM;
+	}
+	memset(h->usr_cpu, 0, BFLB_H264_BUF_SIZE);
+	return 0;
+}
+
 static void h264_hw_config(struct bflb_h264 *h)
 {
-	u32 src_y = (u32)h->buf_dma + BFLB_H264_IN_Y_OFFSET;
-	u32 src_uv = (u32)h->buf_dma + BFLB_H264_IN_UV_OFFSET;
-	u32 ref0 = (u32)h->buf_dma + BFLB_H264_REF0_OFFSET;
-	u32 ref1 = (u32)h->buf_dma + BFLB_H264_REF1_OFFSET;
-	u32 ext = (u32)h->buf_dma + BFLB_H264_EXT_OFFSET;
-	u32 bs = (u32)h->buf_dma + BFLB_H264_BS_OFFSET;
+	struct h264_size_cfg *c = &h->cfg;
+	u32 src_y = (u32)h->usr_dma + BFLB_H264_IN_Y_OFFSET;
+	u32 src_uv = (u32)h->usr_dma + c->y_bytes;
+	u32 ref0 = (u32)h->ref0_dma;
+	u32 ref1 = (u32)h->ref1_dma;
+	u32 ext = (u32)h->ext_dma;
+	u32 bs = (u32)h->usr_dma + BFLB_H264_BS_OFFSET;
 
-	/* H264_Init(): clocks on, MBY index, auto mode, duo bitstream */
 	hw_set(h, F_CFG_CORE_CLK_EN, 1);
 	hw_set(h, F_CFG_MEM_CLK_EN, 1);
 	hw_set(h, F_CFG_ENC_CTRL_MBY_IDX, 1);
@@ -131,7 +269,6 @@ static void h264_hw_config(struct bflb_h264 *h)
 	hw_set(h, F_CFG_DUO_BS_EN, 1);
 	hw_set(h, F_CFG_CREF_EN, 0);
 
-	/* H264_SetDefaultCoreCfg() */
 	hw_set(h, F_ENC_EN, 0);
 	hw_set(h, F_VUI_ASPECT_INFO, 0);
 	hw_set(h, F_VUI_FIXED_F_RATE, 0);
@@ -156,71 +293,59 @@ static void h264_hw_config(struct bflb_h264 *h)
 	hw_set(h, F_VUI_ASPECT_WIDTH, 8);
 	hw_set(h, F_VUI_ASPECT_HEIGHT, 9);
 
-	/* H264_EnableSPSOnEachGOP(ENABLE) */
 	hw_set(h, F_IDR_ENABLE, 1);
 
-	/* H264_SetResolution(800, 480): 480 is multiple of 16, no padding */
-	hw_set(h, F_CFG_FRAME_WIDTH, BFLB_H264_WIDTH);
-	hw_set(h, F_CFG_FRAME_HEIGHT, BFLB_H264_HEIGHT);
+	hw_set(h, F_CFG_FRAME_WIDTH, c->width);
+	hw_set(h, F_CFG_FRAME_HEIGHT, c->height);
 	hw_set(h, F_Y_LINE_PAD, 0);
 
-	/* H264_SetRateCtrlCfg() */
-	hw_set(h, F_TARGET_I_QP, H264_TGT_I_QP);
-	hw_set(h, F_TARGET_P_QP, H264_TGT_P_QP);
-	hw_set(h, F_NUM_IMB_BITS, H264_NUM_IMB_BITS);
-	hw_set(h, F_NUM_PMB_BITS, H264_NUM_PMB_BITS);
-	hw_set(h, F_IFRAME_MIN_QP, H264_IFRAME_MIN_QP);
-	hw_set(h, F_IFRAME_MAX_QP, H264_IFRAME_MAX_QP);
+	hw_set(h, F_TARGET_I_QP, c->tgt_i_qp);
+	hw_set(h, F_TARGET_P_QP, c->tgt_p_qp);
+	hw_set(h, F_NUM_IMB_BITS, c->num_imb_bits);
+	hw_set(h, F_NUM_PMB_BITS, c->num_pmb_bits);
+	hw_set(h, F_IFRAME_MIN_QP, 19);
+	hw_set(h, F_IFRAME_MAX_QP, 51);
 
-	/* H264_SetCoreSizeCfg() */
-	hw_set(h, F_IMG_WIDTH, BFLB_H264_WIDTH);
-	hw_set(h, F_IMG_HEIGHT, BFLB_H264_HEIGHT);
-	hw_set(h, F_MB_LINES, H264_MB_LINES);
-	hw_set(h, F_FRAME1, H264_LUVSIZE);
-	hw_set(h, F_EXT_DATA, H264_LUVSIZE * 2);
-	hw_set(h, F_EXT_MEM_CONFIG0, H264_XSIZE32);
-	hw_set(h, F_EXT_MEM_CONFIG1, H264_UVXSIZE32);
-	hw_set(h, F_EXT_MEM_CONFIG2, H264_LSIZE);
-	hw_set(h, F_EXT_MEM_CONFIG3, H264_UVSIZE);
+	hw_set(h, F_IMG_WIDTH, c->width);
+	hw_set(h, F_IMG_HEIGHT, c->height);
+	hw_set(h, F_MB_LINES, c->mb_lines);
+	hw_set(h, F_FRAME1, c->luvsize);
+	hw_set(h, F_EXT_DATA, c->luvsize * 2);
+	hw_set(h, F_EXT_MEM_CONFIG0, c->xsize32);
+	hw_set(h, F_EXT_MEM_CONFIG1, c->uvxsize32);
+	hw_set(h, F_EXT_MEM_CONFIG2, c->lsize);
+	hw_set(h, F_EXT_MEM_CONFIG3, c->uvsize);
 
-	/* H264_SetGOPSize(), H264_EnableDeblock(ENABLE) */
 	hw_set(h, F_NUM_PFRAMES, H264_GOP_SIZE - 1);
 	hw_set(h, F_DIS_FILTER, 0);
 
-	/* do_set_vui_timing_info() */
-	hw_set(h, F_VUI_TIME_SCALE_L, H264_VUI_TIME_SCALE & 0xffff);
-	hw_set(h, F_VUI_TIME_SCALE_H, (H264_VUI_TIME_SCALE >> 16) & 0xffff);
+	hw_set(h, F_VUI_TIME_SCALE_L, c->vui_time_scale & 0xffff);
+	hw_set(h, F_VUI_TIME_SCALE_H, (c->vui_time_scale >> 16) & 0xffff);
 	hw_set(h, F_VUI_NUM_U_TICK_L, H264_VUI_NUM_UNITS & 0xffff);
 	hw_set(h, F_VUI_NUM_U_TICK_H, (H264_VUI_NUM_UNITS >> 16) & 0xffff);
 
-	/* H264_SetProfile(BASELINE) */
 	hw_set(h, F_PROFILE_IDC, H264_PROFILE_BASELINE);
 	hw_set(h, F_CFG_NAL_MP_MODE, H264_PROFILE_BASELINE);
-
-	/* Prefetch off (no prefetch buffer allocated) */
 	hw_set(h, F_CFG_PFCH_EN, 0);
 
-	/* bl_venc_set_h264_input_buffer(): NV12 source, 480 rows */
 	hw_wr(h, R_H264_FRAME_BASE_ADDR_Y, src_y);
 	hw_wr(h, R_H264_FRAME_BASE_ADDR_UV, src_uv);
-	hw_set(h, F_CFG_Y_SRC_BF_HEIGHT, BFLB_H264_HEIGHT);
-	hw_set(h, F_CFG_C_SRC_BF_HEIGHT, BFLB_H264_HEIGHT >> 1);
+	hw_set(h, F_CFG_Y_SRC_BF_HEIGHT, c->height);
+	hw_set(h, F_CFG_C_SRC_BF_HEIGHT, c->height >> 1);
 	hw_wr(h, R_H264_Y_SRCBF_SIZE, 0);
 	hw_wr(h, R_H264_UV_SRCBF_SIZE, 0);
 	hw_wr(h, R_SRC_CTRL, 0);
-	hw_wr(h, R_H264_Y_FRAME_MEM_SIZE, H264_Y_FRM_BYTES);
-	hw_wr(h, R_H264_UV_FRAME_MEM_SIZE, H264_C_FRM_BYTES);
+	hw_wr(h, R_H264_Y_FRAME_MEM_SIZE, c->y_bytes);
+	hw_wr(h, R_H264_UV_FRAME_MEM_SIZE, c->c_bytes);
 
-	/* bl_venc_set_h264_internal_buffer(): two reference frames + EXT_DATA */
 	hw_wr(h, R_H264_REFY0_BASE_ADDR, ref0);
-	hw_wr(h, R_H264_REFU0_BASE_ADDR, ref0 + H264_REF_Y_SIZE);
-	hw_wr(h, R_H264_REFV0_BASE_ADDR, ref0 + H264_REF_Y_SIZE + H264_REF_UV_SIZE);
+	hw_wr(h, R_H264_REFU0_BASE_ADDR, ref0 + c->ref_y);
+	hw_wr(h, R_H264_REFV0_BASE_ADDR, ref0 + c->ref_y + c->ref_uv);
 	hw_wr(h, R_H264_REFY1_BASE_ADDR, ref1);
-	hw_wr(h, R_H264_REFU1_BASE_ADDR, ref1 + H264_REF_Y_SIZE);
-	hw_wr(h, R_H264_REFV1_BASE_ADDR, ref1 + H264_REF_Y_SIZE + H264_REF_UV_SIZE);
+	hw_wr(h, R_H264_REFU1_BASE_ADDR, ref1 + c->ref_y);
+	hw_wr(h, R_H264_REFV1_BASE_ADDR, ref1 + c->ref_y + c->ref_uv);
 	hw_wr(h, R_H264_EXT_BASE_ADDR, ext);
 
-	/* Bitstream buffer; threshold ratio 0 as in bl_venc.c */
 	hw_wr(h, R_H264_BS_BASE_ADDR, bs);
 	hw_wr(h, R_H264_BS_SIZE, BFLB_H264_BS_SIZE);
 	hw_wr(h, R_H264_BS_FULL_THR, 0);
@@ -242,32 +367,31 @@ static int h264_wait_frame_done(struct bflb_h264 *h, u32 *int_status)
 	return (st & VDO_INT_FRM_DONE) ? 0 : -ETIMEDOUT;
 }
 
-/* Encode one frame from the NV12 input region. Returns 0 on success. */
 static int h264_encode_one(struct bflb_h264 *h, struct bflb_h264_encode *req)
 {
 	u32 int_st = 0;
 	u32 byte_cnt;
 	int ret;
 
-	if (req->width != BFLB_H264_WIDTH || req->height != BFLB_H264_HEIGHT)
-		return -EINVAL;
+	if (req->width != h->cfg.width || req->height != h->cfg.height) {
+		ret = h264_calc_size(&h->cfg, req->width, req->height);
+		if (ret)
+			return ret;
+		h264_hw_config(h);
+		dev_info(h->dev, "reconfigured %ux%u (lsize=%u uvsize=%u imb=%u pmb=%u)\n",
+			 h->cfg.width, h->cfg.height, h->cfg.lsize, h->cfg.uvsize,
+			 h->cfg.num_imb_bits, h->cfg.num_pmb_bits);
+	}
 
-	/* Stop any stale encode and clear pending status */
 	hw_wr(h, R_INT_CLR, 0xffffffffU);
 
-	/* Manual (SW) frame mode, new bitstream session, src line reset */
 	hw_set(h, F_CFG_CTRL_MODE, CODEC_SW_MODE_MANUAL);
 	hw_set(h, F_CFG_BS_STATUS_INIT, 1);
 	hw_set(h, F_CFG_SRC_LINE_CLR, 1);
 
-	/*
-	 * Force an I frame: restart the GOP position counter (CORE_REG16.FRAME0)
-	 * so this frame is coded as IDR. The caller checks frame_type in the reply.
-	 */
 	if (req->flags & BFLB_H264_FLAG_FORCE_IDR)
 		hw_set(h, F_FRAME0, 0);
 
-	/* CORE_REG0.ENC_EN=1 and FRAME_START pulse (H264_StartEnc, SW mode) */
 	hw_set(h, F_ENC_EN, 1);
 	hw_set(h, F_CFG_FRAME_START, 0);
 	hw_set(h, F_CFG_FRAME_START, 1);
@@ -286,7 +410,7 @@ static int h264_encode_one(struct bflb_h264 *h, struct bflb_h264_encode *req)
 	}
 
 	byte_cnt = hw_rd(h, R_FRAME_BYTECOUNT);
-	if (!byte_cnt || byte_cnt > H264_NUM_BS_BYTES_MAX) {
+	if (!byte_cnt || byte_cnt > BFLB_H264_BS_SIZE) {
 		dev_err(h->dev, "bad frame size %u\n", byte_cnt);
 		return -EIO;
 	}
@@ -295,7 +419,7 @@ static int h264_encode_one(struct bflb_h264 *h, struct bflb_h264_encode *req)
 	req->bs_offset = BFLB_H264_BS_OFFSET;
 	req->bs_len = byte_cnt;
 
-	dma_sync_single_for_cpu(h->dev, h->buf_dma + BFLB_H264_BS_OFFSET,
+	dma_sync_single_for_cpu(h->dev, h->usr_dma + BFLB_H264_BS_OFFSET,
 				byte_cnt, DMA_FROM_DEVICE);
 	return 0;
 }
@@ -307,14 +431,19 @@ static int bflb_h264_open(struct inode *inode, struct file *file)
 
 	mutex_lock(&h->lock);
 	if (!h->users) {
-		h->buf_cpu = dma_alloc_coherent(h->dev, BFLB_H264_BUF_SIZE,
-						&h->buf_dma, GFP_KERNEL);
-		if (!h->buf_cpu) {
-			ret = -ENOMEM;
+		ret = h264_calc_size(&h->cfg, BFLB_H264_WIDTH, BFLB_H264_HEIGHT);
+		if (ret)
 			goto out;
-		}
-		dev_dbg(h->dev, "h264 buffers: %u KB @0x%08x\n",
-			BFLB_H264_BUF_SIZE / 1024, (u32)h->buf_dma);
+		/* Refs are preferably allocated at probe; fall back here. */
+		ret = h264_alloc_refs(h);
+		if (ret)
+			goto out;
+		ret = h264_alloc_usr(h);
+		if (ret)
+			goto out;
+		dev_dbg(h->dev, "h264 usr=%uKB@0x%08x (%ux%u)\n",
+			 BFLB_H264_BUF_SIZE / 1024, (u32)h->usr_dma,
+			 h->cfg.width, h->cfg.height);
 		h264_hw_config(h);
 	}
 	h->users++;
@@ -329,8 +458,11 @@ static int bflb_h264_release(struct inode *inode, struct file *file)
 
 	mutex_lock(&h->lock);
 	if (h->users && --h->users == 0) {
-		dma_free_coherent(h->dev, BFLB_H264_BUF_SIZE, h->buf_cpu, h->buf_dma);
-		h->buf_cpu = NULL;
+		/* Keep refs (probe-owned); free only the userspace IN+BS buffer. */
+		if (h->usr_cpu) {
+			dma_free_coherent(h->dev, BFLB_H264_BUF_SIZE, h->usr_cpu, h->usr_dma);
+			h->usr_cpu = NULL;
+		}
 	}
 	mutex_unlock(&h->lock);
 	return 0;
@@ -369,9 +501,9 @@ static int bflb_h264_mmap(struct file *file, struct vm_area_struct *vma)
 
 	if (size > BFLB_H264_BUF_SIZE)
 		return -EINVAL;
-	if (!h->buf_cpu)
+	if (!h->usr_cpu)
 		return -ENODEV;
-	return dma_mmap_coherent(h->dev, vma, h->buf_cpu, h->buf_dma, size);
+	return dma_mmap_coherent(h->dev, vma, h->usr_cpu, h->usr_dma, size);
 }
 
 static const struct file_operations bflb_h264_fops = {
@@ -407,7 +539,6 @@ static int bflb_h264_probe(struct platform_device *pdev)
 	if (!h->clkrst)
 		return -ENOMEM;
 
-	/* Select H.264 clock source (CLKRST codec_clk), keep divider enable */
 	v = readl(h->clkrst + CLKRST_CODEC_CLK);
 	dev_info(dev, "codec_clk before=0x%08x\n", v);
 	v &= ~(GENMASK(10, 9) | GENMASK(14, 12));
@@ -415,7 +546,6 @@ static int bflb_h264_probe(struct platform_device *pdev)
 	writel(v, h->clkrst + CLKRST_CODEC_CLK);
 	dev_info(dev, "codec_clk after=0x%08x\n", readl(h->clkrst + CLKRST_CODEC_CLK));
 
-	/* Pulse H.264 block reset */
 	v = readl(h->clkrst + CLKRST_SW_RST_CODEC);
 	writel(v | SWRST_H264_BIT, h->clkrst + CLKRST_SW_RST_CODEC);
 	udelay(1000);
@@ -424,8 +554,6 @@ static int bflb_h264_probe(struct platform_device *pdev)
 	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32));
 	if (ret)
 		return ret;
-
-	/* DMA buffers and register config are done on first open() */
 
 	h->misc.minor = MISC_DYNAMIC_MINOR;
 	h->misc.name = "bflb_h264";
@@ -437,7 +565,13 @@ static int bflb_h264_probe(struct platform_device *pdev)
 
 	h->ready = true;
 	platform_set_drvdata(pdev, h);
-	dev_info(dev, "BL808 hardware H.264 encoder ready, /dev/bflb_h264 (buffers on open)\n");
+
+	/* Grab ref/EXT DMA early, before userspace fragments the buddy allocator. */
+	if (h264_alloc_refs(h))
+		dev_warn(dev, "early ref alloc failed; will retry on open\n");
+
+	dev_info(dev, "BL808 H.264 encoder ready (/dev/bflb_h264, max %ux%u)\n",
+		 BFLB_H264_MAX_WIDTH, BFLB_H264_MAX_HEIGHT);
 	return 0;
 }
 
@@ -446,8 +580,7 @@ static int bflb_h264_remove(struct platform_device *pdev)
 	struct bflb_h264 *h = platform_get_drvdata(pdev);
 
 	misc_deregister(&h->misc);
-	if (h->buf_cpu)
-		dma_free_coherent(h->dev, BFLB_H264_BUF_SIZE, h->buf_cpu, h->buf_dma);
+	h264_free_bufs(h);
 	return 0;
 }
 

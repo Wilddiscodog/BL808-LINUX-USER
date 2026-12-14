@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDH 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">SDH</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html" class="active">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>SDH</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>sdh_reg.h</code></div>
+  <div><strong>基址</strong>：SDH_BASE 0x20060000</div>
+  <div><strong>寄存器数</strong>：68　<strong>位域数</strong>：329</div>
+  <div><strong>M1s 使用</strong>：SD 卡；E907 linux_peri_init 开 96M + GPIO0-5。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/SDH.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">System Address Low Register</a> <a href="#r2">System Address High Register</a> <a href="#r4">Block Size Register</a> <a href="#r6">Block Count Register</a> <a href="#r8">Argument Low Register</a> <a href="#ra">Argument High Register</a> <a href="#rc">Transfer Mode Register</a> <a href="#re">Command Register</a> <a href="#r10">Response Register 0</a> <a href="#r12">Response Register 1</a> <a href="#r14">Response Register 2</a> <a href="#r16">Response Register 3</a> <a href="#r18">Response Register 4</a> <a href="#r1a">Response Register 5</a> <a href="#r1c">Response Register 6</a> <a href="#r1e">Response Register 7</a> <a href="#r20">Buffer Data Port 0 Register</a> <a href="#r22">Buffer Data Port 1 Register</a> <a href="#r24">Present State Register 1</a> <a href="#r26">Present State Register 2</a> <a href="#r28">Host Control Register</a> <a href="#r2a">Block Gap Control Register</a> <a href="#r2c">Clock Control Register</a> <a href="#r2e">Timeout Control/Software Reset Register</a> <a href="#r30">Normal Interrupt Status Register</a> <a href="#r32">Error Interrupt Status Register</a> <a href="#r34">Normal Interrupt Status Enable Register</a> <a href="#r36">Error Interrupt Status Enable Register</a> <a href="#r38">Normal Interrupt Status Interrupt Enable Register</a> <a href="#r3a">Error Interrupt Status Interrupt Enable Register</a> <a href="#r3c">Auto CMD12 Error Status Register</a> <a href="#r3e">Host Control 2 Register</a> <a href="#r40">Capabilities Register 1</a> <a href="#r42">Capabilities Register 2</a> <a href="#r44">Capabilities Register 3</a> <a href="#r46">Capabilities Register 4</a> <a href="#r48">Maximum Current Register 1</a> <a href="#r4a">Maximum Current Register 2</a> <a href="#r4c">Maximum Current Register 3</a> <a href="#r4e">Maximum Current Register 4</a> <a href="#r50">Force Event Auto cmd12 Error Register</a> <a href="#r52">Force Event for Error Status Register</a> <a href="#r54">ADMA Error Status Register</a> <a href="#r58">ADMA System Address Register 1</a> <a href="#r5a">ADMA System Address Register 2</a> <a href="#r5c">ADMA System Address Register 3</a> <a href="#r5e">ADMA System Address Register 4</a> <a href="#r60">Preset Value Register for Initialization</a> <a href="#r62">Preset Value Register for Default Speed</a> <a href="#r64">Preset Value Register for High Speed</a> <a href="#r66">Preset Value Register for SDR12</a> <a href="#r68">Preset Value Register for SDR25</a> <a href="#r6a">Preset Value Register for SDR50</a> <a href="#r6c">Preset Value Register for SDR104</a> <a href="#r6e">Preset Value Register for DDR50</a> <a href="#re0">Shared Bus Control Register</a> <a href="#rfc">Slot Interrupt Status Register</a> <a href="#rfe">Host Control Version Register</a> <a href="#r100">SD Extra Parameters Register</a> <a href="#r104">FIFO Parameters Register</a> <a href="#r108">SPI Mode Register</a> <a href="#r10a">Clock and Burst Size Setup Register</a> <a href="#r10c">CE-ATA Register 1</a> <a href="#r10e">CE-ATA Register 2</a> <a href="#r110">PAD I/O Setup Register</a> <a href="#r114">RX Configuration Register</a> <a href="#r118">TX Configuration Register</a> <a href="#r11c">TUNING CONFIG Register</a></p>
+
+<section id="r0">
+  <h4>0x000 — System Address Low Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_DMA_ADDR_L</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2">
+  <h4>0x002 — System Address High Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_DMA_ADDR_H</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — Block Size Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_BLOCK_SIZE</code></td><td>11:0</td><td>12</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_HOST_DMA_BDRY</code></td><td>14:12</td><td>3</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r6">
+  <h4>0x006 — Block Count Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_BLOCK_COUNT</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — Argument Low Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_ARG_L</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra">
+  <h4>0x00A — Argument High Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_ARG_H</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — Transfer Mode Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_DMA_EN</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_BLK_CNT_EN</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_AUTO_CMD_EN</code></td><td>3:2</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_TO_HOST_DIR</code></td><td>4</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_MULTI_BLK_SEL</code></td><td>5</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="re">
+  <h4>0x00E — Command Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_RESP_TYPE</code></td><td>1:0</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CMD_CRC_CHK_EN</code></td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CMD_INDEX_CHK_EN</code></td><td>4</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DATA_PRESENT</code></td><td>5</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CMD_TYPE</code></td><td>7:6</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CMD_INDEX</code></td><td>13:8</td><td>6</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — Response Register 0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_RESP0</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r12">
+  <h4>0x012 — Response Register 1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_RESP1</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — Response Register 2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_RESP2</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r16">
+  <h4>0x016 — Response Register 3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_RESP3</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — Response Register 4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_RESP4</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1a">
+  <h4>0x01A — Response Register 5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_RESP5</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — Response Register 6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_RESP6</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1e">
+  <h4>0x01E — Response Register 7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_RESP7</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — Buffer Data Port 0 Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_CPU_DATA0</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r22">
+  <h4>0x022 — Buffer Data Port 1 Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_CPU_DATA1</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — Present State Register 1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_CMD_INHIBIT_CMD</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CMD_INHIBIT_DAT</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH__DAT_ACTIVE</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RETUNING_REQ</code></td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_TX_ACTIVE</code></td><td>8</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RX_ACTIVE</code></td><td>9</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_BUFFER_WR_EN</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_BUFFER_RD_EN</code></td><td>11</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r26">
+  <h4>0x026 — Present State Register 2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_CARD_INSERTED</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CARD_STABLE</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CARD_DET</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_WRITE_PROT</code></td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DAT_LEVEL</code></td><td>7:4</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CMD_LEVEL</code></td><td>8</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — Host Control Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_LED_CTRL</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DATA_WIDTH</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_HI_SPEED_EN</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DMA_SEL</code></td><td>4:3</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_EX_DATA_WIDTH</code></td><td>5</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CARD_DET_L</code></td><td>6</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CARD_DET_S</code></td><td>7</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SD_BUS_POWER</code></td><td>8</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SD_BUS_VLT</code></td><td>11:9</td><td>3</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2a">
+  <h4>0x02A — Block Gap Control Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_STOP_AT_BLOCK_GAP_REQ</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CONT_REQ</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RD_WAIT_CTL</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_INT_BLK_GAP</code></td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_W_CARD_INT</code></td><td>8</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_W_INSERTION</code></td><td>9</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_W_REMOVAL</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — Clock Control Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_INT_CLK_EN</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_INT_CLK_STABLE</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SD_CLK_EN</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CLK_GEN_SEL</code></td><td>5</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SD_FREQ_SEL_HI</code></td><td>7:6</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SD_FREQ_SEL_LO</code></td><td>15:8</td><td>8</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2e">
+  <h4>0x02E — Timeout Control/Software Reset Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_TIMEOUT_VALUE</code></td><td>3:0</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SW_RST_ALL</code></td><td>8</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SW_RST_CMD</code></td><td>9</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SW_RST_DAT</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — Normal Interrupt Status Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_CMD_COMPLETE</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_XFER_COMPLETE</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_BLOCK_GAP_EVT</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DMA_INT</code></td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_TX_RDY</code></td><td>4</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RX_RDY</code></td><td>5</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CARD_INS_INT</code></td><td>6</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CARD_REM_INT</code></td><td>7</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CARD_INT</code></td><td>8</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_INT_A</code></td><td>9</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_INT_B</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_INT_C</code></td><td>11</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RETUNING_INT</code></td><td>12</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_ERR_INT</code></td><td>15</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r32">
+  <h4>0x032 — Error Interrupt Status Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_CMD_TIMEOUT_ERR</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CMD_CRC_ERR</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CMD_END_BIT_ERR</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CMD_INDEX_ERR</code></td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DATA_TIMEOUT_ERR</code></td><td>4</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RD_DATA_CRC_ERR</code></td><td>5</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RD_DATA_END_BIT_ERR</code></td><td>6</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CUR_LIMIT_ERR</code></td><td>7</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_AUTO_CMD12_ERR</code></td><td>8</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_ADMA_ERR</code></td><td>9</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_TUNE_ERR</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SPI_ERR</code></td><td>12</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_AXI_RESP_ERR</code></td><td>13</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CPL_TIMEOUT_ERR</code></td><td>14</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CRC_STATUS_ERR</code></td><td>15</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34">
+  <h4>0x034 — Normal Interrupt Status Enable Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_CMD_COMPLETE_EN</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_XFER_COMPLETE_EN</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_BLOCK_GAP_EVT_EN</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DMA_INT_EN</code></td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_TX_RDY_EN</code></td><td>4</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RD_RDY_EN</code></td><td>5</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CARD_INS_EN</code></td><td>6</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CARD_REM_EN</code></td><td>7</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CARD_INT_EN</code></td><td>8</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_INT_A_INT_EN</code></td><td>9</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_INT_B_INT_EN</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_INT_C_INT_EN</code></td><td>11</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RETUNE_INT_EN</code></td><td>12</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r36">
+  <h4>0x036 — Error Interrupt Status Enable Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_CMD_TIMEOUT_ERR_EN</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CMD_CRC_ERR_EN</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CMD_END_BIT_ERR_EN</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CMD_INDEX_ERR_EN</code></td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DATA_TIMEOUT_ERR_EN</code></td><td>4</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RD_DATA_CRC_ERR_EN</code></td><td>5</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RD_DATA_END_BIT_ERR_EN</code></td><td>6</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CUR_LIM_ERR_EN</code></td><td>7</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_AUTO_CMD12_ERR_EN</code></td><td>8</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_ADMA_ERR_EN</code></td><td>9</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_TUNING_ERR_EN</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SPI_ERR_EN</code></td><td>12</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_AXI_RESP_ERR_EN</code></td><td>13</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CPL_TIMEOUT_ERR_EN</code></td><td>14</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CRC_STATUS_ERR_EN</code></td><td>15</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r38">
+  <h4>0x038 — Normal Interrupt Status Interrupt Enable Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_CMD_COMPLETE_INT_EN</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_XFER_COMPLETE_INT_EN</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_BLOCK_GAP_EVT_INT_EN</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DMA_INT_INT_EN</code></td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_TX_RDY_INT_EN</code></td><td>4</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RX_RDY_INT_EN</code></td><td>5</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CARD_INS_INT_EN</code></td><td>6</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CARD_REM_INT_EN</code></td><td>7</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CARD_INT_INT_EN</code></td><td>8</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_INT_A_INT_INT_EN</code></td><td>9</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_INT_B_INT_INT_EN</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_INT_C_INT_INT_EN</code></td><td>11</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RETUNE_INT_INT_EN</code></td><td>12</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3a">
+  <h4>0x03A — Error Interrupt Status Interrupt Enable Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_CMD_TIMEOUT_ERR_INT_EN</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CMD_CRC_ERR_INT_EN</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CMD_END_BIT_ERR_INT_EN</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CMD_INDEX_ERR_INT_EN</code></td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DATA_TIMEOUT_ERR_INT_EN</code></td><td>4</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RD_DATA_CRC_ERR_INT_EN</code></td><td>5</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RD_DATA_END_BIT_ERR_INT_EN</code></td><td>6</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CUR_LIM_ERR_INT_EN</code></td><td>7</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_AUTO_CMD12_ERR_INT_EN</code></td><td>8</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_ADMA_ERR_INT_EN</code></td><td>9</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_TUNE_ERR_INT_EN</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SPI_ERR_INT_EN</code></td><td>12</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_AXI_RESP_ERR_INT_EN</code></td><td>13</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CPL_TIMEOUT_ERR_INT_EN</code></td><td>14</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CRC_STATUS_ERR_INT_EN</code></td><td>15</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c">
+  <h4>0x03C — Auto CMD12 Error Status Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_AUTO_CMD12_NOT_EXE</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_AUTO_CMD_TIMEOUT_ERR</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_AUTO_CMD_CRC_ERR</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_AUTO_CMD_END_BIT_ERR</code></td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_AUTO_CMD_INDEX_ERR</code></td><td>4</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CMD_NOT_ISSUED</code></td><td>7</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3e">
+  <h4>0x03E — Host Control 2 Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_UHS_MODE_SEL</code></td><td>2:0</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SDH_V18_EN</code></td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DRV_STRENGTH_SEL</code></td><td>5:4</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_EXE_TUNING</code></td><td>6</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SAMPLING_CLK_SEL</code></td><td>7</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_ASYNC_INT_EN</code></td><td>14</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_PRE_VAL_EN</code></td><td>15</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — Capabilities Register 1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_TIMEOUT_FREQ</code></td><td>5:0</td><td>6</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_TIMEOUT_UNIT</code></td><td>7</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_BASE_FREQ</code></td><td>15:8</td><td>8</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r42">
+  <h4>0x042 — Capabilities Register 2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_MAX_BLK_LEN</code></td><td>1:0</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_EX_DATA_WIDTH_SUPPORT</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_ADMA2_SUPPORT</code></td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_ADMA1_SUPPORT</code></td><td>4</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_HI_SPEED_SUPPORT</code></td><td>5</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SDMA_SUPPORT</code></td><td>6</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SUS_RES_SUPPORT</code></td><td>7</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_VLG_33_SUPPORT</code></td><td>8</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_VLG_30_SUPPORT</code></td><td>9</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_VLG_18_SUPPORT</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SYS_BUS_64_SUPPORT</code></td><td>12</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_ASYNC_INT_SUPPORT</code></td><td>13</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CFG_SLOT_TYPE</code></td><td>15:14</td><td>2</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — Capabilities Register 3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_SDR50_SUPPORT</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SDR104_SUPPORT</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DDR50_SUPPORT</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DRV_TYPE_A</code></td><td>4</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DRV_TYPE_C</code></td><td>5</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DRV_TYPE_D</code></td><td>6</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_TMR_RETUNE</code></td><td>11:8</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SDR50_TUNE</code></td><td>13</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RETUNE_MODES</code></td><td>15:14</td><td>2</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r46">
+  <h4>0x046 — Capabilities Register 4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_CLK_MULTIPLIER</code></td><td>7:0</td><td>8</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — Maximum Current Register 1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_MAX_CUR_33</code></td><td>7:0</td><td>8</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_MAX_CUR_30</code></td><td>15:8</td><td>8</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4a">
+  <h4>0x04A — Maximum Current Register 2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_MAX_CUR_18</code></td><td>7:0</td><td>8</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4c">
+  <h4>0x04C — Maximum Current Register 3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td colspan='6'>（无解析到位域宏，请对照源码头文件）</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4e">
+  <h4>0x04E — Maximum Current Register 4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td colspan='6'>（无解析到位域宏，请对照源码头文件）</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50">
+  <h4>0x050 — Force Event Auto cmd12 Error Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_F_ACMD12_NEXE_ERR</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F_ACMD_TO_ERR</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F_ACMD_CRC_ERR</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F__ACMD_EBIT_ERR</code></td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F_ACMD_INDEX_ERR</code></td><td>4</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F_ACMD12_ISSUE_ERR</code></td><td>7</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r52">
+  <h4>0x052 — Force Event for Error Status Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_F_CMD_TO_ERR</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F_CMD_CRC_ERR</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F_CMD_END_BIT_ERR</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F_CMD_INDEX_ERR</code></td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F_DAT_TO_ERR</code></td><td>4</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F_DAT_CRC_ERR</code></td><td>5</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F_DAT_END_BIT_ERR</code></td><td>6</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F_CURRENT_ERR</code></td><td>7</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F_ACMD12_ERR</code></td><td>8</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F_ADMA_ERR</code></td><td>9</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F_SPI_ERR</code></td><td>12</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F_AXI_RESP_ERR</code></td><td>13</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F_CPL_TIMEOUT_ERR</code></td><td>14</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_F_CRC_STATUS_ERR</code></td><td>15</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r54">
+  <h4>0x054 — ADMA Error Status Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_ADMA_STATE</code></td><td>1:0</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_ADMA_LEN_ERR</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r58">
+  <h4>0x058 — ADMA System Address Register 1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_ADMA_SYS_ADDR</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r5a">
+  <h4>0x05A — ADMA System Address Register 2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_ADMA_SYS_ADDR</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r5c">
+  <h4>0x05C — ADMA System Address Register 3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_ADMA_SYS_ADDR</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r5e">
+  <h4>0x05E — ADMA System Address Register 4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_ADMA_SYS_ADDR</code></td><td>15:0</td><td>16</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r60">
+  <h4>0x060 — Preset Value Register for Initialization</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_SDCLK_FREQ_SEL_VAL</code></td><td>9:0</td><td>10</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CLKGEN_SEL_VAL</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DRV_STRENGTH_VAL</code></td><td>15:14</td><td>2</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r62">
+  <h4>0x062 — Preset Value Register for Default Speed</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_SDCLK_FREQ_SEL_VAL</code></td><td>9:0</td><td>10</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CLKGEN_SEL_VAL</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DRV_STRENGTH_VAL</code></td><td>15:14</td><td>2</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r64">
+  <h4>0x064 — Preset Value Register for High Speed</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_SDCLK_FREQ_SEL_VAL</code></td><td>9:0</td><td>10</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CLKGEN_SEL_VAL</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DRV_STRENGTH_VAL</code></td><td>15:14</td><td>2</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r66">
+  <h4>0x066 — Preset Value Register for SDR12</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_SDCLK_FREQ_SEL_VAL</code></td><td>9:0</td><td>10</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CLKGEN_SEL_VAL</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DRV_STRENGTH_VAL</code></td><td>15:14</td><td>2</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r68">
+  <h4>0x068 — Preset Value Register for SDR25</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_SDCLK_FREQ_SEL_VAL</code></td><td>9:0</td><td>10</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CLKGEN_SEL_VAL</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DRV_STRENGTH_VAL</code></td><td>15:14</td><td>2</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r6a">
+  <h4>0x06A — Preset Value Register for SDR50</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_SDCLK_FREQ_SEL_VAL</code></td><td>9:0</td><td>10</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CLKGEN_SEL_VAL</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DRV_STRENGTH_VAL</code></td><td>15:14</td><td>2</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r6c">
+  <h4>0x06C — Preset Value Register for SDR104</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_SDCLK_FREQ_SEL_VAL</code></td><td>9:0</td><td>10</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CLKGEN_SEL_VAL</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DRV_STRENGTH_VAL</code></td><td>15:14</td><td>2</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r6e">
+  <h4>0x06E — Preset Value Register for DDR50</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_SDCLK_FREQ_SEL_VAL</code></td><td>9:0</td><td>10</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CLKGEN_SEL_VAL</code></td><td>10</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DRV_STRENGTH_VAL</code></td><td>15:14</td><td>2</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="re0">
+  <h4>0x0E0 — Shared Bus Control Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_NUM_CLK_PINS</code></td><td>2:0</td><td>3</td><td>RO</td><td>0x0</td><td>[2: 0] NUM_CLK_PINS</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>RSVD</td><td>0x0</td><td>[3] Reserved_3</td></tr><tr><td><code>SDH_NUM_INT_PINS</code></td><td>5:4</td><td>2</td><td>RO</td><td>0x0</td><td>[5: 4] NUM_INT_PINS</td></tr><tr><td><code>RESERVED_7_6</code></td><td>7:6</td><td>2</td><td>RSVD</td><td>0x0</td><td>[7: 6] Reserved_7_6</td></tr><tr><td><code>SDH_BUS_WIDTH_PRESET</code></td><td>14:8</td><td>7</td><td>RO</td><td>0x0</td><td>[14: 8] BUS_WIDTH_PRESET</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>RSVD</td><td>0x0</td><td>[15] Reserved_15</td></tr><tr><td><code>SDH_CLK_PIN_SEL</code></td><td>18:16</td><td>3</td><td>RW</td><td>0x0</td><td>[18:16] CLK_PIN_SEL</td></tr><tr><td><code>RESERVED_19</code></td><td>19</td><td>1</td><td>RSVD</td><td>0x0</td><td>[19] Reserved_19</td></tr><tr><td><code>SDH_INT_PIN_SEL</code></td><td>22:20</td><td>3</td><td>RW</td><td>0x0</td><td>[22:20] INT_PIN_SEL</td></tr><tr><td><code>RESERVED_23</code></td><td>23</td><td>1</td><td>RSVD</td><td>0x0</td><td>[23] Reserved_23</td></tr><tr><td><code>SDH_BEND_PWR_CTRL</code></td><td>30:24</td><td>7</td><td>RW</td><td>0x0</td><td>[30:24] BEND_PWR_CTRL</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>RSVD</td><td>0x0</td><td>[31] Reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rfc">
+  <h4>0x0FC — Slot Interrupt Status Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_SLOT_INT0</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SLOT_INT1</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rfe">
+  <h4>0x0FE — Host Control Version Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_SD_VER</code></td><td>7:0</td><td>8</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_VENDOR_VER</code></td><td>15:8</td><td>8</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r100">
+  <h4>0x100 — SD Extra Parameters Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>RSVD</td><td>0x0</td><td>[0] Reserved_0</td></tr><tr><td><code>RESERVED_2_1</code></td><td>2:1</td><td>2</td><td>RSVD</td><td>0x0</td><td>[2: 1] Reserved_2_1</td></tr><tr><td><code>SDH_BOOT_ACK</code></td><td>3</td><td>1</td><td>RW</td><td>0x0</td><td>[3] BOOT_ACK</td></tr><tr><td><code>SDH_SQU_EMPTY_CHK</code></td><td>4</td><td>1</td><td>RW</td><td>0x0</td><td>[4] SQU_EMPTY_CHK</td></tr><tr><td><code>SDH_SQU_FULL_CHK</code></td><td>5</td><td>1</td><td>RW</td><td>0x0</td><td>[5] SQU_FULL_CHK</td></tr><tr><td><code>SDH_GEN_PAD_CLK_ON</code></td><td>6</td><td>1</td><td>RWAC</td><td>0x0</td><td>[6] GEN_PAD_CLK_ON</td></tr><tr><td><code>RESERVED_23_7</code></td><td>23:7</td><td>17</td><td>RSVD</td><td>0x0</td><td>[23: 7] Reserved_23_7</td></tr><tr><td><code>SDH_GEN_PAD_CLK_CNT</code></td><td>31:24</td><td>8</td><td>RW</td><td>0x4a</td><td>[31:24] GEN_PAD_CLK_CNT</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r104">
+  <h4>0x104 — FIFO Parameters Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_RTC</code></td><td>1:0</td><td>2</td><td>RW</td><td>0x1</td><td>[1: 0] RTC</td></tr><tr><td><code>SDH_WTC</code></td><td>3:2</td><td>2</td><td>RW</td><td>0x1</td><td>[3: 2] WTC</td></tr><tr><td><code>SDH_FIFO_CLK</code></td><td>4</td><td>1</td><td>RW</td><td>0x0</td><td>[4] FIFO_CLK</td></tr><tr><td><code>SDH_FIFO_CS</code></td><td>5</td><td>1</td><td>RW</td><td>0x0</td><td>[5] FIFO_CS</td></tr><tr><td><code>SDH_PDWN</code></td><td>6</td><td>1</td><td>RW</td><td>0x0</td><td>[6] PDWN</td></tr><tr><td><code>SDH_USE_DAT3</code></td><td>7</td><td>1</td><td>RW</td><td>0x0</td><td>[7] use_dat3</td></tr><tr><td><code>SDH_CLK_GATE_CTL</code></td><td>8</td><td>1</td><td>RW</td><td>0x0</td><td>[8] CLK_GATE_CTL</td></tr><tr><td><code>SDH_CLK_GATE_ON</code></td><td>9</td><td>1</td><td>RW</td><td>0x0</td><td>[9] CLK_GATE_ON</td></tr><tr><td><code>RESERVED_10</code></td><td>10</td><td>1</td><td>RSVD</td><td>0x0</td><td>[10] Reserved_10</td></tr><tr><td><code>SDH_OVRRD_CLK_OEN</code></td><td>11</td><td>1</td><td>RW</td><td>0x0</td><td>[11] OVRRD_CLK_OEN</td></tr><tr><td><code>SDH_FORCE_CLK_ON</code></td><td>12</td><td>1</td><td>RW</td><td>0x0</td><td>[12] FORCE_CLK_ON</td></tr><tr><td><code>SDH_PDFVSSM</code></td><td>13</td><td>1</td><td>RW</td><td>0x0</td><td>[13] PDFVSSM</td></tr><tr><td><code>SDH_PDLVMC</code></td><td>14</td><td>1</td><td>RW</td><td>0x0</td><td>[14] PDLVMC</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>RSVD</td><td>0x0</td><td>[15] Reserved_15</td></tr><tr><td><code>SDH_PRE_GATE_CLK_CNT</code></td><td>19:16</td><td>4</td><td>RW</td><td>0x7</td><td>[19:16] PRE_GATE_CLK_CNT</td></tr><tr><td><code>RESERVED_31_20</code></td><td>31:20</td><td>12</td><td>RSVD</td><td>0x0</td><td>[31:20] Reserved_31_20</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r108">
+  <h4>0x108 — SPI Mode Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_SPI_EN</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SPI_ERR_TOKEN</code></td><td>12:8</td><td>5</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10a">
+  <h4>0x10A — Clock and Burst Size Setup Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_BRST_SIZE</code></td><td>1:0</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_DMA_SIZE</code></td><td>3:2</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_PRIORITY</code></td><td>4</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_AXI_NON_POST_WR</code></td><td>5</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RD_ENDIAN</code></td><td>6</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_WR_ENDIAN</code></td><td>7</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_RD_OSTDG</code></td><td>14</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_WR_OSTDG</code></td><td>15</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10c">
+  <h4>0x10C — CE-ATA Register 1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_CPL_TIMEOUT</code></td><td>13:0</td><td>14</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10e">
+  <h4>0x10E — CE-ATA Register 2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_MISC_INT_INT_EN</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_MISC_INT_EN</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_MISC_INT</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CPL_COMPLETE_INT_EN</code></td><td>4</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CPL_COMPLETE_EN</code></td><td>5</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CPL_COMPLETE</code></td><td>6</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_MMC_RESETN</code></td><td>11</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_MMC_CARD</code></td><td>12</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CEATA_CARD</code></td><td>13</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_SND_CPL</code></td><td>14</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SDH_CHK_CPL</code></td><td>15</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r110">
+  <h4>0x110 — PAD I/O Setup Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_ASYNC_IO_EN</code></td><td>0</td><td>1</td><td>RW</td><td>0x0</td><td>[0] ASYNC_IO_EN</td></tr><tr><td><code>SDH_INAND_SEL</code></td><td>1</td><td>1</td><td>RW</td><td>0x1</td><td>[1] INAND_SEL</td></tr><tr><td><code>RESERVED_15_2</code></td><td>15:2</td><td>14</td><td>RSVD</td><td>0x0</td><td>[15: 2] Reserved_15_2</td></tr><tr><td><code>SDH_ECO_REG</code></td><td>23:16</td><td>8</td><td>RW</td><td>0x0</td><td>[23:16] ECO_REG</td></tr><tr><td><code>RESERVED_31_24</code></td><td>31:24</td><td>8</td><td>RSVD</td><td>0x0</td><td>[31:24] Reserved_31_24</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r114">
+  <h4>0x114 — RX Configuration Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_SDCLK_SEL0</code></td><td>1:0</td><td>2</td><td>RW</td><td>0x0</td><td>[1: 0] SDCLK_SEL0</td></tr><tr><td><code>SDH_SDCLK_SEL1</code></td><td>3:2</td><td>2</td><td>RW</td><td>0x0</td><td>[3: 2] SDCLK_SEL1</td></tr><tr><td><code>RESERVED_7_4</code></td><td>7:4</td><td>4</td><td>RSVD</td><td>0x0</td><td>[7: 4] Reserved_7_4</td></tr><tr><td><code>SDH_SDCLK_DELAY</code></td><td>17:8</td><td>10</td><td>RW</td><td>0x0</td><td>[17: 8] SDCLK_DELAY</td></tr><tr><td><code>SDH_TUNING_DLY_INC</code></td><td>27:18</td><td>10</td><td>RW</td><td>0x0</td><td>[27:18] TUNING_DLY_INC</td></tr><tr><td><code>RESERVED_31_28</code></td><td>31:28</td><td>4</td><td>RSVD</td><td>0x0</td><td>[31:28] Reserved_31_28</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r118">
+  <h4>0x118 — TX Configuration Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_TX_HOLD_DELAY0</code></td><td>9:0</td><td>10</td><td>RW</td><td>0x70</td><td>[9: 0] TX_HOLD_DELAY0</td></tr><tr><td><code>RESERVED_15_10</code></td><td>15:10</td><td>6</td><td>RSVD</td><td>0x0</td><td>[15:10] Reserved_15_10</td></tr><tr><td><code>SDH_TX_HOLD_DELAY1</code></td><td>25:16</td><td>10</td><td>RW</td><td>0x29</td><td>[25:16] TX_HOLD_DELAY1</td></tr><tr><td><code>RESERVED_29_26</code></td><td>29:26</td><td>4</td><td>RSVD</td><td>0x0</td><td>[29:26] Reserved_29_26</td></tr><tr><td><code>SDH_TX_INT_CLK_SEL</code></td><td>30</td><td>1</td><td>RW</td><td>0x0</td><td>[30] TX_INT_CLK_SEL</td></tr><tr><td><code>SDH_TX_MUX_SEL</code></td><td>31</td><td>1</td><td>RW</td><td>0x0</td><td>[31] TX_MUX_SEL</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r11c">
+  <h4>0x11C — TUNING CONFIG Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>SDH_TUNING_TT_CNT</code></td><td>7:0</td><td>8</td><td>RW</td><td>0x27</td><td>[7: 0] TUNING_TT_CNT</td></tr><tr><td><code>SDH_TUNING_WD_CNT</code></td><td>13:8</td><td>6</td><td>RW</td><td>0x0a</td><td>[13: 8] TUNING_WD_CNT</td></tr><tr><td><code>SDH_TUNING_CLK_DLY</code></td><td>23:14</td><td>10</td><td>RO</td><td>0x0</td><td>[23:14] TUNING_CLK_DLY</td></tr><tr><td><code>SDH_TUNING_SUCCESS_CNT</code></td><td>29:24</td><td>6</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>RESERVED_31_30</code></td><td>31:30</td><td>2</td><td>RSVD</td><td>0x0</td><td>[31:30] Reserved_31_30</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>sdh_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MJDEC / JDEC 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">MJDEC / JDEC</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html" class="active">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>MJDEC / JDEC</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>mjdec_reg.h</code></div>
+  <div><strong>基址</strong>：MJPEG_DEC_BASE 0x30023000</div>
+  <div><strong>寄存器数</strong>：27　<strong>位域数</strong>：67</div>
+  <div><strong>M1s 使用</strong>：JPEG 解码。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/JDEC.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">jdec_control_1</a> <a href="#r8">jdec_yy_frame_addr</a> <a href="#rc">jdec_uv_frame_addr</a> <a href="#r1c">jdec_control_3</a> <a href="#r20">jdec_int_clr</a> <a href="#r24">jdec_fram_push</a> <a href="#r28">jdec_fram_sts</a> <a href="#r2c">jdec_frame_size</a> <a href="#r30">jdec_header_skip</a> <a href="#r40">jp_addr0</a> <a href="#r44">jp_addr1</a> <a href="#r48">jp_addr2</a> <a href="#r4c">jp_addr3</a> <a href="#r50">jp_addr4</a> <a href="#r54">jp_addr5</a> <a href="#r58">jp_addr6</a> <a href="#r5c">jp_addr7</a> <a href="#r60">jp_addr_8</a> <a href="#r64">jp_addr_9</a> <a href="#r68">jp_addr_a</a> <a href="#r6c">jp_addr_b</a> <a href="#r70">jp_addr_c</a> <a href="#r74">jp_addr_d</a> <a href="#r78">jp_addr_e</a> <a href="#r7c">jp_addr_f</a> <a href="#r1f0">mjdec_debug</a> <a href="#r1fc">mjdec_dummy_reg</a></p>
+
+<section id="r0">
+  <h4>0x000 — jdec_control_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_REG_MJ_DEC_ENABLE</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_mj_dec_enable</td></tr><tr><td><code>MJDEC_REG_SWAP_MODE</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] reg_swap_mode</td></tr><tr><td><code>MJDEC_REG_U_EVEN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] reg_u_even</td></tr><tr><td><code>MJDEC_REG_YUV_MODE</code></td><td>4:3</td><td>2</td><td>r/w</td><td>0x0</td><td>[4: 3] reg_yuv_mode</td></tr><tr><td><code>MJDEC_REG_LAST_HF_WBLK_DMY</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] reg_last_hf_wblk_dmy</td></tr><tr><td><code>MJDEC_REG_LAST_HF_HBLK_DMY</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] reg_last_hf_hblk_dmy</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>MJDEC_REG_W_XLEN</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x3</td><td>[10: 8] reg_w_xlen</td></tr><tr><td><code>MJDEC_REG_LAST_HF_BLK_DMY</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] reg_last_hf_blk_dmy</td></tr><tr><td><code>MJDEC_REG_R_XLEN</code></td><td>14:12</td><td>3</td><td>r/w</td><td>0x3</td><td>[14:12] reg_r_xlen</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>MJDEC_REG_Q_MODE</code></td><td>22:16</td><td>7</td><td>r/w</td><td>0x32</td><td>[22:16] reg_q_mode</td></tr><tr><td><code>RESERVED_23_31</code></td><td>31:23</td><td>9</td><td>rsvd</td><td>0x0</td><td>[31:23] reserved_23_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — jdec_yy_frame_addr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_REG_YY_ADDR_START</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x80000000</td><td>[31: 0] reg_yy_addr_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — jdec_uv_frame_addr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_REG_UV_ADDR_START</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x80000000</td><td>[31: 0] reg_uv_addr_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — jdec_control_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_REG_INT_NORMAL_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] reg_int_normal_en</td></tr><tr><td><code>MJDEC_REG_INT_IDLE_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] reg_int_idle_en</td></tr><tr><td><code>RESERVED_2_3</code></td><td>3:2</td><td>2</td><td>rsvd</td><td>0x0</td><td>[3: 2] reserved_2_3</td></tr><tr><td><code>MJDEC_STS_NORMAL_INT</code></td><td>4</td><td>1</td><td>r</td><td>0x0</td><td>[4] sts_normal_int</td></tr><tr><td><code>MJDEC_STS_IDLE_INT</code></td><td>5</td><td>1</td><td>r</td><td>0x0</td><td>[5] sts_idle_int</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>MJDEC_MJPEG_IDLE</code></td><td>8</td><td>1</td><td>r</td><td>0x1</td><td>[8] mjpeg_idle</td></tr><tr><td><code>MJDEC_MJPEG_FUNC</code></td><td>9</td><td>1</td><td>r</td><td>0x0</td><td>[9] mjpeg_func</td></tr><tr><td><code>RESERVED_10</code></td><td>10</td><td>1</td><td>rsvd</td><td>0x0</td><td>[10] reserved_10</td></tr><tr><td><code>MJDEC_MJPEG_FLSH</code></td><td>11</td><td>1</td><td>r</td><td>0x0</td><td>[11] mjpeg_flsh</td></tr><tr><td><code>RESERVED_12_13</code></td><td>13:12</td><td>2</td><td>rsvd</td><td>0x0</td><td>[13:12] reserved_12_13</td></tr><tr><td><code>MJDEC_AXI_READ_IDLE</code></td><td>14</td><td>1</td><td>r</td><td>0x0</td><td>[14] axi_read_idle</td></tr><tr><td><code>MJDEC_AXI_WRITE_IDLE</code></td><td>15</td><td>1</td><td>r</td><td>0x0</td><td>[15] axi_write_idle</td></tr><tr><td><code>MJDEC_REG_FRAME_CNT_TRGR_INT</code></td><td>20:16</td><td>5</td><td>r/w</td><td>0x0</td><td>[20:16] reg_frame_cnt_trgr_int</td></tr><tr><td><code>RESERVED_21_23</code></td><td>23:21</td><td>3</td><td>rsvd</td><td>0x0</td><td>[23:21] reserved_21_23</td></tr><tr><td><code>MJDEC_FRAME_VALID_CNT</code></td><td>31:24</td><td>8</td><td>r</td><td>0x0</td><td>[31:24] frame_valid_cnt</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — jdec_int_clr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_REG_INT_CLR</code></td><td>0</td><td>1</td><td>w1p</td><td>0x0</td><td>[0] reg_int_clr</td></tr><tr><td><code>MJDEC_REG_YUV_FRAME_POP</code></td><td>1</td><td>1</td><td>w1p</td><td>0x0</td><td>[1] reg_yuv_frame_pop</td></tr><tr><td><code>RESERVED_2_31</code></td><td>31:2</td><td>30</td><td>rsvd</td><td>0x0</td><td>[31: 2] reserved_2_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — jdec_fram_push</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_REG_JP_PUSH</code></td><td>0</td><td>1</td><td>w1p</td><td>0x0</td><td>[0] reg_jp_push</td></tr><tr><td><code>RESERVED_1</code></td><td>1</td><td>1</td><td>rsvd</td><td>0x0</td><td>[1] reserved_1</td></tr><tr><td><code>MJDEC_REG_JP_ADDR</code></td><td>31:2</td><td>30</td><td>r/w</td><td>0x0</td><td>[31: 2] reg_jp_addr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — jdec_fram_sts</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JP_FRAME_CNT</code></td><td>4:0</td><td>5</td><td>r</td><td>0x0</td><td>[4: 0] jp_frame_cnt</td></tr><tr><td><code>RESERVED_5_31</code></td><td>31:5</td><td>27</td><td>rsvd</td><td>0x0</td><td>[31: 5] reserved_5_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — jdec_frame_size</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_REG_FRAME_WBLK</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0xf</td><td>[11: 0] reg_frame_wblk</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>MJDEC_REG_FRAME_HBLK</code></td><td>27:16</td><td>12</td><td>r/w</td><td>0x14</td><td>[27:16] reg_frame_hblk</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — jdec_header_skip</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_REG_HDER_SKIP_BYTE</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] reg_hder_skip_byte</td></tr><tr><td><code>MJDEC_REG_HDER_SKIP</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] reg_hder_skip</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — jp_addr0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JP_ADDR_0</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] jp_addr_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — jp_addr1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JP_ADDR_1</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] jp_addr_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — jp_addr2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JP_ADDR_2</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] jp_addr_2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4c">
+  <h4>0x04C — jp_addr3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JP_ADDR_3</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] jp_addr_3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50">
+  <h4>0x050 — jp_addr4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JP_ADDR_4</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] jp_addr_4</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r54">
+  <h4>0x054 — jp_addr5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JP_ADDR_5</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] jp_addr_5</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r58">
+  <h4>0x058 — jp_addr6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JP_ADDR_6</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] jp_addr_6</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r5c">
+  <h4>0x05C — jp_addr7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JP_ADDR_7</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] jp_addr_7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r60">
+  <h4>0x060 — jp_addr_8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JP_ADDR_8</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] jp_addr_8</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r64">
+  <h4>0x064 — jp_addr_9</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JP_ADDR_9</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] jp_addr_9</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r68">
+  <h4>0x068 — jp_addr_a</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JP_ADDR_A</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] jp_addr_a</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r6c">
+  <h4>0x06C — jp_addr_b</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JP_ADDR_B</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] jp_addr_b</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r70">
+  <h4>0x070 — jp_addr_c</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JP_ADDR_C</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] jp_addr_c</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r74">
+  <h4>0x074 — jp_addr_d</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JP_ADDR_D</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] jp_addr_d</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r78">
+  <h4>0x078 — jp_addr_e</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JP_ADDR_E</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] jp_addr_e</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7c">
+  <h4>0x07C — jp_addr_f</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JP_ADDR_F</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] jp_addr_f</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1f0">
+  <h4>0x1F0 — mjdec_debug</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_REG_MJDEC_DBG_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_mjdec_dbg_en</td></tr><tr><td><code>RESERVED_1_3</code></td><td>3:1</td><td>3</td><td>rsvd</td><td>0x0</td><td>[3: 1] reserved_1_3</td></tr><tr><td><code>MJDEC_REG_MJDEC_DBG_SEL</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0x0</td><td>[7: 4] reg_mjdec_dbg_sel</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1fc">
+  <h4>0x1FC — mjdec_dummy_reg</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MJDEC_JDEC_DUMMY_REG</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] jdec_dummy_reg</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>mjdec_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

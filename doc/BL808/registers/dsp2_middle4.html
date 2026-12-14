@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSP2 Middle4 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">DSP2 Middle4</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html" class="active">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>DSP2 Middle4</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>dsp2_middle4_reg.h</code></div>
+  <div><strong>基址</strong>：DSP2</div>
+  <div><strong>寄存器数</strong>：4　<strong>位域数</strong>：19</div>
+  <div><strong>M1s 使用</strong>：ISP 中级4。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r600">bnr_config_0</a> <a href="#r604">bnr_config_1</a> <a href="#r608">bnr_config_2</a> <a href="#r60c">bnr_config_3</a></p>
+
+<section id="r600">
+  <h4>0x600 — bnr_config_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE4_BNR_WEIGHT_PRE</code></td><td>6:0</td><td>7</td><td>r/w</td><td>0x0</td><td>[6: 0] bnr_weight_pre</td></tr><tr><td><code>DSP2_MIDDLE4_BNR_EN_PRE</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] bnr_en_pre</td></tr><tr><td><code>DSP2_MIDDLE4_LPF_WEIGHT_PRE</code></td><td>12:8</td><td>5</td><td>r/w</td><td>0x0</td><td>[12: 8] lpf_weight_pre</td></tr><tr><td><code>RESERVED_13_15</code></td><td>15:13</td><td>3</td><td>rsvd</td><td>0x0</td><td>[15:13] reserved_13_15</td></tr><tr><td><code>DSP2_MIDDLE4_TH_BASE_B_PRE</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] th_base_b_pre</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r604">
+  <h4>0x604 — bnr_config_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE4_TH_BASE_R_PRE</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x0</td><td>[9: 0] th_base_r_pre</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>DSP2_MIDDLE4_TH_BASE_G_PRE</code></td><td>25:16</td><td>10</td><td>r/w</td><td>0x0</td><td>[25:16] th_base_g_pre</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r608">
+  <h4>0x608 — bnr_config_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE4_TH_SLOPE_R_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] th_slope_r_pre</td></tr><tr><td><code>DSP2_MIDDLE4_TH_SLOPE_G_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] th_slope_g_pre</td></tr><tr><td><code>DSP2_MIDDLE4_TH_SLOPE_B_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] th_slope_b_pre</td></tr><tr><td><code>DSP2_MIDDLE4_SLOPE_GAIN_PRE</code></td><td>29:24</td><td>6</td><td>r/w</td><td>0x0</td><td>[29:24] slope_gain_pre</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r60c">
+  <h4>0x60C — bnr_config_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE4_FB_LEVEL_PRE</code></td><td>2:0</td><td>3</td><td>r/w</td><td>0x0</td><td>[2: 0] fb_level_pre</td></tr><tr><td><code>RESERVED_3_7</code></td><td>7:3</td><td>5</td><td>rsvd</td><td>0x0</td><td>[7: 3] reserved_3_7</td></tr><tr><td><code>DSP2_MIDDLE4_FB_LPF_WEIGHT_PRE</code></td><td>12:8</td><td>5</td><td>r/w</td><td>0x0</td><td>[12: 8] fb_lpf_weight_pre</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>dsp2_middle4_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPIP / ADC-DAC 通路 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">GPIP / ADC-DAC 通路</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html" class="active">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>GPIP / ADC-DAC 通路</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>gpip_reg.h</code></div>
+  <div><strong>基址</strong>：GPIP_BASE 0x20002000</div>
+  <div><strong>寄存器数</strong>：7　<strong>位域数</strong>：47</div>
+  <div><strong>M1s 使用</strong>：ADC/DAC GPIO 模拟通路。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/ADC.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">gpadc_config</a> <a href="#r4">gpadc_dma_rdata</a> <a href="#r20">gpadc_pir_train</a> <a href="#r40">gpdac_config</a> <a href="#r44">gpdac_dma_config</a> <a href="#r48">gpdac_dma_wdata</a> <a href="#r4c">gpdac_tx_fifo_status</a></p>
+
+<section id="r0">
+  <h4>0x000 — gpadc_config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>GPIP_GPADC_DMA_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] gpadc_dma_en</td></tr><tr><td><code>GPIP_GPADC_FIFO_CLR</code></td><td>1</td><td>1</td><td>w1c</td><td>0x0</td><td>[1] gpadc_fifo_clr</td></tr><tr><td><code>GPIP_GPADC_FIFO_NE</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] gpadc_fifo_ne</td></tr><tr><td><code>GPIP_GPADC_FIFO_FULL</code></td><td>3</td><td>1</td><td>r</td><td>0x0</td><td>[3] gpadc_fifo_full</td></tr><tr><td><code>GPIP_GPADC_RDY</code></td><td>4</td><td>1</td><td>r</td><td>0x0</td><td>[4] gpadc_rdy</td></tr><tr><td><code>GPIP_GPADC_FIFO_OVERRUN</code></td><td>5</td><td>1</td><td>r</td><td>0x0</td><td>[5] gpadc_fifo_overrun</td></tr><tr><td><code>GPIP_GPADC_FIFO_UNDERRUN</code></td><td>6</td><td>1</td><td>r</td><td>0x0</td><td>[6] gpadc_fifo_underrun</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>GPIP_GPADC_RDY_CLR</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] gpadc_rdy_clr</td></tr><tr><td><code>GPIP_GPADC_FIFO_OVERRUN_CLR</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] gpadc_fifo_overrun_clr</td></tr><tr><td><code>GPIP_GPADC_FIFO_UNDERRUN_CLR</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] gpadc_fifo_underrun_clr</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>GPIP_GPADC_RDY_MASK</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] gpadc_rdy_mask</td></tr><tr><td><code>GPIP_GPADC_FIFO_OVERRUN_MASK</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] gpadc_fifo_overrun_mask</td></tr><tr><td><code>GPIP_GPADC_FIFO_UNDERRUN_MASK</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] gpadc_fifo_underrun_mask</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>GPIP_GPADC_FIFO_DATA_COUNT</code></td><td>21:16</td><td>6</td><td>r</td><td>0x0</td><td>[21:16] gpadc_fifo_data_count</td></tr><tr><td><code>GPIP_GPADC_FIFO_THL</code></td><td>23:22</td><td>2</td><td>r/w</td><td>0x0</td><td>[23:22] gpadc_fifo_thl</td></tr><tr><td><code>RSVD_31_24</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] rsvd_31_24</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — gpadc_dma_rdata</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>GPIP_GPADC_DMA_RDATA</code></td><td>25:0</td><td>26</td><td>r</td><td>0x0</td><td>[25: 0] gpadc_dma_rdata</td></tr><tr><td><code>RSVD_31_26</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] rsvd_31_26</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — gpadc_pir_train</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>GPIP_PIR_EXTEND</code></td><td>4:0</td><td>5</td><td>r/w</td><td>0xf</td><td>[4: 0] pir_extend</td></tr><tr><td><code>RESERVED_5_7</code></td><td>7:5</td><td>3</td><td>rsvd</td><td>0x0</td><td>[7: 5] reserved_5_7</td></tr><tr><td><code>GPIP_PIR_CNT_V</code></td><td>12:8</td><td>5</td><td>r</td><td>0x0</td><td>[12: 8] pir_cnt_v</td></tr><tr><td><code>RESERVED_13_15</code></td><td>15:13</td><td>3</td><td>rsvd</td><td>0x0</td><td>[15:13] reserved_13_15</td></tr><tr><td><code>GPIP_PIR_TRAIN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] pir_train</td></tr><tr><td><code>GPIP_PIR_STOP</code></td><td>17</td><td>1</td><td>r</td><td>0x0</td><td>[17] pir_stop</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — gpdac_config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>GPIP_GPDAC_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] gpdac_en</td></tr><tr><td><code>RESERVED_1_7</code></td><td>7:1</td><td>7</td><td>rsvd</td><td>0x0</td><td>[7: 1] reserved_1_7</td></tr><tr><td><code>GPIP_GPDAC_MODE</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x0</td><td>[10: 8] gpdac_mode</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>GPIP_GPDAC_CH_A_SEL</code></td><td>19:16</td><td>4</td><td>r/w</td><td>0x0</td><td>[19:16] gpdac_ch_a_sel</td></tr><tr><td><code>GPIP_GPDAC_CH_B_SEL</code></td><td>23:20</td><td>4</td><td>r/w</td><td>0x0</td><td>[23:20] gpdac_ch_b_sel</td></tr><tr><td><code>RSVD_31_24</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0xd</td><td>[31:24] rsvd_31_24</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — gpdac_dma_config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>GPIP_GPDAC_DMA_TX_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] gpdac_dma_tx_en</td></tr><tr><td><code>GPIP_GPDAC_DMA_INV_MSB</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] gpdac_dma_inv_msb</td></tr><tr><td><code>RESERVED_2_3</code></td><td>3:2</td><td>2</td><td>rsvd</td><td>0x0</td><td>[3: 2] reserved_2_3</td></tr><tr><td><code>GPIP_GPDAC_DMA_FORMAT</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0x0</td><td>[7: 4] gpdac_dma_format</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — gpdac_dma_wdata</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>GPIP_GPDAC_DMA_WDATA</code></td><td>31:0</td><td>32</td><td>w</td><td>x</td><td>[31: 0] gpdac_dma_wdata</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4c">
+  <h4>0x04C — gpdac_tx_fifo_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>GPIP_TX_FIFO_EMPTY</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] tx_fifo_empty</td></tr><tr><td><code>GPIP_TX_FIFO_FULL</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] tx_fifo_full</td></tr><tr><td><code>GPIP_TX_CS</code></td><td>3:2</td><td>2</td><td>r</td><td>0x0</td><td>[3: 2] tx_cs</td></tr><tr><td><code>GPIP_TXFIFORDPTR</code></td><td>7:4</td><td>4</td><td>r</td><td>0x8</td><td>[7: 4] TxFifoRdPtr</td></tr><tr><td><code>GPIP_TXFIFOWRPTR</code></td><td>9:8</td><td>2</td><td>r</td><td>0x0</td><td>[9: 8] TxFifoWrPtr</td></tr><tr><td><code>RESERVED_10_31</code></td><td>31:10</td><td>22</td><td>rsvd</td><td>0x0</td><td>[31:10] reserved_10_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>gpip_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

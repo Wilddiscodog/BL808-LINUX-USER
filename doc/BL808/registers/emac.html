@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMAC 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">EMAC</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html" class="active">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>EMAC</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>emac_reg.h</code></div>
+  <div><strong>基址</strong>：EMAC_BASE 0x20070000</div>
+  <div><strong>寄存器数</strong>：18　<strong>位域数</strong>：77</div>
+  <div><strong>M1s 使用</strong>：有线以太网 MAC（板级可选）。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/Emac.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">MODE</a> <a href="#r4">INT_SOURCE</a> <a href="#r8">INT_MASK</a> <a href="#rc">IPGT</a> <a href="#r18">PACKETLEN</a> <a href="#r1c">COLLCONFIG</a> <a href="#r20">TX_BD_NUM</a> <a href="#r28">MIIMODE</a> <a href="#r2c">MIICOMMAND</a> <a href="#r30">MIIADDRESS</a> <a href="#r34">MIITX_DATA</a> <a href="#r38">MIIRX_DATA</a> <a href="#r3c">MIISTATUS</a> <a href="#r40">MAC_ADDR0</a> <a href="#r44">MAC_ADDR1</a> <a href="#r48">HASH0_ADDR</a> <a href="#r4c">HASH1_ADDR</a> <a href="#r50">TXCTRL</a></p>
+
+<section id="r0">
+  <h4>0x000 — MODE</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_RXEN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] RXEN</td></tr><tr><td><code>EMAC_TXEN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] TXEN</td></tr><tr><td><code>EMAC_NOPRE</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] NOPRE</td></tr><tr><td><code>EMAC_BRO</code></td><td>3</td><td>1</td><td>r/w</td><td>0x1</td><td>[3] BRO</td></tr><tr><td><code>RSVD_4</code></td><td>4</td><td>1</td><td>rsvd</td><td>0x0</td><td>[4] rsvd_4</td></tr><tr><td><code>EMAC_PRO</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] PRO</td></tr><tr><td><code>EMAC_IFG</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] IFG</td></tr><tr><td><code>RSVD_9_7</code></td><td>9:7</td><td>3</td><td>rsvd</td><td>0x0</td><td>[9: 7] rsvd_9_7</td></tr><tr><td><code>EMAC_FULLD</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] FULLD</td></tr><tr><td><code>RSVD_12_11</code></td><td>12:11</td><td>2</td><td>rsvd</td><td>0x0</td><td>[12:11] rsvd_12_11</td></tr><tr><td><code>EMAC_CRCEN</code></td><td>13</td><td>1</td><td>r/w</td><td>0x1</td><td>[13] CRCEN</td></tr><tr><td><code>EMAC_HUGEN</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] HUGEN</td></tr><tr><td><code>EMAC_PAD</code></td><td>15</td><td>1</td><td>r/w</td><td>0x1</td><td>[15] PAD</td></tr><tr><td><code>EMAC_RECSMALL</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] RECSMALL</td></tr><tr><td><code>EMAC_RMII_EN</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] RMII_EN</td></tr><tr><td><code>RSVD_23_18</code></td><td>23:18</td><td>6</td><td>rsvd</td><td>0x0</td><td>[23:18] rsvd_23_18</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — INT_SOURCE</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_TXB</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] TXB</td></tr><tr><td><code>EMAC_TXE</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] TXE</td></tr><tr><td><code>EMAC_RXB</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] RXB</td></tr><tr><td><code>EMAC_RXE</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] RXE</td></tr><tr><td><code>EMAC_BUSY</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] BUSY</td></tr><tr><td><code>EMAC_TXC</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] TXC</td></tr><tr><td><code>EMAC_RXC</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] RXC</td></tr><tr><td><code>RESERVED_7_31</code></td><td>31:7</td><td>25</td><td>rsvd</td><td>0x0</td><td>[31: 7] reserved_7_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — INT_MASK</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_TXB_M</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] TXB_M</td></tr><tr><td><code>EMAC_TXE_M</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] TXE_M</td></tr><tr><td><code>EMAC_RXB_M</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] RXB_M</td></tr><tr><td><code>EMAC_RXE_M</code></td><td>3</td><td>1</td><td>r/w</td><td>0x1</td><td>[3] RXE_M</td></tr><tr><td><code>EMAC_BUSY_M</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] BUSY_M</td></tr><tr><td><code>EMAC_TXC_M</code></td><td>5</td><td>1</td><td>r/w</td><td>0x1</td><td>[5] TXC_M</td></tr><tr><td><code>EMAC_RXC_M</code></td><td>6</td><td>1</td><td>r/w</td><td>0x1</td><td>[6] RXC_M</td></tr><tr><td><code>RESERVED_7_31</code></td><td>31:7</td><td>25</td><td>rsvd</td><td>0x0</td><td>[31: 7] reserved_7_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — IPGT</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_IPGT</code></td><td>6:0</td><td>7</td><td>r/w</td><td>0x18</td><td>[6: 0] IPGT</td></tr><tr><td><code>RESERVED_7_31</code></td><td>31:7</td><td>25</td><td>rsvd</td><td>0x0</td><td>[31: 7] reserved_7_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — PACKETLEN</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_MAXFL</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x600</td><td>[15: 0] MAXFL</td></tr><tr><td><code>EMAC_MINFL</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x40</td><td>[31:16] MINFL</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — COLLCONFIG</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_COLLVALID</code></td><td>5:0</td><td>6</td><td>r/w</td><td>0x3f</td><td>[5: 0] COLLVALID</td></tr><tr><td><code>RESERVED_6_15</code></td><td>15:6</td><td>10</td><td>rsvd</td><td>0x0</td><td>[15: 6] reserved_6_15</td></tr><tr><td><code>EMAC_MAXRET</code></td><td>19:16</td><td>4</td><td>r/w</td><td>0xf</td><td>[19:16] MAXRET</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — TX_BD_NUM</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_TXBDNUM</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x40</td><td>[7: 0] TXBDNUM</td></tr><tr><td><code>RESERVED_8_15</code></td><td>15:8</td><td>8</td><td>rsvd</td><td>0x0</td><td>[15: 8] reserved_8_15</td></tr><tr><td><code>EMAC_TXBDPTR</code></td><td>22:16</td><td>7</td><td>r</td><td>0x0</td><td>[22:16] TXBDPTR</td></tr><tr><td><code>RESERVED_23</code></td><td>23</td><td>1</td><td>rsvd</td><td>0x0</td><td>[23] reserved_23</td></tr><tr><td><code>EMAC_RXBDPTR</code></td><td>30:24</td><td>7</td><td>r</td><td>0x0</td><td>[30:24] RXBDPTR</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — MIIMODE</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_CLKDIV</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x64</td><td>[7: 0] CLKDIV</td></tr><tr><td><code>EMAC_MIINOPRE</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] MIINOPRE</td></tr><tr><td><code>RESERVED_9_31</code></td><td>31:9</td><td>23</td><td>rsvd</td><td>0x0</td><td>[31: 9] reserved_9_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — MIICOMMAND</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_SCANSTAT</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] SCANSTAT</td></tr><tr><td><code>EMAC_RSTAT</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] RSTAT</td></tr><tr><td><code>EMAC_WCTRLDATA</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] WCTRLDATA</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — MIIADDRESS</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_FIAD</code></td><td>4:0</td><td>5</td><td>r/w</td><td>0x0</td><td>[4: 0] FIAD</td></tr><tr><td><code>RESERVED_5_7</code></td><td>7:5</td><td>3</td><td>rsvd</td><td>0x0</td><td>[7: 5] reserved_5_7</td></tr><tr><td><code>EMAC_RGAD</code></td><td>12:8</td><td>5</td><td>r/w</td><td>0x0</td><td>[12: 8] RGAD</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34">
+  <h4>0x034 — MIITX_DATA</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_CTRLDATA</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] CTRLDATA</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r38">
+  <h4>0x038 — MIIRX_DATA</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_PRSD</code></td><td>15:0</td><td>16</td><td>r</td><td>0x0</td><td>[15: 0] PRSD</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c">
+  <h4>0x03C — MIISTATUS</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_MIIM_LINKFAIL</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] MIIM_LINKFAIL</td></tr><tr><td><code>EMAC_MIIM_BUSY</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] MIIM_BUSY</td></tr><tr><td><code>RESERVED_2_31</code></td><td>31:2</td><td>30</td><td>rsvd</td><td>0x0</td><td>[31: 2] reserved_2_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — MAC_ADDR0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_MAC_B5</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] MAC_B5</td></tr><tr><td><code>EMAC_MAC_B4</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] MAC_B4</td></tr><tr><td><code>EMAC_MAC_B3</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] MAC_B3</td></tr><tr><td><code>EMAC_MAC_B2</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] MAC_B2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — MAC_ADDR1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_MAC_B1</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] MAC_B1</td></tr><tr><td><code>EMAC_MAC_B0</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] MAC_B0</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — HASH0_ADDR</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_HASH0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] HASH0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4c">
+  <h4>0x04C — HASH1_ADDR</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_HASH1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] HASH1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50">
+  <h4>0x050 — TXCTRL</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EMAC_TXPAUSETV</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] TXPAUSETV</td></tr><tr><td><code>EMAC_TXPAUSERQ</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] TXPAUSERQ</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>emac_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

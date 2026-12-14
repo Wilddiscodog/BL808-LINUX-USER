@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSP2 Middle5 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">DSP2 Middle5</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html" class="active">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>DSP2 Middle5</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>dsp2_middle5_reg.h</code></div>
+  <div><strong>基址</strong>：DSP2</div>
+  <div><strong>寄存器数</strong>：104　<strong>位域数</strong>：289</div>
+  <div><strong>M1s 使用</strong>：ISP 中级5。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r0">awb3_config_0</a> <a href="#r4">awb3_config_1</a> <a href="#r8">awb3_config_2</a> <a href="#rc">awb3_config_3</a> <a href="#r10">awb3_config_4</a> <a href="#r14">awb3_config_5</a> <a href="#r18">awb3_config_6</a> <a href="#r1c">awb3_config_7</a> <a href="#r20">awb3_config_8</a> <a href="#r24">awb3_config_9</a> <a href="#r28">awb3_config_10</a> <a href="#r2c">awb3_config_11</a> <a href="#r30">awb3_config_12</a> <a href="#r34">awb3_config_13</a> <a href="#r38">awb3_config_14</a> <a href="#r3c">awb3_config_15</a> <a href="#r40">awb3_config_16</a> <a href="#r44">awb3_config_17</a> <a href="#r48">awb3_config_18</a> <a href="#r4c">awb3_config_19</a> <a href="#r50">awb3_config_20</a> <a href="#r54">awb3_config_21</a> <a href="#r58">awb3_config_22</a> <a href="#r5c">awb3_config_23</a> <a href="#r60">awb3_config_24</a> <a href="#r64">awb3_config_25</a> <a href="#r68">awb3_config_26</a> <a href="#r6c">awb3_config_27</a> <a href="#r70">awb3_config_28</a> <a href="#r74">awb3_config_29</a> <a href="#r78">awb3_config_30</a> <a href="#r7c">awb3_config_31</a> <a href="#r80">awb3_config_32</a> <a href="#r84">awb3_config_33</a> <a href="#r88">awb3_config_34</a> <a href="#r8c">awb3_config_35</a> <a href="#r90">awb3_config_36</a> <a href="#r94">awb3_config_37</a> <a href="#r98">awb3_config_38</a> <a href="#r9c">awb3_config_39</a> <a href="#ra0">awb3_config_40</a> <a href="#ra4">awb3_config_41</a> <a href="#ra8">awb3_config_42</a> <a href="#rac">awb3_config_43</a> <a href="#rb0">awb3_config_44</a> <a href="#rb4">awb3_config_45</a> <a href="#rb8">awb3_config_46</a> <a href="#rbc">awb3_config_47</a> <a href="#rc0">awb3_config_48</a> <a href="#rc4">awb3_config_49</a> <a href="#rc8">awb3_config_50</a> <a href="#rcc">awb3_config_51</a> <a href="#rd0">awb3_config_52</a> <a href="#rd4">awb3_sta_0</a> <a href="#rd8">awb3_sta_1</a> <a href="#rdc">awb3_sta_2</a> <a href="#re0">awb3_sta_3</a> <a href="#re4">awb3_sta_4</a> <a href="#re8">awb3_sta_5</a> <a href="#rec">awb3_sta_6</a> <a href="#rf0">awb3_sta_7</a> <a href="#rf4">awb3_sta_8</a> <a href="#rf8">awb3_sta_9</a> <a href="#rfc">awb3_sta_10</a> <a href="#r100">awb3_sta_11</a> <a href="#r104">awb3_sta_12</a> <a href="#r108">awb3_sta_13</a> <a href="#r10c">awb3_sta_14</a> <a href="#r110">awb3_sta_15</a> <a href="#r114">awb3_sta_16</a> <a href="#r118">awb3_sta_17</a> <a href="#r11c">awb3_sta_18</a> <a href="#r120">awb3_sta_19</a> <a href="#r124">awb3_sta_20</a> <a href="#r128">awb3_sta_21</a> <a href="#r12c">awb3_sta_22</a> <a href="#r130">awb3_sta_23</a> <a href="#r134">awb3_sta_24</a> <a href="#r138">awb3_sta_25</a> <a href="#r13c">awb3_sta_26</a> …</p>
+
+<section id="r0">
+  <h4>0x000 — awb3_config_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_STAT_X_MAX_PRE</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x77f</td><td>[10: 0] awb3_stat_x_max_pre</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_STAT_X_MIN_PRE</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] awb3_stat_x_min_pre</td></tr><tr><td><code>RESERVED_27_30</code></td><td>30:27</td><td>4</td><td>rsvd</td><td>0x0</td><td>[30:27] reserved_27_30</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_STAT_EN_PRE</code></td><td>31</td><td>1</td><td>r/w</td><td>0x1</td><td>[31] awb3_stat_en_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — awb3_config_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_STAT_Y_MAX_PRE</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x437</td><td>[10: 0] awb3_stat_y_max_pre</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_STAT_Y_MIN_PRE</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] awb3_stat_y_min_pre</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — awb3_config_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_RATIO_OFST_PRE</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] awb3_b_ratio_ofst_pre</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_R_RATIO_OFST_PRE</code></td><td>27:16</td><td>12</td><td>r/w</td><td>0x0</td><td>[27:16] awb3_r_ratio_ofst_pre</td></tr><tr><td><code>RESERVED_28_30</code></td><td>30:28</td><td>3</td><td>rsvd</td><td>0x0</td><td>[30:28] reserved_28_30</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_G_DIVISOR_PRE</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] awb3_g_divisor_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — awb3_config_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_RATIO_MULT_PRE</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x100</td><td>[11: 0] awb3_b_ratio_mult_pre</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_R_RATIO_MULT_PRE</code></td><td>27:16</td><td>12</td><td>r/w</td><td>0x100</td><td>[27:16] awb3_r_ratio_mult_pre</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — awb3_config_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_RATIO_SUM_MAX_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x0</td><td>[8: 0] awb3_ratio_sum_max_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_RATIO_SUM_MIN_PRE</code></td><td>17:9</td><td>9</td><td>r/w</td><td>0x0</td><td>[17: 9] awb3_ratio_sum_min_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_GAIN_PRE</code></td><td>25:18</td><td>8</td><td>r/w</td><td>0x0</td><td>[25:18] awb3_wt_ratio_gain_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_EN_PRE</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] awb3_wt_ratio_en_pre</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — awb3_config_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_00_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_00_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_01_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_01_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_02_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_02_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_03_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_03_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — awb3_config_6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_04_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_04_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_05_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_05_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_06_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_06_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_07_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_07_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — awb3_config_7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_08_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_08_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_10_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_10_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_11_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_11_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_12_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_12_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — awb3_config_8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_13_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_13_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_14_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_14_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_15_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_15_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_16_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_16_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — awb3_config_9</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_17_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_17_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_18_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_18_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_20_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_20_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_21_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_21_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — awb3_config_10</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_22_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_22_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_23_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_23_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_24_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_24_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_25_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_25_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — awb3_config_11</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_26_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_26_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_27_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_27_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_28_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_28_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_30_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_30_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — awb3_config_12</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_31_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_31_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_32_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_32_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_33_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_33_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_34_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_34_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34">
+  <h4>0x034 — awb3_config_13</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_35_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_35_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_36_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_36_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_37_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_37_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_38_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_38_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r38">
+  <h4>0x038 — awb3_config_14</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_40_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_40_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_41_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_41_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_42_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_42_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_43_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_43_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c">
+  <h4>0x03C — awb3_config_15</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_44_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_44_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_45_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_45_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_46_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_46_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_47_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_47_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — awb3_config_16</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_48_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_48_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_50_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_50_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_51_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_51_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_52_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_52_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — awb3_config_17</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_53_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_53_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_54_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_54_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_55_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_55_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_56_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_56_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — awb3_config_18</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_57_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_57_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_58_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_58_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_60_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_60_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_61_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_61_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4c">
+  <h4>0x04C — awb3_config_19</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_62_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_62_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_63_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_63_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_64_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_64_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_65_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_65_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50">
+  <h4>0x050 — awb3_config_20</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_66_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_66_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_67_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_67_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_68_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_68_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_70_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_70_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r54">
+  <h4>0x054 — awb3_config_21</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_71_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_71_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_72_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_72_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_73_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_73_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_74_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_74_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r58">
+  <h4>0x058 — awb3_config_22</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_75_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_75_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_76_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_76_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_77_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_77_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_78_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_78_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r5c">
+  <h4>0x05C — awb3_config_23</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_80_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_80_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_81_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_81_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_82_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_82_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_83_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_83_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r60">
+  <h4>0x060 — awb3_config_24</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_84_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_84_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_85_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_ratio_85_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_86_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_ratio_86_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_87_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_ratio_87_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r64">
+  <h4>0x064 — awb3_config_25</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_RATIO_88_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_ratio_88_pre</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r68">
+  <h4>0x068 — awb3_config_26</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_Y_R_COEFF_PRE</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x4d</td><td>[11: 0] awb3_y_r_coeff_pre</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r6c">
+  <h4>0x06C — awb3_config_27</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_Y_G_COEFF_PRE</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x96</td><td>[11: 0] awb3_y_g_coeff_pre</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r70">
+  <h4>0x070 — awb3_config_28</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_Y_B_COEFF_PRE</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x1d</td><td>[11: 0] awb3_y_b_coeff_pre</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r74">
+  <h4>0x074 — awb3_config_29</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_GAIN_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x10</td><td>[7: 0] awb3_wt_y_gain_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_EN_PRE</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] awb3_wt_y_en_pre</td></tr><tr><td><code>RESERVED_9_11</code></td><td>11:9</td><td>3</td><td>rsvd</td><td>0x0</td><td>[11: 9] reserved_9_11</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_USE_G_PRE</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] awb3_wt_y_use_g_pre</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r78">
+  <h4>0x078 — awb3_config_30</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_00_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_00_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_01_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_01_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_02_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_02_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_03_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_03_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7c">
+  <h4>0x07C — awb3_config_31</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_04_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_04_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_05_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_05_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_06_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_06_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_07_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_07_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r80">
+  <h4>0x080 — awb3_config_32</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_08_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_08_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_10_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_10_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_11_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_11_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_12_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_12_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r84">
+  <h4>0x084 — awb3_config_33</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_13_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_13_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_14_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_14_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_15_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_15_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_16_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_16_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r88">
+  <h4>0x088 — awb3_config_34</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_17_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_17_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_18_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_18_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_20_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_20_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_21_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_21_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8c">
+  <h4>0x08C — awb3_config_35</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_22_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_22_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_23_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_23_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_24_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_24_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_25_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_25_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r90">
+  <h4>0x090 — awb3_config_36</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_26_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_26_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_27_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_27_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_28_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_28_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_30_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_30_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r94">
+  <h4>0x094 — awb3_config_37</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_31_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_31_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_32_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_32_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_33_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_33_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_34_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_34_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r98">
+  <h4>0x098 — awb3_config_38</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_35_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_35_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_36_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_36_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_37_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_37_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_38_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_38_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r9c">
+  <h4>0x09C — awb3_config_39</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_40_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_40_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_41_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_41_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_42_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_42_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_43_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_43_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra0">
+  <h4>0x0A0 — awb3_config_40</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_44_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_44_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_45_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_45_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_46_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_46_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_47_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_47_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra4">
+  <h4>0x0A4 — awb3_config_41</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_48_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_48_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_50_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_50_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_51_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_51_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_52_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_52_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra8">
+  <h4>0x0A8 — awb3_config_42</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_53_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_53_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_54_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_54_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_55_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_55_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_56_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_56_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rac">
+  <h4>0x0AC — awb3_config_43</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_57_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_57_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_58_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_58_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_60_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_60_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_61_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_61_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rb0">
+  <h4>0x0B0 — awb3_config_44</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_62_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_62_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_63_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_63_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_64_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_64_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_65_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_65_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rb4">
+  <h4>0x0B4 — awb3_config_45</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_66_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_66_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_67_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_67_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_68_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_68_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_70_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_70_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rb8">
+  <h4>0x0B8 — awb3_config_46</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_71_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_71_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_72_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_72_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_73_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_73_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_74_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_74_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rbc">
+  <h4>0x0BC — awb3_config_47</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_75_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_75_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_76_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_76_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_77_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_77_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_78_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_78_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc0">
+  <h4>0x0C0 — awb3_config_48</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_80_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_80_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_81_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_81_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_82_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_82_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_83_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_83_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc4">
+  <h4>0x0C4 — awb3_config_49</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_84_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_84_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_85_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] awb3_wt_y_85_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_86_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1</td><td>[23:16] awb3_wt_y_86_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_87_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x1</td><td>[31:24] awb3_wt_y_87_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc8">
+  <h4>0x0C8 — awb3_config_50</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_Y_88_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] awb3_wt_y_88_pre</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rcc">
+  <h4>0x0CC — awb3_config_51</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_BIN_MODE_PRE</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x3</td><td>[1: 0] awb3_bin_mode_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_BIN_PIXEL_CLIP_PRE</code></td><td>21:2</td><td>20</td><td>r/w</td><td>0xfd200</td><td>[21: 2] awb3_bin_pixel_clip_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_BIN_CLIP_EN_PRE</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] awb3_bin_clip_en_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_BIN_RATIO_LEVEL_PRE</code></td><td>25:23</td><td>3</td><td>r/w</td><td>0x3</td><td>[25:23] awb3_bin_ratio_level_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_BIN_Y_LEVEL_PRE</code></td><td>28:26</td><td>3</td><td>r/w</td><td>0x3</td><td>[28:26] awb3_bin_y_level_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_HIST_Y_USE_G_PRE</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] awb3_hist_y_use_g_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_COUNT_ZERO_WT_PRE</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] awb3_count_zero_wt_pre</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rd0">
+  <h4>0x0D0 — awb3_config_52</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_INK_GAIN_PRE</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x1</td><td>[3: 0] awb3_ink_gain_pre</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_INK_TYPE_PRE</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x0</td><td>[5: 4] awb3_ink_type_pre</td></tr><tr><td><code>RESERVED_6_31</code></td><td>31:6</td><td>26</td><td>rsvd</td><td>0x0</td><td>[31: 6] reserved_6_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rd4">
+  <h4>0x0D4 — awb3_sta_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_R_SUM0_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_r_sum0_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rd8">
+  <h4>0x0D8 — awb3_sta_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_G_SUM0_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_g_sum0_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rdc">
+  <h4>0x0DC — awb3_sta_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_SUM0_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_b_sum0_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="re0">
+  <h4>0x0E0 — awb3_sta_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_R_SUM_HEX0_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_r_sum_hex0_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="re4">
+  <h4>0x0E4 — awb3_sta_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_G_SUM_HEX0_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_g_sum_hex0_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="re8">
+  <h4>0x0E8 — awb3_sta_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_SUM_HEX0_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_b_sum_hex0_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rec">
+  <h4>0x0EC — awb3_sta_6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_PIXEL_HEX0_R</code></td><td>19:0</td><td>20</td><td>r</td><td>0x0</td><td>[19: 0] awb3_pixel_hex0_r</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf0">
+  <h4>0x0F0 — awb3_sta_7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_R_RATIO_HEX_Y0U_R</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] awb3_r_ratio_hex_y0u_r</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf4">
+  <h4>0x0F4 — awb3_sta_8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_R_RATIO_HEX_Y0L_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_r_ratio_hex_y0l_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf8">
+  <h4>0x0F8 — awb3_sta_9</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_RATIO_HEX_Y0U_R</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] awb3_b_ratio_hex_y0u_r</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rfc">
+  <h4>0x0FC — awb3_sta_10</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_RATIO_HEX_Y0L_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_b_ratio_hex_y0l_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r100">
+  <h4>0x100 — awb3_sta_11</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_HEX_Y0_R</code></td><td>27:0</td><td>28</td><td>r</td><td>0x0</td><td>[27: 0] awb3_wt_hex_y0_r</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r104">
+  <h4>0x104 — awb3_sta_12</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_PIXEL_HEX_Y0_R</code></td><td>19:0</td><td>20</td><td>r</td><td>0x0</td><td>[19: 0] awb3_pixel_hex_y0_r</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r108">
+  <h4>0x108 — awb3_sta_13</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_R_RATIO_HIST0U_R</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] awb3_r_ratio_hist0u_r</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10c">
+  <h4>0x10C — awb3_sta_14</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_R_RATIO_HIST0L_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_r_ratio_hist0l_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r110">
+  <h4>0x110 — awb3_sta_15</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_RATIO_HIST0U_R</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] awb3_b_ratio_hist0u_r</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r114">
+  <h4>0x114 — awb3_sta_16</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_RATIO_HIST0L_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_b_ratio_hist0l_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r118">
+  <h4>0x118 — awb3_sta_17</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_HIST0_R</code></td><td>27:0</td><td>28</td><td>r</td><td>0x0</td><td>[27: 0] awb3_wt_hist0_r</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r11c">
+  <h4>0x11C — awb3_sta_18</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_PIXEL_HIST0_R</code></td><td>19:0</td><td>20</td><td>r</td><td>0x0</td><td>[19: 0] awb3_pixel_hist0_r</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r120">
+  <h4>0x120 — awb3_sta_19</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_R_RATIO_HIST_CLIP0U_R</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] awb3_r_ratio_hist_clip0u_r</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r124">
+  <h4>0x124 — awb3_sta_20</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_R_RATIO_HIST_CLIP0L_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_r_ratio_hist_clip0l_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r128">
+  <h4>0x128 — awb3_sta_21</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_RATIO_HIST_CLIP0U_R</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] awb3_b_ratio_hist_clip0u_r</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r12c">
+  <h4>0x12C — awb3_sta_22</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_RATIO_HIST_CLIP0L_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_b_ratio_hist_clip0l_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r130">
+  <h4>0x130 — awb3_sta_23</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_HIST_CLIP0_R</code></td><td>27:0</td><td>28</td><td>r</td><td>0x0</td><td>[27: 0] awb3_wt_hist_clip0_r</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r134">
+  <h4>0x134 — awb3_sta_24</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_PIXEL_HIST_CLIP0_R</code></td><td>19:0</td><td>20</td><td>r</td><td>0x0</td><td>[19: 0] awb3_pixel_hist_clip0_r</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r138">
+  <h4>0x138 — awb3_sta_25</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_R_SUM1_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_r_sum1_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r13c">
+  <h4>0x13C — awb3_sta_26</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_G_SUM1_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_g_sum1_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r140">
+  <h4>0x140 — awb3_sta_27</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_SUM1_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_b_sum1_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r144">
+  <h4>0x144 — awb3_sta_28</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_R_SUM_HEX1_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_r_sum_hex1_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r148">
+  <h4>0x148 — awb3_sta_29</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_G_SUM_HEX1_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_g_sum_hex1_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14c">
+  <h4>0x14C — awb3_sta_30</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_SUM_HEX1_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_b_sum_hex1_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r150">
+  <h4>0x150 — awb3_sta_31</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_PIXEL_HEX1_R</code></td><td>19:0</td><td>20</td><td>r</td><td>0x0</td><td>[19: 0] awb3_pixel_hex1_r</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r154">
+  <h4>0x154 — awb3_sta_32</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_R_RATIO_HEX_Y1U_R</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] awb3_r_ratio_hex_y1u_r</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r158">
+  <h4>0x158 — awb3_sta_33</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_R_RATIO_HEX_Y1L_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_r_ratio_hex_y1l_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r15c">
+  <h4>0x15C — awb3_sta_34</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_RATIO_HEX_Y1U_R</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] awb3_b_ratio_hex_y1u_r</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r160">
+  <h4>0x160 — awb3_sta_35</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_RATIO_HEX_Y1L_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_b_ratio_hex_y1l_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r164">
+  <h4>0x164 — awb3_sta_36</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_HEX_Y1_R</code></td><td>27:0</td><td>28</td><td>r</td><td>0x0</td><td>[27: 0] awb3_wt_hex_y1_r</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r168">
+  <h4>0x168 — awb3_sta_37</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_PIXEL_HEX_Y1_R</code></td><td>19:0</td><td>20</td><td>r</td><td>0x0</td><td>[19: 0] awb3_pixel_hex_y1_r</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r16c">
+  <h4>0x16C — awb3_sta_38</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_R_RATIO_HIST1U_R</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] awb3_r_ratio_hist1u_r</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r170">
+  <h4>0x170 — awb3_sta_39</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_R_RATIO_HIST1L_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_r_ratio_hist1l_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r174">
+  <h4>0x174 — awb3_sta_40</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_RATIO_HIST1U_R</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] awb3_b_ratio_hist1u_r</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r178">
+  <h4>0x178 — awb3_sta_41</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_RATIO_HIST1L_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_b_ratio_hist1l_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r17c">
+  <h4>0x17C — awb3_sta_42</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_HIST1_R</code></td><td>27:0</td><td>28</td><td>r</td><td>0x0</td><td>[27: 0] awb3_wt_hist1_r</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r180">
+  <h4>0x180 — awb3_sta_43</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_PIXEL_HIST1_R</code></td><td>19:0</td><td>20</td><td>r</td><td>0x0</td><td>[19: 0] awb3_pixel_hist1_r</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r184">
+  <h4>0x184 — awb3_sta_44</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_R_RATIO_HIST_CLIP1U_R</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] awb3_r_ratio_hist_clip1u_r</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r188">
+  <h4>0x188 — awb3_sta_45</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_R_RATIO_HIST_CLIP1L_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_r_ratio_hist_clip1l_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18c">
+  <h4>0x18C — awb3_sta_46</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_RATIO_HIST_CLIP1U_R</code></td><td>16:0</td><td>17</td><td>r</td><td>0x0</td><td>[16: 0] awb3_b_ratio_hist_clip1u_r</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r190">
+  <h4>0x190 — awb3_sta_47</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_B_RATIO_HIST_CLIP1L_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] awb3_b_ratio_hist_clip1l_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r194">
+  <h4>0x194 — awb3_sta_48</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_WT_HIST_CLIP1_R</code></td><td>27:0</td><td>28</td><td>r</td><td>0x0</td><td>[27: 0] awb3_wt_hist_clip1_r</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r198">
+  <h4>0x198 — awb3_sta_49</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_PIXEL_HIST_CLIP1_R</code></td><td>19:0</td><td>20</td><td>r</td><td>0x0</td><td>[19: 0] awb3_pixel_hist_clip1_r</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r19c">
+  <h4>0x19C — awb3_status_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE5_AWB3_W_CNT_R</code></td><td>4:0</td><td>5</td><td>r</td><td>0x0</td><td>[4: 0] awb3_w_cnt_r</td></tr><tr><td><code>RESERVED_5_7</code></td><td>7:5</td><td>3</td><td>rsvd</td><td>0x0</td><td>[7: 5] reserved_5_7</td></tr><tr><td><code>DSP2_MIDDLE5_AWB3_BUF_IDX_R</code></td><td>8</td><td>1</td><td>r</td><td>0x0</td><td>[8] awb3_buf_idx_r</td></tr><tr><td><code>RESERVED_9_31</code></td><td>31:9</td><td>23</td><td>rsvd</td><td>0x0</td><td>[31: 9] reserved_9_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>dsp2_middle5_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

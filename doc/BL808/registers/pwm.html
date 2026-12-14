@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PWM 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">PWM</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html" class="active">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>PWM</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>pwm_reg.h</code></div>
+  <div><strong>基址</strong>：PWM_BASE 0x2000a400</div>
+  <div><strong>寄存器数</strong>：12　<strong>位域数</strong>：105</div>
+  <div><strong>M1s 使用</strong>：背光/舵机等 PWM 输出。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/PWM.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">pwm_config0</a> <a href="#r4">pwm_config1</a> <a href="#r8">pwm_period</a> <a href="#rc">pwm_dead_time</a> <a href="#r10">pwm_ch0_thre</a> <a href="#r14">pwm_ch1_thre</a> <a href="#r18">pwm_ch2_thre</a> <a href="#r1c">pwm_ch3_thre</a> <a href="#r20">pwm_int_sts</a> <a href="#r24">pwm_int_mask</a> <a href="#r28">pwm_int_clear</a> <a href="#r2c">pwm_int_en</a></p>
+
+<section id="r0">
+  <h4>0x000 — pwm_config0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PWM_CLK_DIV</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] pwm_clk_div</td></tr><tr><td><code>RESERVED_16_18</code></td><td>18:16</td><td>3</td><td>rsvd</td><td>0x0</td><td>[18:16] reserved_16_18</td></tr><tr><td><code>PWM_STOP_ON_REPT</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] pwm_stop_on_rept</td></tr><tr><td><code>PWM_ADC_TRG_SRC</code></td><td>23:20</td><td>4</td><td>r/w</td><td>0xf</td><td>[23:20] pwm_adc_trg_src</td></tr><tr><td><code>PWM_SW_BREAK_EN</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] pwm_sw_break_en</td></tr><tr><td><code>PWM_EXT_BREAK_EN</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] pwm_ext_break_en</td></tr><tr><td><code>PWM_EXT_BREAK_PL</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] pwm_ext_break_pl</td></tr><tr><td><code>PWM_STOP_EN</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] pwm_stop_en</td></tr><tr><td><code>PWM_STOP_MODE</code></td><td>28</td><td>1</td><td>r/w</td><td>0x1</td><td>[28] pwm_stop_mode</td></tr><tr><td><code>PWM_STS_STOP</code></td><td>29</td><td>1</td><td>r</td><td>0x0</td><td>[29] pwm_sts_stop</td></tr><tr><td><code>PWM_REG_CLK_SEL</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x0</td><td>[31:30] reg_clk_sel</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — pwm_config1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PWM_CH0_PEN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] pwm_ch0_pen</td></tr><tr><td><code>PWM_CH0_PSI</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] pwm_ch0_psi</td></tr><tr><td><code>PWM_CH0_NEN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] pwm_ch0_nen</td></tr><tr><td><code>PWM_CH0_NSI</code></td><td>3</td><td>1</td><td>r/w</td><td>0x1</td><td>[3] pwm_ch0_nsi</td></tr><tr><td><code>PWM_CH1_PEN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] pwm_ch1_pen</td></tr><tr><td><code>PWM_CH1_PSI</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] pwm_ch1_psi</td></tr><tr><td><code>PWM_CH1_NEN</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] pwm_ch1_nen</td></tr><tr><td><code>PWM_CH1_NSI</code></td><td>7</td><td>1</td><td>r/w</td><td>0x1</td><td>[7] pwm_ch1_nsi</td></tr><tr><td><code>PWM_CH2_PEN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] pwm_ch2_pen</td></tr><tr><td><code>PWM_CH2_PSI</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] pwm_ch2_psi</td></tr><tr><td><code>PWM_CH2_NEN</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] pwm_ch2_nen</td></tr><tr><td><code>PWM_CH2_NSI</code></td><td>11</td><td>1</td><td>r/w</td><td>0x1</td><td>[11] pwm_ch2_nsi</td></tr><tr><td><code>PWM_CH3_PEN</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] pwm_ch3_pen</td></tr><tr><td><code>PWM_CH3_PSI</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] pwm_ch3_psi</td></tr><tr><td><code>PWM_CH3_NEN</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] pwm_ch3_nen</td></tr><tr><td><code>PWM_CH3_NSI</code></td><td>15</td><td>1</td><td>r/w</td><td>0x1</td><td>[15] pwm_ch3_nsi</td></tr><tr><td><code>PWM_CH0_PPL</code></td><td>16</td><td>1</td><td>r/w</td><td>0x1</td><td>[16] pwm_ch0_ppl</td></tr><tr><td><code>PWM_CH0_NPL</code></td><td>17</td><td>1</td><td>r/w</td><td>0x1</td><td>[17] pwm_ch0_npl</td></tr><tr><td><code>PWM_CH1_PPL</code></td><td>18</td><td>1</td><td>r/w</td><td>0x1</td><td>[18] pwm_ch1_ppl</td></tr><tr><td><code>PWM_CH1_NPL</code></td><td>19</td><td>1</td><td>r/w</td><td>0x1</td><td>[19] pwm_ch1_npl</td></tr><tr><td><code>PWM_CH2_PPL</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] pwm_ch2_ppl</td></tr><tr><td><code>PWM_CH2_NPL</code></td><td>21</td><td>1</td><td>r/w</td><td>0x1</td><td>[21] pwm_ch2_npl</td></tr><tr><td><code>PWM_CH3_PPL</code></td><td>22</td><td>1</td><td>r/w</td><td>0x1</td><td>[22] pwm_ch3_ppl</td></tr><tr><td><code>PWM_CH3_NPL</code></td><td>23</td><td>1</td><td>r/w</td><td>0x1</td><td>[23] pwm_ch3_npl</td></tr><tr><td><code>PWM_CH0_PBS</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] pwm_ch0_pbs</td></tr><tr><td><code>PWM_CH0_NBS</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] pwm_ch0_nbs</td></tr><tr><td><code>PWM_CH1_PBS</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] pwm_ch1_pbs</td></tr><tr><td><code>PWM_CH1_NBS</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] pwm_ch1_nbs</td></tr><tr><td><code>PWM_CH2_PBS</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] pwm_ch2_pbs</td></tr><tr><td><code>PWM_CH2_NBS</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] pwm_ch2_nbs</td></tr><tr><td><code>PWM_CH3_PBS</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] pwm_ch3_pbs</td></tr><tr><td><code>PWM_CH3_NBS</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] pwm_ch3_nbs</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — pwm_period</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PWM_PERIOD</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] pwm_period</td></tr><tr><td><code>PWM_INT_PERIOD_CNT</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] pwm_int_period_cnt</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — pwm_dead_time</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PWM_CH0_DTG</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] pwm_ch0_dtg</td></tr><tr><td><code>PWM_CH1_DTG</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] pwm_ch1_dtg</td></tr><tr><td><code>PWM_CH2_DTG</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] pwm_ch2_dtg</td></tr><tr><td><code>PWM_CH3_DTG</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] pwm_ch3_dtg</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — pwm_ch0_thre</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PWM_CH0_THREL</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] pwm_ch0_threL</td></tr><tr><td><code>PWM_CH0_THREH</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] pwm_ch0_threH</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — pwm_ch1_thre</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PWM_CH1_THREL</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] pwm_ch1_threL</td></tr><tr><td><code>PWM_CH1_THREH</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] pwm_ch1_threH</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — pwm_ch2_thre</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PWM_CH2_THREL</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] pwm_ch2_threL</td></tr><tr><td><code>PWM_CH2_THREH</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] pwm_ch2_threH</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — pwm_ch3_thre</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PWM_CH3_THREL</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] pwm_ch3_threL</td></tr><tr><td><code>PWM_CH3_THREH</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] pwm_ch3_threH</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — pwm_int_sts</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PWM_CH0L_INT</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] pwm_ch0l_int</td></tr><tr><td><code>PWM_CH0H_INT</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] pwm_ch0h_int</td></tr><tr><td><code>PWM_CH1L_INT</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] pwm_ch1l_int</td></tr><tr><td><code>PWM_CH1H_INT</code></td><td>3</td><td>1</td><td>r</td><td>0x0</td><td>[3] pwm_ch1h_int</td></tr><tr><td><code>PWM_CH2L_INT</code></td><td>4</td><td>1</td><td>r</td><td>0x0</td><td>[4] pwm_ch2l_int</td></tr><tr><td><code>PWM_CH2H_INT</code></td><td>5</td><td>1</td><td>r</td><td>0x0</td><td>[5] pwm_ch2h_int</td></tr><tr><td><code>PWM_CH3L_INT</code></td><td>6</td><td>1</td><td>r</td><td>0x0</td><td>[6] pwm_ch3l_int</td></tr><tr><td><code>PWM_CH3H_INT</code></td><td>7</td><td>1</td><td>r</td><td>0x0</td><td>[7] pwm_ch3h_int</td></tr><tr><td><code>PWM_PRDE_INT</code></td><td>8</td><td>1</td><td>r</td><td>0x0</td><td>[8] pwm_prde_int</td></tr><tr><td><code>PWM_BRK_INT</code></td><td>9</td><td>1</td><td>r</td><td>0x0</td><td>[9] pwm_brk_int</td></tr><tr><td><code>PWM_REPT_INT</code></td><td>10</td><td>1</td><td>r</td><td>0x0</td><td>[10] pwm_rept_int</td></tr><tr><td><code>RESERVED_11_31</code></td><td>31:11</td><td>21</td><td>rsvd</td><td>0x0</td><td>[31:11] reserved_11_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — pwm_int_mask</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PWM_CR_PWM_CH0L_MASK</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] cr_pwm_ch0l_mask</td></tr><tr><td><code>PWM_CR_PWM_CH0H_MASK</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] cr_pwm_ch0h_mask</td></tr><tr><td><code>PWM_CR_PWM_CH1L_MASK</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] cr_pwm_ch1l_mask</td></tr><tr><td><code>PWM_CR_PWM_CH1H_MASK</code></td><td>3</td><td>1</td><td>r/w</td><td>0x1</td><td>[3] cr_pwm_ch1h_mask</td></tr><tr><td><code>PWM_CR_PWM_CH2L_MASK</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] cr_pwm_ch2l_mask</td></tr><tr><td><code>PWM_CR_PWM_CH2H_MASK</code></td><td>5</td><td>1</td><td>r/w</td><td>0x1</td><td>[5] cr_pwm_ch2h_mask</td></tr><tr><td><code>PWM_CR_PWM_CH3L_MASK</code></td><td>6</td><td>1</td><td>r/w</td><td>0x1</td><td>[6] cr_pwm_ch3l_mask</td></tr><tr><td><code>PWM_CR_PWM_CH3H_MASK</code></td><td>7</td><td>1</td><td>r/w</td><td>0x1</td><td>[7] cr_pwm_ch3h_mask</td></tr><tr><td><code>PWM_CR_PWM_PRDE_MASK</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] cr_pwm_prde_mask</td></tr><tr><td><code>PWM_CR_PWM_BRK_MASK</code></td><td>9</td><td>1</td><td>r/w</td><td>0x1</td><td>[9] cr_pwm_brk_mask</td></tr><tr><td><code>PWM_CR_PWM_REPT_MASK</code></td><td>10</td><td>1</td><td>r/w</td><td>0x1</td><td>[10] cr_pwm_rept_mask</td></tr><tr><td><code>RESERVED_11_31</code></td><td>31:11</td><td>21</td><td>rsvd</td><td>0x0</td><td>[31:11] reserved_11_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — pwm_int_clear</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PWM_CR_PWM_CH0L_CLR</code></td><td>0</td><td>1</td><td>w1c</td><td>0x0</td><td>[0] cr_pwm_ch0l_clr</td></tr><tr><td><code>PWM_CR_PWM_CH0H_CLR</code></td><td>1</td><td>1</td><td>w1c</td><td>0x0</td><td>[1] cr_pwm_ch0h_clr</td></tr><tr><td><code>PWM_CR_PWM_CH1L_CLR</code></td><td>2</td><td>1</td><td>w1c</td><td>0x0</td><td>[2] cr_pwm_ch1l_clr</td></tr><tr><td><code>PWM_CR_PWM_CH1H_CLR</code></td><td>3</td><td>1</td><td>w1c</td><td>0x0</td><td>[3] cr_pwm_ch1h_clr</td></tr><tr><td><code>PWM_CR_PWM_CH2L_CLR</code></td><td>4</td><td>1</td><td>w1c</td><td>0x0</td><td>[4] cr_pwm_ch2l_clr</td></tr><tr><td><code>PWM_CR_PWM_CH2H_CLR</code></td><td>5</td><td>1</td><td>w1c</td><td>0x0</td><td>[5] cr_pwm_ch2h_clr</td></tr><tr><td><code>PWM_CR_PWM_CH3L_CLR</code></td><td>6</td><td>1</td><td>w1c</td><td>0x0</td><td>[6] cr_pwm_ch3l_clr</td></tr><tr><td><code>PWM_CR_PWM_CH3H_CLR</code></td><td>7</td><td>1</td><td>w1c</td><td>0x0</td><td>[7] cr_pwm_ch3h_clr</td></tr><tr><td><code>PWM_CR_PWM_PRDE_CLR</code></td><td>8</td><td>1</td><td>w1c</td><td>0x0</td><td>[8] cr_pwm_prde_clr</td></tr><tr><td><code>PWM_CR_PWM_BRK_CLR</code></td><td>9</td><td>1</td><td>w1c</td><td>0x0</td><td>[9] cr_pwm_brk_clr</td></tr><tr><td><code>PWM_CR_PWM_REPT_CLR</code></td><td>10</td><td>1</td><td>w1c</td><td>0x0</td><td>[10] cr_pwm_rept_clr</td></tr><tr><td><code>RESERVED_11_31</code></td><td>31:11</td><td>21</td><td>rsvd</td><td>0x0</td><td>[31:11] reserved_11_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — pwm_int_en</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PWM_CR_PWM_CH0L_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] cr_pwm_ch0l_en</td></tr><tr><td><code>PWM_CR_PWM_CH0H_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] cr_pwm_ch0h_en</td></tr><tr><td><code>PWM_CR_PWM_CH1L_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] cr_pwm_ch1l_en</td></tr><tr><td><code>PWM_CR_PWM_CH1H_EN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x1</td><td>[3] cr_pwm_ch1h_en</td></tr><tr><td><code>PWM_CR_PWM_CH2L_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] cr_pwm_ch2l_en</td></tr><tr><td><code>PWM_CR_PWM_CH2H_EN</code></td><td>5</td><td>1</td><td>r/w</td><td>0x1</td><td>[5] cr_pwm_ch2h_en</td></tr><tr><td><code>PWM_CR_PWM_CH3L_EN</code></td><td>6</td><td>1</td><td>r/w</td><td>0x1</td><td>[6] cr_pwm_ch3l_en</td></tr><tr><td><code>PWM_CR_PWM_CH3H_EN</code></td><td>7</td><td>1</td><td>r/w</td><td>0x1</td><td>[7] cr_pwm_ch3h_en</td></tr><tr><td><code>PWM_CR_PWM_PRDE_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] cr_pwm_prde_en</td></tr><tr><td><code>PWM_CR_PWM_BRK_EN</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] cr_pwm_brk_en</td></tr><tr><td><code>PWM_CR_PWM_REPT_EN</code></td><td>10</td><td>1</td><td>r/w</td><td>0x1</td><td>[10] cr_pwm_rept_en</td></tr><tr><td><code>RESERVED_11_31</code></td><td>31:11</td><td>21</td><td>rsvd</td><td>0x0</td><td>[31:11] reserved_11_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>pwm_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

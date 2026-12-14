@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCI 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">CCI</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html" class="active">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>CCI</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>cci_reg.h</code></div>
+  <div><strong>基址</strong>：CCI_BASE 0x20008000</div>
+  <div><strong>寄存器数</strong>：29　<strong>位域数</strong>：217</div>
+  <div><strong>M1s 使用</strong>：CPU/PLL 配置相关 CCI 寄存器。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r0">cci_cfg</a> <a href="#r4">cci_addr</a> <a href="#r8">cci_wdata</a> <a href="#rc">cci_rdata</a> <a href="#r10">cci_ctl</a> <a href="#r750">audio_pll_cfg0</a> <a href="#r754">audio_pll_cfg1</a> <a href="#r758">audio_pll_cfg2</a> <a href="#r75c">audio_pll_cfg3</a> <a href="#r760">audio_pll_cfg4</a> <a href="#r764">audio_pll_cfg5</a> <a href="#r768">audio_pll_cfg6</a> <a href="#r76c">audio_pll_cfg7</a> <a href="#r770">audio_pll_cfg8</a> <a href="#r774">audio_pll_cfg9</a> <a href="#r778">audio_pll_cfg10</a> <a href="#r77c">audio_pll_cfg11</a> <a href="#r7d0">cpu_pll_cfg0</a> <a href="#r7d4">cpu_pll_cfg1</a> <a href="#r7d8">cpu_pll_cfg2</a> <a href="#r7dc">cpu_pll_cfg3</a> <a href="#r7e0">cpu_pll_cfg4</a> <a href="#r7e4">cpu_pll_cfg5</a> <a href="#r7e8">cpu_pll_cfg6</a> <a href="#r7ec">cpu_pll_cfg7</a> <a href="#r7f0">cpu_pll_cfg8</a> <a href="#r7f4">cpu_pll_cfg9</a> <a href="#r7f8">cpu_pll_cfg10</a> <a href="#r7fc">cpu_pll_cfg11</a></p>
+
+<section id="r0">
+  <h4>0x000 — cci_cfg</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] cci_en</td></tr><tr><td><code>CCI_SLV_SEL_CCI2</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] cci_slv_sel_cci2</td></tr><tr><td><code>CCI_MAS_SEL_CCI2</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] cci_mas_sel_cci2</td></tr><tr><td><code>CCI_MAS_HW_MODE</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] cci_mas_hw_mode</td></tr><tr><td><code>CCI_REG_M_CCI_SCLK_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] reg_m_cci_sclk_en</td></tr><tr><td><code>CCI_REG_DIV_M_CCI_SCLK</code></td><td>6:5</td><td>2</td><td>r/w</td><td>0x1</td><td>[6: 5] reg_div_m_cci_sclk</td></tr><tr><td><code>CCI_CFG_CCI1_PRE_READ</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] cfg_cci1_pre_read</td></tr><tr><td><code>CCI_REG_SCCI_CLK_INV</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] reg_scci_clk_inv</td></tr><tr><td><code>CCI_REG_MCCI_CLK_INV</code></td><td>9</td><td>1</td><td>r/w</td><td>0x1</td><td>[9] reg_mcci_clk_inv</td></tr><tr><td><code>RESERVED_10_31</code></td><td>31:10</td><td>22</td><td>rsvd</td><td>0x0</td><td>[31:10] reserved_10_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — cci_addr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_APB_CCI_ADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] apb_cci_addr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — cci_wdata</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_APB_CCI_WDATA</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] apb_cci_wdata</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — cci_rdata</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_APB_CCI_RDATA</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] apb_cci_rdata</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — cci_ctl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_WRITE_FLAG</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] cci_write_flag</td></tr><tr><td><code>CCI_READ_FLAG</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] cci_read_flag</td></tr><tr><td><code>CCI_AHB_STATE</code></td><td>3:2</td><td>2</td><td>r</td><td>0x0</td><td>[3: 2] ahb_state</td></tr><tr><td><code>RESERVED_4_31</code></td><td>31:4</td><td>28</td><td>rsvd</td><td>0x0</td><td>[31: 4] reserved_4_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r750">
+  <h4>0x750 — audio_pll_cfg0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_AUPLL_SDM_RSTB</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] aupll_sdm_rstb</td></tr><tr><td><code>CCI_AUPLL_POSTDIV_RSTB</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] aupll_postdiv_rstb</td></tr><tr><td><code>CCI_AUPLL_FBDV_RSTB</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] aupll_fbdv_rstb</td></tr><tr><td><code>CCI_AUPLL_REFDIV_RSTB</code></td><td>3</td><td>1</td><td>r/w</td><td>0x1</td><td>[3] aupll_refdiv_rstb</td></tr><tr><td><code>CCI_PU_AUPLL_POSTDIV</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] pu_aupll_postdiv</td></tr><tr><td><code>CCI_PU_AUPLL_FBDV</code></td><td>5</td><td>1</td><td>r/w</td><td>0x1</td><td>[5] pu_aupll_fbdv</td></tr><tr><td><code>CCI_PU_AUPLL_CLAMP_OP</code></td><td>6</td><td>1</td><td>r/w</td><td>0x1</td><td>[6] pu_aupll_clamp_op</td></tr><tr><td><code>CCI_PU_AUPLL_PFD</code></td><td>7</td><td>1</td><td>r/w</td><td>0x1</td><td>[7] pu_aupll_pfd</td></tr><tr><td><code>CCI_PU_AUPLL_CP</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] pu_aupll_cp</td></tr><tr><td><code>CCI_PU_AUPLL_SFREG</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] pu_aupll_sfreg</td></tr><tr><td><code>CCI_PU_AUPLL</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] pu_aupll</td></tr><tr><td><code>CCI_PU_AUPLL_CLKTREE</code></td><td>11</td><td>1</td><td>r/w</td><td>0x1</td><td>[11] pu_aupll_clktree</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r754">
+  <h4>0x754 — audio_pll_cfg1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_AUPLL_POSTDIV</code></td><td>6:0</td><td>7</td><td>r/w</td><td>0x12</td><td>[6: 0] aupll_postdiv</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>CCI_AUPLL_REFDIV_RATIO</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0x4</td><td>[11: 8] aupll_refdiv_ratio</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>CCI_AUPLL_REFCLK_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] aupll_refclk_sel</td></tr><tr><td><code>RESERVED_18_19</code></td><td>19:18</td><td>2</td><td>rsvd</td><td>0x0</td><td>[19:18] reserved_18_19</td></tr><tr><td><code>CCI_AUPLL_VG11_SEL</code></td><td>21:20</td><td>2</td><td>r/w</td><td>0x1</td><td>[21:20] aupll_vg11_sel</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>CCI_AUPLL_VG13_SEL</code></td><td>25:24</td><td>2</td><td>r/w</td><td>0x1</td><td>[25:24] aupll_vg13_sel</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r758">
+  <h4>0x758 — audio_pll_cfg2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_AUPLL_SEL_CP_BIAS</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] aupll_sel_cp_bias</td></tr><tr><td><code>RESERVED_1_3</code></td><td>3:1</td><td>3</td><td>rsvd</td><td>0x0</td><td>[3: 1] reserved_1_3</td></tr><tr><td><code>CCI_AUPLL_ICP_5U</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x0</td><td>[5: 4] aupll_icp_5u</td></tr><tr><td><code>CCI_AUPLL_ICP_1U</code></td><td>7:6</td><td>2</td><td>r/w</td><td>0x1</td><td>[7: 6] aupll_icp_1u</td></tr><tr><td><code>CCI_AUPLL_INT_FRAC_SW</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] aupll_int_frac_sw</td></tr><tr><td><code>CCI_AUPLL_CP_STARTUP_EN</code></td><td>9</td><td>1</td><td>r/w</td><td>0x1</td><td>[9] aupll_cp_startup_en</td></tr><tr><td><code>CCI_AUPLL_CP_OPAMP_EN</code></td><td>10</td><td>1</td><td>r/w</td><td>0x1</td><td>[10] aupll_cp_opamp_en</td></tr><tr><td><code>RESERVED_11_31</code></td><td>31:11</td><td>21</td><td>rsvd</td><td>0x0</td><td>[31:11] reserved_11_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r75c">
+  <h4>0x75C — audio_pll_cfg3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_AUPLL_C4_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] aupll_c4_en</td></tr><tr><td><code>RESERVED_1_3</code></td><td>3:1</td><td>3</td><td>rsvd</td><td>0x0</td><td>[3: 1] reserved_1_3</td></tr><tr><td><code>CCI_AUPLL_R4</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x2</td><td>[5: 4] aupll_r4</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>CCI_AUPLL_R4_SHORT</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] aupll_r4_short</td></tr><tr><td><code>RESERVED_9_11</code></td><td>11:9</td><td>3</td><td>rsvd</td><td>0x0</td><td>[11: 9] reserved_9_11</td></tr><tr><td><code>CCI_AUPLL_C3</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x2</td><td>[13:12] aupll_c3</td></tr><tr><td><code>CCI_AUPLL_CZ</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x2</td><td>[15:14] aupll_cz</td></tr><tr><td><code>CCI_AUPLL_RZ</code></td><td>18:16</td><td>3</td><td>r/w</td><td>0x5</td><td>[18:16] aupll_rz</td></tr><tr><td><code>RESERVED_19_31</code></td><td>31:19</td><td>13</td><td>rsvd</td><td>0x0</td><td>[31:19] reserved_19_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r760">
+  <h4>0x760 — audio_pll_cfg4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_AUPLL_SEL_SAMPLE_CLK</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x1</td><td>[1: 0] aupll_sel_sample_clk</td></tr><tr><td><code>RESERVED_2_3</code></td><td>3:2</td><td>2</td><td>rsvd</td><td>0x0</td><td>[3: 2] reserved_2_3</td></tr><tr><td><code>CCI_AUPLL_SEL_FB_CLK</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x1</td><td>[5: 4] aupll_sel_fb_clk</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>CCI_AUPLL_SDMCLK_SEL</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] aupll_sdmclk_sel</td></tr><tr><td><code>RESERVED_9_31</code></td><td>31:9</td><td>23</td><td>rsvd</td><td>0x0</td><td>[31: 9] reserved_9_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r764">
+  <h4>0x764 — audio_pll_cfg5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_AUPLL_VCO_SPEED</code></td><td>2:0</td><td>3</td><td>r/w</td><td>0x3</td><td>[2: 0] aupll_vco_speed</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r768">
+  <h4>0x768 — audio_pll_cfg6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_AUPLL_SDMIN</code></td><td>18:0</td><td>19</td><td>r/w</td><td>0x161e5</td><td>[18: 0] aupll_sdmin</td></tr><tr><td><code>RESERVED_19_23</code></td><td>23:19</td><td>5</td><td>rsvd</td><td>0x0</td><td>[23:19] reserved_19_23</td></tr><tr><td><code>CCI_AUPLL_SDM_BYPASS</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] aupll_sdm_bypass</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r76c">
+  <h4>0x76C — audio_pll_cfg7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_AUPLL_SDM_ORDER_SEL</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] aupll_sdm_order_sel</td></tr><tr><td><code>RESERVED_1_15</code></td><td>15:1</td><td>15</td><td>rsvd</td><td>0x0</td><td>[15: 1] reserved_1_15</td></tr><tr><td><code>CCI_AUPLL_SDM_SIG_DITH_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] aupll_sdm_sig_dith_sel</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r770">
+  <h4>0x770 — audio_pll_cfg8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_AUPLL_EN_DIV1</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] aupll_en_div1</td></tr><tr><td><code>CCI_AUPLL_EN_DIV2</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] aupll_en_div2</td></tr><tr><td><code>CCI_AUPLL_EN_DIV2P5</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] aupll_en_div2p5</td></tr><tr><td><code>CCI_AUPLL_EN_DIV3</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] aupll_en_div3</td></tr><tr><td><code>CCI_AUPLL_EN_DIV4</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] aupll_en_div4</td></tr><tr><td><code>CCI_AUPLL_EN_DIV5</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] aupll_en_div5</td></tr><tr><td><code>CCI_AUPLL_EN_DIV6</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] aupll_en_div6</td></tr><tr><td><code>CCI_AUPLL_EN_DIV10</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] aupll_en_div10</td></tr><tr><td><code>CCI_AUPLL_EN_DIV15</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] aupll_en_div15</td></tr><tr><td><code>CCI_AUPLL_SEL_DIV1_DIV2</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] aupll_sel_div1_div2</td></tr><tr><td><code>RESERVED_10_31</code></td><td>31:10</td><td>22</td><td>rsvd</td><td>0x0</td><td>[31:10] reserved_10_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r774">
+  <h4>0x774 — audio_pll_cfg9</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_AUPLL_DC_TP_OUT_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] aupll_dc_tp_out_en</td></tr><tr><td><code>CCI_TEN_AUPLL</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] ten_aupll</td></tr><tr><td><code>CCI_TEN_AUPLL_SFREG</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] ten_aupll_sfreg</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>CCI_DTEN_AUPLL_FIN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] dten_aupll_fin</td></tr><tr><td><code>CCI_DTEN_AUPLL_FREF</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] dten_aupll_fref</td></tr><tr><td><code>CCI_DTEN_AUPLL_FSDM</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] dten_aupll_fsdm</td></tr><tr><td><code>CCI_DTEN_AUPLL_DIV15</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] dten_aupll_div15</td></tr><tr><td><code>CCI_DTEN_AUPLL_DIV5</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] dten_aupll_div5</td></tr><tr><td><code>CCI_DTEN_AUPLL_POSTDIV_CLK</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] dten_aupll_postdiv_clk</td></tr><tr><td><code>CCI_DTEST_AUPLL_PULLDOWN</code></td><td>10</td><td>1</td><td>r/w</td><td>0x1</td><td>[10] dtest_aupll_pulldown</td></tr><tr><td><code>RESERVED_11_31</code></td><td>31:11</td><td>21</td><td>rsvd</td><td>0x0</td><td>[31:11] reserved_11_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r778">
+  <h4>0x778 — audio_pll_cfg10</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_AUPLL_SSC_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] aupll_ssc_en</td></tr><tr><td><code>RESERVED_1_3</code></td><td>3:1</td><td>3</td><td>rsvd</td><td>0x0</td><td>[3: 1] reserved_1_3</td></tr><tr><td><code>CCI_AUPLL_SSC_CNT</code></td><td>11:4</td><td>8</td><td>r/w</td><td>0x64</td><td>[11: 4] aupll_ssc_cnt</td></tr><tr><td><code>CCI_AUPLL_SSC_GAIN</code></td><td>14:12</td><td>3</td><td>r/w</td><td>0x4</td><td>[14:12] aupll_ssc_gain</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>CCI_AUPLL_SSC_START_GATE_EN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] aupll_ssc_start_gate_en</td></tr><tr><td><code>RESERVED_17_19</code></td><td>19:17</td><td>3</td><td>rsvd</td><td>0x0</td><td>[19:17] reserved_17_19</td></tr><tr><td><code>CCI_AUPLL_SSC_START</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] aupll_ssc_start</td></tr><tr><td><code>RESERVED_21_31</code></td><td>31:21</td><td>11</td><td>rsvd</td><td>0x0</td><td>[31:21] reserved_21_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r77c">
+  <h4>0x77C — audio_pll_cfg11</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_AUPLL_RESV</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] aupll_resv</td></tr><tr><td><code>RESERVED_16_22</code></td><td>22:16</td><td>7</td><td>rsvd</td><td>0x0</td><td>[22:16] reserved_16_22</td></tr><tr><td><code>CCI_AUPLL_DL_CTRL_15</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] aupll_dl_ctrl_15</td></tr><tr><td><code>CCI_AUPLL_DL_CTRL_10</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] aupll_dl_ctrl_10</td></tr><tr><td><code>CCI_AUPLL_DL_CTRL_6</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] aupll_dl_ctrl_6</td></tr><tr><td><code>CCI_AUPLL_DL_CTRL_5</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] aupll_dl_ctrl_5</td></tr><tr><td><code>CCI_AUPLL_DL_CTRL_4</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] aupll_dl_ctrl_4</td></tr><tr><td><code>CCI_AUPLL_DL_CTRL_3</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] aupll_dl_ctrl_3</td></tr><tr><td><code>CCI_AUPLL_DL_CTRL_2P5</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] aupll_dl_ctrl_2p5</td></tr><tr><td><code>CCI_AUPLL_DL_CTRL_2</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] aupll_dl_ctrl_2</td></tr><tr><td><code>CCI_AUPLL_DL_CTRL_1</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] aupll_dl_ctrl_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7d0">
+  <h4>0x7D0 — cpu_pll_cfg0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_CPUPLL_SDM_RSTB</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] cpupll_sdm_rstb</td></tr><tr><td><code>CCI_CPUPLL_POSTDIV_RSTB</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] cpupll_postdiv_rstb</td></tr><tr><td><code>CCI_CPUPLL_FBDV_RSTB</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] cpupll_fbdv_rstb</td></tr><tr><td><code>CCI_CPUPLL_REFDIV_RSTB</code></td><td>3</td><td>1</td><td>r/w</td><td>0x1</td><td>[3] cpupll_refdiv_rstb</td></tr><tr><td><code>CCI_PU_CPUPLL_POSTDIV</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] pu_cpupll_postdiv</td></tr><tr><td><code>CCI_PU_CPUPLL_FBDV</code></td><td>5</td><td>1</td><td>r/w</td><td>0x1</td><td>[5] pu_cpupll_fbdv</td></tr><tr><td><code>CCI_PU_CPUPLL_CLAMP_OP</code></td><td>6</td><td>1</td><td>r/w</td><td>0x1</td><td>[6] pu_cpupll_clamp_op</td></tr><tr><td><code>CCI_PU_CPUPLL_PFD</code></td><td>7</td><td>1</td><td>r/w</td><td>0x1</td><td>[7] pu_cpupll_pfd</td></tr><tr><td><code>CCI_PU_CPUPLL_CP</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] pu_cpupll_cp</td></tr><tr><td><code>CCI_PU_CPUPLL_SFREG</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] pu_cpupll_sfreg</td></tr><tr><td><code>CCI_PU_CPUPLL</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] pu_cpupll</td></tr><tr><td><code>CCI_PU_CPUPLL_CLKTREE</code></td><td>11</td><td>1</td><td>r/w</td><td>0x1</td><td>[11] pu_cpupll_clktree</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7d4">
+  <h4>0x7D4 — cpu_pll_cfg1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_CPUPLL_POSTDIV</code></td><td>6:0</td><td>7</td><td>r/w</td><td>0x18</td><td>[6: 0] cpupll_postdiv</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>CCI_CPUPLL_REFDIV_RATIO</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0x4</td><td>[11: 8] cpupll_refdiv_ratio</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>CCI_CPUPLL_REFCLK_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] cpupll_refclk_sel</td></tr><tr><td><code>RESERVED_18_19</code></td><td>19:18</td><td>2</td><td>rsvd</td><td>0x0</td><td>[19:18] reserved_18_19</td></tr><tr><td><code>CCI_CPUPLL_VG11_SEL</code></td><td>21:20</td><td>2</td><td>r/w</td><td>0x1</td><td>[21:20] cpupll_vg11_sel</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>CCI_CPUPLL_VG13_SEL</code></td><td>25:24</td><td>2</td><td>r/w</td><td>0x1</td><td>[25:24] cpupll_vg13_sel</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7d8">
+  <h4>0x7D8 — cpu_pll_cfg2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_CPUPLL_SEL_CP_BIAS</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] cpupll_sel_cp_bias</td></tr><tr><td><code>RESERVED_1_3</code></td><td>3:1</td><td>3</td><td>rsvd</td><td>0x0</td><td>[3: 1] reserved_1_3</td></tr><tr><td><code>CCI_CPUPLL_ICP_5U</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x0</td><td>[5: 4] cpupll_icp_5u</td></tr><tr><td><code>CCI_CPUPLL_ICP_1U</code></td><td>7:6</td><td>2</td><td>r/w</td><td>0x1</td><td>[7: 6] cpupll_icp_1u</td></tr><tr><td><code>CCI_CPUPLL_INT_FRAC_SW</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] cpupll_int_frac_sw</td></tr><tr><td><code>CCI_CPUPLL_CP_STARTUP_EN</code></td><td>9</td><td>1</td><td>r/w</td><td>0x1</td><td>[9] cpupll_cp_startup_en</td></tr><tr><td><code>CCI_CPUPLL_CP_OPAMP_EN</code></td><td>10</td><td>1</td><td>r/w</td><td>0x1</td><td>[10] cpupll_cp_opamp_en</td></tr><tr><td><code>RESERVED_11_31</code></td><td>31:11</td><td>21</td><td>rsvd</td><td>0x0</td><td>[31:11] reserved_11_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7dc">
+  <h4>0x7DC — cpu_pll_cfg3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_CPUPLL_C4_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] cpupll_c4_en</td></tr><tr><td><code>RESERVED_1_3</code></td><td>3:1</td><td>3</td><td>rsvd</td><td>0x0</td><td>[3: 1] reserved_1_3</td></tr><tr><td><code>CCI_CPUPLL_R4</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x2</td><td>[5: 4] cpupll_r4</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>CCI_CPUPLL_R4_SHORT</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] cpupll_r4_short</td></tr><tr><td><code>RESERVED_9_11</code></td><td>11:9</td><td>3</td><td>rsvd</td><td>0x0</td><td>[11: 9] reserved_9_11</td></tr><tr><td><code>CCI_CPUPLL_C3</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x2</td><td>[13:12] cpupll_c3</td></tr><tr><td><code>CCI_CPUPLL_CZ</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x2</td><td>[15:14] cpupll_cz</td></tr><tr><td><code>CCI_CPUPLL_RZ</code></td><td>18:16</td><td>3</td><td>r/w</td><td>0x5</td><td>[18:16] cpupll_rz</td></tr><tr><td><code>RESERVED_19_31</code></td><td>31:19</td><td>13</td><td>rsvd</td><td>0x0</td><td>[31:19] reserved_19_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7e0">
+  <h4>0x7E0 — cpu_pll_cfg4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_CPUPLL_SEL_SAMPLE_CLK</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x1</td><td>[1: 0] cpupll_sel_sample_clk</td></tr><tr><td><code>RESERVED_2_3</code></td><td>3:2</td><td>2</td><td>rsvd</td><td>0x0</td><td>[3: 2] reserved_2_3</td></tr><tr><td><code>CCI_CPUPLL_SEL_FB_CLK</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x1</td><td>[5: 4] cpupll_sel_fb_clk</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>CCI_CPUPLL_SDMCLK_SEL</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] cpupll_sdmclk_sel</td></tr><tr><td><code>RESERVED_9_31</code></td><td>31:9</td><td>23</td><td>rsvd</td><td>0x0</td><td>[31: 9] reserved_9_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7e4">
+  <h4>0x7E4 — cpu_pll_cfg5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_CPUPLL_VCO_SPEED</code></td><td>2:0</td><td>3</td><td>r/w</td><td>0x3</td><td>[2: 0] cpupll_vco_speed</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7e8">
+  <h4>0x7E8 — cpu_pll_cfg6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_CPUPLL_SDMIN</code></td><td>18:0</td><td>19</td><td>r/w</td><td>0x161e5</td><td>[18: 0] cpupll_sdmin</td></tr><tr><td><code>RESERVED_19_23</code></td><td>23:19</td><td>5</td><td>rsvd</td><td>0x0</td><td>[23:19] reserved_19_23</td></tr><tr><td><code>CCI_CPUPLL_SDM_BYPASS</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] cpupll_sdm_bypass</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7ec">
+  <h4>0x7EC — cpu_pll_cfg7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_CPUPLL_SDM_ORDER_SEL</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] cpupll_sdm_order_sel</td></tr><tr><td><code>RESERVED_1_15</code></td><td>15:1</td><td>15</td><td>rsvd</td><td>0x0</td><td>[15: 1] reserved_1_15</td></tr><tr><td><code>CCI_CPUPLL_SDM_SIG_DITH_SEL</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] cpupll_sdm_sig_dith_sel</td></tr><tr><td><code>RESERVED_18_31</code></td><td>31:18</td><td>14</td><td>rsvd</td><td>0x0</td><td>[31:18] reserved_18_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7f0">
+  <h4>0x7F0 — cpu_pll_cfg8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_CPUPLL_EN_DIV1</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] cpupll_en_div1</td></tr><tr><td><code>CCI_CPUPLL_EN_DIV2</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] cpupll_en_div2</td></tr><tr><td><code>CCI_CPUPLL_EN_DIV2P5</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] cpupll_en_div2p5</td></tr><tr><td><code>CCI_CPUPLL_EN_DIV3</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] cpupll_en_div3</td></tr><tr><td><code>CCI_CPUPLL_EN_DIV4</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] cpupll_en_div4</td></tr><tr><td><code>CCI_CPUPLL_EN_DIV5</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] cpupll_en_div5</td></tr><tr><td><code>CCI_CPUPLL_EN_DIV6</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] cpupll_en_div6</td></tr><tr><td><code>CCI_CPUPLL_EN_DIV10</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] cpupll_en_div10</td></tr><tr><td><code>CCI_CPUPLL_EN_DIV15</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] cpupll_en_div15</td></tr><tr><td><code>CCI_CPUPLL_SEL_DIV1_DIV2</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] cpupll_sel_div1_div2</td></tr><tr><td><code>RESERVED_10_31</code></td><td>31:10</td><td>22</td><td>rsvd</td><td>0x0</td><td>[31:10] reserved_10_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7f4">
+  <h4>0x7F4 — cpu_pll_cfg9</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_CPUPLL_DC_TP_OUT_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] cpupll_dc_tp_out_en</td></tr><tr><td><code>CCI_TEN_CPUPLL</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] ten_cpupll</td></tr><tr><td><code>CCI_TEN_CPUPLL_SFREG</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] ten_cpupll_sfreg</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>CCI_DTEN_CPUPLL_FIN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] dten_cpupll_fin</td></tr><tr><td><code>CCI_DTEN_CPUPLL_FREF</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] dten_cpupll_fref</td></tr><tr><td><code>CCI_DTEN_CPUPLL_FSDM</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] dten_cpupll_fsdm</td></tr><tr><td><code>CCI_DTEN_CPUPLL_DIV15</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] dten_cpupll_div15</td></tr><tr><td><code>CCI_DTEN_CPUPLL_DIV5</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] dten_cpupll_div5</td></tr><tr><td><code>CCI_DTEN_CPUPLL_POSTDIV_CLK</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] dten_cpupll_postdiv_clk</td></tr><tr><td><code>CCI_DTEST_CPUPLL_PULLDOWN</code></td><td>10</td><td>1</td><td>r/w</td><td>0x1</td><td>[10] dtest_cpupll_pulldown</td></tr><tr><td><code>RESERVED_11_31</code></td><td>31:11</td><td>21</td><td>rsvd</td><td>0x0</td><td>[31:11] reserved_11_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7f8">
+  <h4>0x7F8 — cpu_pll_cfg10</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_CPUPLL_SSC_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] cpupll_ssc_en</td></tr><tr><td><code>RESERVED_1_3</code></td><td>3:1</td><td>3</td><td>rsvd</td><td>0x0</td><td>[3: 1] reserved_1_3</td></tr><tr><td><code>CCI_CPUPLL_SSC_CNT</code></td><td>11:4</td><td>8</td><td>r/w</td><td>0x64</td><td>[11: 4] cpupll_ssc_cnt</td></tr><tr><td><code>CCI_CPUPLL_SSC_GAIN</code></td><td>14:12</td><td>3</td><td>r/w</td><td>0x4</td><td>[14:12] cpupll_ssc_gain</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>CCI_CPUPLL_SSC_START_GATE_EN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] cpupll_ssc_start_gate_en</td></tr><tr><td><code>RESERVED_17_19</code></td><td>19:17</td><td>3</td><td>rsvd</td><td>0x0</td><td>[19:17] reserved_17_19</td></tr><tr><td><code>CCI_CPUPLL_SSC_START</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] cpupll_ssc_start</td></tr><tr><td><code>RESERVED_21_31</code></td><td>31:21</td><td>11</td><td>rsvd</td><td>0x0</td><td>[31:21] reserved_21_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7fc">
+  <h4>0x7FC — cpu_pll_cfg11</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CCI_CPUPLL_RESV</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] cpupll_resv</td></tr><tr><td><code>RESERVED_16_22</code></td><td>22:16</td><td>7</td><td>rsvd</td><td>0x0</td><td>[22:16] reserved_16_22</td></tr><tr><td><code>CCI_CPUPLL_DL_CTRL_15</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] cpupll_dl_ctrl_15</td></tr><tr><td><code>CCI_CPUPLL_DL_CTRL_10</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] cpupll_dl_ctrl_10</td></tr><tr><td><code>CCI_CPUPLL_DL_CTRL_6</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] cpupll_dl_ctrl_6</td></tr><tr><td><code>CCI_CPUPLL_DL_CTRL_5</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] cpupll_dl_ctrl_5</td></tr><tr><td><code>CCI_CPUPLL_DL_CTRL_4</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] cpupll_dl_ctrl_4</td></tr><tr><td><code>CCI_CPUPLL_DL_CTRL_3</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] cpupll_dl_ctrl_3</td></tr><tr><td><code>CCI_CPUPLL_DL_CTRL_2P5</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] cpupll_dl_ctrl_2p5</td></tr><tr><td><code>CCI_CPUPLL_DL_CTRL_2</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] cpupll_dl_ctrl_2</td></tr><tr><td><code>CCI_CPUPLL_DL_CTRL_1</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] cpupll_dl_ctrl_1</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>cci_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

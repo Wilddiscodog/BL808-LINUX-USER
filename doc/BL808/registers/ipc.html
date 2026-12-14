@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPC 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">IPC</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html" class="active">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>IPC</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>ipc_reg.h</code></div>
+  <div><strong>基址</strong>：IPC0 0x2000a800 · IPC1 0x2000a840 · IPC2 0x30005000</div>
+  <div><strong>寄存器数</strong>：16　<strong>位域数</strong>：29</div>
+  <div><strong>M1s 使用</strong>：核间通信；XRAM/WiFi 事件相关。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/IPC.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">Interrupt Set Write Register</a> <a href="#r4">Interrupt raw status Register</a> <a href="#r8">Interrupt Clear Register</a> <a href="#rc">Interrupt Unmask Set Register</a> <a href="#r10">Interrupt Unmask Clear Register</a> <a href="#r14">Interrupt Line Sel Low Register</a> <a href="#r18">Interrupt Line Sel High Register</a> <a href="#r1c">Interrupt status Register</a> <a href="#r20">Interrupt Set Write Register</a> <a href="#r24">Interrupt raw status Register</a> <a href="#r28">Interrupt Clear Register</a> <a href="#r2c">Interrupt Unmask Set Register</a> <a href="#r30">Interrupt Unmask Clear Register</a> <a href="#r34">Interrupt Line Sel Low Register</a> <a href="#r38">Interrupt Line Sel High Register</a> <a href="#r3c">Interrupt status Register</a></p>
+
+<section id="r0">
+  <h4>0x000 — Interrupt Set Write Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>IPC_CPU1_IPC_ISWR</code></td><td>15:0</td><td>16</td><td>WO</td><td>0x0</td><td>[15: 0] CPU1_IPC_ISWR</td></tr><tr><td><code>RESERVED_31_16</code></td><td>31:16</td><td>16</td><td>RSVD</td><td>0x0</td><td>[31:16] Reserved_31_16</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — Interrupt raw status Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>IPC_CPU1_IPC_IRSRR</code></td><td>15:0</td><td>16</td><td>RO</td><td>0x0</td><td>[15: 0] CPU1_IPC_IRSRR</td></tr><tr><td><code>RESERVED_31_16</code></td><td>31:16</td><td>16</td><td>RSVD</td><td>0x0</td><td>[31:16] Reserved_31_16</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — Interrupt Clear Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>IPC_CPU1_IPC_ICR</code></td><td>15:0</td><td>16</td><td>WO</td><td>0x0</td><td>[15: 0] CPU1_IPC_ICR</td></tr><tr><td><code>RESERVED_31_16</code></td><td>31:16</td><td>16</td><td>RSVD</td><td>0x0</td><td>[31:16] Reserved_31_16</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — Interrupt Unmask Set Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>IPC_CPU1_IPC_IUSR</code></td><td>15:0</td><td>16</td><td>RO</td><td>0x0</td><td>[15: 0] CPU1_IPC_IUSR</td></tr><tr><td><code>RESERVED_31_16</code></td><td>31:16</td><td>16</td><td>RSVD</td><td>0x0</td><td>[31:16] Reserved_31_16</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — Interrupt Unmask Clear Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>IPC_CPU1_IPC_IUCR</code></td><td>15:0</td><td>16</td><td>WO</td><td>0x0</td><td>[15: 0] CPU1_IPC_IUCR</td></tr><tr><td><code>RESERVED_31_16</code></td><td>31:16</td><td>16</td><td>RSVD</td><td>0x0</td><td>[31:16] Reserved_31_16</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — Interrupt Line Sel Low Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>IPC_CPU1_IPC_ILSLR</code></td><td>31:0</td><td>32</td><td>RW</td><td>0x0</td><td>[31: 0] CPU1_IPC_ILSLR</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — Interrupt Line Sel High Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>IPC_CPU1_IPC_ILSHR</code></td><td>31:0</td><td>32</td><td>RW</td><td>0x0</td><td>[31: 0] CPU1_IPC_ILSHR</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — Interrupt status Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>IPC_CPU1_IPC_ISR</code></td><td>15:0</td><td>16</td><td>RO</td><td>0x0</td><td>[15: 0] CPU1_IPC_ISR</td></tr><tr><td><code>RESERVED_31_16</code></td><td>31:16</td><td>16</td><td>RSVD</td><td>0x0</td><td>[31:16] Reserved_31_16</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — Interrupt Set Write Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>IPC_CPU0_IPC_ISWR</code></td><td>15:0</td><td>16</td><td>WO</td><td>0x0</td><td>[15: 0] CPU0_IPC_ISWR</td></tr><tr><td><code>RESERVED_31_16</code></td><td>31:16</td><td>16</td><td>RSVD</td><td>0x0</td><td>[31:16] Reserved_31_16</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — Interrupt raw status Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>IPC_CPU0_IPC_IRSRR</code></td><td>15:0</td><td>16</td><td>RO</td><td>0x0</td><td>[15: 0] CPU0_IPC_IRSRR</td></tr><tr><td><code>RESERVED_31_16</code></td><td>31:16</td><td>16</td><td>RSVD</td><td>0x0</td><td>[31:16] Reserved_31_16</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — Interrupt Clear Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>IPC_CPU0_IPC_ICR</code></td><td>15:0</td><td>16</td><td>WO</td><td>0x0</td><td>[15: 0] CPU0_IPC_ICR</td></tr><tr><td><code>RESERVED_31_16</code></td><td>31:16</td><td>16</td><td>RSVD</td><td>0x0</td><td>[31:16] Reserved_31_16</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — Interrupt Unmask Set Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>IPC_CPU0_IPC_IUSR</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>CPU0_IPC_IUSR</code></td><td>15:0</td><td>16</td><td>RO</td><td>0x0</td><td>[15: 0] CPU0_IPC_IUSR</td></tr><tr><td><code>RESERVED_31_16</code></td><td>31:16</td><td>16</td><td>RSVD</td><td>0x0</td><td>[31:16] Reserved_31_16</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — Interrupt Unmask Clear Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>IPC_CPU0_IPC_IUCR</code></td><td>15:0</td><td>16</td><td>RO</td><td>0x0</td><td>[15: 0] CPU0_IPC_IUCR</td></tr><tr><td><code>RESERVED_31_16</code></td><td>31:16</td><td>16</td><td>RSVD</td><td>0x0</td><td>[31:16] Reserved_31_16</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34">
+  <h4>0x034 — Interrupt Line Sel Low Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>IPC_CPU0_IPC_ILSLR</code></td><td>31:0</td><td>32</td><td>RW</td><td>0x0</td><td>[31: 0] CPU0_IPC_ILSLR</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r38">
+  <h4>0x038 — Interrupt Line Sel High Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>IPC_CPU0_IPC_ILSHR</code></td><td>31:0</td><td>32</td><td>RW</td><td>0x0</td><td>[31: 0] CPU0_IPC_ILSHR</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c">
+  <h4>0x03C — Interrupt status Register</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>IPC_CPU0_IPC_ISR</code></td><td>15:0</td><td>16</td><td>RO</td><td>0x0</td><td>[15: 0] CPU0_IPC_ISR</td></tr><tr><td><code>RESERVED_31_16</code></td><td>31:16</td><td>16</td><td>RSVD</td><td>0x0</td><td>[31:16] Reserved_31_16</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>ipc_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

@@ -3,6 +3,7 @@
 #include <FreeRTOS.h>
 #include <aos/kernel.h>
 #include <aos/yloop.h>
+#include <bl808_aon.h>
 #include <bl808_glb.h>
 #include <bl808_glb_gpio.h>
 #include <bl808_pds.h>
@@ -59,12 +60,21 @@ static void linux_peri_init(void)
 
 void mm_clk_config(void)
 {
-    /* Configure CPUPLL to 400MHz BEFORE switching MM/DSP clocks */
-    GLB_Config_CPU_PLL(GLB_XTAL_40M, cpuPllCfg_400M);
+    /* Raise DCDC11 to 1.20V (sel=12: 0.900+12*0.025) before 480MHz.
+     * Direct AON_DCDC_TOP_0 write — AON_Set_DCDC11_Top_Vout is not linked in this image. */
+    {
+        uint32_t tmpVal = BL_RD_REG(AON_BASE, AON_DCDC_TOP_0);
+        tmpVal = BL_SET_REG_BITS_VAL(tmpVal, AON_DCDC11_VOUT_SEL_AON, AON_DCDC_LEVEL_1P200V);
+        BL_WR_REG(AON_BASE, AON_DCDC_TOP_0, tmpVal);
+    }
+
+    /* Configure CPUPLL to 480MHz; mux still uses the CPUPLL_400M tap
+     * (fixed divider name) which yields 480M when VCO is 480M. */
+    GLB_Config_CPU_PLL(GLB_XTAL_40M, cpuPllCfg_480M);
     bl_mm_xclk_config(XCLK_XTAL);                /*xclk select XTAL*/
     bl_mm_bclk_config(BCLK_MUXPLL_160M);         /*bclk1x select 160M*/
     bl_mm_cpu_root_clk_config(CPU_ROOT_CLK_PLL); /*cpu root clk select PLL*/
-    bl_mm_cpu_clk_config(CPU_CLK_MUXPLL_400M);   /*cpu pll select 400M*/
+    bl_mm_cpu_clk_config(CPU_CLK_MUXPLL_400M);   /*cpu pll select 480M via 400M tap*/
     bl_mm_uart_clk_config(UART_CLK_XCLK1);       /*uart select xclk and xclk select XTAL*/
     bl_mm_i2c_clk_config(I2C_CLK_XCLK);          /*i2c select xclk and xclk select XTAL*/
     GLB_Set_DSP_System_CLK(GLB_DSP_SYS_CLK_CPUPLL_400M);

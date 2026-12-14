@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSP2 AXI CTRL 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">DSP2 AXI CTRL</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html" class="active">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>DSP2 AXI CTRL</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>dsp2_axi_ctrl_reg.h</code></div>
+  <div><strong>基址</strong>：AXI_CTRL_NR3D_BASE</div>
+  <div><strong>寄存器数</strong>：7　<strong>位域数</strong>：41</div>
+  <div><strong>M1s 使用</strong>：ISP AXI。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r0">nr_control</a> <a href="#r4">nr_haddr_start_address</a> <a href="#r8">nr_memory_burst_count</a> <a href="#rc">nr_hsync_control</a> <a href="#r10">nr_vsync_control</a> <a href="#r14">nr_status</a> <a href="#rfc">nr_RSVD</a></p>
+
+<section id="r0">
+  <h4>0x000 — nr_control</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_AXI_CTRL_REG_ENABLE</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_enable</td></tr><tr><td><code>DSP2_AXI_CTRL_REG_DRAIN_CLR</code></td><td>1</td><td>1</td><td>w1p</td><td>0x0</td><td>[1] reg_drain_clr</td></tr><tr><td><code>DSP2_AXI_CTRL_REG_OVERFLOW_CLR</code></td><td>2</td><td>1</td><td>w1p</td><td>0x0</td><td>[2] reg_overflow_clr</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>DSP2_AXI_CTRL_REG_XLEN</code></td><td>6:4</td><td>3</td><td>r/w</td><td>0x3</td><td>[6: 4] reg_xlen</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>DSP2_AXI_CTRL_REG_QOS_SW_MODE</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] reg_qos_sw_mode</td></tr><tr><td><code>DSP2_AXI_CTRL_REG_QOS_SW</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] reg_qos_sw</td></tr><tr><td><code>RESERVED_10_31</code></td><td>31:10</td><td>22</td><td>rsvd</td><td>0x0</td><td>[31:10] reserved_10_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — nr_haddr_start_address</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_AXI_CTRL_REG_ADDR_START</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x70000000</td><td>[31: 0] reg_addr_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — nr_memory_burst_count</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_AXI_CTRL_REG_BURST_CNT</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x80</td><td>[31: 0] reg_burst_cnt</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — nr_hsync_control</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_AXI_CTRL_REG_HSYNC_ACT_END</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xffff</td><td>[15: 0] reg_hsync_act_end</td></tr><tr><td><code>DSP2_AXI_CTRL_REG_HSYNC_ACT_START</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] reg_hsync_act_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — nr_vsync_control</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_AXI_CTRL_REG_VSYNC_ACT_END</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xffff</td><td>[15: 0] reg_vsync_act_end</td></tr><tr><td><code>DSP2_AXI_CTRL_REG_VSYNC_ACT_START</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] reg_vsync_act_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — nr_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_3</code></td><td>3:0</td><td>4</td><td>rsvd</td><td>0x0</td><td>[3: 0] reserved_0_3</td></tr><tr><td><code>DSP2_AXI_CTRL_STATUS_R_DRAIN</code></td><td>4</td><td>1</td><td>r</td><td>0x0</td><td>[4] status_r_drain</td></tr><tr><td><code>DSP2_AXI_CTRL_STATUS_W_OVERFLOW</code></td><td>5</td><td>1</td><td>r</td><td>0x0</td><td>[5] status_w_overflow</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_W_DVP_IDLE</code></td><td>8</td><td>1</td><td>r</td><td>0x1</td><td>[8] state_w_dvp_idle</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_W_DVP_WTST</code></td><td>9</td><td>1</td><td>r</td><td>0x0</td><td>[9] state_w_dvp_wtst</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_W_DVP_FUNC</code></td><td>10</td><td>1</td><td>r</td><td>0x0</td><td>[10] state_w_dvp_func</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_W_DVP_FEND</code></td><td>11</td><td>1</td><td>r</td><td>0x0</td><td>[11] state_w_dvp_fend</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_W_DVP_FLSH</code></td><td>12</td><td>1</td><td>r</td><td>0x0</td><td>[12] state_w_dvp_flsh</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_W_BUS_IDLE</code></td><td>13</td><td>1</td><td>r</td><td>0x1</td><td>[13] state_w_bus_idle</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_W_BUS_FUNC</code></td><td>14</td><td>1</td><td>r</td><td>0x0</td><td>[14] state_w_bus_func</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_W_BUS_FEND</code></td><td>15</td><td>1</td><td>r</td><td>0x0</td><td>[15] state_w_bus_fend</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_W_BUS_FLSH</code></td><td>16</td><td>1</td><td>r</td><td>0x0</td><td>[16] state_w_bus_flsh</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_R_DVP_IDLE</code></td><td>17</td><td>1</td><td>r</td><td>0x1</td><td>[17] state_r_dvp_idle</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_R_DVP_WTST</code></td><td>18</td><td>1</td><td>r</td><td>0x0</td><td>[18] state_r_dvp_wtst</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_R_DVP_FUNC</code></td><td>19</td><td>1</td><td>r</td><td>0x0</td><td>[19] state_r_dvp_func</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_R_DVP_FEND</code></td><td>20</td><td>1</td><td>r</td><td>0x0</td><td>[20] state_r_dvp_fend</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_R_DVP_FLSH</code></td><td>21</td><td>1</td><td>r</td><td>0x0</td><td>[21] state_r_dvp_flsh</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_R_BUS_IDLE</code></td><td>22</td><td>1</td><td>r</td><td>0x1</td><td>[22] state_r_bus_idle</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_R_BUS_FUNC</code></td><td>23</td><td>1</td><td>r</td><td>0x0</td><td>[23] state_r_bus_func</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_R_BUS_FEND</code></td><td>24</td><td>1</td><td>r</td><td>0x0</td><td>[24] state_r_bus_fend</td></tr><tr><td><code>DSP2_AXI_CTRL_STATE_R_BUS_FLSH</code></td><td>25</td><td>1</td><td>r</td><td>0x0</td><td>[25] state_r_bus_flsh</td></tr><tr><td><code>DSP2_AXI_CTRL_AXI_R_IDLE</code></td><td>26</td><td>1</td><td>r</td><td>0x0</td><td>[26] axi_r_idle</td></tr><tr><td><code>DSP2_AXI_CTRL_AXI_W_IDLE</code></td><td>27</td><td>1</td><td>r</td><td>0x0</td><td>[27] axi_w_idle</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rfc">
+  <h4>0x0FC — nr_RSVD</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_31_0</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0xffff0000</td><td>[31: 0] RESERVED_31_0</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>dsp2_axi_ctrl_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

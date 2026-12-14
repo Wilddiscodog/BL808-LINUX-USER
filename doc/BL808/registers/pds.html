@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDS 电源休眠 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">PDS 电源休眠</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html" class="active">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>PDS 电源休眠</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>pds_reg.h</code></div>
+  <div><strong>基址</strong>：PDS_BASE 0x2000e000</div>
+  <div><strong>寄存器数</strong>：82　<strong>位域数</strong>：378</div>
+  <div><strong>M1s 使用</strong>：PDS GPIO keep、SDH 时钟门控等。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/LowPower.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">PDS_CTL</a> <a href="#r4">PDS_TIME1</a> <a href="#rc">PDS_INT</a> <a href="#r10">PDS_CTL2</a> <a href="#r14">PDS_CTL3</a> <a href="#r18">PDS_CTL4</a> <a href="#r1c">pds_stat</a> <a href="#r20">pds_ram1</a> <a href="#r24">PDS_CTL5</a> <a href="#r28">PDS_RAM2</a> <a href="#r30">pds_gpio_i_set</a> <a href="#r34">pds_gpio_pd_set</a> <a href="#r40">pds_gpio_int</a> <a href="#r44">pds_gpio_stat</a> <a href="#r110">cpu_core_cfg0</a> <a href="#r114">cpu_core_cfg1</a> <a href="#r12c">cpu_core_cfg7</a> <a href="#r130">cpu_core_cfg8</a> <a href="#r134">cpu_core_cfg9</a> <a href="#r138">cpu_core_cfg10</a> <a href="#r140">cpu_core_cfg12</a> <a href="#r144">cpu_core_cfg13</a> <a href="#r148">cpu_core_cfg14</a> <a href="#r14c">tzc_pds</a> <a href="#r300">rc32m_ctrl0</a> <a href="#r304">rc32m_ctrl1</a> <a href="#r400">pu_rst_clkpll</a> <a href="#r500">usb_ctl</a> <a href="#r504">usb_phy_ctrl</a> <a href="#ra00">touch channel, clock, ana config1</a> <a href="#ra04">touch channel, clock, ana config2</a> <a href="#ra08">touch data process</a> <a href="#ra0c">Touch_sleep_time</a> <a href="#ra10">touch_data_hystersis</a> <a href="#ra14">Channel_force_data_0</a> <a href="#ra18">Channel_force_data_1</a> <a href="#ra1c">Channel_force_data_2</a> <a href="#ra20">Channel_force_data_3</a> <a href="#ra24">Channel_force_data_4</a> <a href="#ra28">Channel_force_data_5</a> <a href="#ra2c">Channel_vth_data_0</a> <a href="#ra30">Channel_vth_data_1</a> <a href="#ra34">Channel_vth_data_2</a> <a href="#ra38">Channel_raw_data_0</a> <a href="#ra3c">Channel_raw_data_1</a> <a href="#ra40">Channel_raw_data_2</a> <a href="#ra44">Channel_raw_data_3</a> <a href="#ra48">Channel_raw_data_4</a> <a href="#ra4c">Channel_raw_data_5</a> <a href="#ra50">Channel_raw_data_6</a> <a href="#ra54">Channel_raw_data_7</a> <a href="#ra58">Channel_raw_data_8</a> <a href="#ra5c">Channel_raw_data_9</a> <a href="#ra60">Channel_raw_data_10</a> <a href="#ra64">Channel_raw_data_11</a> <a href="#ra68">Channel_LTA_data_0</a> <a href="#ra6c">Channel_LTA_data_1</a> <a href="#ra70">Channel_LTA_data_2</a> <a href="#ra74">Channel_LTA_data_3</a> <a href="#ra78">Channel_LTA_data_4</a> <a href="#ra7c">Channel_LTA_data_5</a> <a href="#ra80">Channel_LTA_data_6</a> <a href="#ra84">Channel_LTA_data_7</a> <a href="#ra88">Channel_LTA_data_8</a> <a href="#ra8c">Channel_LTA_data_9</a> <a href="#ra90">Channel_LTA_data_10</a> <a href="#ra94">Channel_LTA_data_11</a> <a href="#ra98">Channel_FLT_data_0</a> <a href="#ra9c">Channel_FLT_data_1</a> <a href="#raa0">Channel_FLT_data_2</a> <a href="#raa4">Channel_FLT_data_3</a> <a href="#raa8">Channel_FLT_data_4</a> <a href="#raac">Channel_FLT_data_5</a> <a href="#rab0">Channel_FLT_data_6</a> <a href="#rab4">Channel_FLT_data_7</a> <a href="#rab8">Channel_FLT_data_8</a> <a href="#rabc">Channel_FLT_data_9</a> <a href="#rac0">Channel_FLT_data_10</a> <a href="#rac4">Channel_FLT_data_11</a> <a href="#rac8">touch_rsvd</a> …</p>
+
+<section id="r0">
+  <h4>0x000 — PDS_CTL</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_START_PS</code></td><td>0</td><td>1</td><td>w1p</td><td>0x0</td><td>[0] pds_start_ps</td></tr><tr><td><code>PDS_CR_SLEEP_FOREVER</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] cr_sleep_forever</td></tr><tr><td><code>PDS_CR_XTAL_FORCE_OFF</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] cr_xtal_force_off</td></tr><tr><td><code>PDS_CR_PDS_WIFI_SAVE_STATE</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] cr_pds_wifi_save_state</td></tr><tr><td><code>PDS_CR_PDS_PD_DCDC11</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] cr_pds_pd_dcdc11</td></tr><tr><td><code>PDS_CR_PDS_PD_BG_SYS</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] cr_pds_pd_bg_sys</td></tr><tr><td><code>PDS_CR_PDS_CTRL_GPIO_IE_PU_PD</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] cr_pds_ctrl_gpio_ie_pu_pd</td></tr><tr><td><code>PDS_CR_PDS_PD_DCDC18</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] cr_pds_pd_dcdc18</td></tr><tr><td><code>PDS_CR_PDS_GATE_CLK</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] cr_pds_gate_clk</td></tr><tr><td><code>PDS_CR_PDS_MEM_STBY</code></td><td>9</td><td>1</td><td>r/w</td><td>0x1</td><td>[9] cr_pds_mem_stby</td></tr><tr><td><code>PDS_CR_PDS_GLB_REG_RESET_PROTECT</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] cr_pds_glb_reg_reset_protect</td></tr><tr><td><code>PDS_CR_PDS_ISO_EN</code></td><td>11</td><td>1</td><td>r/w</td><td>0x1</td><td>[11] cr_pds_iso_en</td></tr><tr><td><code>PDS_CR_PDS_WAIT_XTAL_RDY</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] cr_pds_wait_xtal_rdy</td></tr><tr><td><code>PDS_CR_PDS_PWR_OFF</code></td><td>13</td><td>1</td><td>r/w</td><td>0x1</td><td>[13] cr_pds_pwr_off</td></tr><tr><td><code>PDS_CR_PDS_PD_XTAL</code></td><td>14</td><td>1</td><td>r/w</td><td>0x1</td><td>[14] cr_pds_pd_xtal</td></tr><tr><td><code>PDS_CR_PDS_CTRL_SOC_ENB</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] cr_pds_ctrl_soc_enb</td></tr><tr><td><code>PDS_CR_PDS_RST_SOC</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] cr_pds_rst_soc</td></tr><tr><td><code>PDS_CR_PDS_RC32M_OFF_DIS</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] cr_pds_rc32m_off_dis</td></tr><tr><td><code>PDS_CR_PDS_DCDC11_VSEL_EN</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] cr_pds_dcdc11_vsel_en</td></tr><tr><td><code>PDS_CR_PDS_CTRL_USBPLL_PD</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] cr_pds_ctrl_usbpll_pd</td></tr><tr><td><code>PDS_CR_PDS_CTRL_AUPLL_PD</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] cr_pds_ctrl_aupll_pd</td></tr><tr><td><code>PDS_CR_PDS_CTRL_CPUPLL_PD</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] cr_pds_ctrl_cpupll_pd</td></tr><tr><td><code>PDS_CR_PDS_CTRL_WIFIPLL_PD</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] cr_pds_ctrl_wifipll_pd</td></tr><tr><td><code>PDS_CR_PDS_DCDC11_VOL</code></td><td>27:23</td><td>5</td><td>r/w</td><td>0x8</td><td>[27:23] cr_pds_dcdc11_vol</td></tr><tr><td><code>PDS_CR_PDS_CTRL_RF</code></td><td>29:28</td><td>2</td><td>r/w</td><td>0x1</td><td>[29:28] cr_pds_ctrl_rf</td></tr><tr><td><code>PDS_CR_PDS_START_USE_TBTT_SLEEP</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] cr_pds_start_use_tbtt_sleep</td></tr><tr><td><code>PDS_CR_PDS_GPIO_ISO_MODE</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] cr_pds_gpio_iso_mode</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — PDS_TIME1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_CR_SLEEP_DURATION</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xca8</td><td>[31: 0] cr_sleep_duration</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — PDS_INT</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_RO_PDS_WAKE_INT</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] ro_pds_wake_int</td></tr><tr><td><code>PDS_RO_PDS_RF_DONE_INT</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] ro_pds_rf_done_int</td></tr><tr><td><code>PDS_RO_PDS_WIFI_TBTT_SLEEP_IRQ</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] ro_pds_wifi_tbtt_sleep_irq</td></tr><tr><td><code>PDS_RO_PDS_WIFI_TBTT_WAKEUP_IRQ</code></td><td>3</td><td>1</td><td>r</td><td>0x0</td><td>[3] ro_pds_wifi_tbtt_wakeup_irq</td></tr><tr><td><code>PDS_CR_PDS_WAKE_INT_MASK</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] cr_pds_wake_int_mask</td></tr><tr><td><code>PDS_CR_PDS_RF_DONE_INT_MASK</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] cr_pds_rf_done_int_mask</td></tr><tr><td><code>PDS_CR_PDS_WIFI_TBTT_SLEEP_IRQ_MASK</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] cr_pds_wifi_tbtt_sleep_irq_mask</td></tr><tr><td><code>PDS_CR_PDS_WIFI_TBTT_WAKEUP_IRQ_MASK</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] cr_pds_wifi_tbtt_wakeup_irq_mask</td></tr><tr><td><code>PDS_CR_PDS_INT_CLR</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] cr_pds_int_clr</td></tr><tr><td><code>RESERVED_9</code></td><td>9</td><td>1</td><td>rsvd</td><td>0x0</td><td>[9] reserved_9</td></tr><tr><td><code>PDS_CR_PDS_WAKEUP_SRC_EN</code></td><td>20:10</td><td>11</td><td>r/w</td><td>0x7ff</td><td>[20:10] cr_pds_wakeup_src_en</td></tr><tr><td><code>PDS_RO_PDS_WAKEUP_EVENT</code></td><td>31:21</td><td>11</td><td>r</td><td>0x0</td><td>[31:21] ro_pds_wakeup_event</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — PDS_CTL2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>PDS_CR_PDS_FORCE_MM_PWR_OFF</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] cr_pds_force_mm_pwr_off</td></tr><tr><td><code>RESERVED_2</code></td><td>2</td><td>1</td><td>rsvd</td><td>0x0</td><td>[2] reserved_2</td></tr><tr><td><code>PDS_CR_PDS_FORCE_USB_PWR_OFF</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] cr_pds_force_usb_pwr_off</td></tr><tr><td><code>RESERVED_4</code></td><td>4</td><td>1</td><td>rsvd</td><td>0x0</td><td>[4] reserved_4</td></tr><tr><td><code>PDS_CR_PDS_FORCE_MM_ISO_EN</code></td><td>5</td><td>1</td><td>r/w</td><td>0x1</td><td>[5] cr_pds_force_mm_iso_en</td></tr><tr><td><code>RESERVED_6</code></td><td>6</td><td>1</td><td>rsvd</td><td>0x0</td><td>[6] reserved_6</td></tr><tr><td><code>PDS_CR_PDS_FORCE_USB_ISO_EN</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] cr_pds_force_usb_iso_en</td></tr><tr><td><code>PDS_CR_PDS_FORCE_NP_PDS_RST</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] cr_pds_force_np_pds_rst</td></tr><tr><td><code>PDS_CR_PDS_FORCE_MM_PDS_RST</code></td><td>9</td><td>1</td><td>r/w</td><td>0x1</td><td>[9] cr_pds_force_mm_pds_rst</td></tr><tr><td><code>PDS_CR_PDS_FORCE_WB_PDS_RST</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] cr_pds_force_wb_pds_rst</td></tr><tr><td><code>PDS_CR_PDS_FORCE_USB_PDS_RST</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] cr_pds_force_usb_pds_rst</td></tr><tr><td><code>PDS_CR_PDS_FORCE_NP_MEM_STBY</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] cr_pds_force_np_mem_stby</td></tr><tr><td><code>PDS_CR_PDS_FORCE_MM_MEM_STBY</code></td><td>13</td><td>1</td><td>r/w</td><td>0x1</td><td>[13] cr_pds_force_mm_mem_stby</td></tr><tr><td><code>PDS_CR_PDS_FORCE_WB_MEM_STBY</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] cr_pds_force_wb_mem_stby</td></tr><tr><td><code>PDS_CR_PDS_FORCE_USB_MEM_STBY</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] cr_pds_force_usb_mem_stby</td></tr><tr><td><code>PDS_CR_PDS_FORCE_NP_GATE_CLK</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] cr_pds_force_np_gate_clk</td></tr><tr><td><code>PDS_CR_PDS_FORCE_MM_GATE_CLK</code></td><td>17</td><td>1</td><td>r/w</td><td>0x1</td><td>[17] cr_pds_force_mm_gate_clk</td></tr><tr><td><code>PDS_CR_PDS_FORCE_WB_GATE_CLK</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] cr_pds_force_wb_gate_clk</td></tr><tr><td><code>PDS_CR_PDS_FORCE_USB_GATE_CLK</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] cr_pds_force_usb_gate_clk</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — PDS_CTL3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>PDS_CR_PDS_FORCE_MISC_PWR_OFF</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] cr_pds_force_misc_pwr_off</td></tr><tr><td><code>RESERVED_2_3</code></td><td>3:2</td><td>2</td><td>rsvd</td><td>0x0</td><td>[3: 2] reserved_2_3</td></tr><tr><td><code>PDS_CR_PDS_FORCE_MISC_ISO_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] cr_pds_force_misc_iso_en</td></tr><tr><td><code>RESERVED_5_6</code></td><td>6:5</td><td>2</td><td>rsvd</td><td>0x0</td><td>[6: 5] reserved_5_6</td></tr><tr><td><code>PDS_CR_PDS_FORCE_MISC_PDS_RST</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] cr_pds_force_misc_pds_rst</td></tr><tr><td><code>RESERVED_8_9</code></td><td>9:8</td><td>2</td><td>rsvd</td><td>0x0</td><td>[9: 8] reserved_8_9</td></tr><tr><td><code>PDS_CR_PDS_FORCE_MISC_MEM_STBY</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] cr_pds_force_misc_mem_stby</td></tr><tr><td><code>RESERVED_11_12</code></td><td>12:11</td><td>2</td><td>rsvd</td><td>0x0</td><td>[12:11] reserved_11_12</td></tr><tr><td><code>PDS_CR_PDS_FORCE_MISC_GATE_CLK</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] cr_pds_force_misc_gate_clk</td></tr><tr><td><code>RESERVED_14_25</code></td><td>25:14</td><td>12</td><td>rsvd</td><td>0x0</td><td>[25:14] reserved_14_25</td></tr><tr><td><code>PDS_CR_PDS_MM_ISO_EN</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] cr_pds_mm_iso_en</td></tr><tr><td><code>RESERVED_27_28</code></td><td>28:27</td><td>2</td><td>rsvd</td><td>0x0</td><td>[28:27] reserved_27_28</td></tr><tr><td><code>PDS_CR_PDS_USB_ISO_EN</code></td><td>29</td><td>1</td><td>r/w</td><td>0x1</td><td>[29] cr_pds_usb_iso_en</td></tr><tr><td><code>PDS_CR_PDS_MISC_ISO_EN</code></td><td>30</td><td>1</td><td>r/w</td><td>0x1</td><td>[30] cr_pds_misc_iso_en</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — PDS_CTL4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>PDS_CR_PDS_NP_RESET</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] cr_pds_np_reset</td></tr><tr><td><code>PDS_CR_PDS_NP_MEM_STBY</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] cr_pds_np_mem_stby</td></tr><tr><td><code>PDS_CR_PDS_NP_GATE_CLK</code></td><td>3</td><td>1</td><td>r/w</td><td>0x1</td><td>[3] cr_pds_np_gate_clk</td></tr><tr><td><code>RESERVED_4_7</code></td><td>7:4</td><td>4</td><td>rsvd</td><td>0x0</td><td>[7: 4] reserved_4_7</td></tr><tr><td><code>PDS_CR_PDS_MM_PWR_OFF</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] cr_pds_mm_pwr_off</td></tr><tr><td><code>PDS_CR_PDS_MM_RESET</code></td><td>9</td><td>1</td><td>r/w</td><td>0x1</td><td>[9] cr_pds_mm_reset</td></tr><tr><td><code>PDS_CR_PDS_MM_MEM_STBY</code></td><td>10</td><td>1</td><td>r/w</td><td>0x1</td><td>[10] cr_pds_mm_mem_stby</td></tr><tr><td><code>PDS_CR_PDS_MM_GATE_CLK</code></td><td>11</td><td>1</td><td>r/w</td><td>0x1</td><td>[11] cr_pds_mm_gate_clk</td></tr><tr><td><code>RESERVED_12</code></td><td>12</td><td>1</td><td>rsvd</td><td>0x0</td><td>[12] reserved_12</td></tr><tr><td><code>PDS_CR_PDS_WB_RESET</code></td><td>13</td><td>1</td><td>r/w</td><td>0x1</td><td>[13] cr_pds_wb_reset</td></tr><tr><td><code>PDS_CR_PDS_WB_MEM_STBY</code></td><td>14</td><td>1</td><td>r/w</td><td>0x1</td><td>[14] cr_pds_wb_mem_stby</td></tr><tr><td><code>PDS_CR_PDS_WB_GATE_CLK</code></td><td>15</td><td>1</td><td>r/w</td><td>0x1</td><td>[15] cr_pds_wb_gate_clk</td></tr><tr><td><code>RESERVED_16_19</code></td><td>19:16</td><td>4</td><td>rsvd</td><td>0x0</td><td>[19:16] reserved_16_19</td></tr><tr><td><code>PDS_CR_PDS_USB_PWR_OFF</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] cr_pds_usb_pwr_off</td></tr><tr><td><code>PDS_CR_PDS_USB_RESET</code></td><td>21</td><td>1</td><td>r/w</td><td>0x1</td><td>[21] cr_pds_usb_reset</td></tr><tr><td><code>PDS_CR_PDS_USB_MEM_STBY</code></td><td>22</td><td>1</td><td>r/w</td><td>0x1</td><td>[22] cr_pds_usb_mem_stby</td></tr><tr><td><code>PDS_CR_PDS_USB_GATE_CLK</code></td><td>23</td><td>1</td><td>r/w</td><td>0x1</td><td>[23] cr_pds_usb_gate_clk</td></tr><tr><td><code>PDS_CR_PDS_MISC_PWR_OFF</code></td><td>24</td><td>1</td><td>r/w</td><td>0x1</td><td>[24] cr_pds_misc_pwr_off</td></tr><tr><td><code>PDS_CR_PDS_MISC_RESET</code></td><td>25</td><td>1</td><td>r/w</td><td>0x1</td><td>[25] cr_pds_misc_reset</td></tr><tr><td><code>PDS_CR_PDS_MISC_MEM_STBY</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] cr_pds_misc_mem_stby</td></tr><tr><td><code>PDS_CR_PDS_MISC_GATE_CLK</code></td><td>27</td><td>1</td><td>r/w</td><td>0x1</td><td>[27] cr_pds_misc_gate_clk</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — pds_stat</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_RO_PDS_STATE</code></td><td>4:0</td><td>5</td><td>r</td><td>0x0</td><td>[4: 0] ro_pds_state</td></tr><tr><td><code>RESERVED_5_7</code></td><td>7:5</td><td>3</td><td>rsvd</td><td>0x0</td><td>[7: 5] reserved_5_7</td></tr><tr><td><code>PDS_RO_PDS_RF_STATE</code></td><td>12:8</td><td>5</td><td>r</td><td>0x0</td><td>[12: 8] ro_pds_rf_state</td></tr><tr><td><code>RESERVED_13_23</code></td><td>23:13</td><td>11</td><td>rsvd</td><td>0x0</td><td>[23:13] reserved_13_23</td></tr><tr><td><code>PDS_RESET_EVENT</code></td><td>26:24</td><td>3</td><td>r</td><td>0x0</td><td>[26:24] pds_reset_event</td></tr><tr><td><code>RESERVED_27_30</code></td><td>30:27</td><td>4</td><td>rsvd</td><td>0x0</td><td>[30:27] reserved_27_30</td></tr><tr><td><code>PDS_CLR_RESET_EVENT</code></td><td>31</td><td>1</td><td>w1c</td><td>0x0</td><td>[31] pds_clr_reset_event</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — pds_ram1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_CR_OCRAM_SLP</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x0</td><td>[3: 0] cr_ocram_slp</td></tr><tr><td><code>PDS_CR_OCRAM_RET</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0x0</td><td>[7: 4] cr_ocram_ret</td></tr><tr><td><code>PDS_CR_PDS_RAM_CLK_CNT</code></td><td>13:8</td><td>6</td><td>r/w</td><td>0x8</td><td>[13: 8] cr_pds_ram_clk_cnt</td></tr><tr><td><code>RESERVED_14_15</code></td><td>15:14</td><td>2</td><td>rsvd</td><td>0x0</td><td>[15:14] reserved_14_15</td></tr><tr><td><code>PDS_CR_PDS_RAM_CLK2_CNT</code></td><td>21:16</td><td>6</td><td>r/w</td><td>0x18</td><td>[21:16] cr_pds_ram_clk2_cnt</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>PDS_CR_PDS_CTRL_NP_RAM_CLK</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] cr_pds_ctrl_np_ram_clk</td></tr><tr><td><code>PDS_CR_PDS_CTRL_MM_RAM_CLK</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] cr_pds_ctrl_mm_ram_clk</td></tr><tr><td><code>PDS_CR_PDS_CTRL_WB_RAM_CLK</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] cr_pds_ctrl_wb_ram_clk</td></tr><tr><td><code>PDS_CR_PDS_CTRL_USB_RAM_CLK</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] cr_pds_ctrl_usb_ram_clk</td></tr><tr><td><code>PDS_CR_PDS_CTRL_MISC_RAM_CLK</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] cr_pds_ctrl_misc_ram_clk</td></tr><tr><td><code>RESERVED_29</code></td><td>29</td><td>1</td><td>rsvd</td><td>0x0</td><td>[29] reserved_29</td></tr><tr><td><code>PDS_CR_PDS_CTRL_RAM_CLK2</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] cr_pds_ctrl_ram_clk2</td></tr><tr><td><code>PDS_CR_PDS_CTRL_RAM_CLK</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] cr_pds_ctrl_ram_clk</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — PDS_CTL5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_CR_NP_WFI_MASK</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] cr_np_wfi_mask</td></tr><tr><td><code>RESERVED_1</code></td><td>1</td><td>1</td><td>rsvd</td><td>0x0</td><td>[1] reserved_1</td></tr><tr><td><code>PDS_CR_MM_WFI_MASK</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] cr_mm_wfi_mask</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>PDS_CR_PICO_WFI_MASK</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] cr_pico_wfi_mask</td></tr><tr><td><code>RESERVED_5_7</code></td><td>7:5</td><td>3</td><td>rsvd</td><td>0x0</td><td>[7: 5] reserved_5_7</td></tr><tr><td><code>PDS_CR_PDS_CTRL_USB33</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] cr_pds_ctrl_usb33</td></tr><tr><td><code>PDS_CR_PDS_PD_LDO18IO</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] cr_pds_pd_ldo18io</td></tr><tr><td><code>RESERVED_10_15</code></td><td>15:10</td><td>6</td><td>rsvd</td><td>0x0</td><td>[15:10] reserved_10_15</td></tr><tr><td><code>PDS_CR_PDS_GPIO_KEEP_EN</code></td><td>18:16</td><td>3</td><td>r/w</td><td>0x7</td><td>[18:16] cr_pds_gpio_keep_en</td></tr><tr><td><code>RESERVED_19_31</code></td><td>31:19</td><td>13</td><td>rsvd</td><td>0x0</td><td>[31:19] reserved_19_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — PDS_RAM2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_CR_WRAM_SLP</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x0</td><td>[9: 0] cr_wram_slp</td></tr><tr><td><code>PDS_CR_WRAM_RET</code></td><td>19:10</td><td>10</td><td>r/w</td><td>0x0</td><td>[19:10] cr_wram_ret</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — pds_gpio_i_set</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_CR_PDS_GPIO_IE_SET</code></td><td>2:0</td><td>3</td><td>r/w</td><td>0x0</td><td>[2: 0] cr_pds_gpio_ie_set</td></tr><tr><td><code>PDS_CR_PDS_GPIO_PD_SET</code></td><td>5:3</td><td>3</td><td>r/w</td><td>0x0</td><td>[5: 3] cr_pds_gpio_pd_set</td></tr><tr><td><code>PDS_CR_PDS_GPIO_PU_SET</code></td><td>8:6</td><td>3</td><td>r/w</td><td>0x0</td><td>[8: 6] cr_pds_gpio_pu_set</td></tr><tr><td><code>RESERVED_9_31</code></td><td>31:9</td><td>23</td><td>rsvd</td><td>0x0</td><td>[31: 9] reserved_9_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34">
+  <h4>0x034 — pds_gpio_pd_set</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_CR_PDS_GPIO_SET_INT_MASK</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffffffff</td><td>[31: 0] cr_pds_gpio_set_int_mask</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — pds_gpio_int</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_1</code></td><td>1:0</td><td>2</td><td>rsvd</td><td>0x0</td><td>[1: 0] reserved_0_1</td></tr><tr><td><code>PDS_GPIO_SET1_INT_CLR</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] pds_gpio_set1_int_clr</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>PDS_GPIO_SET1_INT_MODE</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0x0</td><td>[7: 4] pds_gpio_set1_int_mode</td></tr><tr><td><code>RESERVED_8_9</code></td><td>9:8</td><td>2</td><td>rsvd</td><td>0x0</td><td>[9: 8] reserved_8_9</td></tr><tr><td><code>PDS_GPIO_SET2_INT_CLR</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] pds_gpio_set2_int_clr</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>PDS_GPIO_SET2_INT_MODE</code></td><td>15:12</td><td>4</td><td>r/w</td><td>0x0</td><td>[15:12] pds_gpio_set2_int_mode</td></tr><tr><td><code>RESERVED_16_17</code></td><td>17:16</td><td>2</td><td>rsvd</td><td>0x0</td><td>[17:16] reserved_16_17</td></tr><tr><td><code>PDS_GPIO_SET3_INT_CLR</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] pds_gpio_set3_int_clr</td></tr><tr><td><code>RESERVED_19</code></td><td>19</td><td>1</td><td>rsvd</td><td>0x0</td><td>[19] reserved_19</td></tr><tr><td><code>PDS_GPIO_SET3_INT_MODE</code></td><td>23:20</td><td>4</td><td>r/w</td><td>0x0</td><td>[23:20] pds_gpio_set3_int_mode</td></tr><tr><td><code>RESERVED_24_25</code></td><td>25:24</td><td>2</td><td>rsvd</td><td>0x0</td><td>[25:24] reserved_24_25</td></tr><tr><td><code>PDS_GPIO_SET4_INT_CLR</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] pds_gpio_set4_int_clr</td></tr><tr><td><code>RESERVED_27</code></td><td>27</td><td>1</td><td>rsvd</td><td>0x0</td><td>[27] reserved_27</td></tr><tr><td><code>PDS_GPIO_SET4_INT_MODE</code></td><td>31:28</td><td>4</td><td>r/w</td><td>0x0</td><td>[31:28] pds_gpio_set4_int_mode</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — pds_gpio_stat</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_GPIO_INT_STAT</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] pds_gpio_int_stat</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r110">
+  <h4>0x110 — cpu_core_cfg0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_27</code></td><td>27:0</td><td>28</td><td>rsvd</td><td>0x0</td><td>[27: 0] reserved_0_27</td></tr><tr><td><code>PDS_REG_PICO_CLK_EN</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] reg_pico_clk_en</td></tr><tr><td><code>PDS_E902_DFS_REQ</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] e902_dfs_req</td></tr><tr><td><code>PDS_E902_DFS_ACK</code></td><td>30</td><td>1</td><td>r</td><td>0x0</td><td>[30] e902_dfs_ack</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r114">
+  <h4>0x114 — cpu_core_cfg1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_3</code></td><td>3:0</td><td>4</td><td>rsvd</td><td>0x0</td><td>[3: 0] reserved_0_3</td></tr><tr><td><code>PDS_REG_PLL_SEL</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x3</td><td>[5: 4] reg_pll_sel</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>PDS_REG_MCU1_CLK_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] reg_mcu1_clk_en</td></tr><tr><td><code>RESERVED_9_31</code></td><td>31:9</td><td>23</td><td>rsvd</td><td>0x0</td><td>[31: 9] reserved_9_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r12c">
+  <h4>0x12C — cpu_core_cfg7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_REG_PICO_DIV</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1</td><td>[7: 0] reg_pico_div</td></tr><tr><td><code>RESERVED_8_27</code></td><td>27:8</td><td>20</td><td>rsvd</td><td>0x0</td><td>[27: 8] reserved_8_27</td></tr><tr><td><code>PDS_E902_LPMD_B</code></td><td>29:28</td><td>2</td><td>r</td><td>0x0</td><td>[29:28] e902_lpmd_b</td></tr><tr><td><code>RESERVED_30</code></td><td>30</td><td>1</td><td>rsvd</td><td>0x0</td><td>[30] reserved_30</td></tr><tr><td><code>PDS_PICO_RST_MASK</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] pico_rst_mask</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r130">
+  <h4>0x130 — cpu_core_cfg8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_E902_RTC_DIV</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0xa</td><td>[9: 0] e902_rtc_div</td></tr><tr><td><code>RESERVED_10_29</code></td><td>29:10</td><td>20</td><td>rsvd</td><td>0x0</td><td>[29:10] reserved_10_29</td></tr><tr><td><code>PDS_E902_RTC_RST</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] e902_rtc_rst</td></tr><tr><td><code>PDS_E902_RTC_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] e902_rtc_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r134">
+  <h4>0x134 — cpu_core_cfg9</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_PICO_RTC_CNT_L</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] pico_rtc_cnt_l</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r138">
+  <h4>0x138 — cpu_core_cfg10</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_PICO_RTC_CNT_H</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] pico_rtc_cnt_h</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r140">
+  <h4>0x140 — cpu_core_cfg12</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_E902_IAHBL_BASE</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] e902_iahbl_base</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>PDS_E902_IAHBL_MASK</code></td><td>27:16</td><td>12</td><td>r/w</td><td>0x0</td><td>[27:16] e902_iahbl_mask</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r144">
+  <h4>0x144 — cpu_core_cfg13</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_E902_RST_ADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x22010000</td><td>[31: 0] e902_rst_addr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r148">
+  <h4>0x148 — cpu_core_cfg14</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_E906_RST_ADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x90000000</td><td>[31: 0] e906_rst_addr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14c">
+  <h4>0x14C — tzc_pds</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_CR_E902_CFG_WR_LOCK</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] cr_e902_cfg_wr_lock</td></tr><tr><td><code>PDS_CR_E906_CFG_WR_LOCK</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] cr_e906_cfg_wr_lock</td></tr><tr><td><code>RESERVED_2_31</code></td><td>31:2</td><td>30</td><td>rsvd</td><td>0x0</td><td>[31: 2] reserved_2_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r300">
+  <h4>0x300 — rc32m_ctrl0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_RC32M_CAL_DONE</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] rc32m_cal_done</td></tr><tr><td><code>PDS_RC32M_RDY</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] rc32m_rdy</td></tr><tr><td><code>PDS_RC32M_CAL_INPROGRESS</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] rc32m_cal_inprogress</td></tr><tr><td><code>PDS_RC32M_CAL_DIV</code></td><td>4:3</td><td>2</td><td>r/w</td><td>0x3</td><td>[4: 3] rc32m_cal_div</td></tr><tr><td><code>PDS_RC32M_CAL_PRECHARGE</code></td><td>5</td><td>1</td><td>r</td><td>0x0</td><td>[5] rc32m_cal_precharge</td></tr><tr><td><code>PDS_RC32M_DIG_CODE_FR_CAL</code></td><td>13:6</td><td>8</td><td>r</td><td>0x0</td><td>[13: 6] rc32m_dig_code_fr_cal</td></tr><tr><td><code>RESERVED_14_16</code></td><td>16:14</td><td>3</td><td>rsvd</td><td>0x0</td><td>[16:14] reserved_14_16</td></tr><tr><td><code>PDS_RC32M_ALLOW_CAL</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] rc32m_allow_cal</td></tr><tr><td><code>PDS_RC32M_REFCLK_HALF</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] rc32m_refclk_half</td></tr><tr><td><code>PDS_RC32M_EXT_CODE_EN</code></td><td>19</td><td>1</td><td>r/w</td><td>0x1</td><td>[19] rc32m_ext_code_en</td></tr><tr><td><code>PDS_RC32M_CAL_EN</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] rc32m_cal_en</td></tr><tr><td><code>PDS_RC32M_PD</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] rc32m_pd</td></tr><tr><td><code>PDS_RC32M_CODE_FR_EXT</code></td><td>29:22</td><td>8</td><td>r/w</td><td>0x60</td><td>[29:22] rc32m_code_fr_ext</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r304">
+  <h4>0x304 — rc32m_ctrl1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_RC32M_TEST_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] rc32m_test_en</td></tr><tr><td><code>PDS_RC32M_SOFT_RST</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] rc32m_soft_rst</td></tr><tr><td><code>PDS_RC32M_CLK_SOFT_RST</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] rc32m_clk_soft_rst</td></tr><tr><td><code>PDS_RC32M_CLK_INV</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] rc32m_clk_inv</td></tr><tr><td><code>PDS_RC32M_CLK_FORCE_ON</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] rc32m_clk_force_on</td></tr><tr><td><code>RESERVED_5_23</code></td><td>23:5</td><td>19</td><td>rsvd</td><td>0x0</td><td>[23: 5] reserved_5_23</td></tr><tr><td><code>PDS_RC32M_RESERVED</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf</td><td>[31:24] rc32m_reserved</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r400">
+  <h4>0x400 — pu_rst_clkpll</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_8</code></td><td>8:0</td><td>9</td><td>rsvd</td><td>0x0</td><td>[8: 0] reserved_0_8</td></tr><tr><td><code>PDS_CR_PDS_PU_CLKPLL_SFREG</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] cr_pds_pu_clkpll_sfreg</td></tr><tr><td><code>PDS_CR_PDS_PU_CLKPLL</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] cr_pds_pu_clkpll</td></tr><tr><td><code>RESERVED_11_31</code></td><td>31:11</td><td>21</td><td>rsvd</td><td>0x0</td><td>[31:11] reserved_11_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r500">
+  <h4>0x500 — usb_ctl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_REG_USB_SW_RST_N</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] reg_usb_sw_rst_n</td></tr><tr><td><code>PDS_REG_USB_EXT_SUSP_N</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] reg_usb_ext_susp_n</td></tr><tr><td><code>PDS_REG_USB_WAKEUP</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] reg_usb_wakeup</td></tr><tr><td><code>PDS_REG_USB_L1_WAKEUP</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] reg_usb_l1_wakeup</td></tr><tr><td><code>PDS_REG_USB_DRVBUS_POL</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] reg_usb_drvbus_pol</td></tr><tr><td><code>PDS_REG_USB_IDDIG</code></td><td>5</td><td>1</td><td>r/w</td><td>0x1</td><td>[5] reg_usb_iddig</td></tr><tr><td><code>RESERVED_6_31</code></td><td>31:6</td><td>26</td><td>rsvd</td><td>0x0</td><td>[31: 6] reserved_6_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r504">
+  <h4>0x504 — usb_phy_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_REG_USB_PHY_PONRST</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_usb_phy_ponrst</td></tr><tr><td><code>PDS_REG_USB_PHY_OSCOUTEN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] reg_usb_phy_oscouten</td></tr><tr><td><code>PDS_REG_USB_PHY_XTLSEL</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x0</td><td>[3: 2] reg_usb_phy_xtlsel</td></tr><tr><td><code>PDS_REG_USB_PHY_OUTCLKSEL</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] reg_usb_phy_outclksel</td></tr><tr><td><code>PDS_REG_USB_PHY_PLLALIV</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] reg_usb_phy_pllaliv</td></tr><tr><td><code>PDS_REG_PU_USB20_PSW</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] reg_pu_usb20_psw</td></tr><tr><td><code>RESERVED_7_31</code></td><td>31:7</td><td>25</td><td>rsvd</td><td>0x0</td><td>[31: 7] reserved_7_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra00">
+  <h4>0xA00 — touch channel, clock, ana config1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_VREF_SEL</code></td><td>2:0</td><td>3</td><td>r/w</td><td>0x3</td><td>[2: 0] touch_vref_sel</td></tr><tr><td><code>PDS_TOUCH_VLDO_SEL</code></td><td>5:3</td><td>3</td><td>r/w</td><td>0x3</td><td>[5: 3] touch_vldo_sel</td></tr><tr><td><code>PDS_TOUCH_COMP_HYS_SEL</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] touch_comp_hys_sel</td></tr><tr><td><code>PDS_TOUCH_CURRENT_SEL</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] touch_current_sel</td></tr><tr><td><code>RESERVED_8_15</code></td><td>15:8</td><td>8</td><td>rsvd</td><td>0x0</td><td>[15: 8] reserved_8_15</td></tr><tr><td><code>PDS_TOUCH_CLK_SEL</code></td><td>16</td><td>1</td><td>r/w</td><td>0x1</td><td>[16] touch_clk_sel</td></tr><tr><td><code>PDS_TOUCH_CLK_DIV_RATIO</code></td><td>19:17</td><td>3</td><td>r/w</td><td>0x1</td><td>[19:17] touch_clk_div_ratio</td></tr><tr><td><code>PDS_TOUCH_PCHARGE_HIGH</code></td><td>22:20</td><td>3</td><td>r/w</td><td>0x2</td><td>[22:20] touch_pcharge_high</td></tr><tr><td><code>PDS_TOUCH_PCHARGE_LOW</code></td><td>25:23</td><td>3</td><td>r/w</td><td>0x1</td><td>[25:23] touch_pcharge_low</td></tr><tr><td><code>PDS_TOUCH_CONT_EN</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] touch_cont_en</td></tr><tr><td><code>PDS_TOUCH_CYCLE_EN</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] touch_cycle_en</td></tr><tr><td><code>PDS_TOUCH_ULP_EN</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] touch_ulp_en</td></tr><tr><td><code>RESERVED_29</code></td><td>29</td><td>1</td><td>rsvd</td><td>0x0</td><td>[29] reserved_29</td></tr><tr><td><code>PDS_PU_TOUCH</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] pu_touch</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra04">
+  <h4>0xA04 — touch channel, clock, ana config2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_CHANNEL_SEL</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x0</td><td>[3: 0] touch_channel_sel</td></tr><tr><td><code>PDS_TOUCH_CHANNEL0_HIGHZ_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] touch_channel0_highz_en</td></tr><tr><td><code>PDS_TOUCH_CHANNEL1_HIGHZ_EN</code></td><td>5</td><td>1</td><td>r/w</td><td>0x1</td><td>[5] touch_channel1_highz_en</td></tr><tr><td><code>PDS_TOUCH_CHANNEL2_HIGHZ_EN</code></td><td>6</td><td>1</td><td>r/w</td><td>0x1</td><td>[6] touch_channel2_highz_en</td></tr><tr><td><code>PDS_TOUCH_CHANNEL3_HIGHZ_EN</code></td><td>7</td><td>1</td><td>r/w</td><td>0x1</td><td>[7] touch_channel3_highz_en</td></tr><tr><td><code>PDS_TOUCH_CHANNEL4_HIGHZ_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] touch_channel4_highz_en</td></tr><tr><td><code>PDS_TOUCH_CHANNEL5_HIGHZ_EN</code></td><td>9</td><td>1</td><td>r/w</td><td>0x1</td><td>[9] touch_channel5_highz_en</td></tr><tr><td><code>PDS_TOUCH_CHANNEL6_HIGHZ_EN</code></td><td>10</td><td>1</td><td>r/w</td><td>0x1</td><td>[10] touch_channel6_highz_en</td></tr><tr><td><code>PDS_TOUCH_CHANNEL7_HIGHZ_EN</code></td><td>11</td><td>1</td><td>r/w</td><td>0x1</td><td>[11] touch_channel7_highz_en</td></tr><tr><td><code>PDS_TOUCH_CHANNEL8_HIGHZ_EN</code></td><td>12</td><td>1</td><td>r/w</td><td>0x1</td><td>[12] touch_channel8_highz_en</td></tr><tr><td><code>PDS_TOUCH_CHANNEL9_HIGHZ_EN</code></td><td>13</td><td>1</td><td>r/w</td><td>0x1</td><td>[13] touch_channel9_highz_en</td></tr><tr><td><code>PDS_TOUCH_CHANNEL10_HIGHZ_EN</code></td><td>14</td><td>1</td><td>r/w</td><td>0x1</td><td>[14] touch_channel10_highz_en</td></tr><tr><td><code>PDS_TOUCH_CHANNEL11_HIGHZ_EN</code></td><td>15</td><td>1</td><td>r/w</td><td>0x1</td><td>[15] touch_channel11_highz_en</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra08">
+  <h4>0xA08 — touch data process</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_CHANNEL_CAL_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] touch_channel_cal_en</td></tr><tr><td><code>PDS_TOUCH_FORCE_VALUE_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] touch_force_value_en</td></tr><tr><td><code>PDS_TOUCH_DATA_HYS_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] touch_data_hys_en</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>PDS_TOUCH_LTA_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] touch_lta_en</td></tr><tr><td><code>PDS_TOUCH_LTA_ORDER</code></td><td>7:5</td><td>3</td><td>r/w</td><td>0x3</td><td>[7: 5] touch_lta_order</td></tr><tr><td><code>PDS_TOUCH_FLT_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] touch_flt_en</td></tr><tr><td><code>PDS_TOUCH_FLT_ORDER</code></td><td>11:9</td><td>3</td><td>r/w</td><td>0x3</td><td>[11: 9] touch_flt_order</td></tr><tr><td><code>PDS_TOUCH_SELF_MUTUAL_SEL</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] touch_self_mutual_sel</td></tr><tr><td><code>PDS_TOUCH_VLDO_CCSEL</code></td><td>14:13</td><td>2</td><td>r/w</td><td>0x0</td><td>[14:13] touch_vldo_ccsel</td></tr><tr><td><code>RESERVED_15_17</code></td><td>17:15</td><td>3</td><td>rsvd</td><td>0x0</td><td>[17:15] reserved_15_17</td></tr><tr><td><code>PDS_TEN_TOUCH</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] ten_touch</td></tr><tr><td><code>RESERVED_19_31</code></td><td>31:19</td><td>13</td><td>rsvd</td><td>0x0</td><td>[31:19] reserved_19_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra0c">
+  <h4>0xA0C — Touch_sleep_time</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_SLEEP_CYCLE</code></td><td>22:0</td><td>23</td><td>r/w</td><td>0x7ffff</td><td>[22: 0] touch_sleep_cycle</td></tr><tr><td><code>RESERVED_23_31</code></td><td>31:23</td><td>9</td><td>rsvd</td><td>0x0</td><td>[31:23] reserved_23_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra10">
+  <h4>0xA10 — touch_data_hystersis</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_DATA_HYS</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x0</td><td>[8: 0] touch_data_hys</td></tr><tr><td><code>RESERVED_9_31</code></td><td>31:9</td><td>23</td><td>rsvd</td><td>0x0</td><td>[31: 9] reserved_9_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra14">
+  <h4>0xA14 — Channel_force_data_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FORCE_DATA_CH0</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x400</td><td>[15: 0] touch_force_data_ch0</td></tr><tr><td><code>PDS_TOUCH_FORCE_DATA_CH1</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x400</td><td>[31:16] touch_force_data_ch1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra18">
+  <h4>0xA18 — Channel_force_data_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FORCE_DATA_CH2</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x400</td><td>[15: 0] touch_force_data_ch2</td></tr><tr><td><code>PDS_TOUCH_FORCE_DATA_CH3</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x400</td><td>[31:16] touch_force_data_ch3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra1c">
+  <h4>0xA1C — Channel_force_data_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FORCE_DATA_CH4</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x400</td><td>[15: 0] touch_force_data_ch4</td></tr><tr><td><code>PDS_TOUCH_FORCE_DATA_CH5</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x400</td><td>[31:16] touch_force_data_ch5</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra20">
+  <h4>0xA20 — Channel_force_data_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FORCE_DATA_CH6</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x400</td><td>[15: 0] touch_force_data_ch6</td></tr><tr><td><code>PDS_TOUCH_FORCE_DATA_CH7</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x400</td><td>[31:16] touch_force_data_ch7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra24">
+  <h4>0xA24 — Channel_force_data_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FORCE_DATA_CH8</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x400</td><td>[15: 0] touch_force_data_ch8</td></tr><tr><td><code>PDS_TOUCH_FORCE_DATA_CH9</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x400</td><td>[31:16] touch_force_data_ch9</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra28">
+  <h4>0xA28 — Channel_force_data_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FORCE_DATA_CH10</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x400</td><td>[15: 0] touch_force_data_ch10</td></tr><tr><td><code>PDS_TOUCH_FORCE_DATA_CH11</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x400</td><td>[31:16] touch_force_data_ch11</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra2c">
+  <h4>0xA2C — Channel_vth_data_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_VTH_DATA_CH0</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x3f</td><td>[7: 0] touch_vth_data_ch0</td></tr><tr><td><code>PDS_TOUCH_VTH_DATA_CH1</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x3f</td><td>[15: 8] touch_vth_data_ch1</td></tr><tr><td><code>PDS_TOUCH_VTH_DATA_CH2</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x3f</td><td>[23:16] touch_vth_data_ch2</td></tr><tr><td><code>PDS_TOUCH_VTH_DATA_CH3</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x3f</td><td>[31:24] touch_vth_data_ch3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra30">
+  <h4>0xA30 — Channel_vth_data_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_VTH_DATA_CH4</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1f</td><td>[7: 0] touch_vth_data_ch4</td></tr><tr><td><code>PDS_TOUCH_VTH_DATA_CH5</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1f</td><td>[15: 8] touch_vth_data_ch5</td></tr><tr><td><code>PDS_TOUCH_VTH_DATA_CH6</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x1f</td><td>[23:16] touch_vth_data_ch6</td></tr><tr><td><code>PDS_TOUCH_VTH_DATA_CH7</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x3f</td><td>[31:24] touch_vth_data_ch7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra34">
+  <h4>0xA34 — Channel_vth_data_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_VTH_DATA_CH8</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x3f</td><td>[7: 0] touch_vth_data_ch8</td></tr><tr><td><code>PDS_TOUCH_VTH_DATA_CH9</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x3f</td><td>[15: 8] touch_vth_data_ch9</td></tr><tr><td><code>PDS_TOUCH_VTH_DATA_CH10</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x3f</td><td>[23:16] touch_vth_data_ch10</td></tr><tr><td><code>PDS_TOUCH_VTH_DATA_CH11</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x3f</td><td>[31:24] touch_vth_data_ch11</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra38">
+  <h4>0xA38 — Channel_raw_data_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_RAW_DATA_CH0</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_raw_data_ch0</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra3c">
+  <h4>0xA3C — Channel_raw_data_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_RAW_DATA_CH1</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_raw_data_ch1</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra40">
+  <h4>0xA40 — Channel_raw_data_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_RAW_DATA_CH2</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_raw_data_ch2</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra44">
+  <h4>0xA44 — Channel_raw_data_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_RAW_DATA_CH3</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_raw_data_ch3</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra48">
+  <h4>0xA48 — Channel_raw_data_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_RAW_DATA_CH4</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_raw_data_ch4</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra4c">
+  <h4>0xA4C — Channel_raw_data_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_RAW_DATA_CH5</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_raw_data_ch5</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra50">
+  <h4>0xA50 — Channel_raw_data_6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_RAW_DATA_CH6</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_raw_data_ch6</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra54">
+  <h4>0xA54 — Channel_raw_data_7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_RAW_DATA_CH7</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_raw_data_ch7</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra58">
+  <h4>0xA58 — Channel_raw_data_8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_RAW_DATA_CH8</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_raw_data_ch8</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra5c">
+  <h4>0xA5C — Channel_raw_data_9</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_RAW_DATA_CH9</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_raw_data_ch9</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra60">
+  <h4>0xA60 — Channel_raw_data_10</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_RAW_DATA_CH10</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_raw_data_ch10</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra64">
+  <h4>0xA64 — Channel_raw_data_11</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_RAW_DATA_CH11</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_raw_data_ch11</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra68">
+  <h4>0xA68 — Channel_LTA_data_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_LTA_DATA_CH0</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_lta_data_ch0</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra6c">
+  <h4>0xA6C — Channel_LTA_data_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_LTA_DATA_CH1</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_lta_data_ch1</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra70">
+  <h4>0xA70 — Channel_LTA_data_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_LTA_DATA_CH2</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_lta_data_ch2</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra74">
+  <h4>0xA74 — Channel_LTA_data_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_LTA_DATA_CH3</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_lta_data_ch3</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra78">
+  <h4>0xA78 — Channel_LTA_data_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_LTA_DATA_CH4</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_lta_data_ch4</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra7c">
+  <h4>0xA7C — Channel_LTA_data_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_LTA_DATA_CH5</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_lta_data_ch5</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra80">
+  <h4>0xA80 — Channel_LTA_data_6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_LTA_DATA_CH6</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_lta_data_ch6</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra84">
+  <h4>0xA84 — Channel_LTA_data_7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_LTA_DATA_CH7</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_lta_data_ch7</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra88">
+  <h4>0xA88 — Channel_LTA_data_8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_LTA_DATA_CH8</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_lta_data_ch8</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra8c">
+  <h4>0xA8C — Channel_LTA_data_9</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_LTA_DATA_CH9</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_lta_data_ch9</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra90">
+  <h4>0xA90 — Channel_LTA_data_10</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_LTA_DATA_CH10</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_lta_data_ch10</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra94">
+  <h4>0xA94 — Channel_LTA_data_11</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_LTA_DATA_CH11</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_lta_data_ch11</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra98">
+  <h4>0xA98 — Channel_FLT_data_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FLT_DATA_CH0</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_flt_data_ch0</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra9c">
+  <h4>0xA9C — Channel_FLT_data_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FLT_DATA_CH1</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_flt_data_ch1</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="raa0">
+  <h4>0xAA0 — Channel_FLT_data_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FLT_DATA_CH2</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_flt_data_ch2</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="raa4">
+  <h4>0xAA4 — Channel_FLT_data_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FLT_DATA_CH3</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_flt_data_ch3</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="raa8">
+  <h4>0xAA8 — Channel_FLT_data_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FLT_DATA_CH4</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_flt_data_ch4</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="raac">
+  <h4>0xAAC — Channel_FLT_data_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FLT_DATA_CH5</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_flt_data_ch5</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rab0">
+  <h4>0xAB0 — Channel_FLT_data_6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FLT_DATA_CH6</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_flt_data_ch6</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rab4">
+  <h4>0xAB4 — Channel_FLT_data_7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FLT_DATA_CH7</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_flt_data_ch7</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rab8">
+  <h4>0xAB8 — Channel_FLT_data_8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FLT_DATA_CH8</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_flt_data_ch8</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rabc">
+  <h4>0xABC — Channel_FLT_data_9</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FLT_DATA_CH9</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_flt_data_ch9</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rac0">
+  <h4>0xAC0 — Channel_FLT_data_10</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FLT_DATA_CH10</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_flt_data_ch10</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rac4">
+  <h4>0xAC4 — Channel_FLT_data_11</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_FLT_DATA_CH11</code></td><td>15:0</td><td>16</td><td>R</td><td>0x0</td><td>[15: 0] touch_flt_data_ch11</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rac8">
+  <h4>0xAC8 — touch_rsvd</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_RESERVED</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] touch_reserved</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="racc">
+  <h4>0xACC — touch_int_setting</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_INT_CLR</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] touch_int_clr</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>PDS_TOUCH_INT_MASK</code></td><td>27:16</td><td>12</td><td>r/w</td><td>0x0</td><td>[27:16] touch_int_mask</td></tr><tr><td><code>RESERVED_28_30</code></td><td>30:28</td><td>3</td><td>rsvd</td><td>0x0</td><td>[30:28] reserved_28_30</td></tr><tr><td><code>PDS_TOUCH_INT_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x1</td><td>[31] touch_int_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rad0">
+  <h4>0xAD0 — touch_int_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDS_TOUCH_INT_STATUS</code></td><td>11:0</td><td>12</td><td>R</td><td>0x0</td><td>[11: 0] touch_int_status</td></tr><tr><td><code>PDS_TOUCH_END_FLAG</code></td><td>12</td><td>1</td><td>R</td><td>0x0</td><td>[12] touch_end_flag</td></tr><tr><td><code>RESERVED_13_31</code></td><td>31:13</td><td>19</td><td>rsvd</td><td>0x0</td><td>[31:13] reserved_13_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>pds_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

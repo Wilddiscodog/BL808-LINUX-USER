@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DBI 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">DBI</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html" class="active">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>DBI</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>dbi_reg.h</code></div>
+  <div><strong>基址</strong>：DBI_BASE 0x3001b000</div>
+  <div><strong>寄存器数</strong>：10　<strong>位域数</strong>：57</div>
+  <div><strong>M1s 使用</strong>：显示总线接口。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/DBI.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">dbi_config</a> <a href="#r4">dbi_int_sts</a> <a href="#r8">dbi_bus_busy</a> <a href="#rc">dbi_pix_cnt</a> <a href="#r10">dbi_prd</a> <a href="#r18">dbi_wdata</a> <a href="#r1c">dbi_rdata</a> <a href="#r80">dbi_fifo_config_0</a> <a href="#r84">dbi_fifo_config_1</a> <a href="#r88">dbi_fifo_wdata</a></p>
+
+<section id="r0">
+  <h4>0x000 — dbi_config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DBI_CR_DBI_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] cr_dbi_en</td></tr><tr><td><code>DBI_CR_DBI_SEL</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] cr_dbi_sel</td></tr><tr><td><code>DBI_CR_DBI_CMD_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] cr_dbi_cmd_en</td></tr><tr><td><code>DBI_CR_DBI_DAT_EN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x1</td><td>[3] cr_dbi_dat_en</td></tr><tr><td><code>DBI_CR_DBI_DAT_WR</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] cr_dbi_dat_wr</td></tr><tr><td><code>DBI_CR_DBI_DAT_TP</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] cr_dbi_dat_tp</td></tr><tr><td><code>DBI_CR_DBI_DAT_BC</code></td><td>7:6</td><td>2</td><td>r/w</td><td>0x0</td><td>[7: 6] cr_dbi_dat_bc</td></tr><tr><td><code>DBI_CR_DBI_CMD</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x2c</td><td>[15: 8] cr_dbi_cmd</td></tr><tr><td><code>DBI_CR_DBI_SCL_POL</code></td><td>16</td><td>1</td><td>r/w</td><td>0x1</td><td>[16] cr_dbi_scl_pol</td></tr><tr><td><code>DBI_CR_DBI_SCL_PH</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] cr_dbi_scl_ph</td></tr><tr><td><code>DBI_CR_DBI_CONT_EN</code></td><td>18</td><td>1</td><td>r/w</td><td>0x1</td><td>[18] cr_dbi_cont_en</td></tr><tr><td><code>DBI_CR_DBI_DMY_EN</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] cr_dbi_dmy_en</td></tr><tr><td><code>DBI_CR_DBI_DMY_CNT</code></td><td>23:20</td><td>4</td><td>r/w</td><td>0x0</td><td>[23:20] cr_dbi_dmy_cnt</td></tr><tr><td><code>RSVD_26_24</code></td><td>26:24</td><td>3</td><td>rsvd</td><td>0x0</td><td>[26:24] rsvd_26_24</td></tr><tr><td><code>DBI_CR_DBI_TC_3W_MODE</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] cr_dbi_tc_3w_mode</td></tr><tr><td><code>DBI_CR_DBI_TC_DEG_EN</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] cr_dbi_tc_deg_en</td></tr><tr><td><code>DBI_CR_DBI_TC_DEG_CNT</code></td><td>31:29</td><td>3</td><td>r/w</td><td>0x0</td><td>[31:29] cr_dbi_tc_deg_cnt</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — dbi_int_sts</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DBI_END_INT</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] dbi_end_int</td></tr><tr><td><code>DBI_TXF_INT</code></td><td>1</td><td>1</td><td>r</td><td>0x1</td><td>[1] dbi_txf_int</td></tr><tr><td><code>DBI_FER_INT</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] dbi_fer_int</td></tr><tr><td><code>RESERVED_3_7</code></td><td>7:3</td><td>5</td><td>rsvd</td><td>0x0</td><td>[7: 3] reserved_3_7</td></tr><tr><td><code>DBI_CR_DBI_END_MASK</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] cr_dbi_end_mask</td></tr><tr><td><code>DBI_CR_DBI_TXF_MASK</code></td><td>9</td><td>1</td><td>r/w</td><td>0x1</td><td>[9] cr_dbi_txf_mask</td></tr><tr><td><code>DBI_CR_DBI_FER_MASK</code></td><td>10</td><td>1</td><td>r/w</td><td>0x1</td><td>[10] cr_dbi_fer_mask</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>DBI_CR_DBI_END_CLR</code></td><td>16</td><td>1</td><td>w1c</td><td>0x0</td><td>[16] cr_dbi_end_clr</td></tr><tr><td><code>RSVD_17</code></td><td>17</td><td>1</td><td>rsvd</td><td>0x0</td><td>[17] rsvd_17</td></tr><tr><td><code>RSVD_18</code></td><td>18</td><td>1</td><td>rsvd</td><td>0x0</td><td>[18] rsvd_18</td></tr><tr><td><code>RESERVED_19_23</code></td><td>23:19</td><td>5</td><td>rsvd</td><td>0x0</td><td>[23:19] reserved_19_23</td></tr><tr><td><code>DBI_CR_DBI_END_EN</code></td><td>24</td><td>1</td><td>r/w</td><td>0x1</td><td>[24] cr_dbi_end_en</td></tr><tr><td><code>DBI_CR_DBI_TXF_EN</code></td><td>25</td><td>1</td><td>r/w</td><td>0x1</td><td>[25] cr_dbi_txf_en</td></tr><tr><td><code>DBI_CR_DBI_FER_EN</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] cr_dbi_fer_en</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — dbi_bus_busy</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DBI_STS_DBI_BUS_BUSY</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] sts_dbi_bus_busy</td></tr><tr><td><code>RESERVED_1_31</code></td><td>31:1</td><td>31</td><td>rsvd</td><td>0x0</td><td>[31: 1] reserved_1_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — dbi_pix_cnt</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DBI_CR_DBI_PIX_CNT</code></td><td>23:0</td><td>24</td><td>r/w</td><td>0x0</td><td>[23: 0] cr_dbi_pix_cnt</td></tr><tr><td><code>RESERVED_24_30</code></td><td>30:24</td><td>7</td><td>rsvd</td><td>0x0</td><td>[30:24] reserved_24_30</td></tr><tr><td><code>DBI_CR_DBI_PIX_FORMAT</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] cr_dbi_pix_format</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — dbi_prd</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DBI_CR_DBI_PRD_S</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xf</td><td>[7: 0] cr_dbi_prd_s</td></tr><tr><td><code>DBI_CR_DBI_PRD_I</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xf</td><td>[15: 8] cr_dbi_prd_i</td></tr><tr><td><code>DBI_CR_DBI_PRD_D_PH_0</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xf</td><td>[23:16] cr_dbi_prd_d_ph_0</td></tr><tr><td><code>DBI_CR_DBI_PRD_D_PH_1</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf</td><td>[31:24] cr_dbi_prd_d_ph_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — dbi_wdata</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DBI_CR_DBI_WDATA</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] cr_dbi_wdata</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — dbi_rdata</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DBI_STS_DBI_RDATA</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] sts_dbi_rdata</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r80">
+  <h4>0x080 — dbi_fifo_config_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DBI_DMA_TX_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] dbi_dma_tx_en</td></tr><tr><td><code>RESERVED_1</code></td><td>1</td><td>1</td><td>rsvd</td><td>0x0</td><td>[1] reserved_1</td></tr><tr><td><code>DBI_TX_FIFO_CLR</code></td><td>2</td><td>1</td><td>w1c</td><td>0x0</td><td>[2] tx_fifo_clr</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>DBI_TX_FIFO_OVERFLOW</code></td><td>4</td><td>1</td><td>r</td><td>0x0</td><td>[4] tx_fifo_overflow</td></tr><tr><td><code>DBI_TX_FIFO_UNDERFLOW</code></td><td>5</td><td>1</td><td>r</td><td>0x0</td><td>[5] tx_fifo_underflow</td></tr><tr><td><code>RESERVED_6_28</code></td><td>28:6</td><td>23</td><td>rsvd</td><td>0x0</td><td>[28: 6] reserved_6_28</td></tr><tr><td><code>DBI_FIFO_FORMAT</code></td><td>31:29</td><td>3</td><td>r/w</td><td>0x0</td><td>[31:29] fifo_format</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r84">
+  <h4>0x084 — dbi_fifo_config_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DBI_TX_FIFO_CNT</code></td><td>3:0</td><td>4</td><td>r</td><td>0x8</td><td>[3: 0] tx_fifo_cnt</td></tr><tr><td><code>RESERVED_4_15</code></td><td>15:4</td><td>12</td><td>rsvd</td><td>0x0</td><td>[15: 4] reserved_4_15</td></tr><tr><td><code>DBI_TX_FIFO_TH</code></td><td>18:16</td><td>3</td><td>r/w</td><td>0x0</td><td>[18:16] tx_fifo_th</td></tr><tr><td><code>RESERVED_19_31</code></td><td>31:19</td><td>13</td><td>rsvd</td><td>0x0</td><td>[31:19] reserved_19_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r88">
+  <h4>0x088 — dbi_fifo_wdata</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DBI_FIFO_WDATA</code></td><td>31:0</td><td>32</td><td>w</td><td>x</td><td>[31: 0] dbi_fifo_wdata</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>dbi_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

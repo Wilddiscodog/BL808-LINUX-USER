@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSD Probe 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">OSD Probe</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html" class="active">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>OSD Probe</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>osd_probe_reg.h</code></div>
+  <div><strong>基址</strong>：OSD_PROBE_BASE</div>
+  <div><strong>寄存器数</strong>：35　<strong>位域数</strong>：135</div>
+  <div><strong>M1s 使用</strong>：OSD Probe。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r0">osd_pb_ctrl_reg</a> <a href="#r4">osd_pb_result0</a> <a href="#r8">osd_pb_result1</a> <a href="#r10">osd_pb_addr_00</a> <a href="#r14">osd_pb_addr_01</a> <a href="#r18">osd_pb_addr_02</a> <a href="#r1c">osd_pb_addr_03</a> <a href="#r20">osd_pb_addr_04</a> <a href="#r24">osd_pb_addr_05</a> <a href="#r28">osd_pb_addr_06</a> <a href="#r2c">osd_pb_addr_07</a> <a href="#r30">osd_pb_addr_08</a> <a href="#r34">osd_pb_addr_09</a> <a href="#r38">osd_pb_addr_0a</a> <a href="#r3c">osd_pb_addr_0b</a> <a href="#r40">osd_pb_addr_0c</a> <a href="#r44">osd_pb_addr_0d</a> <a href="#r48">osd_pb_addr_0e</a> <a href="#r4c">osd_pb_addr_0f</a> <a href="#r50">osd_pb_addr_10</a> <a href="#r54">osd_pb_addr_11</a> <a href="#r58">osd_pb_addr_12</a> <a href="#r5c">osd_pb_addr_13</a> <a href="#r60">osd_pb_addr_14</a> <a href="#r64">osd_pb_addr_15</a> <a href="#r68">osd_pb_addr_16</a> <a href="#r6c">osd_pb_addr_17</a> <a href="#r70">osd_pb_addr_18</a> <a href="#r74">osd_pb_addr_19</a> <a href="#r78">osd_pb_addr_1a</a> <a href="#r7c">osd_pb_addr_1b</a> <a href="#r80">osd_pb_addr_1c</a> <a href="#r84">osd_pb_addr_1d</a> <a href="#r88">osd_pb_addr_1e</a> <a href="#r8c">osd_pb_addr_1f</a></p>
+
+<section id="r0">
+  <h4>0x000 — osd_pb_ctrl_reg</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_LUMA_TH</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_osd_pb_luma_th</td></tr><tr><td><code>OSD_PB_STS_OSD_PB_W_CNT_R</code></td><td>12:8</td><td>5</td><td>r</td><td>0x0</td><td>[12: 8] sts_osd_pb_w_cnt_r</td></tr><tr><td><code>RESERVED_13_14</code></td><td>14:13</td><td>2</td><td>rsvd</td><td>0x0</td><td>[14:13] reserved_13_14</td></tr><tr><td><code>OSD_PB_STS_OSD_PB_IDX_R</code></td><td>15</td><td>1</td><td>r</td><td>0x0</td><td>[15] sts_osd_pb_idx_r</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — osd_pb_result0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_STS_OSD_PB_RESULT_0_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] sts_osd_pb_result_0_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — osd_pb_result1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_STS_OSD_PB_RESULT_1_R</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] sts_osd_pb_result_1_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — osd_pb_addr_00</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_00</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_00</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_00</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_00</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — osd_pb_addr_01</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_01</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_01</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_01</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_01</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — osd_pb_addr_02</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_02</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_02</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_02</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_02</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — osd_pb_addr_03</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_03</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_03</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_03</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_03</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — osd_pb_addr_04</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_04</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_04</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_04</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_04</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — osd_pb_addr_05</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_05</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_05</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_05</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_05</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — osd_pb_addr_06</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_06</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_06</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_06</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_06</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — osd_pb_addr_07</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_07</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_07</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_07</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_07</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — osd_pb_addr_08</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_08</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_08</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_08</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_08</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34">
+  <h4>0x034 — osd_pb_addr_09</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_09</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_09</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_09</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_09</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r38">
+  <h4>0x038 — osd_pb_addr_0a</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_0A</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_0a</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_0A</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_0a</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c">
+  <h4>0x03C — osd_pb_addr_0b</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_0B</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_0b</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_0B</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_0b</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — osd_pb_addr_0c</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_0C</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_0c</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_0C</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_0c</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — osd_pb_addr_0d</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_0D</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_0d</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_0D</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_0d</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — osd_pb_addr_0e</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_0E</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_0e</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_0E</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_0e</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4c">
+  <h4>0x04C — osd_pb_addr_0f</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_0F</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_0f</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_0F</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_0f</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50">
+  <h4>0x050 — osd_pb_addr_10</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_10</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_10</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_10</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_10</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r54">
+  <h4>0x054 — osd_pb_addr_11</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_11</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_11</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_11</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_11</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r58">
+  <h4>0x058 — osd_pb_addr_12</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_12</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_12</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_12</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_12</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r5c">
+  <h4>0x05C — osd_pb_addr_13</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_13</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_13</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_13</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_13</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r60">
+  <h4>0x060 — osd_pb_addr_14</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_14</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_14</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_14</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_14</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r64">
+  <h4>0x064 — osd_pb_addr_15</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_15</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_15</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_15</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_15</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r68">
+  <h4>0x068 — osd_pb_addr_16</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_16</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_16</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_16</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_16</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r6c">
+  <h4>0x06C — osd_pb_addr_17</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_17</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_17</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_17</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_17</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r70">
+  <h4>0x070 — osd_pb_addr_18</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_18</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_18</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_18</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_18</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r74">
+  <h4>0x074 — osd_pb_addr_19</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_19</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_19</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_19</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_19</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r78">
+  <h4>0x078 — osd_pb_addr_1a</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_1A</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_1a</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_1A</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_1a</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7c">
+  <h4>0x07C — osd_pb_addr_1b</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_1B</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_1b</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_1B</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_1b</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r80">
+  <h4>0x080 — osd_pb_addr_1c</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_1C</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_1c</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_1C</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_1c</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r84">
+  <h4>0x084 — osd_pb_addr_1d</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_1D</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_1d</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_1D</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_1d</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r88">
+  <h4>0x088 — osd_pb_addr_1e</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_1E</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_1e</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_1E</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_1e</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8c">
+  <h4>0x08C — osd_pb_addr_1f</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>OSD_PB_REG_OSD_PB_X_1F</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x0</td><td>[10: 0] reg_osd_pb_x_1f</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>OSD_PB_REG_OSD_PB_Y_1F</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x0</td><td>[26:16] reg_osd_pb_y_1f</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>osd_probe_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

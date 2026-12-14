@@ -35,6 +35,7 @@
 #include <FreeRTOS.h>
 #include <task.h>
 #include <semphr.h>
+#include <queue.h>
 
 #include <aos/kernel.h>
 
@@ -94,13 +95,19 @@ void vPortCleanUpTCB(void *pxTCB)
     vPortFree(task);
 }
 
-int aos_task_new(const char *name, void (*fn)(void *), void *arg,
-                 int stack_size)
+static int aos_task_new_prio(const char *name, void (*fn)(void *), void *arg,
+                             int stack_size, int prio)
 {
     xTaskHandle xHandle;
     AosStaticTask_t *task = pvPortMalloc(sizeof(AosStaticTask_t));
     struct targ *targ = pvPortMalloc(sizeof(*targ));
     void *stack = pvPortMalloc(stack_size);
+
+    if (prio < 0) {
+        prio = 0;
+    } else if (prio >= (int)configMAX_PRIORITIES) {
+        prio = (int)configMAX_PRIORITIES - 1;
+    }
 
     bzero(stack, stack_size);
     bzero(task, sizeof(*task));
@@ -115,7 +122,7 @@ int aos_task_new(const char *name, void (*fn)(void *), void *arg,
 
     stack_size /= sizeof(StackType_t);
     xHandle = xTaskCreateStatic(dfl_entry, name, stack_size, targ,
-                                10, stack, &task->fTask);
+                                (UBaseType_t)prio, stack, &task->fTask);
     if (xHandle == NULL) {
         vPortFree(task);
         vPortFree(stack);
@@ -124,10 +131,17 @@ int aos_task_new(const char *name, void (*fn)(void *), void *arg,
     return xHandle ? 0 : -1;
 }
 
+int aos_task_new(const char *name, void (*fn)(void *), void *arg,
+                 int stack_size)
+{
+    return aos_task_new_prio(name, fn, arg, stack_size, 10);
+}
+
 int aos_task_new_ext(aos_task_t *task, const char *name, void (*fn)(void *), void *arg,
                      int stack_size, int prio)
 {
-    return aos_task_new(name, fn, arg, stack_size);
+    (void)task;
+    return aos_task_new_prio(name, fn, arg, stack_size, prio);
 }
 
 void aos_task_exit(int code)
@@ -296,7 +310,22 @@ void aos_queue_free(aos_queue_t *queue)
 
 int aos_queue_send(aos_queue_t *queue, void *msg, unsigned int size)
 {
-    return xQueueSend(queue->hdl, msg, portMAX_DELAY) == pdPASS ? 0 : -1;
+    BaseType_t ret;
+    BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+
+    (void)size;
+    if (queue == NULL || queue->hdl == NULL || msg == NULL) {
+        return -1;
+    }
+
+    /* BT controller posts from DM/BLE/BT ISRs via aos_queue_send */
+    if (xPortIsInsideInterrupt()) {
+        ret = xQueueSendFromISR(queue->hdl, msg, &xHigherPriorityTaskWoken);
+        portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+    } else {
+        ret = xQueueSend(queue->hdl, msg, portMAX_DELAY);
+    }
+    return ret == pdPASS ? 0 : -1;
 }
 
 int aos_queue_recv(aos_queue_t *queue, unsigned int ms, void *msg,

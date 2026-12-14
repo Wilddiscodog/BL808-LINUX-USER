@@ -42,10 +42,14 @@
 #define H264_DEV        "/dev/bflb_h264"
 
 #define DEF_HTTP_PORT   8081
-#define DEF_RTSP_PORT   8554
+#define DEF_RTSP_PORT   0	/* desktop RTSP disabled; use m1s_cam_stream for camera */
 #define DEF_FPS         10
 #define RTP_MTU         1400
 #define RTP_HDR_LEN     12
+/* Optional -r debug path still encodes the 800×480 framebuffer */
+#define ENC_W           800
+#define ENC_H           480
+#define ENC_IN_SIZE     (ENC_W * ENC_H * 3 / 2)
 /*
  * If this many bytes are still queued in the TCP send path (not yet ACKed),
  * the client is behind: drop frames instead of queueing them, which is what
@@ -209,16 +213,16 @@ static void fb_to_yuyv(uint8_t *dst, uint32_t w, uint32_t h)
 static void fb_to_nv12(uint8_t *dst)
 {
 	uint8_t *yp = dst;
-	uint8_t *uvp = dst + BFLB_H264_WIDTH * BFLB_H264_HEIGHT;
+	uint8_t *uvp = dst + ENC_W * ENC_H;
 
-	for (uint32_t y = 0; y < BFLB_H264_HEIGHT; y += 2) {
+	for (uint32_t y = 0; y < ENC_H; y += 2) {
 		const uint16_t *r0 = fb_mem + (size_t)y * fb_stride_px;
 		const uint16_t *r1 = r0 + fb_stride_px;
-		uint8_t *yrow0 = yp + (size_t)y * BFLB_H264_WIDTH;
-		uint8_t *yrow1 = yrow0 + BFLB_H264_WIDTH;
-		uint8_t *uvrow = uvp + (size_t)(y >> 1) * BFLB_H264_WIDTH;
+		uint8_t *yrow0 = yp + (size_t)y * ENC_W;
+		uint8_t *yrow1 = yrow0 + ENC_W;
+		uint8_t *uvrow = uvp + (size_t)(y >> 1) * ENC_W;
 
-		for (uint32_t x = 0; x < BFLB_H264_WIDTH; x += 2) {
+		for (uint32_t x = 0; x < ENC_W; x += 2) {
 			int32_t y0, u0, v0, y1, u1, v1, y2, u2, v2, y3, u3, v3;
 
 			rgb565_contrib(r0[x], &y0, &u0, &v0);
@@ -351,8 +355,8 @@ static const char index_html[] =
 	"<img src=\"/stream\" alt=\"live\"><br>"
 	"<a href=\"/snapshot.jpg?dl=1\">Download Snapshot</a>"
 	"<a href=\"/stream\">MJPEG Stream</a>"
-	"<p>RTSP H.264: <code>ffplay -rtsp_transport tcp rtsp://DEVICE_IP:8554/screen</code></p>"
-	"<p>Record MP4: <code>ffmpeg -rtsp_transport tcp -i rtsp://DEVICE_IP:8554/screen -c copy out.mp4</code></p>"
+	"<p>Camera RTSP: run <code>m1s_cam_stream</code> then "
+	"<code>ffplay -rtsp_transport tcp rtsp://DEVICE_IP:8554/cam</code></p>"
 	"</body></html>";
 
 static void http_handle_client(int fd)
@@ -421,14 +425,28 @@ static void http_handle_client(int fd)
 
 		if (send_all(fd, hdr, sizeof(hdr) - 1))
 			return;
-		while (!g_quit) {
-			if (capture_jpeg(&jpg, &len))
-				break;
-			int n = snprintf(part, sizeof(part),
-					 "--m1sframe\r\nContent-Type: image/jpeg\r\n"
-					 "Content-Length: %u\r\n\r\n", len);
-			if (send_all(fd, part, n) || send_all(fd, jpg, len) || send_all(fd, "\r\n", 2))
-				break;
+		{
+			const uint64_t frame_period_us =
+				1000000ULL / (uint64_t)(g_fps > 0 ? g_fps : 5);
+
+			while (!g_quit) {
+				uint64_t t0 = now_us();
+
+				if (capture_jpeg(&jpg, &len))
+					break;
+				int n = snprintf(part, sizeof(part),
+						 "--m1sframe\r\nContent-Type: image/jpeg\r\n"
+						 "Content-Length: %u\r\n\r\n", len);
+				if (send_all(fd, part, n) || send_all(fd, jpg, len) ||
+				    send_all(fd, "\r\n", 2))
+					break;
+				{
+					uint64_t elapsed = now_us() - t0;
+
+					if (elapsed < frame_period_us)
+						usleep((useconds_t)(frame_period_us - elapsed));
+				}
+			}
 		}
 	} else {
 		http_send_simple(fd, 404, "Not Found", "not found\n");
@@ -552,11 +570,11 @@ static int h264_encode_frame(int force_idr, uint32_t *out_len, int *is_idr)
 	struct bflb_h264_encode req;
 
 	fb_to_nv12(nv12_tmp);
-	memcpy(h264_buf + BFLB_H264_IN_Y_OFFSET, nv12_tmp, BFLB_H264_IN_SIZE);
+	memcpy(h264_buf + BFLB_H264_IN_Y_OFFSET, nv12_tmp, ENC_IN_SIZE);
 
 	memset(&req, 0, sizeof(req));
-	req.width = BFLB_H264_WIDTH;
-	req.height = BFLB_H264_HEIGHT;
+	req.width = ENC_W;
+	req.height = ENC_H;
 	req.flags = force_idr ? BFLB_H264_FLAG_FORCE_IDR : 0;
 	if (ioctl(h264_fd, BFLB_H264_IOC_ENCODE, &req) < 0) {
 		perror("BFLB_H264_IOC_ENCODE");
@@ -592,7 +610,7 @@ static int h264_init(void)
 		h264_buf = NULL;
 		return -1;
 	}
-	nv12_tmp = malloc(BFLB_H264_IN_SIZE);
+	nv12_tmp = malloc(ENC_IN_SIZE);
 	au_buf = malloc(BFLB_H264_BS_SIZE);
 	au_cap = BFLB_H264_BS_SIZE;
 	if (!nv12_tmp || !au_buf)
@@ -991,7 +1009,7 @@ int main(int argc, char **argv)
 	}
 
 	if (g_rtsp_port > 0) {
-		if (fb_w == BFLB_H264_WIDTH && fb_h == BFLB_H264_HEIGHT && h264_init() == 0) {
+		if (fb_w == ENC_W && fb_h == ENC_H && h264_init() == 0) {
 			if (pthread_create(&th_rtsp, NULL, rtsp_thread, NULL) == 0)
 				has_rtsp = 1;
 		} else {

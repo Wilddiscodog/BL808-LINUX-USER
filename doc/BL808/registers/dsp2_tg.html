@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSP2 TG 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">DSP2 TG</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html" class="active">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>DSP2 TG</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>dsp2_tg_reg.h</code></div>
+  <div><strong>基址</strong>：DSP2</div>
+  <div><strong>寄存器数</strong>：14　<strong>位域数</strong>：47</div>
+  <div><strong>M1s 使用</strong>：时序发生。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r0">ip_info</a> <a href="#r8">dvp_mode</a> <a href="#rc">total_pixels</a> <a href="#r10">act_pixels_1</a> <a href="#r14">act_pixels_2</a> <a href="#r18">fact_pixels_1</a> <a href="#r1c">fact_pixels_2</a> <a href="#r20">hsync_pixel</a> <a href="#r24">hsync_line</a> <a href="#r28">vsync_line</a> <a href="#r2c">vsync_pixel</a> <a href="#r30">sync_out_inv</a> <a href="#r34">hvcount_ctrl</a> <a href="#rfc">dsp2_apb_ctrl</a></p>
+
+<section id="r0">
+  <h4>0x000 — ip_info</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_7</code></td><td>7:0</td><td>8</td><td>rsvd</td><td>0x0</td><td>[7: 0] reserved_0_7</td></tr><tr><td><code>DSP2_TG_IP_ID_R</code></td><td>15:8</td><td>8</td><td>r</td><td>0x13</td><td>[15: 8] IP_ID_r</td></tr><tr><td><code>DSP2_TG_VERSION_R</code></td><td>23:16</td><td>8</td><td>r</td><td>0x28</td><td>[23:16] Version_r</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — dvp_mode</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_TG_FHBLK_LINE_ON_W</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] fhblk_line_on_w</td></tr><tr><td><code>DSP2_TG_HBLK_LINE_ON_W</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] hblk_line_on_w</td></tr><tr><td><code>RESERVED_2_15</code></td><td>15:2</td><td>14</td><td>rsvd</td><td>0x0</td><td>[15: 2] reserved_2_15</td></tr><tr><td><code>DSP2_TG_VCNT_RST_MODE_W</code></td><td>16</td><td>1</td><td>r/w</td><td>0x1</td><td>[16] vcnt_rst_mode_w</td></tr><tr><td><code>DSP2_TG_HCNT_RST_MODE_W</code></td><td>17</td><td>1</td><td>r/w</td><td>0x1</td><td>[17] hcnt_rst_mode_w</td></tr><tr><td><code>DSP2_TG_VSYNC_IN_INV_W</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] vsync_in_inv_w</td></tr><tr><td><code>DSP2_TG_HSYNC_IN_INV_W</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] hsync_in_inv_w</td></tr><tr><td><code>DSP2_TG_SYNC_MODE_W</code></td><td>21:20</td><td>2</td><td>r/w</td><td>0x0</td><td>[21:20] sync_mode_w</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>DSP2_TG_REG_ACT_VSYNC_RST_EN_W</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] reg_act_vsync_rst_en_w</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — total_pixels</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_TG_TOTAL_HPIXELS_W</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xb0c</td><td>[15: 0] total_hpixels_w</td></tr><tr><td><code>DSP2_TG_TOTAL_VLINES_W</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x45a</td><td>[31:16] total_vlines_w</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — act_pixels_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_TG_ACT_START_PIXEL_W</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x384</td><td>[15: 0] act_start_pixel_w</td></tr><tr><td><code>DSP2_TG_ACT_PIXEL_WIDTH_W</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x5dc</td><td>[31:16] act_pixel_width_w</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — act_pixels_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_TG_ACT_START_LINE_W</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x1a</td><td>[15: 0] act_start_line_w</td></tr><tr><td><code>DSP2_TG_ACT_LINE_HEIGHT_W</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x440</td><td>[31:16] act_line_height_w</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — fact_pixels_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_TG_FACT_START_PIXEL_W</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x43c</td><td>[15: 0] fact_start_pixel_w</td></tr><tr><td><code>DSP2_TG_FACT_PIXEL_WIDTH_W</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x780</td><td>[31:16] fact_pixel_width_w</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — fact_pixels_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_TG_FACT_START_LINE_W</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x438</td><td>[15: 0] fact_start_line_w</td></tr><tr><td><code>DSP2_TG_FACT_LINE_HEIGHT_W</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x26</td><td>[31:16] fact_line_height_w</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — hsync_pixel</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_TG_HSYNC_START_PIXEL_W</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] hsync_start_pixel_w</td></tr><tr><td><code>DSP2_TG_HSYNC_PIXEL_WIDTH_W</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] hsync_pixel_width_w</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — hsync_line</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_TG_HSYNC_START_LINE_W</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] hsync_start_line_w</td></tr><tr><td><code>DSP2_TG_HSYNC_LINE_HEIGHT_W</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] hsync_line_height_w</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — vsync_line</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_TG_VSYNC_START_LINE_W</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] vsync_start_line_w</td></tr><tr><td><code>DSP2_TG_VSYNC_LINE_HEIGHT_W</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] vsync_line_height_w</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — vsync_pixel</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_TG_VSYNC_START_PIXEL_W</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] vsync_start_pixel_w</td></tr><tr><td><code>DSP2_TG_VSYNC_END_PIXEL_W</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] vsync_end_pixel_w</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — sync_out_inv</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_9</code></td><td>9:0</td><td>10</td><td>rsvd</td><td>0x0</td><td>[9: 0] reserved_0_9</td></tr><tr><td><code>DSP2_TG_VSYNC_OUT_INV_W</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] vsync_out_inv_w</td></tr><tr><td><code>DSP2_TG_HSYNC_OUT_INV_W</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] hsync_out_inv_w</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34">
+  <h4>0x034 — hvcount_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_TG_AUTO_HVSYNC_GEN_W</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] auto_hvsync_gen_w</td></tr><tr><td><code>DSP2_TG_RSHP_VSYNC_INV_W</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] rshp_vsync_inv_w</td></tr><tr><td><code>DSP2_TG_RSHP_HSYNC_INV_W</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] rshp_hsync_inv_w</td></tr><tr><td><code>DSP2_TG_TG_CTRL_START_W</code></td><td>3</td><td>1</td><td>w1p</td><td>0x0</td><td>[3] tg_ctrl_start_w</td></tr><tr><td><code>DSP2_TG_AUTO_OHVSYNC_GEN_W</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] auto_ohvsync_gen_w</td></tr><tr><td><code>RESERVED_5_6</code></td><td>6:5</td><td>2</td><td>rsvd</td><td>0x0</td><td>[6: 5] reserved_5_6</td></tr><tr><td><code>DSP2_TG_TG_CTRL_OSTART_W</code></td><td>7</td><td>1</td><td>w1p</td><td>0x0</td><td>[7] tg_ctrl_ostart_w</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rfc">
+  <h4>0x0FC — dsp2_apb_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_TG_RG_PCLK_FORCE_ON_W</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] rg_pclk_force_on_w</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>dsp2_tg_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

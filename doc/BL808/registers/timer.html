@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIMER 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">TIMER</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html" class="active">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>TIMER</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>timer_reg.h</code></div>
+  <div><strong>基址</strong>：TIMER0 0x2000a500 · TIMER1 0x30009000</div>
+  <div><strong>寄存器数</strong>：40　<strong>位域数</strong>：108</div>
+  <div><strong>M1s 使用</strong>：通用定时/mtimer 相关配置见启动代码。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/TIMER.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">Timer Clock Source</a> <a href="#r10">Timer2 Match Value 0</a> <a href="#r14">Timer2 Match Value 1</a> <a href="#r18">Timer2 Match Value 2</a> <a href="#r1c">Timer3 Match Value 0</a> <a href="#r20">Timer3 Match Value 1</a> <a href="#r24">Timer3 Match Value 2</a> <a href="#r2c">Timer2 Counter Value</a> <a href="#r30">Timer3 Counter Value</a> <a href="#r38">Timer2 Match Status</a> <a href="#r3c">Timer3 Match Status</a> <a href="#r44">Timer2 Match Interrupt Enable</a> <a href="#r48">Timer3 Match Interrupt Enable</a> <a href="#r50">Timer2 Pre-Load Value</a> <a href="#r54">Timer3 Pre-Load Value</a> <a href="#r5c">Timer2 Pre-Load Control</a> <a href="#r60">Timer3 Pre-Load Control</a> <a href="#r64">Watch-dog reset/interrupt Mode</a> <a href="#r68">Watch-dog Match Value</a> <a href="#r6c">Watch-dog Counter Value</a> <a href="#r70">Watch-dog Reset Status</a> <a href="#r78">Timer2 Interrupt Clear</a> <a href="#r7c">Timer3 Interrupt Clear</a> <a href="#r80">WDT Interrupt Clear</a> <a href="#r84">Timer Counter Enable/Clear</a> <a href="#r88">Timer Counter Mode</a> <a href="#r90">Timer2 Match Interrupt Mode</a> <a href="#r94">Timer3 Match Interrupt Mode</a> <a href="#r98">WDT Counter Reset</a> <a href="#r9c">WDT Access Key1</a> <a href="#ra0">WDT Access Key2</a> <a href="#ra8">Timer2 Counter Latch Value</a> <a href="#rac">Timer3 Counter Latch Value</a> <a href="#rb4">Timer2 Counter Sync Value</a> <a href="#rb8">Timer3 Counter Sync Value</a> <a href="#rbc">Timer Division</a> <a href="#rc0">GPIO Mode</a> <a href="#rc4">GPIO Latch Value1</a> <a href="#rc8">GPIO Latch Value2</a> <a href="#rcc">Timer Division Force</a></p>
+
+<section id="r0">
+  <h4>0x000 — Timer Clock Source</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_CS_2</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x5</td><td>[3: 0] cs_2</td></tr><tr><td><code>TIMER_CS_3</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0x5</td><td>[7: 4] cs_3</td></tr><tr><td><code>TIMER_CS_WDT</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0x1</td><td>[11: 8] cs_wdt</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>TIMER_TMR_RSV</code></td><td>23:16</td><td>8</td><td>rsvd</td><td>0x0</td><td>[23:16] tmr_rsv</td></tr><tr><td><code>TIMER_ID</code></td><td>31:24</td><td>8</td><td>r</td><td>0xa5</td><td>[31:24] ID</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — Timer2 Match Value 0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TMR2_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffffffff</td><td>[31: 0] tmr2_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — Timer2 Match Value 1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TMR2_1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffffffff</td><td>[31: 0] tmr2_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — Timer2 Match Value 2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TMR2_2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffffffff</td><td>[31: 0] tmr2_2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — Timer3 Match Value 0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TMR3_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffffffff</td><td>[31: 0] tmr3_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — Timer3 Match Value 1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TMR3_1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffffffff</td><td>[31: 0] tmr3_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — Timer3 Match Value 2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TMR3_2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffffffff</td><td>[31: 0] tmr3_2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — Timer2 Counter Value</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TCR2_CNT</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] tcr2_cnt</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — Timer3 Counter Value</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TCR3_CNT</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] tcr3_cnt</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r38">
+  <h4>0x038 — Timer2 Match Status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TSR2_0</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] tsr2_0</td></tr><tr><td><code>TIMER_TSR2_1</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] tsr2_1</td></tr><tr><td><code>TIMER_TSR2_2</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] tsr2_2</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c">
+  <h4>0x03C — Timer3 Match Status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TSR3_0</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] tsr3_0</td></tr><tr><td><code>TIMER_TSR3_1</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] tsr3_1</td></tr><tr><td><code>TIMER_TSR3_2</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] tsr3_2</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — Timer2 Match Interrupt Enable</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TIER2_0</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] tier2_0</td></tr><tr><td><code>TIMER_TIER2_1</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] tier2_1</td></tr><tr><td><code>TIMER_TIER2_2</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] tier2_2</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — Timer3 Match Interrupt Enable</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TIER3_0</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] tier3_0</td></tr><tr><td><code>TIMER_TIER3_1</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] tier3_1</td></tr><tr><td><code>TIMER_TIER3_2</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] tier3_2</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50">
+  <h4>0x050 — Timer2 Pre-Load Value</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TPLVR2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] tplvr2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r54">
+  <h4>0x054 — Timer3 Pre-Load Value</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TPLVR3</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] tplvr3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r5c">
+  <h4>0x05C — Timer2 Pre-Load Control</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TPLCR2</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] tplcr2</td></tr><tr><td><code>RESERVED_2_31</code></td><td>31:2</td><td>30</td><td>rsvd</td><td>0x0</td><td>[31: 2] reserved_2_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r60">
+  <h4>0x060 — Timer3 Pre-Load Control</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TPLCR3</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] tplcr3</td></tr><tr><td><code>RESERVED_2_31</code></td><td>31:2</td><td>30</td><td>rsvd</td><td>0x0</td><td>[31: 2] reserved_2_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r64">
+  <h4>0x064 — Watch-dog reset/interrupt Mode</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_WE</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] we</td></tr><tr><td><code>TIMER_WRIE</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] wrie</td></tr><tr><td><code>RESERVED_2_31</code></td><td>31:2</td><td>30</td><td>rsvd</td><td>0x0</td><td>[31: 2] reserved_2_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r68">
+  <h4>0x068 — Watch-dog Match Value</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_WMR</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xffff</td><td>[15: 0] wmr</td></tr><tr><td><code>TIMER_WDT_ALIGN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] wdt_align</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r6c">
+  <h4>0x06C — Watch-dog Counter Value</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_WDT_CNT</code></td><td>15:0</td><td>16</td><td>r</td><td>0x0</td><td>[15: 0] wdt_cnt</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r70">
+  <h4>0x070 — Watch-dog Reset Status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_WTS</code></td><td>0</td><td>1</td><td>w</td><td>0x0</td><td>[0] wts</td></tr><tr><td><code>RESERVED_1_31</code></td><td>31:1</td><td>31</td><td>rsvd</td><td>0x0</td><td>[31: 1] reserved_1_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r78">
+  <h4>0x078 — Timer2 Interrupt Clear</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TCLR2_0</code></td><td>0</td><td>1</td><td>w</td><td>0x0</td><td>[0] tclr2_0</td></tr><tr><td><code>TIMER_TCLR2_1</code></td><td>1</td><td>1</td><td>w</td><td>0x0</td><td>[1] tclr2_1</td></tr><tr><td><code>TIMER_TCLR2_2</code></td><td>2</td><td>1</td><td>w</td><td>0x0</td><td>[2] tclr2_2</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7c">
+  <h4>0x07C — Timer3 Interrupt Clear</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TCLR3_0</code></td><td>0</td><td>1</td><td>w</td><td>0x0</td><td>[0] tclr3_0</td></tr><tr><td><code>TIMER_TCLR3_1</code></td><td>1</td><td>1</td><td>w</td><td>0x0</td><td>[1] tclr3_1</td></tr><tr><td><code>TIMER_TCLR3_2</code></td><td>2</td><td>1</td><td>w</td><td>0x0</td><td>[2] tclr3_2</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r80">
+  <h4>0x080 — WDT Interrupt Clear</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_WICLR</code></td><td>0</td><td>1</td><td>w</td><td>0x0</td><td>[0] wiclr</td></tr><tr><td><code>RESERVED_1_31</code></td><td>31:1</td><td>31</td><td>rsvd</td><td>0x0</td><td>[31: 1] reserved_1_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r84">
+  <h4>0x084 — Timer Counter Enable/Clear</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>TIMER2_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] timer2_en</td></tr><tr><td><code>TIMER3_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] timer3_en</td></tr><tr><td><code>RESERVED_3_4</code></td><td>4:3</td><td>2</td><td>rsvd</td><td>0x0</td><td>[4: 3] reserved_3_4</td></tr><tr><td><code>TIMER_TCR2_CNT_CLR</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] tcr2_cnt_clr</td></tr><tr><td><code>TIMER_TCR3_CNT_CLR</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] tcr3_cnt_clr</td></tr><tr><td><code>RESERVED_7_31</code></td><td>31:7</td><td>25</td><td>rsvd</td><td>0x0</td><td>[31: 7] reserved_7_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r88">
+  <h4>0x088 — Timer Counter Mode</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>TIMER2_MODE</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] timer2_mode</td></tr><tr><td><code>TIMER3_MODE</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] timer3_mode</td></tr><tr><td><code>RESERVED_3_4</code></td><td>4:3</td><td>2</td><td>rsvd</td><td>0x0</td><td>[4: 3] reserved_3_4</td></tr><tr><td><code>TIMER2_ALIGN</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] timer2_align</td></tr><tr><td><code>TIMER3_ALIGN</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] timer3_align</td></tr><tr><td><code>RESERVED_7_31</code></td><td>31:7</td><td>25</td><td>rsvd</td><td>0x0</td><td>[31: 7] reserved_7_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r90">
+  <h4>0x090 — Timer2 Match Interrupt Mode</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TILR2_0</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] tilr2_0</td></tr><tr><td><code>TIMER_TILR2_1</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] tilr2_1</td></tr><tr><td><code>TIMER_TILR2_2</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] tilr2_2</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r94">
+  <h4>0x094 — Timer3 Match Interrupt Mode</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TILR3_0</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] tilr3_0</td></tr><tr><td><code>TIMER_TILR3_1</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] tilr3_1</td></tr><tr><td><code>TIMER_TILR3_2</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] tilr3_2</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r98">
+  <h4>0x098 — WDT Counter Reset</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_WCR</code></td><td>0</td><td>1</td><td>w</td><td>0x0</td><td>[0] wcr</td></tr><tr><td><code>RESERVED_1_31</code></td><td>31:1</td><td>31</td><td>rsvd</td><td>0x0</td><td>[31: 1] reserved_1_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r9c">
+  <h4>0x09C — WDT Access Key1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_WFAR</code></td><td>15:0</td><td>16</td><td>w</td><td>0x0</td><td>[15: 0] wfar</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra0">
+  <h4>0x0A0 — WDT Access Key2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_WSAR</code></td><td>15:0</td><td>16</td><td>w</td><td>0x0</td><td>[15: 0] wsar</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra8">
+  <h4>0x0A8 — Timer2 Counter Latch Value</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TCR2_CNT_LAT</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] tcr2_cnt_lat</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rac">
+  <h4>0x0AC — Timer3 Counter Latch Value</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TCR3_CNT_LAT</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] tcr3_cnt_lat</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rb4">
+  <h4>0x0B4 — Timer2 Counter Sync Value</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TCR2_CNT_SYNC</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] tcr2_cnt_sync</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rb8">
+  <h4>0x0B8 — Timer3 Counter Sync Value</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_TCR3_CNT_SYNC</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] tcr3_cnt_sync</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rbc">
+  <h4>0x0BC — Timer Division</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_7</code></td><td>7:0</td><td>8</td><td>rsvd</td><td>0x0</td><td>[7: 0] reserved_0_7</td></tr><tr><td><code>TIMER_TCDR2</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] tcdr2</td></tr><tr><td><code>TIMER_TCDR3</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] tcdr3</td></tr><tr><td><code>TIMER_WCDR</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] wcdr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc0">
+  <h4>0x0C0 — GPIO Mode</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>TIMER2_GPIO_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] timer2_gpio_en</td></tr><tr><td><code>RESERVED_2_4</code></td><td>4:2</td><td>3</td><td>rsvd</td><td>0x0</td><td>[4: 2] reserved_2_4</td></tr><tr><td><code>TIMER2_GPIO_INV</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] timer2_gpio_inv</td></tr><tr><td><code>TIMER3_GPIO_INV</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] timer3_gpio_inv</td></tr><tr><td><code>TIMER_WDT_GPIO_INV</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] wdt_gpio_inv</td></tr><tr><td><code>RESERVED_8_30</code></td><td>30:8</td><td>23</td><td>rsvd</td><td>0x0</td><td>[30: 8] reserved_8_30</td></tr><tr><td><code>TIMER_GPIO_LAT_OK</code></td><td>31</td><td>1</td><td>r</td><td>0x0</td><td>[31] gpio_lat_ok</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc4">
+  <h4>0x0C4 — GPIO Latch Value1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_GPIO_LAT1</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] gpio_lat1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc8">
+  <h4>0x0C8 — GPIO Latch Value2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>TIMER_GPIO_LAT2</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] gpio_lat2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rcc">
+  <h4>0x0CC — Timer Division Force</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>TIMER_TCDR2_FORCE</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] tcdr2_force</td></tr><tr><td><code>TIMER_TCDR3_FORCE</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] tcdr3_force</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>TIMER_WCDR_FORCE</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] wcdr_force</td></tr><tr><td><code>RESERVED_5_31</code></td><td>31:5</td><td>27</td><td>rsvd</td><td>0x0</td><td>[31: 5] reserved_5_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>timer_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

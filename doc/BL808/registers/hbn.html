@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HBN 休眠 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">HBN 休眠</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html" class="active">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>HBN 休眠</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>hbn_reg.h</code></div>
+  <div><strong>基址</strong>：HBN_BASE 0x2000f000</div>
+  <div><strong>寄存器数</strong>：24　<strong>位域数</strong>：125</div>
+  <div><strong>M1s 使用</strong>：深度休眠、LDO11、唤醒源。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/LowPower.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">HBN_CTL</a> <a href="#r4">HBN_TIME_L</a> <a href="#r8">HBN_TIME_H</a> <a href="#rc">RTC_TIME_L</a> <a href="#r10">RTC_TIME_H</a> <a href="#r14">HBN_IRQ_MODE</a> <a href="#r18">HBN_IRQ_STAT</a> <a href="#r1c">HBN_IRQ_CLR</a> <a href="#r20">HBN_PIR_CFG</a> <a href="#r24">HBN_PIR_VTH</a> <a href="#r28">HBN_PIR_INTERVAL</a> <a href="#r2c">HBN_BOR_CFG</a> <a href="#r30">HBN_GLB</a> <a href="#r34">HBN_SRAM</a> <a href="#r38">HBN_PAD_CTRL_0</a> <a href="#r3c">HBN_PAD_CTRL_1</a> <a href="#r100">HBN_RSV0</a> <a href="#r104">HBN_RSV1</a> <a href="#r108">HBN_RSV2</a> <a href="#r10c">HBN_RSV3</a> <a href="#r200">rc32k_ctrl0</a> <a href="#r204">xtal32k</a> <a href="#r208">rtc_rst_ctrl</a> <a href="#r20c">rtc_rst_ctrl2</a></p>
+
+<section id="r0">
+  <h4>0x000 — HBN_CTL</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_RTC_CTL</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x0</td><td>[3: 0] rtc_ctl</td></tr><tr><td><code>HBN_RTC_DLY_OPTION</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] rtc_dly_option</td></tr><tr><td><code>HBN_PU_LDO18IO_AON</code></td><td>5</td><td>1</td><td>r/w</td><td>0x1</td><td>[5] pu_ldo18io_aon</td></tr><tr><td><code>RESERVED_6</code></td><td>6</td><td>1</td><td>rsvd</td><td>0x0</td><td>[6] reserved_6</td></tr><tr><td><code>HBN_MODE</code></td><td>7</td><td>1</td><td>w</td><td>0x0</td><td>[7] hbn_mode</td></tr><tr><td><code>HBN_TRAP_MODE</code></td><td>8</td><td>1</td><td>r</td><td>0x0</td><td>[8] trap_mode</td></tr><tr><td><code>HBN_PWRDN_HBN_CORE</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] pwrdn_hbn_core</td></tr><tr><td><code>RESERVED_10_11</code></td><td>11:10</td><td>2</td><td>rsvd</td><td>0x0</td><td>[11:10] reserved_10_11</td></tr><tr><td><code>HBN_SW_RST</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] sw_rst</td></tr><tr><td><code>HBN_DIS_PWR_OFF_LDO11</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] hbn_dis_pwr_off_ldo11</td></tr><tr><td><code>HBN_DIS_PWR_OFF_LDO11_RT</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] hbn_dis_pwr_off_ldo11_rt</td></tr><tr><td><code>HBN_LDO11_RT_VOUT_SEL</code></td><td>18:15</td><td>4</td><td>r/w</td><td>0xa</td><td>[18:15] hbn_ldo11_rt_vout_sel</td></tr><tr><td><code>HBN_LDO11_AON_VOUT_SEL</code></td><td>22:19</td><td>4</td><td>r/w</td><td>0xa</td><td>[22:19] hbn_ldo11_aon_vout_sel</td></tr><tr><td><code>HBN_PU_DCDC_AON</code></td><td>23</td><td>1</td><td>r/w</td><td>0x1</td><td>[23] pu_dcdc_aon</td></tr><tr><td><code>HBN_PU_DCDC18_AON</code></td><td>24</td><td>1</td><td>r/w</td><td>0x1</td><td>[24] pu_dcdc18_aon</td></tr><tr><td><code>HBN_PWR_ON_OPTION</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] pwr_on_option</td></tr><tr><td><code>HBN_SRAM_SLP_OPTION</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] sram_slp_option</td></tr><tr><td><code>HBN_SRAM_SLP</code></td><td>27</td><td>1</td><td>r</td><td>0x0</td><td>[27] sram_slp</td></tr><tr><td><code>HBN_STATE</code></td><td>31:28</td><td>4</td><td>r</td><td>0x0</td><td>[31:28] hbn_state</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — HBN_TIME_L</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_TIME_L</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] hbn_time_l</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — HBN_TIME_H</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_TIME_H</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] hbn_time_h</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — RTC_TIME_L</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_RTC_TIME_LATCH_L</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] rtc_time_latch_l</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — RTC_TIME_H</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_RTC_TIME_LATCH_H</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] rtc_time_latch_h</td></tr><tr><td><code>RESERVED_8_30</code></td><td>30:8</td><td>23</td><td>rsvd</td><td>0x0</td><td>[30: 8] reserved_8_30</td></tr><tr><td><code>HBN_RTC_TIME_LATCH</code></td><td>31</td><td>1</td><td>w</td><td>0x0</td><td>[31] rtc_time_latch</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — HBN_IRQ_MODE</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_PIN_WAKEUP_MODE</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x5</td><td>[3: 0] hbn_pin_wakeup_mode</td></tr><tr><td><code>HBN_PIN_WAKEUP_MASK</code></td><td>12:4</td><td>9</td><td>r/w</td><td>0x0</td><td>[12: 4] hbn_pin_wakeup_mask</td></tr><tr><td><code>RESERVED_13_15</code></td><td>15:13</td><td>3</td><td>rsvd</td><td>0x0</td><td>[15:13] reserved_13_15</td></tr><tr><td><code>HBN_REG_EN_HW_PU_PD</code></td><td>16</td><td>1</td><td>r/w</td><td>0x1</td><td>[16] reg_en_hw_pu_pd</td></tr><tr><td><code>RESERVED_17</code></td><td>17</td><td>1</td><td>rsvd</td><td>0x0</td><td>[17] reserved_17</td></tr><tr><td><code>HBN_IRQ_BOR_EN</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] irq_bor_en</td></tr><tr><td><code>RESERVED_19</code></td><td>19</td><td>1</td><td>rsvd</td><td>0x0</td><td>[19] reserved_19</td></tr><tr><td><code>HBN_IRQ_ACOMP0_EN</code></td><td>21:20</td><td>2</td><td>r/w</td><td>0x0</td><td>[21:20] irq_acomp0_en</td></tr><tr><td><code>HBN_IRQ_ACOMP1_EN</code></td><td>23:22</td><td>2</td><td>r/w</td><td>0x0</td><td>[23:22] irq_acomp1_en</td></tr><tr><td><code>HBN_PIN_WAKEUP_SEL</code></td><td>26:24</td><td>3</td><td>r/w</td><td>0x3</td><td>[26:24] pin_wakeup_sel</td></tr><tr><td><code>HBN_PIN_WAKEUP_EN</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] pin_wakeup_en</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — HBN_IRQ_STAT</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_IRQ_STAT</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] irq_stat</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — HBN_IRQ_CLR</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_IRQ_CLR</code></td><td>31:0</td><td>32</td><td>w</td><td>0x0</td><td>[31: 0] irq_clr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — HBN_PIR_CFG</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_PIR_HPF_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] pir_hpf_sel</td></tr><tr><td><code>HBN_PIR_LPF_SEL</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] pir_lpf_sel</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>HBN_PIR_DIS</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x0</td><td>[5: 4] pir_dis</td></tr><tr><td><code>RESERVED_6</code></td><td>6</td><td>1</td><td>rsvd</td><td>0x0</td><td>[6] reserved_6</td></tr><tr><td><code>HBN_PIR_EN</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] pir_en</td></tr><tr><td><code>HBN_GPADC_CS</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] gpadc_cs</td></tr><tr><td><code>RESERVED_9_31</code></td><td>31:9</td><td>23</td><td>rsvd</td><td>0x0</td><td>[31: 9] reserved_9_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — HBN_PIR_VTH</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_PIR_VTH</code></td><td>13:0</td><td>14</td><td>r/w</td><td>0x3ff</td><td>[13: 0] pir_vth</td></tr><tr><td><code>RESERVED_14_31</code></td><td>31:14</td><td>18</td><td>rsvd</td><td>0x0</td><td>[31:14] reserved_14_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — HBN_PIR_INTERVAL</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_PIR_INTERVAL</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0xa3d</td><td>[11: 0] pir_interval</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — HBN_BOR_CFG</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_BOD_SEL</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] bod_sel</td></tr><tr><td><code>HBN_BOD_VTH</code></td><td>3:1</td><td>3</td><td>r/w</td><td>0x5</td><td>[3: 1] bod_vth</td></tr><tr><td><code>HBN_PU_BOD</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] pu_bod</td></tr><tr><td><code>HBN_R_BOD_OUT</code></td><td>5</td><td>1</td><td>r</td><td>0x0</td><td>[5] r_bod_out</td></tr><tr><td><code>RESERVED_6_31</code></td><td>31:6</td><td>26</td><td>rsvd</td><td>0x0</td><td>[31: 6] reserved_6_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — HBN_GLB</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_ROOT_CLK_SEL</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] hbn_root_clk_sel</td></tr><tr><td><code>HBN_UART_CLK_SEL</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] hbn_uart_clk_sel</td></tr><tr><td><code>HBN_F32K_SEL</code></td><td>4:3</td><td>2</td><td>r/w</td><td>0x0</td><td>[4: 3] hbn_f32k_sel</td></tr><tr><td><code>RESERVED_5_6</code></td><td>6:5</td><td>2</td><td>rsvd</td><td>0x0</td><td>[6: 5] reserved_5_6</td></tr><tr><td><code>HBN_RESET_EVENT</code></td><td>12:7</td><td>6</td><td>r</td><td>0x0</td><td>[12: 7] hbn_reset_event</td></tr><tr><td><code>HBN_CLR_RESET_EVENT</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] hbn_clr_reset_event</td></tr><tr><td><code>RESERVED_14</code></td><td>14</td><td>1</td><td>rsvd</td><td>0x0</td><td>[14] reserved_14</td></tr><tr><td><code>HBN_UART_CLK_SEL2</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] hbn_uart_clk_sel2</td></tr><tr><td><code>HBN_SW_LDO11SOC_VOUT_SEL_AON</code></td><td>19:16</td><td>4</td><td>r/w</td><td>0xa</td><td>[19:16] sw_ldo11soc_vout_sel_aon</td></tr><tr><td><code>RESERVED_20_23</code></td><td>23:20</td><td>4</td><td>rsvd</td><td>0x0</td><td>[23:20] reserved_20_23</td></tr><tr><td><code>HBN_SW_LDO11_RT_VOUT_SEL</code></td><td>27:24</td><td>4</td><td>r/w</td><td>0xa</td><td>[27:24] sw_ldo11_rt_vout_sel</td></tr><tr><td><code>HBN_SW_LDO11_AON_VOUT_SEL</code></td><td>31:28</td><td>4</td><td>r/w</td><td>0xa</td><td>[31:28] sw_ldo11_aon_vout_sel</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34">
+  <h4>0x034 — HBN_SRAM</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_5</code></td><td>5:0</td><td>6</td><td>rsvd</td><td>0x0</td><td>[5: 0] reserved_0_5</td></tr><tr><td><code>HBN_RETRAM_RET</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] retram_ret</td></tr><tr><td><code>HBN_RETRAM_SLP</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] retram_slp</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r38">
+  <h4>0x038 — HBN_PAD_CTRL_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_REG_AON_PAD_IE_SMT</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x0</td><td>[8: 0] reg_aon_pad_ie_smt</td></tr><tr><td><code>RESERVED_9</code></td><td>9</td><td>1</td><td>rsvd</td><td>0x0</td><td>[9] reserved_9</td></tr><tr><td><code>HBN_REG_AON_LED_SEL</code></td><td>18:10</td><td>9</td><td>r/w</td><td>0x0</td><td>[18:10] reg_aon_led_sel</td></tr><tr><td><code>RESERVED_19</code></td><td>19</td><td>1</td><td>rsvd</td><td>0x0</td><td>[19] reserved_19</td></tr><tr><td><code>HBN_REG_EN_AON_CTRL_GPIO</code></td><td>28:20</td><td>9</td><td>r/w</td><td>0x180</td><td>[28:20] reg_en_aon_ctrl_gpio</td></tr><tr><td><code>RESERVED_29_30</code></td><td>30:29</td><td>2</td><td>rsvd</td><td>0x0</td><td>[30:29] reserved_29_30</td></tr><tr><td><code>HBN_REG_AON_GPIO_ISO_MODE</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] reg_aon_gpio_iso_mode</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c">
+  <h4>0x03C — HBN_PAD_CTRL_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_REG_AON_PAD_OE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x0</td><td>[8: 0] reg_aon_pad_oe</td></tr><tr><td><code>RESERVED_9</code></td><td>9</td><td>1</td><td>rsvd</td><td>0x0</td><td>[9] reserved_9</td></tr><tr><td><code>HBN_REG_AON_PAD_PD</code></td><td>18:10</td><td>9</td><td>r/w</td><td>0x0</td><td>[18:10] reg_aon_pad_pd</td></tr><tr><td><code>RESERVED_19</code></td><td>19</td><td>1</td><td>rsvd</td><td>0x0</td><td>[19] reserved_19</td></tr><tr><td><code>HBN_REG_AON_PAD_PU</code></td><td>28:20</td><td>9</td><td>r/w</td><td>0x0</td><td>[28:20] reg_aon_pad_pu</td></tr><tr><td><code>RESERVED_29_31</code></td><td>31:29</td><td>3</td><td>rsvd</td><td>0x0</td><td>[31:29] reserved_29_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r100">
+  <h4>0x100 — HBN_RSV0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_RSV0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] HBN_RSV0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r104">
+  <h4>0x104 — HBN_RSV1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_RSV1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffffffff</td><td>[31: 0] HBN_RSV1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r108">
+  <h4>0x108 — HBN_RSV2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_RSV2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] HBN_RSV2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10c">
+  <h4>0x10C — HBN_RSV3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_RSV3</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffffffff</td><td>[31: 0] HBN_RSV3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r200">
+  <h4>0x200 — rc32k_ctrl0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_RC32K_CAL_DONE</code></td><td>0</td><td>1</td><td>r</td><td>0x1</td><td>[0] rc32k_cal_done</td></tr><tr><td><code>HBN_RC32K_RDY</code></td><td>1</td><td>1</td><td>r</td><td>0x1</td><td>[1] rc32k_rdy</td></tr><tr><td><code>HBN_RC32K_CAL_INPROGRESS</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] rc32k_cal_inprogress</td></tr><tr><td><code>HBN_RC32K_CAL_DIV</code></td><td>4:3</td><td>2</td><td>r/w</td><td>0x3</td><td>[4: 3] rc32k_cal_div</td></tr><tr><td><code>HBN_RC32K_CAL_PRECHARGE</code></td><td>5</td><td>1</td><td>r</td><td>0x0</td><td>[5] rc32k_cal_precharge</td></tr><tr><td><code>HBN_RC32K_DIG_CODE_FR_CAL</code></td><td>15:6</td><td>10</td><td>r</td><td>0x200</td><td>[15: 6] rc32k_dig_code_fr_cal</td></tr><tr><td><code>HBN_RC32K_VREF_DLY</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] rc32k_vref_dly</td></tr><tr><td><code>HBN_RC32K_ALLOW_CAL</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] rc32k_allow_cal</td></tr><tr><td><code>HBN_RC32K_EXT_CODE_EN</code></td><td>19</td><td>1</td><td>r/w</td><td>0x1</td><td>[19] rc32k_ext_code_en</td></tr><tr><td><code>HBN_RC32K_CAL_EN</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] rc32k_cal_en</td></tr><tr><td><code>HBN_PU_RC32K</code></td><td>21</td><td>1</td><td>r/w</td><td>0x1</td><td>[21] pu_rc32k</td></tr><tr><td><code>HBN_RC32K_CODE_FR_EXT</code></td><td>31:22</td><td>10</td><td>r/w</td><td>0x12c</td><td>[31:22] rc32k_code_fr_ext</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r204">
+  <h4>0x204 — xtal32k</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_1</code></td><td>1:0</td><td>2</td><td>rsvd</td><td>0x0</td><td>[1: 0] reserved_0_1</td></tr><tr><td><code>HBN_XTAL32K_EXT_SEL</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] xtal32k_ext_sel</td></tr><tr><td><code>HBN_XTAL32K_AMP_CTRL</code></td><td>4:3</td><td>2</td><td>r/w</td><td>0x1</td><td>[4: 3] xtal32k_amp_ctrl</td></tr><tr><td><code>HBN_XTAL32K_REG</code></td><td>6:5</td><td>2</td><td>r/w</td><td>0x1</td><td>[6: 5] xtal32k_reg</td></tr><tr><td><code>HBN_XTAL32K_OUTBUF_STRE</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] xtal32k_outbuf_stre</td></tr><tr><td><code>HBN_XTAL32K_OTF_SHORT</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] xtal32k_otf_short</td></tr><tr><td><code>HBN_XTAL32K_INV_STRE</code></td><td>10:9</td><td>2</td><td>r/w</td><td>0x1</td><td>[10: 9] xtal32k_inv_stre</td></tr><tr><td><code>HBN_XTAL32K_CAPBANK</code></td><td>16:11</td><td>6</td><td>r/w</td><td>0x20</td><td>[16:11] xtal32k_capbank</td></tr><tr><td><code>HBN_XTAL32K_AC_CAP_SHORT</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] xtal32k_ac_cap_short</td></tr><tr><td><code>HBN_PU_XTAL32K_BUF</code></td><td>18</td><td>1</td><td>r/w</td><td>0x1</td><td>[18] pu_xtal32k_buf</td></tr><tr><td><code>HBN_PU_XTAL32K</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] pu_xtal32k</td></tr><tr><td><code>HBN_XTAL32K_HIZ_EN</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] xtal32k_hiz_en</td></tr><tr><td><code>RESERVED_21</code></td><td>21</td><td>1</td><td>rsvd</td><td>0x0</td><td>[21] reserved_21</td></tr><tr><td><code>HBN_DTEN_XTAL32K</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] dten_xtal32k</td></tr><tr><td><code>HBN_TEN_XTAL32K</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] ten_xtal32k</td></tr><tr><td><code>HBN_F32K_SEL_RTC</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] f32k_sel_rtc</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r208">
+  <h4>0x208 — rtc_rst_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_RTC_RST_WAIT_CNT_RTC</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x3c00</td><td>[15: 0] rtc_rst_wait_cnt_rtc</td></tr><tr><td><code>HBN_RTC_RST_REFDIV_RTC</code></td><td>18:16</td><td>3</td><td>r/w</td><td>0x4</td><td>[18:16] rtc_rst_refdiv_rtc</td></tr><tr><td><code>HBN_RTC_RST_CTRL_MISC</code></td><td>31:19</td><td>13</td><td>r/w</td><td>0xa12</td><td>[31:19] rtc_rst_ctrl_misc</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20c">
+  <h4>0x20C — rtc_rst_ctrl2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>HBN_RTC_RESV</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] rtc_resv</td></tr><tr><td><code>HBN_REG_EN_HW_PU_RC32K</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] reg_en_hw_pu_rc32k</td></tr><tr><td><code>RESERVED_9_31</code></td><td>31:9</td><td>23</td><td>rsvd</td><td>0x0</td><td>[31: 9] reserved_9_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>hbn_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

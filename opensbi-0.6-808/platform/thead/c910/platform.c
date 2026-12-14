@@ -89,10 +89,14 @@ static int c910_early_init(bool cold_boot)
 		tmp = readl((void *)(0x200008e4));
 		//writel(0x00401502, (void *)0x200008e4); //IO8, TXD
 		//writel(0x00401517, (void *)0x200008d8); //IO5, RXD
-		//writel(0x00401502, (void *)0x20000904); //IO16, TXD
-		//writel(0x00401517, (void *)0x20000908); //IO17, RXD
-		writel(0x00401502, (void *)0x20000964); //IO40, TXD
-		writel(0x00401517, (void *)0x20000968); //IO41, RXD
+		writel(0x00401502, (void *)0x20000904); //IO16, TXD
+		writel(0x00401517, (void *)0x20000908); //IO17, RXD
+		/*
+		 * E907 boot muxed IO40/IO41 to UART3 (func 21). Switch them to GPIO
+		 * (func 11) so IO41 does not conflict with IO17 on UART3 RXD.
+		 */
+		writel(0x00000b02, (void *)0x20000964); //IO40, GPIO (CAM_PWDN)
+		writel(0x00000b02, (void *)0x20000968); //IO41, GPIO (CAM_RST)
 		//UART_IntMask(UART_DBG_ID, UART_INT_ALL, MASK);
 		tmp = readl((void *)(BFLB_CONSOLE_BASE + UART_INT_MASK_OFFSET));
 		tmp |= 0xfff;

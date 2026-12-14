@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UART 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">UART</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html" class="active">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>UART</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>uart_reg.h</code></div>
+  <div><strong>基址</strong>：UART0 0x2000a000 · UART1 0x2000a100 · UART2 0x2000aa00 · UART3 0x30002000</div>
+  <div><strong>寄存器数</strong>：25　<strong>位域数</strong>：132</div>
+  <div><strong>M1s 使用</strong>：C906 控制台 UART3（GPIO40/41）；MCU 侧 UART0 常作 E907 log。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/UART.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">utx_config</a> <a href="#r4">urx_config</a> <a href="#r8">uart_bit_prd</a> <a href="#rc">data_config</a> <a href="#r10">utx_ir_position</a> <a href="#r14">urx_ir_position</a> <a href="#r18">urx_rto_timer</a> <a href="#r1c">uart_sw_mode</a> <a href="#r20">UART interrupt status</a> <a href="#r24">UART interrupt mask</a> <a href="#r28">UART interrupt clear</a> <a href="#r2c">UART interrupt enable</a> <a href="#r30">uart_status</a> <a href="#r34">sts_urx_abr_prd</a> <a href="#r38">urx_abr_prd_b01</a> <a href="#r3c">urx_abr_prd_b23</a> <a href="#r40">urx_abr_prd_b45</a> <a href="#r44">urx_abr_prd_b67</a> <a href="#r48">urx_abr_pw_tol</a> <a href="#r50">urx_bcr_int_cfg</a> <a href="#r54">utx_rs485_cfg</a> <a href="#r80">uart_fifo_config_0</a> <a href="#r84">uart_fifo_config_1</a> <a href="#r88">uart_fifo_wdata</a> <a href="#r8c">uart_fifo_rdata</a></p>
+
+<section id="r0">
+  <h4>0x000 — utx_config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_CR_UTX_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] cr_utx_en</td></tr><tr><td><code>UART_CR_UTX_CTS_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] cr_utx_cts_en</td></tr><tr><td><code>UART_CR_UTX_FRM_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] cr_utx_frm_en</td></tr><tr><td><code>UART_CR_UTX_LIN_EN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] cr_utx_lin_en</td></tr><tr><td><code>UART_CR_UTX_PRT_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] cr_utx_prt_en</td></tr><tr><td><code>UART_CR_UTX_PRT_SEL</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] cr_utx_prt_sel</td></tr><tr><td><code>UART_CR_UTX_IR_EN</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] cr_utx_ir_en</td></tr><tr><td><code>UART_CR_UTX_IR_INV</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] cr_utx_ir_inv</td></tr><tr><td><code>UART_CR_UTX_BIT_CNT_D</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x7</td><td>[10: 8] cr_utx_bit_cnt_d</td></tr><tr><td><code>UART_CR_UTX_BIT_CNT_P</code></td><td>12:11</td><td>2</td><td>r/w</td><td>0x1</td><td>[12:11] cr_utx_bit_cnt_p</td></tr><tr><td><code>UART_CR_UTX_BIT_CNT_B</code></td><td>15:13</td><td>3</td><td>r/w</td><td>0x4</td><td>[15:13] cr_utx_bit_cnt_b</td></tr><tr><td><code>UART_CR_UTX_LEN</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] cr_utx_len</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — urx_config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_CR_URX_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] cr_urx_en</td></tr><tr><td><code>UART_CR_URX_ABR_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] cr_urx_abr_en</td></tr><tr><td><code>RESERVED_2</code></td><td>2</td><td>1</td><td>rsvd</td><td>0x0</td><td>[2] reserved_2</td></tr><tr><td><code>UART_CR_URX_LIN_EN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] cr_urx_lin_en</td></tr><tr><td><code>UART_CR_URX_PRT_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] cr_urx_prt_en</td></tr><tr><td><code>UART_CR_URX_PRT_SEL</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] cr_urx_prt_sel</td></tr><tr><td><code>UART_CR_URX_IR_EN</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] cr_urx_ir_en</td></tr><tr><td><code>UART_CR_URX_IR_INV</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] cr_urx_ir_inv</td></tr><tr><td><code>UART_CR_URX_BIT_CNT_D</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x7</td><td>[10: 8] cr_urx_bit_cnt_d</td></tr><tr><td><code>UART_CR_URX_DEG_EN</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] cr_urx_deg_en</td></tr><tr><td><code>UART_CR_URX_DEG_CNT</code></td><td>15:12</td><td>4</td><td>r/w</td><td>0x0</td><td>[15:12] cr_urx_deg_cnt</td></tr><tr><td><code>UART_CR_URX_LEN</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] cr_urx_len</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — uart_bit_prd</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_CR_UTX_BIT_PRD</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xff</td><td>[15: 0] cr_utx_bit_prd</td></tr><tr><td><code>UART_CR_URX_BIT_PRD</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0xff</td><td>[31:16] cr_urx_bit_prd</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — data_config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_CR_UART_BIT_INV</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] cr_uart_bit_inv</td></tr><tr><td><code>RESERVED_1_31</code></td><td>31:1</td><td>31</td><td>rsvd</td><td>0x0</td><td>[31: 1] reserved_1_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — utx_ir_position</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_CR_UTX_IR_POS_S</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x70</td><td>[15: 0] cr_utx_ir_pos_s</td></tr><tr><td><code>UART_CR_UTX_IR_POS_P</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x9f</td><td>[31:16] cr_utx_ir_pos_p</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — urx_ir_position</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_CR_URX_IR_POS_S</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x6f</td><td>[15: 0] cr_urx_ir_pos_s</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — urx_rto_timer</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_CR_URX_RTO_VALUE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xf</td><td>[7: 0] cr_urx_rto_value</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — uart_sw_mode</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_CR_UTX_TXD_SW_MODE</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] cr_utx_txd_sw_mode</td></tr><tr><td><code>UART_CR_UTX_TXD_SW_VAL</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] cr_utx_txd_sw_val</td></tr><tr><td><code>UART_CR_URX_RTS_SW_MODE</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] cr_urx_rts_sw_mode</td></tr><tr><td><code>UART_CR_URX_RTS_SW_VAL</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] cr_urx_rts_sw_val</td></tr><tr><td><code>RESERVED_4_31</code></td><td>31:4</td><td>28</td><td>rsvd</td><td>0x0</td><td>[31: 4] reserved_4_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — UART interrupt status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_UTX_END_INT</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] utx_end_int</td></tr><tr><td><code>UART_URX_END_INT</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] urx_end_int</td></tr><tr><td><code>UART_UTX_FRDY_INT</code></td><td>2</td><td>1</td><td>r</td><td>0x1</td><td>[2] utx_frdy_int</td></tr><tr><td><code>UART_URX_FRDY_INT</code></td><td>3</td><td>1</td><td>r</td><td>0x0</td><td>[3] urx_frdy_int</td></tr><tr><td><code>UART_URX_RTO_INT</code></td><td>4</td><td>1</td><td>r</td><td>0x0</td><td>[4] urx_rto_int</td></tr><tr><td><code>UART_URX_PCE_INT</code></td><td>5</td><td>1</td><td>r</td><td>0x0</td><td>[5] urx_pce_int</td></tr><tr><td><code>UART_UTX_FER_INT</code></td><td>6</td><td>1</td><td>r</td><td>0x0</td><td>[6] utx_fer_int</td></tr><tr><td><code>UART_URX_FER_INT</code></td><td>7</td><td>1</td><td>r</td><td>0x0</td><td>[7] urx_fer_int</td></tr><tr><td><code>UART_URX_LSE_INT</code></td><td>8</td><td>1</td><td>r</td><td>0x0</td><td>[8] urx_lse_int</td></tr><tr><td><code>UART_URX_BCR_INT</code></td><td>9</td><td>1</td><td>r</td><td>0x0</td><td>[9] urx_bcr_int</td></tr><tr><td><code>UART_URX_ADS_INT</code></td><td>10</td><td>1</td><td>r</td><td>0x0</td><td>[10] urx_ads_int</td></tr><tr><td><code>UART_URX_AD5_INT</code></td><td>11</td><td>1</td><td>r</td><td>0x0</td><td>[11] urx_ad5_int</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — UART interrupt mask</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_CR_UTX_END_MASK</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] cr_utx_end_mask</td></tr><tr><td><code>UART_CR_URX_END_MASK</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] cr_urx_end_mask</td></tr><tr><td><code>UART_CR_UTX_FRDY_MASK</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] cr_utx_frdy_mask</td></tr><tr><td><code>UART_CR_URX_FRDY_MASK</code></td><td>3</td><td>1</td><td>r/w</td><td>0x1</td><td>[3] cr_urx_frdy_mask</td></tr><tr><td><code>UART_CR_URX_RTO_MASK</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] cr_urx_rto_mask</td></tr><tr><td><code>UART_CR_URX_PCE_MASK</code></td><td>5</td><td>1</td><td>r/w</td><td>0x1</td><td>[5] cr_urx_pce_mask</td></tr><tr><td><code>UART_CR_UTX_FER_MASK</code></td><td>6</td><td>1</td><td>r/w</td><td>0x1</td><td>[6] cr_utx_fer_mask</td></tr><tr><td><code>UART_CR_URX_FER_MASK</code></td><td>7</td><td>1</td><td>r/w</td><td>0x1</td><td>[7] cr_urx_fer_mask</td></tr><tr><td><code>UART_CR_URX_LSE_MASK</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] cr_urx_lse_mask</td></tr><tr><td><code>UART_CR_URX_BCR_MASK</code></td><td>9</td><td>1</td><td>r/w</td><td>0x1</td><td>[9] cr_urx_bcr_mask</td></tr><tr><td><code>UART_CR_URX_ADS_MASK</code></td><td>10</td><td>1</td><td>r/w</td><td>0x1</td><td>[10] cr_urx_ads_mask</td></tr><tr><td><code>UART_CR_URX_AD5_MASK</code></td><td>11</td><td>1</td><td>r/w</td><td>0x1</td><td>[11] cr_urx_ad5_mask</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — UART interrupt clear</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_CR_UTX_END_CLR</code></td><td>0</td><td>1</td><td>w1c</td><td>0x0</td><td>[0] cr_utx_end_clr</td></tr><tr><td><code>UART_CR_URX_END_CLR</code></td><td>1</td><td>1</td><td>w1c</td><td>0x0</td><td>[1] cr_urx_end_clr</td></tr><tr><td><code>RSVD_2</code></td><td>2</td><td>1</td><td>rsvd</td><td>0x0</td><td>[2] rsvd_2</td></tr><tr><td><code>RSVD_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] rsvd_3</td></tr><tr><td><code>UART_CR_URX_RTO_CLR</code></td><td>4</td><td>1</td><td>w1c</td><td>0x0</td><td>[4] cr_urx_rto_clr</td></tr><tr><td><code>UART_CR_URX_PCE_CLR</code></td><td>5</td><td>1</td><td>w1c</td><td>0x0</td><td>[5] cr_urx_pce_clr</td></tr><tr><td><code>RSVD_6</code></td><td>6</td><td>1</td><td>rsvd</td><td>0x0</td><td>[6] rsvd_6</td></tr><tr><td><code>RSVD_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] rsvd_7</td></tr><tr><td><code>UART_CR_URX_LSE_CLR</code></td><td>8</td><td>1</td><td>w1c</td><td>0x0</td><td>[8] cr_urx_lse_clr</td></tr><tr><td><code>UART_CR_URX_BCR_CLR</code></td><td>9</td><td>1</td><td>w1c</td><td>0x0</td><td>[9] cr_urx_bcr_clr</td></tr><tr><td><code>UART_CR_URX_ADS_CLR</code></td><td>10</td><td>1</td><td>w1c</td><td>0x0</td><td>[10] cr_urx_ads_clr</td></tr><tr><td><code>UART_CR_URX_AD5_CLR</code></td><td>11</td><td>1</td><td>w1c</td><td>0x0</td><td>[11] cr_urx_ad5_clr</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — UART interrupt enable</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_CR_UTX_END_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] cr_utx_end_en</td></tr><tr><td><code>UART_CR_URX_END_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] cr_urx_end_en</td></tr><tr><td><code>UART_CR_UTX_FRDY_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] cr_utx_frdy_en</td></tr><tr><td><code>UART_CR_URX_FRDY_EN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x1</td><td>[3] cr_urx_frdy_en</td></tr><tr><td><code>UART_CR_URX_RTO_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] cr_urx_rto_en</td></tr><tr><td><code>UART_CR_URX_PCE_EN</code></td><td>5</td><td>1</td><td>r/w</td><td>0x1</td><td>[5] cr_urx_pce_en</td></tr><tr><td><code>UART_CR_UTX_FER_EN</code></td><td>6</td><td>1</td><td>r/w</td><td>0x1</td><td>[6] cr_utx_fer_en</td></tr><tr><td><code>UART_CR_URX_FER_EN</code></td><td>7</td><td>1</td><td>r/w</td><td>0x1</td><td>[7] cr_urx_fer_en</td></tr><tr><td><code>UART_CR_URX_LSE_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] cr_urx_lse_en</td></tr><tr><td><code>UART_CR_URX_BCR_EN</code></td><td>9</td><td>1</td><td>r/w</td><td>0x1</td><td>[9] cr_urx_bcr_en</td></tr><tr><td><code>UART_CR_URX_ADS_EN</code></td><td>10</td><td>1</td><td>r/w</td><td>0x1</td><td>[10] cr_urx_ads_en</td></tr><tr><td><code>UART_CR_URX_AD5_EN</code></td><td>11</td><td>1</td><td>r/w</td><td>0x1</td><td>[11] cr_urx_ad5_en</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — uart_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_STS_UTX_BUS_BUSY</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] sts_utx_bus_busy</td></tr><tr><td><code>UART_STS_URX_BUS_BUSY</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] sts_urx_bus_busy</td></tr><tr><td><code>RESERVED_2_31</code></td><td>31:2</td><td>30</td><td>rsvd</td><td>0x0</td><td>[31: 2] reserved_2_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34">
+  <h4>0x034 — sts_urx_abr_prd</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_STS_URX_ABR_PRD_START</code></td><td>15:0</td><td>16</td><td>r</td><td>0x0</td><td>[15: 0] sts_urx_abr_prd_start</td></tr><tr><td><code>UART_STS_URX_ABR_PRD_0X55</code></td><td>31:16</td><td>16</td><td>r</td><td>0x0</td><td>[31:16] sts_urx_abr_prd_0x55</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r38">
+  <h4>0x038 — urx_abr_prd_b01</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_STS_URX_ABR_PRD_BIT0</code></td><td>15:0</td><td>16</td><td>r</td><td>0x0</td><td>[15: 0] sts_urx_abr_prd_bit0</td></tr><tr><td><code>UART_STS_URX_ABR_PRD_BIT1</code></td><td>31:16</td><td>16</td><td>r</td><td>0x0</td><td>[31:16] sts_urx_abr_prd_bit1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c">
+  <h4>0x03C — urx_abr_prd_b23</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_STS_URX_ABR_PRD_BIT2</code></td><td>15:0</td><td>16</td><td>r</td><td>0x0</td><td>[15: 0] sts_urx_abr_prd_bit2</td></tr><tr><td><code>UART_STS_URX_ABR_PRD_BIT3</code></td><td>31:16</td><td>16</td><td>r</td><td>0x0</td><td>[31:16] sts_urx_abr_prd_bit3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — urx_abr_prd_b45</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_STS_URX_ABR_PRD_BIT4</code></td><td>15:0</td><td>16</td><td>r</td><td>0x0</td><td>[15: 0] sts_urx_abr_prd_bit4</td></tr><tr><td><code>UART_STS_URX_ABR_PRD_BIT5</code></td><td>31:16</td><td>16</td><td>r</td><td>0x0</td><td>[31:16] sts_urx_abr_prd_bit5</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — urx_abr_prd_b67</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_STS_URX_ABR_PRD_BIT6</code></td><td>15:0</td><td>16</td><td>r</td><td>0x0</td><td>[15: 0] sts_urx_abr_prd_bit6</td></tr><tr><td><code>UART_STS_URX_ABR_PRD_BIT7</code></td><td>31:16</td><td>16</td><td>r</td><td>0x0</td><td>[31:16] sts_urx_abr_prd_bit7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — urx_abr_pw_tol</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_CR_URX_ABR_PW_TOL</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x3</td><td>[7: 0] cr_urx_abr_pw_tol</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50">
+  <h4>0x050 — urx_bcr_int_cfg</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_CR_URX_BCR_VALUE</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xffff</td><td>[15: 0] cr_urx_bcr_value</td></tr><tr><td><code>UART_STS_URX_BCR_COUNT</code></td><td>31:16</td><td>16</td><td>r</td><td>0x0</td><td>[31:16] sts_urx_bcr_count</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r54">
+  <h4>0x054 — utx_rs485_cfg</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_CR_UTX_RS485_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] cr_utx_rs485_en</td></tr><tr><td><code>UART_CR_UTX_RS485_POL</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] cr_utx_rs485_pol</td></tr><tr><td><code>RESERVED_2_31</code></td><td>31:2</td><td>30</td><td>rsvd</td><td>0x0</td><td>[31: 2] reserved_2_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r80">
+  <h4>0x080 — uart_fifo_config_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_DMA_TX_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] uart_dma_tx_en</td></tr><tr><td><code>UART_DMA_RX_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] uart_dma_rx_en</td></tr><tr><td><code>UART_TX_FIFO_CLR</code></td><td>2</td><td>1</td><td>w1c</td><td>0x0</td><td>[2] tx_fifo_clr</td></tr><tr><td><code>UART_RX_FIFO_CLR</code></td><td>3</td><td>1</td><td>w1c</td><td>0x0</td><td>[3] rx_fifo_clr</td></tr><tr><td><code>UART_TX_FIFO_OVERFLOW</code></td><td>4</td><td>1</td><td>r</td><td>0x0</td><td>[4] tx_fifo_overflow</td></tr><tr><td><code>UART_TX_FIFO_UNDERFLOW</code></td><td>5</td><td>1</td><td>r</td><td>0x0</td><td>[5] tx_fifo_underflow</td></tr><tr><td><code>UART_RX_FIFO_OVERFLOW</code></td><td>6</td><td>1</td><td>r</td><td>0x0</td><td>[6] rx_fifo_overflow</td></tr><tr><td><code>UART_RX_FIFO_UNDERFLOW</code></td><td>7</td><td>1</td><td>r</td><td>0x0</td><td>[7] rx_fifo_underflow</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r84">
+  <h4>0x084 — uart_fifo_config_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_TX_FIFO_CNT</code></td><td>5:0</td><td>6</td><td>r</td><td>0x20</td><td>[5: 0] tx_fifo_cnt</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>UART_RX_FIFO_CNT</code></td><td>13:8</td><td>6</td><td>r</td><td>0x0</td><td>[13: 8] rx_fifo_cnt</td></tr><tr><td><code>RESERVED_14_15</code></td><td>15:14</td><td>2</td><td>rsvd</td><td>0x0</td><td>[15:14] reserved_14_15</td></tr><tr><td><code>UART_TX_FIFO_TH</code></td><td>20:16</td><td>5</td><td>r/w</td><td>0x0</td><td>[20:16] tx_fifo_th</td></tr><tr><td><code>RESERVED_21_23</code></td><td>23:21</td><td>3</td><td>rsvd</td><td>0x0</td><td>[23:21] reserved_21_23</td></tr><tr><td><code>UART_RX_FIFO_TH</code></td><td>28:24</td><td>5</td><td>r/w</td><td>0x0</td><td>[28:24] rx_fifo_th</td></tr><tr><td><code>RESERVED_29_31</code></td><td>31:29</td><td>3</td><td>rsvd</td><td>0x0</td><td>[31:29] reserved_29_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r88">
+  <h4>0x088 — uart_fifo_wdata</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_FIFO_WDATA</code></td><td>7:0</td><td>8</td><td>w</td><td>x</td><td>[7: 0] uart_fifo_wdata</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8c">
+  <h4>0x08C — uart_fifo_rdata</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>UART_FIFO_RDATA</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] uart_fifo_rdata</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>uart_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

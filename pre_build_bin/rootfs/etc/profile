@@ -8,6 +8,12 @@ echo "Processing /etc/profile ... "
 echo "Set search library path in /etc/profile"
 export LD_LIBRARY_PATH=/lib:/usr/lib
 
+# Local timezone (OSD / date). /etc/TZ alone is not always honored by glibc.
+if [ -z "$TZ" ] && [ -f /etc/TZ ]; then
+	TZ=$(cat /etc/TZ)
+	export TZ
+fi
+
 # host name
 HOSTNAME=`/bin/hostname`
 export HOSTNAME

@@ -13,10 +13,10 @@
 | `Boot2` | `0x000000` | `0x00DFFF` | 56 KB | 1 | 二级引导程序 |
 | `PT0` | `0x00E000` | `0x00EFFF` | 4 KB | - | 主分区表 |
 | `PT1` | `0x00F000` | `0x00FFFF` | 4 KB | - | 备份分区表 |
-| `FW` (Slot 0) | `0x010000` | `0x0D7FFF` | 800 KB (`0xC8000`) | 1 | E907 (M0) RTOS 固件 A 槽 `out/e907_rtos_m0.bin`（当前约 457 KB，含 Wi-Fi / lwIP / xram_net / 直收 OTA / Rescue） |
-| `FW` (Slot 1) | `0x0D8000` | `0x19FFFF` | 800 KB (`0xC8000`) | 1 | E907 (M0) RTOS 固件 B 槽（A/B 双槽自升级用，支持升级与降级） |
-| `D0FW` | `0x1A0000` | `0x1BFFFF` | 128 KB (`0x20000`) | 1 | C906 (D0) 引导程序 `out/low_load_bl808_d0.bin`（启动时由 E907 搬运至 PSRAM `0x53000000` 运行，与 XIP 偏移解耦） |
-| `media` | `0x1C0000` | `0xFDFFFF` | 14,464 KB (14.125 MB) | 0 | Linux 整合镜像 `out/whole_img_d0.bin`（OpenSBI + DTB + Kernel + initramfs，当前约 10.12 MB）；同时为 **C906 OTA 刷写目标区** |
+| `FW` (Slot 0) | `0x010000` | `0x10FFFF` | 1 MB (`0x100000`) | 1 | E907 (M0) RTOS 固件 A 槽 `out/e907_rtos_m0.bin` / `bl808_e907_rtos/build_out/app.bin` |
+| `FW` (Slot 1) | `0x110000` | `0x20FFFF` | 1 MB (`0x100000`) | 1 | E907 (M0) RTOS 固件 B 槽（A/B 双槽自升级） |
+| `D0FW` | `0x210000` | `0x22FFFF` | 128 KB (`0x20000`) | 1 | C906 (D0) 引导程序 `out/low_load_bl808_d0.bin`（启动时由 E907 搬运至 PSRAM `0x53000000` 运行） |
+| `media` | `0x230000` | `0xFDFFFF` | 13,888 KB (`0xDB0000` ≈ 13.56 MB) | 0 | Linux 整合镜像 `out/whole_img_d0.bin`；**C906 OTA 刷写目标区**（PSRAM 暂存仍限 12 MB） |
 | `factory` | `0xFE0000` | `0xFEFFFF` | 64 KB | 0 | 射频校准/出厂数据（**OTA 禁止擦写**） |
 | `para` | `0xFF0000` | `0xFFFFFF` | 64 KB | 0 | 系统参数区（**OTA 禁止擦写**），采用双 4 KB 扇区 A/B 乒乓写入防止掉电损坏 |
 
@@ -69,8 +69,8 @@
            |                                                  |
            |   OTA 镜像暂存区 (12 MB, 0x00C00000)              |
            |   - E907 直收 HTTP 服务器写入新镜像               |
-           |   - C906 镜像校验 CRC32 后刷写至 Flash 0x1C0000   |
-           |   - E907 镜像刷写至非活跃 FW 槽 (0x010000/0x0D8000)|
+           |   - C906 镜像校验 CRC32 后刷写至 Flash 0x230000   |
+           |   - E907 镜像刷写至非活跃 FW 槽 (0x010000/0x110000)|
            |                                                  |
 0x53E00000 +--------------------------------------------------+
            |   E907 ram_psram + OpenSBI (2 MB, 0x00200000)    |
@@ -83,13 +83,13 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Linux Main RAM | `0x50000000` | `0x530FFFFF` | 49 MB | C906 (D0) | 设备树 `memory@0` 声明的可用内存（其中 `0x53000000 ~ 0x5301FFFF` 在 Linux 启动前暂作 `low_load_bl808_d0` 运行区） |
 | Guard Gap | `0x53100000` | `0x531FFFFF` | 1 MB | 保留 | Linux 与 OTA 缓冲区之间的安全隔离带 |
-| OTA Staging | `0x53200000` | `0x53DFFFFF` | 12 MB | E907 写 / 读 | `M1S_OTA_PSRAM_BASE`，最大支持 12 MB 的 `whole_img_d0.bin` 或 800 KB 的 `e907_rtos_m0.bin` |
+| OTA Staging | `0x53200000` | `0x53DFFFFF` | 12 MB | E907 写 / 读 | `M1S_OTA_PSRAM_BASE`，最大支持 12 MB 的 `whole_img_d0.bin` 或 1 MB 的 `e907_rtos_m0.bin` |
 | E907 + OpenSBI | `0x53E00000` | `0x53FFFFFF` | 2 MB | E907 (M0) / OpenSBI | `bl808_flash.ld` 中的 `ram_psram`，存放 Wi-Fi / lwIP / FreeRTOS 运行段 |
 
 ---
 
 ## 四、关键安全边界与注意事项
 
-1. **OTA 刷写上限**：`media` 分区为 14.125 MB，但 PSRAM OTA 暂存区为 **12 MB**，因此 `out/whole_img_d0.bin` 体积须控制在 **12 MB 以内**（当前约 10.12 MB，余量约 1.88 MB）；E907 固件须控制在 **800 KB 以内**（当前约 457 KB）。
-2. **保护区隔离**：C906 OTA 逻辑硬性限制写入范围为 `0x1C0000 ~ 0xFE0000`；E907 A/B 自升级仅写入非活跃 `FW` 槽（`0x010000` 或 `0x0D8000`）并在校验通过后切换分区表，绝不触碰 `Boot2`、`D0FW`、`factory` 和 `para`。
+1. **OTA 刷写上限**：`media` 分区为 `0xDB0000`（≈13.56 MB），但 PSRAM OTA 暂存区为 **12 MB**，因此 `out/whole_img_d0.bin` 体积须控制在 **12 MB 以内**；E907 固件须控制在 **1 MB** 以内。
+2. **保护区隔离**：C906 OTA 逻辑硬性限制写入范围为 `0x230000 ~ 0xFE0000`；E907 A/B 自升级仅写入非活跃 `FW` 槽（`0x010000` 或 `0x110000`）并在校验通过后切换分区表，绝不触碰 `Boot2`、`D0FW`、`factory` 和 `para`。
 3. **双核内存边界**：Linux 设备树 `memory@0` 止于 `0x53100000`，确保不会覆盖 `0x53200000` 的 OTA 暂存区和 `0x53E00000` 的 E907 运行区。

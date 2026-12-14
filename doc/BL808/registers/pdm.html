@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDM 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">PDM</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html" class="active">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>PDM</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>pdm_reg.h</code></div>
+  <div><strong>基址</strong>：PDM0_BASE</div>
+  <div><strong>寄存器数</strong>：18　<strong>位域数</strong>：108</div>
+  <div><strong>M1s 使用</strong>：数字麦。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/PDM.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#rc00">audpdm_top</a> <a href="#rc04">audpdm_itf</a> <a href="#rc08">pdm_adc_0</a> <a href="#rc0c">pdm_adc_1</a> <a href="#rc10">pdm_dac_0</a> <a href="#rc1c">pdm_pdm_0</a> <a href="#rc20">pdm_rsvd0</a> <a href="#rc24">pdm_dbg_0</a> <a href="#rc28">pdm_dbg_1</a> <a href="#rc2c">pdm_dbg_2</a> <a href="#rc30">pdm_dbg_3</a> <a href="#rc34">pdm_dbg_4</a> <a href="#rc38">pdm_adc_s0</a> <a href="#rc3c">pdm_adc_s1</a> <a href="#rc40">pdm_adc_s2</a> <a href="#rc80">pdm_rx_fifo_ctrl</a> <a href="#rc84">pdm_rx_fifo_status</a> <a href="#rc88">pdm_rx_fifo_data</a></p>
+
+<section id="rc00">
+  <h4>0xC00 — audpdm_top</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDM_AUDIO_CKG_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] audio_ckg_en</td></tr><tr><td><code>RESERVED_1</code></td><td>1</td><td>1</td><td>rsvd</td><td>0x0</td><td>[1] reserved_1</td></tr><tr><td><code>PDM_ADC_ITF_INV_SEL</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] adc_itf_inv_sel</td></tr><tr><td><code>PDM_ITF_INV_SEL</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] pdm_itf_inv_sel</td></tr><tr><td><code>RESERVED_4_27</code></td><td>27:4</td><td>24</td><td>rsvd</td><td>0x0</td><td>[27: 4] reserved_4_27</td></tr><tr><td><code>PDM_ADC_RATE</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x1</td><td>[30:28] adc_rate</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc04">
+  <h4>0xC04 — audpdm_itf</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDM_ADC_0_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] adc_0_en</td></tr><tr><td><code>PDM_ADC_1_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] adc_1_en</td></tr><tr><td><code>PDM_ADC_2_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] adc_2_en</td></tr><tr><td><code>RESERVED_3_12</code></td><td>12:3</td><td>10</td><td>rsvd</td><td>0x0</td><td>[12: 3] reserved_3_12</td></tr><tr><td><code>PDM_AUD_RX0_SEL</code></td><td>15:13</td><td>3</td><td>r/w</td><td>0x0</td><td>[15:13] aud_rx0_sel</td></tr><tr><td><code>PDM_AUD_RX1_SEL</code></td><td>18:16</td><td>3</td><td>r/w</td><td>0x1</td><td>[18:16] aud_rx1_sel</td></tr><tr><td><code>PDM_AUD_RX2_SEL</code></td><td>21:19</td><td>3</td><td>r/w</td><td>0x2</td><td>[21:19] aud_rx2_sel</td></tr><tr><td><code>RESERVED_22_29</code></td><td>29:22</td><td>8</td><td>rsvd</td><td>0x0</td><td>[29:22] reserved_22_29</td></tr><tr><td><code>PDM_ADC_ITF_EN</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] adc_itf_en</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc08">
+  <h4>0xC08 — pdm_adc_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDM_ADC_0_FIR_MODE</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] adc_0_fir_mode</td></tr><tr><td><code>PDM_ADC_1_FIR_MODE</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] adc_1_fir_mode</td></tr><tr><td><code>PDM_ADC_2_FIR_MODE</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] adc_2_fir_mode</td></tr><tr><td><code>PDM_ADC_0_SCAL</code></td><td>8:3</td><td>6</td><td>r/w</td><td>0x20</td><td>[8: 3] adc_0_scal</td></tr><tr><td><code>PDM_ADC_1_SCAL</code></td><td>14:9</td><td>6</td><td>r/w</td><td>0x20</td><td>[14: 9] adc_1_scal</td></tr><tr><td><code>PDM_ADC_2_SCAL</code></td><td>20:15</td><td>6</td><td>r/w</td><td>0x20</td><td>[20:15] adc_2_scal</td></tr><tr><td><code>RESERVED_21_31</code></td><td>31:21</td><td>11</td><td>rsvd</td><td>0x0</td><td>[31:21] reserved_21_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc0c">
+  <h4>0xC0C — pdm_adc_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDM_ADC_0_K1</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x8</td><td>[3: 0] adc_0_k1</td></tr><tr><td><code>PDM_ADC_0_K1_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] adc_0_k1_en</td></tr><tr><td><code>PDM_ADC_0_K2</code></td><td>8:5</td><td>4</td><td>r/w</td><td>0xd</td><td>[8: 5] adc_0_k2</td></tr><tr><td><code>PDM_ADC_0_K2_EN</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] adc_0_k2_en</td></tr><tr><td><code>PDM_ADC_1_K1</code></td><td>13:10</td><td>4</td><td>r/w</td><td>0x8</td><td>[13:10] adc_1_k1</td></tr><tr><td><code>PDM_ADC_1_K1_EN</code></td><td>14</td><td>1</td><td>r/w</td><td>0x1</td><td>[14] adc_1_k1_en</td></tr><tr><td><code>PDM_ADC_1_K2</code></td><td>18:15</td><td>4</td><td>r/w</td><td>0xd</td><td>[18:15] adc_1_k2</td></tr><tr><td><code>PDM_ADC_1_K2_EN</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] adc_1_k2_en</td></tr><tr><td><code>PDM_ADC_2_K1</code></td><td>23:20</td><td>4</td><td>r/w</td><td>0x8</td><td>[23:20] adc_2_k1</td></tr><tr><td><code>PDM_ADC_2_K1_EN</code></td><td>24</td><td>1</td><td>r/w</td><td>0x1</td><td>[24] adc_2_k1_en</td></tr><tr><td><code>PDM_ADC_2_K2</code></td><td>28:25</td><td>4</td><td>r/w</td><td>0xd</td><td>[28:25] adc_2_k2</td></tr><tr><td><code>PDM_ADC_2_K2_EN</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] adc_2_k2_en</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc10">
+  <h4>0xC10 — pdm_dac_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDM_ADC_PDM_H</code></td><td>5:0</td><td>6</td><td>r/w</td><td>0x1</td><td>[5: 0] adc_pdm_h</td></tr><tr><td><code>PDM_ADC_PDM_L</code></td><td>11:6</td><td>6</td><td>r/w</td><td>0x3f</td><td>[11: 6] adc_pdm_l</td></tr><tr><td><code>RESERVED_12</code></td><td>12</td><td>1</td><td>rsvd</td><td>0x0</td><td>[12] reserved_12</td></tr><tr><td><code>PDM_ADC_0_PDM_LVL_SWAP</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] adc_0_pdm_lvl_swap</td></tr><tr><td><code>RESERVED_14_15</code></td><td>15:14</td><td>2</td><td>rsvd</td><td>0x0</td><td>[15:14] reserved_14_15</td></tr><tr><td><code>PDM_ADC_1_PDM_LVL_SWAP</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] adc_1_pdm_lvl_swap</td></tr><tr><td><code>RESERVED_17_18</code></td><td>18:17</td><td>2</td><td>rsvd</td><td>0x0</td><td>[18:17] reserved_17_18</td></tr><tr><td><code>PDM_ADC_2_PDM_LVL_SWAP</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] adc_2_pdm_lvl_swap</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc1c">
+  <h4>0xC1C — pdm_pdm_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDM_0_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] pdm_0_en</td></tr><tr><td><code>PDM_1_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] pdm_1_en</td></tr><tr><td><code>PDM_2_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] pdm_2_en</td></tr><tr><td><code>PDM_ADC_0_PDM_SEL</code></td><td>5:3</td><td>3</td><td>r/w</td><td>0x0</td><td>[5: 3] adc_0_pdm_sel</td></tr><tr><td><code>PDM_ADC_1_PDM_SEL</code></td><td>8:6</td><td>3</td><td>r/w</td><td>0x1</td><td>[8: 6] adc_1_pdm_sel</td></tr><tr><td><code>PDM_ADC_2_PDM_SEL</code></td><td>11:9</td><td>3</td><td>r/w</td><td>0x2</td><td>[11: 9] adc_2_pdm_sel</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc20">
+  <h4>0xC20 — pdm_rsvd0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RSVD0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffff</td><td>[31: 0] rsvd0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc24">
+  <h4>0xC24 — pdm_dbg_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_20</code></td><td>20:0</td><td>21</td><td>rsvd</td><td>0x0</td><td>[20: 0] reserved_0_20</td></tr><tr><td><code>PDM_ADC_TEST_CLKIN_EN</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] adc_test_clkin_en</td></tr><tr><td><code>RESERVED_22</code></td><td>22</td><td>1</td><td>rsvd</td><td>0x0</td><td>[22] reserved_22</td></tr><tr><td><code>PDM_ADC_TEST_DIN_EN</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] adc_test_din_en</td></tr><tr><td><code>PDM_AUD_TEST_READ_SEL</code></td><td>29:24</td><td>6</td><td>r/w</td><td>0x0</td><td>[29:24] aud_test_read_sel</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc28">
+  <h4>0xC28 — pdm_dbg_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDM_AUD_TEST_READ</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] aud_test_read</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc2c">
+  <h4>0xC2C — pdm_dbg_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDM_ADC_FIR_4S_VAL</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] adc_fir_4s_val</td></tr><tr><td><code>PDM_ADC_0_FIR_4S_EN</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] adc_0_fir_4s_en</td></tr><tr><td><code>PDM_ADC_1_FIR_4S_EN</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] adc_1_fir_4s_en</td></tr><tr><td><code>PDM_ADC_2_FIR_4S_EN</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] adc_2_fir_4s_en</td></tr><tr><td><code>PDM_ADC_IN_0_TEST_SEL</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] adc_in_0_test_sel</td></tr><tr><td><code>PDM_ADC_IN_1_TEST_SEL</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] adc_in_1_test_sel</td></tr><tr><td><code>PDM_ADC_IN_2_TEST_SEL</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] adc_in_2_test_sel</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc30">
+  <h4>0xC30 — pdm_dbg_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc34">
+  <h4>0xC34 — pdm_dbg_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDM_ADC_IN_RATIO_4S_VAL</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] adc_in_ratio_4s_val</td></tr><tr><td><code>PDM_ADC_IN_CH0_RATIO_4S_VAL</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] adc_in_ch0_ratio_4s_val</td></tr><tr><td><code>PDM_ADC_IN_CH1_RATIO_4S_VAL</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] adc_in_ch1_ratio_4s_val</td></tr><tr><td><code>PDM_ADC_IN_CH2_RATIO_4S_VAL</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] adc_in_ch2_ratio_4s_val</td></tr><tr><td><code>PDM_IN_RATIO_4S_VAL</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] pdm_in_ratio_4s_val</td></tr><tr><td><code>PDM_IN_RATIO_4S</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] pdm_in_ratio_4s</td></tr><tr><td><code>RESERVED_6_31</code></td><td>31:6</td><td>26</td><td>rsvd</td><td>0x0</td><td>[31: 6] reserved_6_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc38">
+  <h4>0xC38 — pdm_adc_s0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDM_ADC_S0_VOLUME</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x0</td><td>[8: 0] adc_s0_volume</td></tr><tr><td><code>RESERVED_9_31</code></td><td>31:9</td><td>23</td><td>rsvd</td><td>0x0</td><td>[31: 9] reserved_9_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc3c">
+  <h4>0xC3C — pdm_adc_s1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDM_ADC_S1_VOLUME</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x0</td><td>[8: 0] adc_s1_volume</td></tr><tr><td><code>RESERVED_9_31</code></td><td>31:9</td><td>23</td><td>rsvd</td><td>0x0</td><td>[31: 9] reserved_9_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc40">
+  <h4>0xC40 — pdm_adc_s2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDM_ADC_S2_VOLUME</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x0</td><td>[8: 0] adc_s2_volume</td></tr><tr><td><code>RESERVED_9_31</code></td><td>31:9</td><td>23</td><td>rsvd</td><td>0x0</td><td>[31: 9] reserved_9_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc80">
+  <h4>0xC80 — pdm_rx_fifo_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDM_RX_FIFO_FLUSH</code></td><td>0</td><td>1</td><td>w1c</td><td>0x0</td><td>[0] rx_fifo_flush</td></tr><tr><td><code>PDM_RXO_INT_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] rxo_int_en</td></tr><tr><td><code>PDM_RXU_INT_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] rxu_int_en</td></tr><tr><td><code>PDM_RXA_INT_EN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] rxa_int_en</td></tr><tr><td><code>PDM_RX_DRQ_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] rx_drq_en</td></tr><tr><td><code>PDM_RX_DATA_RES</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] rx_data_res</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>PDM_RX_CH_EN</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x0</td><td>[10: 8] rx_ch_en</td></tr><tr><td><code>RESERVED_11_13</code></td><td>13:11</td><td>3</td><td>rsvd</td><td>0x0</td><td>[13:11] reserved_11_13</td></tr><tr><td><code>PDM_RX_DRQ_CNT</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x0</td><td>[15:14] rx_drq_cnt</td></tr><tr><td><code>PDM_RX_TRG_LEVEL</code></td><td>21:16</td><td>6</td><td>r/w</td><td>0x17</td><td>[21:16] rx_trg_level</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>PDM_RX_DATA_MODE</code></td><td>25:24</td><td>2</td><td>r/w</td><td>0x0</td><td>[25:24] rx_data_mode</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc84">
+  <h4>0xC84 — pdm_rx_fifo_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>PDM_RXO_INT</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] rxo_int</td></tr><tr><td><code>PDM_RXU_INT</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] rxu_int</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>PDM_RXA_INT</code></td><td>4</td><td>1</td><td>r</td><td>0x0</td><td>[4] rxa_int</td></tr><tr><td><code>RESERVED_5_15</code></td><td>15:5</td><td>11</td><td>rsvd</td><td>0x0</td><td>[15: 5] reserved_5_15</td></tr><tr><td><code>PDM_RXA_CNT</code></td><td>21:16</td><td>6</td><td>r</td><td>0x0</td><td>[21:16] rxa_cnt</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>PDM_RXA</code></td><td>24</td><td>1</td><td>r</td><td>0x0</td><td>[24] rxa</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc88">
+  <h4>0xC88 — pdm_rx_fifo_data</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>PDM_RX_DATA</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] rx_data</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>pdm_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

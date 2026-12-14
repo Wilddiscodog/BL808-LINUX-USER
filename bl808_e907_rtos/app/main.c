@@ -41,6 +41,9 @@
 
 #include "m1s_para.h"
 #include "m1s_ota.h"
+#if defined(CFG_BLE_ENABLE) || defined(CONFIG_BTBLE_STACK)
+#include <m1s_bt_stack.h>
+#endif
 
 #define TASK_AOS_TASKNAME ((char *)"aos_loop")
 #define TASK_AOS_STACKSIZE (1024)
@@ -198,6 +201,9 @@ static void _cli_init()
     wifi_mgmr_cli_init();
     boot_cpu0_cli_init();
     m1s_ota_cli_init();
+#if defined(CFG_BLE_ENABLE) || defined(CONFIG_BTBLE_STACK)
+    m1s_bt_cli_init();
+#endif
 }
 
 static void wifi_sta_connect(char *ssid, char *password)
@@ -299,6 +305,20 @@ static void _connect_wifi()
                               NULL, NULL, 0, 0, rescue, 0);
 }
 
+#if defined(CFG_BLE_ENABLE) || defined(CONFIG_BTBLE_STACK)
+static void bt_auto_start_action(void *arg)
+{
+    (void)arg;
+    puts("[BT] auto-start after Wi-Fi MGMR...\r\n");
+    if (m1s_bt_stack_init() == 0) {
+        m1s_bt_start_adv();
+#if defined(CONFIG_BT_BREDR)
+        m1s_bt_bredr_start();
+#endif
+    }
+}
+#endif
+
 static void event_cb_wifi_event(input_event_t *event, void *private_data)
 {
     static char *ssid;
@@ -312,6 +332,10 @@ static void event_cb_wifi_event(input_event_t *event, void *private_data)
         case CODE_WIFI_ON_MGMR_DONE: {
             printf("[APP] [EVT] MGMR DONE %lld, now %lums\r\n", aos_now_ms(), bl_timer_now_us() / 1000);
             _connect_wifi();
+#if defined(CFG_BLE_ENABLE) || defined(CONFIG_BTBLE_STACK)
+            /* Bring up BLE after Wi-Fi RF is ready (auto test / no UART needed). */
+            aos_post_delayed_action(3000, bt_auto_start_action, NULL);
+#endif
         } break;
         case CODE_WIFI_ON_MGMR_DENOISE: {
             printf("[APP] [EVT] Microwave Denoise is ON %lld\r\n", aos_now_ms());
@@ -570,11 +594,32 @@ static void cmd_para(char *buf, int len, int argc, char **argv)
            p->wifi_valid ? p->wifi_ssid : "", p->ota_state);
 }
 
+#if defined(CFG_BLE_ENABLE) || defined(CONFIG_BTBLE_STACK)
+static void cmd_stack_ble(char *buf, int len, int argc, char **argv)
+{
+    (void)buf;
+    (void)len;
+    (void)argc;
+    (void)argv;
+    if (m1s_bt_stack_init() != 0) {
+        puts("[BT] stack_ble failed\r\n");
+        return;
+    }
+    m1s_bt_start_adv();
+#if defined(CONFIG_BT_BREDR)
+    m1s_bt_bredr_start();
+#endif
+}
+#endif
+
 const static struct cli_command cmds_user[] STATIC_CLI_CMD_ATTRIBUTE = {
     {"stack_wifi", "Wi-Fi Stack", cmd_stack_wifi},
     {"stack_mgmr", "Wi-Fi Stack", cmd_stack_mgmr},
     {"wifi", "wifi", cmd_wifi},
     {"para", "show para partition info", cmd_para},
+#if defined(CFG_BLE_ENABLE) || defined(CONFIG_BTBLE_STACK)
+    {"stack_ble", "BT/BLE Stack", cmd_stack_ble},
+#endif
 };
 
 void bfl_main()

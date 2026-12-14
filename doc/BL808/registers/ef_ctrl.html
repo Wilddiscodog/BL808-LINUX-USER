@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EFUSE CTRL 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">EFUSE CTRL</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html" class="active">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>EFUSE CTRL</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>ef_ctrl_reg.h</code></div>
+  <div><strong>基址</strong>：EF_CTRL_BASE 0x20056000</div>
+  <div><strong>寄存器数</strong>：22　<strong>位域数</strong>：120</div>
+  <div><strong>M1s 使用</strong>：芯片信息、PSRAM 类型、trim。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r800">ef_if_ctrl_0</a> <a href="#r804">ef_if_cyc_0</a> <a href="#r808">ef_if_cyc_1</a> <a href="#r80c">ef_if_0_manual</a> <a href="#r810">ef_if_0_status</a> <a href="#r814">ef_if_cfg_0</a> <a href="#r818">ef_sw_cfg_0</a> <a href="#r81c">ef_reserved</a> <a href="#r820">ef_if_sw_usage_0</a> <a href="#r824">ef_if_sw_usage_1</a> <a href="#r900">ef_if_ctrl_1</a> <a href="#r904">ef_if_1_manual</a> <a href="#r908">ef_if_1_status</a> <a href="#r910">ef_if_ctrl_2</a> <a href="#r914">ef_if_2_manual</a> <a href="#r918">ef_if_2_status</a> <a href="#ra00">ef_crc_ctrl_0</a> <a href="#ra04">ef_crc_ctrl_1</a> <a href="#ra08">ef_crc_ctrl_2</a> <a href="#ra0c">ef_crc_ctrl_3</a> <a href="#ra10">ef_crc_ctrl_4</a> <a href="#ra14">ef_crc_ctrl_5</a></p>
+
+<section id="r800">
+  <h4>0x800 — ef_if_ctrl_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_CTRL_EF_IF_0_AUTOLOAD_P1_DONE</code></td><td>0</td><td>1</td><td>r</td><td>0x1</td><td>[0] ef_if_0_autoload_p1_done</td></tr><tr><td><code>EF_CTRL_EF_IF_0_AUTOLOAD_DONE</code></td><td>1</td><td>1</td><td>r</td><td>0x1</td><td>[1] ef_if_0_autoload_done</td></tr><tr><td><code>EF_CTRL_EF_IF_0_BUSY</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] ef_if_0_busy</td></tr><tr><td><code>EF_CTRL_EF_IF_0_RW</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] ef_if_0_rw</td></tr><tr><td><code>EF_CTRL_EF_IF_0_TRIG</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] ef_if_0_trig</td></tr><tr><td><code>EF_CTRL_EF_IF_0_MANUAL_EN</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] ef_if_0_manual_en</td></tr><tr><td><code>EF_CTRL_EF_IF_0_CYC_MODIFY</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] ef_if_0_cyc_modify</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>EF_CTRL_EF_IF_PROT_CODE_CTRL</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] ef_if_prot_code_ctrl</td></tr><tr><td><code>EF_CTRL_EF_IF_POR_DIG</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] ef_if_por_dig</td></tr><tr><td><code>EF_CTRL_EF_PCLK_FORCE_ON</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] ef_pclk_force_on</td></tr><tr><td><code>EF_CTRL_EF_IF_AUTO_RD_EN</code></td><td>18</td><td>1</td><td>r/w</td><td>0x1</td><td>[18] ef_if_auto_rd_en</td></tr><tr><td><code>EF_CTRL_EF_IF_CYC_MODIFY_LOCK</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] ef_if_cyc_modify_lock</td></tr><tr><td><code>EF_CTRL_EF_IF_0_INT</code></td><td>20</td><td>1</td><td>r</td><td>0x0</td><td>[20] ef_if_0_int</td></tr><tr><td><code>EF_CTRL_EF_IF_0_INT_CLR</code></td><td>21</td><td>1</td><td>r/w</td><td>0x1</td><td>[21] ef_if_0_int_clr</td></tr><tr><td><code>EF_CTRL_EF_IF_0_INT_SET</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] ef_if_0_int_set</td></tr><tr><td><code>RESERVED_23</code></td><td>23</td><td>1</td><td>rsvd</td><td>0x0</td><td>[23] reserved_23</td></tr><tr><td><code>EF_CTRL_EF_IF_PROT_CODE_CYC</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] ef_if_prot_code_cyc</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r804">
+  <h4>0x804 — ef_if_cyc_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_CTRL_EF_IF_CYC_RD_DMY</code></td><td>5:0</td><td>6</td><td>r/w</td><td>0x0</td><td>[5: 0] ef_if_cyc_rd_dmy</td></tr><tr><td><code>EF_CTRL_EF_IF_CYC_RD_DAT</code></td><td>11:6</td><td>6</td><td>r/w</td><td>0x1</td><td>[11: 6] ef_if_cyc_rd_dat</td></tr><tr><td><code>EF_CTRL_EF_IF_CYC_RD_ADR</code></td><td>17:12</td><td>6</td><td>r/w</td><td>0x0</td><td>[17:12] ef_if_cyc_rd_adr</td></tr><tr><td><code>EF_CTRL_EF_IF_CYC_CS</code></td><td>23:18</td><td>6</td><td>r/w</td><td>0x0</td><td>[23:18] ef_if_cyc_cs</td></tr><tr><td><code>EF_CTRL_EF_IF_CYC_PD_CS_S</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x16</td><td>[31:24] ef_if_cyc_pd_cs_s</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r808">
+  <h4>0x808 — ef_if_cyc_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_CTRL_EF_IF_CYC_PI</code></td><td>5:0</td><td>6</td><td>r/w</td><td>0x9</td><td>[5: 0] ef_if_cyc_pi</td></tr><tr><td><code>EF_CTRL_EF_IF_CYC_PP</code></td><td>13:6</td><td>8</td><td>r/w</td><td>0x98</td><td>[13: 6] ef_if_cyc_pp</td></tr><tr><td><code>EF_CTRL_EF_IF_CYC_WR_ADR</code></td><td>19:14</td><td>6</td><td>r/w</td><td>0x1</td><td>[19:14] ef_if_cyc_wr_adr</td></tr><tr><td><code>EF_CTRL_EF_IF_CYC_PS_CS</code></td><td>25:20</td><td>6</td><td>r/w</td><td>0x2</td><td>[25:20] ef_if_cyc_ps_cs</td></tr><tr><td><code>EF_CTRL_EF_IF_CYC_PD_CS_H</code></td><td>31:26</td><td>6</td><td>r/w</td><td>0x0</td><td>[31:26] ef_if_cyc_pd_cs_h</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r80c">
+  <h4>0x80C — ef_if_0_manual</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_CTRL_EF_IF_A</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0x0</td><td>[9: 0] ef_if_a</td></tr><tr><td><code>EF_CTRL_EF_IF_PD</code></td><td>10</td><td>1</td><td>r/w</td><td>0x1</td><td>[10] ef_if_pd</td></tr><tr><td><code>EF_CTRL_EF_IF_PS</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] ef_if_ps</td></tr><tr><td><code>EF_CTRL_EF_IF_STROBE</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] ef_if_strobe</td></tr><tr><td><code>EF_CTRL_EF_IF_PGENB</code></td><td>13</td><td>1</td><td>r/w</td><td>0x1</td><td>[13] ef_if_pgenb</td></tr><tr><td><code>EF_CTRL_EF_IF_LOAD</code></td><td>14</td><td>1</td><td>r/w</td><td>0x1</td><td>[14] ef_if_load</td></tr><tr><td><code>EF_CTRL_EF_IF_CSB</code></td><td>15</td><td>1</td><td>r/w</td><td>0x1</td><td>[15] ef_if_csb</td></tr><tr><td><code>EF_CTRL_EF_IF_0_Q</code></td><td>23:16</td><td>8</td><td>r</td><td>0x0</td><td>[23:16] ef_if_0_q</td></tr><tr><td><code>EF_CTRL_EF_IF_PROT_CODE_MANUAL</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] ef_if_prot_code_manual</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r810">
+  <h4>0x810 — ef_if_0_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_CTRL_EF_IF_0_STATUS</code></td><td>31:0</td><td>32</td><td>r</td><td>0xe400</td><td>[31: 0] ef_if_0_status</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r814">
+  <h4>0x814 — ef_if_cfg_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_CTRL_EF_IF_SF_AES_MODE</code></td><td>1:0</td><td>2</td><td>r</td><td>0x0</td><td>[1: 0] ef_if_sf_aes_mode</td></tr><tr><td><code>EF_CTRL_EF_IF_AI_DIS</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] ef_if_ai_dis</td></tr><tr><td><code>EF_CTRL_EF_IF_CPU0_DIS</code></td><td>3</td><td>1</td><td>r</td><td>0x0</td><td>[3] ef_if_cpu0_dis</td></tr><tr><td><code>EF_CTRL_EF_IF_SBOOT_EN</code></td><td>5:4</td><td>2</td><td>r</td><td>0x0</td><td>[5: 4] ef_if_sboot_en</td></tr><tr><td><code>EF_CTRL_EF_IF_UART_DIS</code></td><td>9:6</td><td>4</td><td>r</td><td>0x0</td><td>[9: 6] ef_if_uart_dis</td></tr><tr><td><code>EF_CTRL_EF_IF_BLE2_DIS</code></td><td>10</td><td>1</td><td>r</td><td>0x0</td><td>[10] ef_if_ble2_dis</td></tr><tr><td><code>EF_CTRL_EF_IF_M1542_DIS</code></td><td>11</td><td>1</td><td>r</td><td>0x0</td><td>[11] ef_if_m1542_dis</td></tr><tr><td><code>EF_CTRL_EF_IF_SF_KEY_RE_SEL</code></td><td>13:12</td><td>2</td><td>r</td><td>0x0</td><td>[13:12] ef_if_sf_key_re_sel</td></tr><tr><td><code>EF_CTRL_EF_IF_SDU_DIS</code></td><td>14</td><td>1</td><td>r</td><td>0x0</td><td>[14] ef_if_sdu_dis</td></tr><tr><td><code>EF_CTRL_EF_IF_BTDM_DIS</code></td><td>15</td><td>1</td><td>r</td><td>0x0</td><td>[15] ef_if_btdm_dis</td></tr><tr><td><code>EF_CTRL_EF_IF_WIFI_DIS</code></td><td>16</td><td>1</td><td>r</td><td>0x0</td><td>[16] ef_if_wifi_dis</td></tr><tr><td><code>EF_CTRL_EF_IF_0_KEY_ENC_EN</code></td><td>17</td><td>1</td><td>r</td><td>0x0</td><td>[17] ef_if_0_key_enc_en</td></tr><tr><td><code>EF_CTRL_EF_IF_CAM_DIS</code></td><td>18</td><td>1</td><td>r</td><td>0x0</td><td>[18] ef_if_cam_dis</td></tr><tr><td><code>EF_CTRL_EF_IF_M154_DIS</code></td><td>19</td><td>1</td><td>r</td><td>0x0</td><td>[19] ef_if_m154_dis</td></tr><tr><td><code>EF_CTRL_EF_IF_CPU1_DIS</code></td><td>20</td><td>1</td><td>r</td><td>0x0</td><td>[20] ef_if_cpu1_dis</td></tr><tr><td><code>EF_CTRL_EF_IF_CPU_RST_DBG_DIS</code></td><td>21</td><td>1</td><td>r</td><td>0x0</td><td>[21] ef_if_cpu_rst_dbg_dis</td></tr><tr><td><code>EF_CTRL_EF_IF_SE_DBG_DIS</code></td><td>22</td><td>1</td><td>r</td><td>0x0</td><td>[22] ef_if_se_dbg_dis</td></tr><tr><td><code>EF_CTRL_EF_IF_EFUSE_DBG_DIS</code></td><td>23</td><td>1</td><td>r</td><td>0x0</td><td>[23] ef_if_efuse_dbg_dis</td></tr><tr><td><code>EF_CTRL_EF_IF_DBG_JTAG_1_DIS</code></td><td>25:24</td><td>2</td><td>r</td><td>0x0</td><td>[25:24] ef_if_dbg_jtag_1_dis</td></tr><tr><td><code>EF_CTRL_EF_IF_DBG_JTAG_0_DIS</code></td><td>27:26</td><td>2</td><td>r</td><td>0x0</td><td>[27:26] ef_if_dbg_jtag_0_dis</td></tr><tr><td><code>EF_CTRL_EF_IF_DBG_MODE</code></td><td>31:28</td><td>4</td><td>r</td><td>0x0</td><td>[31:28] ef_if_dbg_mode</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r818">
+  <h4>0x818 — ef_sw_cfg_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_CTRL_EF_SW_SF_AES_MODE</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] ef_sw_sf_aes_mode</td></tr><tr><td><code>EF_CTRL_EF_SW_AI_DIS</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] ef_sw_ai_dis</td></tr><tr><td><code>EF_CTRL_EF_SW_CPU0_DIS</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] ef_sw_cpu0_dis</td></tr><tr><td><code>EF_CTRL_EF_SW_SBOOT_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x0</td><td>[5: 4] ef_sw_sboot_en</td></tr><tr><td><code>EF_CTRL_EF_SW_UART_DIS</code></td><td>9:6</td><td>4</td><td>r/w</td><td>0x0</td><td>[9: 6] ef_sw_uart_dis</td></tr><tr><td><code>EF_CTRL_EF_SW_BLE2_DIS</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] ef_sw_ble2_dis</td></tr><tr><td><code>EF_CTRL_EF_SW_M1542_DIS</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] ef_sw_m1542_dis</td></tr><tr><td><code>EF_CTRL_EF_SW_SF_KEY_RE_SEL</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x0</td><td>[13:12] ef_sw_sf_key_re_sel</td></tr><tr><td><code>EF_CTRL_EF_SW_SDU_DIS</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] ef_sw_sdu_dis</td></tr><tr><td><code>EF_CTRL_EF_SW_BTDM_DIS</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] ef_sw_btdm_dis</td></tr><tr><td><code>EF_CTRL_EF_SW_WIFI_DIS</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] ef_sw_wifi_dis</td></tr><tr><td><code>EF_CTRL_EF_SW_0_KEY_ENC_EN</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] ef_sw_0_key_enc_en</td></tr><tr><td><code>EF_CTRL_EF_SW_CAM_DIS</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] ef_sw_cam_dis</td></tr><tr><td><code>EF_CTRL_EF_SW_M154_DIS</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] ef_sw_m154_dis</td></tr><tr><td><code>EF_CTRL_EF_SW_CPU1_DIS</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] ef_sw_cpu1_dis</td></tr><tr><td><code>EF_CTRL_EF_SW_CPU_RST_DBG_DIS</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] ef_sw_cpu_rst_dbg_dis</td></tr><tr><td><code>EF_CTRL_EF_SW_SE_DBG_DIS</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] ef_sw_se_dbg_dis</td></tr><tr><td><code>EF_CTRL_EF_SW_EFUSE_DBG_DIS</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] ef_sw_efuse_dbg_dis</td></tr><tr><td><code>EF_CTRL_EF_SW_DBG_JTAG_1_DIS</code></td><td>25:24</td><td>2</td><td>r/w</td><td>0x0</td><td>[25:24] ef_sw_dbg_jtag_1_dis</td></tr><tr><td><code>EF_CTRL_EF_SW_DBG_JTAG_0_DIS</code></td><td>27:26</td><td>2</td><td>r/w</td><td>0x0</td><td>[27:26] ef_sw_dbg_jtag_0_dis</td></tr><tr><td><code>EF_CTRL_EF_SW_DBG_MODE</code></td><td>31:28</td><td>4</td><td>r/w</td><td>0x0</td><td>[31:28] ef_sw_dbg_mode</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r81c">
+  <h4>0x81C — ef_reserved</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_CTRL_EF_RESERVED</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffff</td><td>[31: 0] ef_reserved</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r820">
+  <h4>0x820 — ef_if_sw_usage_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_CTRL_EF_IF_SW_USAGE_0</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] ef_if_sw_usage_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r824">
+  <h4>0x824 — ef_if_sw_usage_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_CTRL_EF_IF_SW_USAGE_1</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] ef_if_sw_usage_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r900">
+  <h4>0x900 — ef_if_ctrl_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_1</code></td><td>1:0</td><td>2</td><td>rsvd</td><td>0x0</td><td>[1: 0] reserved_0_1</td></tr><tr><td><code>EF_CTRL_EF_IF_1_BUSY</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] ef_if_1_busy</td></tr><tr><td><code>EF_CTRL_EF_IF_1_RW</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] ef_if_1_rw</td></tr><tr><td><code>EF_CTRL_EF_IF_1_TRIG</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] ef_if_1_trig</td></tr><tr><td><code>EF_CTRL_EF_IF_1_MANUAL_EN</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] ef_if_1_manual_en</td></tr><tr><td><code>EF_CTRL_EF_IF_1_CYC_MODIFY</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] ef_if_1_cyc_modify</td></tr><tr><td><code>RESERVED_7_19</code></td><td>19:7</td><td>13</td><td>rsvd</td><td>0x0</td><td>[19: 7] reserved_7_19</td></tr><tr><td><code>EF_CTRL_EF_IF_1_INT</code></td><td>20</td><td>1</td><td>r</td><td>0x0</td><td>[20] ef_if_1_int</td></tr><tr><td><code>EF_CTRL_EF_IF_1_INT_CLR</code></td><td>21</td><td>1</td><td>r/w</td><td>0x1</td><td>[21] ef_if_1_int_clr</td></tr><tr><td><code>EF_CTRL_EF_IF_1_INT_SET</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] ef_if_1_int_set</td></tr><tr><td><code>RESERVED_23_31</code></td><td>31:23</td><td>9</td><td>rsvd</td><td>0x0</td><td>[31:23] reserved_23_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r904">
+  <h4>0x904 — ef_if_1_manual</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_15</code></td><td>15:0</td><td>16</td><td>rsvd</td><td>0x0</td><td>[15: 0] reserved_0_15</td></tr><tr><td><code>EF_CTRL_EF_IF_1_Q</code></td><td>23:16</td><td>8</td><td>r</td><td>0x0</td><td>[23:16] ef_if_1_q</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r908">
+  <h4>0x908 — ef_if_1_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_CTRL_EF_IF_1_STATUS</code></td><td>31:0</td><td>32</td><td>r</td><td>0xe400</td><td>[31: 0] ef_if_1_status</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r910">
+  <h4>0x910 — ef_if_ctrl_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r914">
+  <h4>0x914 — ef_if_2_manual</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r918">
+  <h4>0x918 — ef_if_2_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra00">
+  <h4>0xA00 — ef_crc_ctrl_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_CTRL_EF_CRC_BUSY</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] ef_crc_busy</td></tr><tr><td><code>EF_CTRL_EF_CRC_TRIG</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] ef_crc_trig</td></tr><tr><td><code>EF_CTRL_EF_CRC_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] ef_crc_en</td></tr><tr><td><code>EF_CTRL_EF_CRC_MODE</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] ef_crc_mode</td></tr><tr><td><code>EF_CTRL_EF_CRC_ERROR</code></td><td>4</td><td>1</td><td>r</td><td>0x0</td><td>[4] ef_crc_error</td></tr><tr><td><code>EF_CTRL_EF_CRC_DOUT_INV_EN</code></td><td>5</td><td>1</td><td>r/w</td><td>0x1</td><td>[5] ef_crc_dout_inv_en</td></tr><tr><td><code>EF_CTRL_EF_CRC_DOUT_ENDIAN</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] ef_crc_dout_endian</td></tr><tr><td><code>EF_CTRL_EF_CRC_DIN_ENDIAN</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] ef_crc_din_endian</td></tr><tr><td><code>EF_CTRL_EF_CRC_INT</code></td><td>8</td><td>1</td><td>r</td><td>0x0</td><td>[8] ef_crc_int</td></tr><tr><td><code>EF_CTRL_EF_CRC_INT_CLR</code></td><td>9</td><td>1</td><td>r/w</td><td>0x1</td><td>[9] ef_crc_int_clr</td></tr><tr><td><code>EF_CTRL_EF_CRC_INT_SET</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] ef_crc_int_set</td></tr><tr><td><code>EF_CTRL_EF_CRC_LOCK</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] ef_crc_lock</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>EF_CTRL_EF_CRC_SLP_N</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0xff</td><td>[31:16] ef_crc_slp_n</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra04">
+  <h4>0xA04 — ef_crc_ctrl_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_CTRL_EF_CRC_DATA_0_EN</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffffffffL</td><td>[31: 0] ef_crc_data_0_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra08">
+  <h4>0xA08 — ef_crc_ctrl_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_CTRL_EF_CRC_DATA_1_EN</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffffffffL</td><td>[31: 0] ef_crc_data_1_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra0c">
+  <h4>0xA0C — ef_crc_ctrl_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_CTRL_EF_CRC_IV</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffffffffL</td><td>[31: 0] ef_crc_iv</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra10">
+  <h4>0xA10 — ef_crc_ctrl_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_CTRL_EF_CRC_GOLDEN</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xc2a8fa9dL</td><td>[31: 0] ef_crc_golden</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra14">
+  <h4>0xA14 — ef_crc_ctrl_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_CTRL_EF_CRC_DOUT</code></td><td>31:0</td><td>32</td><td>r</td><td>0xffffffffL</td><td>[31: 0] ef_crc_dout</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>ef_ctrl_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

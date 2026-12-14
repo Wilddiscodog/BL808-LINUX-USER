@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EFUSE DATA0 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">EFUSE DATA0</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html" class="active">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>EFUSE DATA0</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>ef_data_0_reg.h</code></div>
+  <div><strong>基址</strong>：EF_DATA_BASE 0x20056000</div>
+  <div><strong>寄存器数</strong>：32　<strong>位域数</strong>：72</div>
+  <div><strong>M1s 使用</strong>：Efuse 数据区 0。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r0">ef_cfg_0</a> <a href="#r4">ef_dbg_pwd_low</a> <a href="#r8">ef_dbg_pwd_high</a> <a href="#rc">ef_dbg_pwd2_low</a> <a href="#r10">ef_dbg_pwd2_high</a> <a href="#r14">ef_wifi_mac_low</a> <a href="#r18">ef_wifi_mac_high</a> <a href="#r1c">ef_key_slot_0_w0</a> <a href="#r20">ef_key_slot_0_w1</a> <a href="#r24">ef_key_slot_0_w2</a> <a href="#r28">ef_key_slot_0_w3</a> <a href="#r2c">ef_key_slot_1_w0</a> <a href="#r30">ef_key_slot_1_w1</a> <a href="#r34">ef_key_slot_1_w2</a> <a href="#r38">ef_key_slot_1_w3</a> <a href="#r3c">ef_key_slot_2_w0</a> <a href="#r40">ef_key_slot_2_w1</a> <a href="#r44">ef_key_slot_2_w2</a> <a href="#r48">ef_key_slot_2_w3</a> <a href="#r4c">ef_key_slot_3_w0</a> <a href="#r50">ef_key_slot_3_w1</a> <a href="#r54">ef_key_slot_3_w2</a> <a href="#r58">ef_key_slot_3_w3</a> <a href="#r5c">ef_sw_usage_0</a> <a href="#r60">ef_sw_usage_1</a> <a href="#r64">ef_sw_usage_2</a> <a href="#r68">ef_sw_usage_3</a> <a href="#r6c">ef_key_slot_11_w0</a> <a href="#r70">ef_key_slot_11_w1</a> <a href="#r74">ef_key_slot_11_w2</a> <a href="#r78">ef_key_slot_11_w3</a> <a href="#r7c">ef_data_0_lock</a></p>
+
+<section id="r0">
+  <h4>0x000 — ef_cfg_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_SF_AES_MODE</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] ef_sf_aes_mode</td></tr><tr><td><code>EF_DATA_0_EF_AI_DIS</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] ef_ai_dis</td></tr><tr><td><code>EF_DATA_0_EF_CPU0_DIS</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] ef_cpu0_dis</td></tr><tr><td><code>EF_DATA_0_EF_SBOOT_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x0</td><td>[5: 4] ef_sboot_en</td></tr><tr><td><code>EF_DATA_0_EF_UART_DIS</code></td><td>9:6</td><td>4</td><td>r/w</td><td>0x0</td><td>[9: 6] ef_uart_dis</td></tr><tr><td><code>EF_DATA_0_EF_NO_XTAL</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] ef_ble2_dis</td></tr><tr><td><code>EF_DATA_0_EF_FORCE_NO_TRIM</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] ef_m1542_dis</td></tr><tr><td><code>EF_DATA_0_EF_SF_KEY_RE_SEL</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x0</td><td>[13:12] ef_sf_key_re_sel</td></tr><tr><td><code>EF_DATA_0_EF_SDU_DIS</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] ef_sdu_dis</td></tr><tr><td><code>EF_DATA_0_EF_BTDM_DIS</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] ef_btdm_dis</td></tr><tr><td><code>EF_DATA_0_EF_WIFI_DIS</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] ef_wifi_dis</td></tr><tr><td><code>EF_DATA_0_EF_0_KEY_ENC_EN</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] ef_0_key_enc_en</td></tr><tr><td><code>EF_DATA_0_EF_CAM_DIS</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] ef_cam_dis</td></tr><tr><td><code>EF_DATA_0_EF_M154_DIS</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] ef_m154_dis</td></tr><tr><td><code>EF_DATA_0_EF_CPU1_DIS</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] ef_cpu1_dis</td></tr><tr><td><code>EF_DATA_0_EF_CPU_RST_DBG_DIS</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] ef_cpu_rst_dbg_dis</td></tr><tr><td><code>EF_DATA_0_EF_SE_DBG_DIS</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] ef_se_dbg_dis</td></tr><tr><td><code>EF_DATA_0_EF_EFUSE_DBG_DIS</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] ef_efuse_dbg_dis</td></tr><tr><td><code>EF_DATA_0_EF_DBG_JTAG_1_DIS</code></td><td>25:24</td><td>2</td><td>r/w</td><td>0x0</td><td>[25:24] ef_dbg_jtag_1_dis</td></tr><tr><td><code>EF_DATA_0_EF_DBG_JTAG_0_DIS</code></td><td>27:26</td><td>2</td><td>r/w</td><td>0x0</td><td>[27:26] ef_dbg_jtag_0_dis</td></tr><tr><td><code>EF_DATA_0_EF_DBG_MODE</code></td><td>31:28</td><td>4</td><td>r/w</td><td>0x0</td><td>[31:28] ef_dbg_mode</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — ef_dbg_pwd_low</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_DBG_PWD_LOW</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_dbg_pwd_low</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — ef_dbg_pwd_high</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_DBG_PWD_HIGH</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_dbg_pwd_high</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — ef_dbg_pwd2_low</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_DBG_PWD2_LOW</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_dbg_pwd2_low</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — ef_dbg_pwd2_high</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_DBG_PWD2_HIGH</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_dbg_pwd2_high</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — ef_wifi_mac_low</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_WIFI_MAC_LOW</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_wifi_mac_low</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — ef_wifi_mac_high</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_WIFI_MAC_HIGH</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_wifi_mac_high</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — ef_key_slot_0_w0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_0_W0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_0_w0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — ef_key_slot_0_w1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_0_W1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_0_w1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — ef_key_slot_0_w2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_0_W2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_0_w2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — ef_key_slot_0_w3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_0_W3</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_0_w3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — ef_key_slot_1_w0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_1_W0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_1_w0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — ef_key_slot_1_w1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_1_W1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_1_w1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34">
+  <h4>0x034 — ef_key_slot_1_w2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_1_W2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_1_w2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r38">
+  <h4>0x038 — ef_key_slot_1_w3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_1_W3</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_1_w3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c">
+  <h4>0x03C — ef_key_slot_2_w0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_2_W0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_2_w0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — ef_key_slot_2_w1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_2_W1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_2_w1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — ef_key_slot_2_w2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_2_W2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_2_w2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — ef_key_slot_2_w3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_2_W3</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_2_w3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4c">
+  <h4>0x04C — ef_key_slot_3_w0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_3_W0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_3_w0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50">
+  <h4>0x050 — ef_key_slot_3_w1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_3_W1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_3_w1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r54">
+  <h4>0x054 — ef_key_slot_3_w2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_3_W2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_3_w2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r58">
+  <h4>0x058 — ef_key_slot_3_w3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_3_W3</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_3_w3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r5c">
+  <h4>0x05C — ef_sw_usage_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_SW_USAGE_0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_sw_usage_0</td></tr><tr><td><code>EF_DATA_0_EF_SBOOT_SIGN_MODE</code></td><td>9:8</td><td>2</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r60">
+  <h4>0x060 — ef_sw_usage_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_SW_USAGE_1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_sw_usage_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r64">
+  <h4>0x064 — ef_sw_usage_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_SW_USAGE_2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_sw_usage_2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r68">
+  <h4>0x068 — ef_sw_usage_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_SW_USAGE_3</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_sw_usage_3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r6c">
+  <h4>0x06C — ef_key_slot_11_w0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_11_W0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_11_w0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r70">
+  <h4>0x070 — ef_key_slot_11_w1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_11_W1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_11_w1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r74">
+  <h4>0x074 — ef_key_slot_11_w2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_11_W2</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_11_w2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r78">
+  <h4>0x078 — ef_key_slot_11_w3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_KEY_SLOT_11_W3</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] ef_key_slot_11_w3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7c">
+  <h4>0x07C — ef_data_0_lock</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>EF_DATA_0_EF_SEC_LIFECYCLE</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x0</td><td>[3: 0] ef_sec_lifecycle</td></tr><tr><td><code>EF_DATA_0_WR_LOCK_RSVD_0</code></td><td>13:4</td><td>10</td><td>r/w</td><td>0x0</td><td>[13: 4] wr_lock_rsvd_0</td></tr><tr><td><code>EF_DATA_0_WR_LOCK_BOOT_MODE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] wr_lock_boot_mode</td></tr><tr><td><code>EF_DATA_0_WR_LOCK_DBG_PWD</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] wr_lock_dbg_pwd</td></tr><tr><td><code>EF_DATA_0_WR_LOCK_WIFI_MAC</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] wr_lock_wifi_mac</td></tr><tr><td><code>EF_DATA_0_WR_LOCK_KEY_SLOT_0</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] wr_lock_key_slot_0</td></tr><tr><td><code>EF_DATA_0_WR_LOCK_KEY_SLOT_1</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] wr_lock_key_slot_1</td></tr><tr><td><code>EF_DATA_0_WR_LOCK_KEY_SLOT_2</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] wr_lock_key_slot_2</td></tr><tr><td><code>EF_DATA_0_WR_LOCK_KEY_SLOT_3</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] wr_lock_key_slot_3</td></tr><tr><td><code>EF_DATA_0_WR_LOCK_SW_USAGE_0</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] wr_lock_sw_usage_0</td></tr><tr><td><code>EF_DATA_0_WR_LOCK_SW_USAGE_1</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] wr_lock_sw_usage_1</td></tr><tr><td><code>EF_DATA_0_WR_LOCK_SW_USAGE_2</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] wr_lock_sw_usage_2</td></tr><tr><td><code>EF_DATA_0_WR_LOCK_SW_USAGE_3</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] wr_lock_sw_usage_3</td></tr><tr><td><code>EF_DATA_0_WR_LOCK_KEY_SLOT_11</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] wr_lock_key_slot_11</td></tr><tr><td><code>EF_DATA_0_RD_LOCK_DBG_PWD</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] rd_lock_dbg_pwd</td></tr><tr><td><code>EF_DATA_0_RD_LOCK_KEY_SLOT_0</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] rd_lock_key_slot_0</td></tr><tr><td><code>EF_DATA_0_RD_LOCK_KEY_SLOT_1</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] rd_lock_key_slot_1</td></tr><tr><td><code>EF_DATA_0_RD_LOCK_KEY_SLOT_2</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] rd_lock_key_slot_2</td></tr><tr><td><code>EF_DATA_0_RD_LOCK_KEY_SLOT_3</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] rd_lock_key_slot_3</td></tr><tr><td><code>EF_DATA_0_RD_LOCK_KEY_SLOT_11</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] rd_lock_key_slot_11</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>ef_data_0_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

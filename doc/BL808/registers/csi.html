@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSI 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">CSI</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html" class="active">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>CSI</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>csi_reg.h</code></div>
+  <div><strong>基址</strong>：MIPI/CSI 相关</div>
+  <div><strong>寄存器数</strong>：14　<strong>位域数</strong>：69</div>
+  <div><strong>M1s 使用</strong>：MIPI-CSI（OV2685 等）。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/Cam.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">mipi_config</a> <a href="#r10">csi_int_status</a> <a href="#r14">csi_int_mask</a> <a href="#r18">csi_int_clear</a> <a href="#r1c">csi_int_enable</a> <a href="#r20">gnr_buf_status</a> <a href="#r24">gnr_buf_rdata</a> <a href="#r80">dphy_config_0</a> <a href="#r84">dphy_config_1</a> <a href="#r88">dphy_config_2</a> <a href="#r8c">dphy_config_3</a> <a href="#r90">dphy_config_4</a> <a href="#r94">dphy_config_5</a> <a href="#rfc">dummy_reg</a></p>
+
+<section id="r0">
+  <h4>0x000 — mipi_config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CSI_CR_CSI_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] cr_csi_en</td></tr><tr><td><code>CSI_CR_LANE_NUM</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] cr_lane_num</td></tr><tr><td><code>RSVD_2</code></td><td>2</td><td>1</td><td>rsvd</td><td>0x0</td><td>[2] rsvd_2</td></tr><tr><td><code>CSI_CR_LANE_INV</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] cr_lane_inv</td></tr><tr><td><code>CSI_CR_DATA_BIT_INV</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] cr_data_bit_inv</td></tr><tr><td><code>CSI_CR_SYNC_SP_EN</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] cr_sync_sp_en</td></tr><tr><td><code>CSI_CR_UNPACK_EN</code></td><td>6</td><td>1</td><td>r/w</td><td>0x1</td><td>[6] cr_unpack_en</td></tr><tr><td><code>RESERVED_7_11</code></td><td>11:7</td><td>5</td><td>rsvd</td><td>0x0</td><td>[11: 7] reserved_7_11</td></tr><tr><td><code>CSI_CR_VC_DVP0</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x0</td><td>[13:12] cr_vc_dvp0</td></tr><tr><td><code>CSI_CR_VC_DVP1</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x1</td><td>[15:14] cr_vc_dvp1</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — csi_int_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CSI_INT_STATUS</code></td><td>5:0</td><td>6</td><td>r</td><td>0x0</td><td>[5: 0] csi_int_status</td></tr><tr><td><code>RESERVED_6_31</code></td><td>31:6</td><td>26</td><td>rsvd</td><td>0x0</td><td>[31: 6] reserved_6_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — csi_int_mask</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CSI_INT_MASK</code></td><td>5:0</td><td>6</td><td>r/w</td><td>0x3f</td><td>[5: 0] csi_int_mask</td></tr><tr><td><code>RESERVED_6_31</code></td><td>31:6</td><td>26</td><td>rsvd</td><td>0x0</td><td>[31: 6] reserved_6_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — csi_int_clear</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CSI_INT_CLEAR</code></td><td>5:0</td><td>6</td><td>w1p</td><td>0x0</td><td>[5: 0] csi_int_clear</td></tr><tr><td><code>RESERVED_6_31</code></td><td>31:6</td><td>26</td><td>rsvd</td><td>0x0</td><td>[31: 6] reserved_6_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — csi_int_enable</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CSI_INT_ENABLE</code></td><td>5:0</td><td>6</td><td>r/w</td><td>0x3f</td><td>[5: 0] csi_int_enable</td></tr><tr><td><code>RESERVED_6_31</code></td><td>31:6</td><td>26</td><td>rsvd</td><td>0x0</td><td>[31: 6] reserved_6_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — gnr_buf_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CSI_ST_GNR_FIFO_CNT</code></td><td>3:0</td><td>4</td><td>r</td><td>0x0</td><td>[3: 0] st_gnr_fifo_cnt</td></tr><tr><td><code>RESERVED_4_31</code></td><td>31:4</td><td>28</td><td>rsvd</td><td>0x0</td><td>[31: 4] reserved_4_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — gnr_buf_rdata</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CSI_GNR_BUF_RDATA</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] gnr_buf_rdata</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r80">
+  <h4>0x080 — dphy_config_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CSI_DL0_ENABLE</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] dl0_enable</td></tr><tr><td><code>CSI_DL1_ENABLE</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] dl1_enable</td></tr><tr><td><code>CSI_CL_ENABLE</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] cl_enable</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>CSI_DL0_STOPSTATE</code></td><td>4</td><td>1</td><td>r</td><td>0x1</td><td>[4] dl0_stopstate</td></tr><tr><td><code>CSI_DL1_STOPSTATE</code></td><td>5</td><td>1</td><td>r</td><td>0x1</td><td>[5] dl1_stopstate</td></tr><tr><td><code>CSI_CL_STOPSTATE</code></td><td>6</td><td>1</td><td>r</td><td>0x1</td><td>[6] cl_stopstate</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>CSI_DL0_ULPSACTIVENOT</code></td><td>8</td><td>1</td><td>r</td><td>0x1</td><td>[8] dl0_ulpsactivenot</td></tr><tr><td><code>CSI_DL1_ULPSACTIVENOT</code></td><td>9</td><td>1</td><td>r</td><td>0x1</td><td>[9] dl1_ulpsactivenot</td></tr><tr><td><code>CSI_CL_ULPSACTIVENOT</code></td><td>10</td><td>1</td><td>r</td><td>0x1</td><td>[10] cl_ulpsactivenot</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>CSI_DL0_FORCERXMODE</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] dl0_forcerxmode</td></tr><tr><td><code>CSI_DL1_FORCERXMODE</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] dl1_forcerxmode</td></tr><tr><td><code>CSI_CL_RXCLKACTIVEHS</code></td><td>14</td><td>1</td><td>r</td><td>0x0</td><td>[14] cl_rxclkactivehs</td></tr><tr><td><code>CSI_CL_RXULPSCLKNOT</code></td><td>15</td><td>1</td><td>r</td><td>0x1</td><td>[15] cl_rxulpsclknot</td></tr><tr><td><code>RESERVED_16_30</code></td><td>30:16</td><td>15</td><td>rsvd</td><td>0x0</td><td>[30:16] reserved_16_30</td></tr><tr><td><code>CSI_RESET_N</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] csi_reset_n</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r84">
+  <h4>0x084 — dphy_config_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CSI_REG_TIME_CK_SETTLE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xa</td><td>[7: 0] reg_time_ck_settle</td></tr><tr><td><code>CSI_REG_TIME_CK_TERM_EN</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1</td><td>[15: 8] reg_time_ck_term_en</td></tr><tr><td><code>CSI_REG_TIME_HS_SETTLE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x2f</td><td>[23:16] reg_time_hs_settle</td></tr><tr><td><code>CSI_REG_TIME_HS_TERM_EN</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf</td><td>[31:24] reg_time_hs_term_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r88">
+  <h4>0x088 — dphy_config_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CSI_REG_ANA_LPRXEN_CLK</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_ana_lprxen_clk</td></tr><tr><td><code>CSI_REG_ANA_HSRXEN_CLK</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] reg_ana_hsrxen_clk</td></tr><tr><td><code>CSI_REG_ANA_HSRX_STOP_STATE</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x0</td><td>[3: 2] reg_ana_hsrx_stop_state</td></tr><tr><td><code>CSI_REG_ANA_HSRX_SYNC_EN</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x0</td><td>[5: 4] reg_ana_hsrx_sync_en</td></tr><tr><td><code>CSI_REG_ANA_LPRXEN</code></td><td>7:6</td><td>2</td><td>r/w</td><td>0x0</td><td>[7: 6] reg_ana_lprxen</td></tr><tr><td><code>CSI_REG_ANA_HSRXEN</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] reg_ana_hsrxen</td></tr><tr><td><code>CSI_REG_ANA_TERM_EN</code></td><td>14:10</td><td>5</td><td>r/w</td><td>0x0</td><td>[14:10] reg_ana_term_en</td></tr><tr><td><code>CSI_REG_ANA_TEST_EN</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] reg_ana_test_en</td></tr><tr><td><code>CSI_REG_PT_LOCK_COUNTER</code></td><td>19:16</td><td>4</td><td>r/w</td><td>0x0</td><td>[19:16] reg_pt_lock_counter</td></tr><tr><td><code>CSI_REG_PT_PRBS_OR_JITT</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] reg_pt_prbs_or_jitt</td></tr><tr><td><code>CSI_REG_PT_LP_MODE</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] reg_pt_lp_mode</td></tr><tr><td><code>CSI_REG_PT_EN</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] reg_pt_en</td></tr><tr><td><code>CSI_REG_PT_LOCK</code></td><td>23</td><td>1</td><td>r</td><td>0x0</td><td>[23] reg_pt_lock</td></tr><tr><td><code>CSI_REG_PT_PASS</code></td><td>24</td><td>1</td><td>r</td><td>0x0</td><td>[24] reg_pt_pass</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8c">
+  <h4>0x08C — dphy_config_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CSI_REG_CSI_ANA_1</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] reg_csi_ana_1</td></tr><tr><td><code>CSI_REG_CSI_ANA_0</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] reg_csi_ana_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r90">
+  <h4>0x090 — dphy_config_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CSI_REG_CSI_DC_TP_OUT_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_csi_dc_tp_out_en</td></tr><tr><td><code>RESERVED_1_3</code></td><td>3:1</td><td>3</td><td>rsvd</td><td>0x0</td><td>[3: 1] reserved_1_3</td></tr><tr><td><code>CSI_REG_CSI_PW_AVDD1815</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] reg_csi_pw_avdd1815</td></tr><tr><td><code>RESERVED_5_31</code></td><td>31:5</td><td>27</td><td>rsvd</td><td>0x0</td><td>[31: 5] reserved_5_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r94">
+  <h4>0x094 — dphy_config_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CSI_REG_CSI_BYTE_CLK_INV</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_csi_byte_clk_inv</td></tr><tr><td><code>CSI_REG_CSI_DDR_CLK_INV</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] reg_csi_ddr_clk_inv</td></tr><tr><td><code>RESERVED_2_31</code></td><td>31:2</td><td>30</td><td>rsvd</td><td>0x0</td><td>[31: 2] reserved_2_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rfc">
+  <h4>0x0FC — dummy_reg</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CSI_DUMMY_REG</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] dummy_reg</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>csi_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

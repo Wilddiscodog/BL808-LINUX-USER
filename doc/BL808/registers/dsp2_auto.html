@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSP2 Auto 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">DSP2 Auto</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html" class="active">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>DSP2 Auto</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>dsp2_auto_reg.h</code></div>
+  <div><strong>基址</strong>：DSP2</div>
+  <div><strong>寄存器数</strong>：5　<strong>位域数</strong>：18</div>
+  <div><strong>M1s 使用</strong>：自动统计。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r444">afwas</a> <a href="#r448">afwae_afwbs</a> <a href="#r44c">afbae_afmisc</a> <a href="#r450">afwah</a> <a href="#r454">afwbh</a></p>
+
+<section id="r444">
+  <h4>0x444 — afwas</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_15</code></td><td>15:0</td><td>16</td><td>rsvd</td><td>0x0</td><td>[15: 0] reserved_0_15</td></tr><tr><td><code>DSP2_AUTO_AFWASX_W</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] afwasx_w</td></tr><tr><td><code>DSP2_AUTO_AFWASY_W</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] afwasy_w</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r448">
+  <h4>0x448 — afwae_afwbs</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_AUTO_AFWAEX_W</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] afwaex_w</td></tr><tr><td><code>DSP2_AUTO_AFWAEY_W</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] afwaey_w</td></tr><tr><td><code>DSP2_AUTO_AFWBSX_W</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x0</td><td>[23:16] afwbsx_w</td></tr><tr><td><code>DSP2_AUTO_AFWBSY_W</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x0</td><td>[31:24] afwbsy_w</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44c">
+  <h4>0x44C — afbae_afmisc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_AUTO_AFWBEX_W</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] afwbex_w</td></tr><tr><td><code>DSP2_AUTO_AFWBEY_W</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] afwbey_w</td></tr><tr><td><code>DSP2_AUTO_FCORE2_W</code></td><td>19:16</td><td>4</td><td>r/w</td><td>0x0</td><td>[19:16] fcore2_w</td></tr><tr><td><code>DSP2_AUTO_FCORE1_W</code></td><td>23:20</td><td>4</td><td>r/w</td><td>0x0</td><td>[23:20] fcore1_w</td></tr><tr><td><code>DSP2_AUTO_AFGAMMA_W</code></td><td>26:24</td><td>3</td><td>r/w</td><td>0x0</td><td>[26:24] AFGamma_w</td></tr><tr><td><code>DSP2_AUTO_SUM_SHIFT_B_W</code></td><td>29:27</td><td>3</td><td>r/w</td><td>0x0</td><td>[29:27] sum_shift_b_w</td></tr><tr><td><code>DSP2_AUTO_SUM_SHIFT_A_W</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x0</td><td>[31:30] sum_shift_a_w</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r450">
+  <h4>0x450 — afwah</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_AUTO_AFWAH1_R</code></td><td>15:0</td><td>16</td><td>r</td><td>0x0</td><td>[15: 0] afwah1_r</td></tr><tr><td><code>DSP2_AUTO_AFWAH2_R</code></td><td>31:16</td><td>16</td><td>r</td><td>0x0</td><td>[31:16] afwah2_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r454">
+  <h4>0x454 — afwbh</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_AUTO_AFWBH1_R</code></td><td>15:0</td><td>16</td><td>r</td><td>0x0</td><td>[15: 0] afwbh1_r</td></tr><tr><td><code>DSP2_AUTO_AFWBH2_R</code></td><td>31:16</td><td>16</td><td>r</td><td>0x0</td><td>[31:16] afwbh2_r</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>dsp2_auto_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

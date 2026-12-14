@@ -37,9 +37,9 @@ extern void unlz4(const void *aSource, void *aDestination, uint32_t FileLen);
 
 /* media partition Flash address (see out/partition_cfg_16M_ota.toml).
  * XIP base (0x58000000) maps to SF_Ctrl_Get_Flash_Image_Offset(0, BANK0),
- * which changes between FW Slot 0 (0x11000) and FW Slot 1 (0xD9000),
+ * which changes between FW Slot 0 (0x11000) and FW Slot 1 (0x111000),
  * so we compute the XIP addresses dynamically at boot in linux_load(). */
-#define MEDIA_FLASH_ADDR 0x001C0000U
+#define MEDIA_FLASH_ADDR 0x00230000U
 #define VM_LINUX_DST_ADDR 0x50000000
 
 /* Run opensbi directly at its link address (config.mk FW_TEXT_START).
@@ -218,7 +218,8 @@ int main(void)
     // reg |= (0x0 << 0); // pll div --> 400Mhz
     // *(volatile unsigned int *)0x30000018 = 0x8000017b;
 
-    /* set core volt 1.2 */
+    /* DCDC11 1.20V is set by E907 mm_clk_config() before C906 480M PLL.
+     * Keep this as reference: AON_DCDC_TOP_0 @ 0x2000f814, VOUT_SEL=12. */
     // *(volatile unsigned int *)0x2000f814 = 0x14476c20;
 
     /* set dtb addr */

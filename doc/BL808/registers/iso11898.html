@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISO11898 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">ISO11898</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html" class="active">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>ISO11898</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>iso11898_reg.h</code></div>
+  <div><strong>基址</strong>：ISO11898_BASE 0x2000aa00</div>
+  <div><strong>寄存器数</strong>：26　<strong>位域数</strong>：90</div>
+  <div><strong>M1s 使用</strong>：CAN ISO11898。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r0">op mode:rw        reset mode:rw</a> <a href="#r8">op mode:r       reset mode:r</a> <a href="#rc">op mode:r        reset mode:r      when be read,all bits are reseted and iso11898_int disappear</a> <a href="#r10">op mode:rw        reset mode:rw      when be read,all bits are reseted and iso11898_int disappear</a> <a href="#r18">op mode:r   reset mode:rw</a> <a href="#r1c">op mode:r  reset mode:rw</a> <a href="#r2c">op mode:r       reset mode:r</a> <a href="#r30">op mode:r      reset mode:r</a> <a href="#r34">op mode:r     reset mode:rw</a> <a href="#r38">op mode:r     reset mode:rw</a> <a href="#r3c">op mode:r      reset mode:rw</a> <a href="#r40">Filter Acceptance 0</a> <a href="#r44">Filter Acceptance 1</a> <a href="#r48">Filter Acceptance 2</a> <a href="#r4c">Extended Format, Tx information 5, ID4~0</a> <a href="#r50">Filter Mask 0</a> <a href="#r54">Filter Mask 1</a> <a href="#r58">Filter Mask 2</a> <a href="#r5c">Filter Mask 3</a> <a href="#r60">Extended Format Data 4 buffer</a> <a href="#r64">Extended Format Data 5 buffer</a> <a href="#r68">Extended Format Data 6 buffer</a> <a href="#r6c">Extended Format Data 7 buffer</a> <a href="#r70">Extended Format Data 8 buffer</a> <a href="#r74">op mode:r    reset mode:r</a> <a href="#r7c">op mode:rw       reset mode:rw    iso11898_mode and cbp can be write in reset mode only</a></p>
+
+<section id="r0">
+  <h4>0x000 — op mode:rw        reset mode:rw</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>ISO11898_RESET_REQUEST</code></td><td>0</td><td>1</td><td>w1c</td><td>0x0</td><td>[0] transmit_request</td></tr><tr><td><code>ISO11898_TRANSMIT_REQUEST</code></td><td>0</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>ISO11898_LISTEN_ONLY</code></td><td>1</td><td>1</td><td>w1c</td><td>0x0</td><td>[1] abort_transmission</td></tr><tr><td><code>ISO11898_ABORT_TRANSMISSION</code></td><td>1</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>ISO11898_SELT_TEST</code></td><td>2</td><td>1</td><td>w1c</td><td>0x0</td><td>[2] release_receive_buffer</td></tr><tr><td><code>ISO11898_RELEASE_RECEIVE_BUFFER</code></td><td>2</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>ISO11898_ACCEPTANCE_FILTER</code></td><td>3</td><td>1</td><td>w1c</td><td>0x0</td><td>[3] clear_data_overrun</td></tr><tr><td><code>ISO11898_CLEAR_DATA_OVERRUN</code></td><td>3</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>ISO11898_SELF_REQUEST</code></td><td>4</td><td>1</td><td>w1c</td><td>0x0</td><td>[4] self_request</td></tr><tr><td><code>RSVD_7_4</code></td><td>7:4</td><td>4</td><td>rsvd</td><td>0x0</td><td>[7: 4] rsvd_7_4</td></tr><tr><td><code>RSVD_7_5</code></td><td>7:5</td><td>3</td><td>rsvd</td><td>0x0</td><td>[7: 5] rsvd_7_5</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — op mode:r       reset mode:r</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>ISO11898_RECEIVE_BUFFER_STS</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] receive_buffer_sts</td></tr><tr><td><code>ISO11898_DATA_OVERRUN_STS</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] data_overrun_sts</td></tr><tr><td><code>ISO11898_TRANSMIT_BUFFER_STS</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] transmit_buffer_sts</td></tr><tr><td><code>ISO11898_TRANSMIT_COMPLETE_STS</code></td><td>3</td><td>1</td><td>r</td><td>0x0</td><td>[3] transmit_complete_sts</td></tr><tr><td><code>ISO11898_RECEIVE_STS</code></td><td>4</td><td>1</td><td>r</td><td>0x0</td><td>[4] receive_sts</td></tr><tr><td><code>ISO11898_TRANSMIT_STS</code></td><td>5</td><td>1</td><td>r</td><td>0x0</td><td>[5] transmit_sts</td></tr><tr><td><code>ISO11898_ERROR_STS</code></td><td>6</td><td>1</td><td>r</td><td>0x0</td><td>[6] error_sts</td></tr><tr><td><code>ISO11898_BUS_STS</code></td><td>7</td><td>1</td><td>r</td><td>0x0</td><td>[7] bus_sts</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — op mode:r        reset mode:r      when be read,all bits are reseted and iso11898_int disappear</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>ISO11898_RECEIVE_INT</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] receive_int</td></tr><tr><td><code>ISO11898_TRANSMIT_INT</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] transmit_int</td></tr><tr><td><code>ISO11898_ERROR_INT</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] error_int</td></tr><tr><td><code>ISO11898_DATA_OVERRUN_INT</code></td><td>3</td><td>1</td><td>r</td><td>0x0</td><td>[3] data_overrun_int</td></tr><tr><td><code>RSVD_4</code></td><td>4</td><td>1</td><td>rsvd</td><td>0x0</td><td>[4] rsvd_4</td></tr><tr><td><code>ISO11898_ERROR_PASSIVE_INT</code></td><td>5</td><td>1</td><td>r</td><td>0x0</td><td>[5] error_passive_int</td></tr><tr><td><code>ISO11898_ARB_LOST_INT</code></td><td>6</td><td>1</td><td>r</td><td>0x0</td><td>[6] arb_lost_int</td></tr><tr><td><code>ISO11898_BUS_ERROR_INT</code></td><td>7</td><td>1</td><td>r</td><td>0x0</td><td>[7] bus_error_int</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — op mode:rw        reset mode:rw      when be read,all bits are reseted and iso11898_int disappear</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>ISO11898_RECEIVE_INT_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] receive_int_en</td></tr><tr><td><code>ISO11898_TRANSMIT_INT_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] transmit_int_en</td></tr><tr><td><code>ISO11898_ERROR_INT_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] error_int_en</td></tr><tr><td><code>ISO11898_DATA_OVERRUN_INT_EN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] data_overrun_int_en</td></tr><tr><td><code>RSVD_4</code></td><td>4</td><td>1</td><td>rsvd</td><td>0x0</td><td>[4] rsvd_4</td></tr><tr><td><code>ISO11898_ERROR_PASSIVE_INT_EN</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] error_passive_int_en</td></tr><tr><td><code>ISO11898_ARB_LOST_INT_EN</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] arb_lost_int_en</td></tr><tr><td><code>ISO11898_BUS_ERROR_INT_EN</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] bus_error_int_en</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — op mode:r   reset mode:rw</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>ISO11898_BAUD_RATE_PRESCALER</code></td><td>5:0</td><td>6</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>BAUD_RATE_PRESCALER_0</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] baud_rate_prescaler_0</td></tr><tr><td><code>BAUD_RATE_PRESCALER_1</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] baud_rate_prescaler_1</td></tr><tr><td><code>BAUD_RATE_PRESCALER_2</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] baud_rate_prescaler_2</td></tr><tr><td><code>BAUD_RATE_PRESCALER_3</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] baud_rate_prescaler_3</td></tr><tr><td><code>BAUD_RATE_PRESCALER_4</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] baud_rate_prescaler_4</td></tr><tr><td><code>BAUD_RATE_PRESCALER_5</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] baud_rate_prescaler_5</td></tr><tr><td><code>ISO11898_SYNC_JUMP_WIDTH</code></td><td>7:6</td><td>2</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>SYNC_JUMP_WIDTH_0</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] sync_jump_width_0</td></tr><tr><td><code>SYNC_JUMP_WIDTH_1</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] sync_jump_width_1</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — op mode:r  reset mode:rw</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>ISO11898_TIME_SEGMENT_1</code></td><td>3:0</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>TIME_SEGMENT_1_0</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] time_segment_1_0</td></tr><tr><td><code>TIME_SEGMENT_1_1</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] time_segment_1_1</td></tr><tr><td><code>TIME_SEGMENT_1_2</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] time_segment_1_2</td></tr><tr><td><code>TIME_SEGMENT_1_3</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] time_segment_1_3</td></tr><tr><td><code>ISO11898_TIME_SEGMENT_2</code></td><td>6:4</td><td>3</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>TIME_SEGMENT_2_0</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] time_segment_2_0</td></tr><tr><td><code>TIME_SEGMENT_2_1</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] time_segment_2_1</td></tr><tr><td><code>TIME_SEGMENT_2_2</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] time_segment_2_2</td></tr><tr><td><code>ISO11898_SAMPLING</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] sampling</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — op mode:r       reset mode:r</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>ISO11898_ALC4_0</code></td><td>4:0</td><td>5</td><td>r</td><td>0x0</td><td>[4: 0] ALC4_0</td></tr><tr><td><code>RSVD_7_5</code></td><td>7:5</td><td>3</td><td>rsvd</td><td>0x0</td><td>[7: 5] rsvd_7_5</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — op mode:r      reset mode:r</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>ISO11898_SEGMENT4_0</code></td><td>4:0</td><td>5</td><td>r</td><td>0x0</td><td>[4: 0] segment4_0</td></tr><tr><td><code>ISO11898_DIR</code></td><td>5</td><td>1</td><td>r</td><td>0x0</td><td>[5] dir</td></tr><tr><td><code>ISO11898_ERR_CODE</code></td><td>7:6</td><td>2</td><td>r</td><td>0x0</td><td>[7: 6] err_code</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34">
+  <h4>0x034 — op mode:r     reset mode:rw</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>ISO11898_ERR_WARNING_LIMIT</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] err_warning_limit</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r38">
+  <h4>0x038 — op mode:r     reset mode:rw</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>ISO11898_RX_ERR_CNT</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] rx_err_cnt</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c">
+  <h4>0x03C — op mode:r      reset mode:rw</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>ISO11898_TX_ERR_CNT</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] txrx_data8_e</td></tr><tr><td><code>ISO11898_TXRX_FRM_INFO_OR_ACCEPTANCE_CODE0</code></td><td>7:0</td><td>8</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>ISO11898_TXRX_ID1_OR_ACCEPTANCE_CODE1</code></td><td>7:0</td><td>8</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>ISO11898_TXRX_ID2_OR_ACCEPTANCE_CODE2</code></td><td>7:0</td><td>8</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — Filter Acceptance 0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>ISO11898_INF_DLC</code></td><td>3:0</td><td>4</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>ISO11898_INF_RTR</code></td><td>6</td><td>1</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>ISO11898_INF_FF</code></td><td>7</td><td>1</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44">
+  <h4>0x044 — Filter Acceptance 1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td colspan='6'>（无解析到位域宏，请对照源码头文件）</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — Filter Acceptance 2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td colspan='6'>（无解析到位域宏，请对照源码头文件）</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4c">
+  <h4>0x04C — Extended Format, Tx information 5, ID4~0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td colspan='6'>（无解析到位域宏，请对照源码头文件）</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50">
+  <h4>0x050 — Filter Mask 0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td colspan='6'>（无解析到位域宏，请对照源码头文件）</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r54">
+  <h4>0x054 — Filter Mask 1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td colspan='6'>（无解析到位域宏，请对照源码头文件）</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r58">
+  <h4>0x058 — Filter Mask 2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td colspan='6'>（无解析到位域宏，请对照源码头文件）</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r5c">
+  <h4>0x05C — Filter Mask 3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td colspan='6'>（无解析到位域宏，请对照源码头文件）</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r60">
+  <h4>0x060 — Extended Format Data 4 buffer</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td colspan='6'>（无解析到位域宏，请对照源码头文件）</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r64">
+  <h4>0x064 — Extended Format Data 5 buffer</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td colspan='6'>（无解析到位域宏，请对照源码头文件）</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r68">
+  <h4>0x068 — Extended Format Data 6 buffer</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td colspan='6'>（无解析到位域宏，请对照源码头文件）</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r6c">
+  <h4>0x06C — Extended Format Data 7 buffer</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td colspan='6'>（无解析到位域宏，请对照源码头文件）</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r70">
+  <h4>0x070 — Extended Format Data 8 buffer</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td colspan='6'>（无解析到位域宏，请对照源码头文件）</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r74">
+  <h4>0x074 — op mode:r    reset mode:r</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>ISO11898_RX_MESSAGE_CNT</code></td><td>4:0</td><td>5</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>RX_MESSAGE_CNT</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] rx_message_cnt</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7c">
+  <h4>0x07C — op mode:rw       reset mode:rw    iso11898_mode and cbp can be write in reset mode only</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>ISO11898_CD</code></td><td>2:0</td><td>3</td><td>r/w</td><td>0x0</td><td>[2: 0] cd</td></tr><tr><td><code>ISO11898_CLOCKOFF</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] clockoff</td></tr><tr><td><code>ISO11898_READONLY</code></td><td>4</td><td>1</td><td>r</td><td>0x0</td><td>[4] readonly</td></tr><tr><td><code>ISO11898_RXINTEN</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] rxinten</td></tr><tr><td><code>ISO11898_CBP</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] cbp</td></tr><tr><td><code>ISO11898_MODE</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] iso11898_mode</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>iso11898_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

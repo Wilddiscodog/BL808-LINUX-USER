@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSP2 Front 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">DSP2 Front</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html" class="active">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>DSP2 Front</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>dsp2_front_reg.h</code></div>
+  <div><strong>基址</strong>：DSP2_BASE 0x30011000</div>
+  <div><strong>寄存器数</strong>：12　<strong>位域数</strong>：36</div>
+  <div><strong>M1s 使用</strong>：ISP 前级。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r110">pattern_mode</a> <a href="#r114">clamp_R_Gr</a> <a href="#r118">clamp_B_Gb</a> <a href="#r130">ob_win</a> <a href="#r134">black_columns_bit</a> <a href="#r138">Ob_R_Gr</a> <a href="#r13c">Ob_B_Gb</a> <a href="#r150">gain_R_G</a> <a href="#r154">gain_B</a> <a href="#r1d0">clp_rgr_gain</a> <a href="#r1d4">clp_bgb_gain</a> <a href="#r1f0">Image_select</a></p>
+
+<section id="r110">
+  <h4>0x110 — pattern_mode</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_FRONT_PATTERN_MODE_W</code></td><td>2:0</td><td>3</td><td>r/w</td><td>0x0</td><td>[2: 0] pattern_mode_w</td></tr><tr><td><code>RESERVED_3_7</code></td><td>7:3</td><td>5</td><td>rsvd</td><td>0x0</td><td>[7: 3] reserved_3_7</td></tr><tr><td><code>DSP2_FRONT_PID_INV_RGB_PRE</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] pid_inv_rgb_pre</td></tr><tr><td><code>DSP2_FRONT_LID_INV_RGB_PRE</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] lid_inv_rgb_pre</td></tr><tr><td><code>DSP2_FRONT_REG_BL_LPID_SEL_W</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] reg_bl_lpid_sel_w</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>DSP2_FRONT_ACT_HSIZE_W</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x788</td><td>[31:16] act_hsize_w</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r114">
+  <h4>0x114 — clamp_R_Gr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_FRONT_CLP_R_PRE</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] clp_R_pre</td></tr><tr><td><code>DSP2_FRONT_CLP_GR_PRE</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] clp_Gr_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r118">
+  <h4>0x118 — clamp_B_Gb</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_FRONT_CLP_GB_PRE</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] clp_Gb_pre</td></tr><tr><td><code>DSP2_FRONT_CLP_B_PRE</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] clp_B_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r130">
+  <h4>0x130 — ob_win</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_FRONT_OB_WIN_STARTX_W</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] ob_win_startx_w</td></tr><tr><td><code>DSP2_FRONT_OB_WIN_STARTY_W</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] ob_win_starty_w</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r134">
+  <h4>0x134 — black_columns_bit</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_FRONT_BLACK_ROWS_BIT_W</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x2</td><td>[3: 0] black_rows_bit_w</td></tr><tr><td><code>DSP2_FRONT_BLACK_COLUMNS_BIT_W</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0x8</td><td>[7: 4] black_columns_bit_w</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r138">
+  <h4>0x138 — Ob_R_Gr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_FRONT_OB_R_R</code></td><td>15:0</td><td>16</td><td>r</td><td>0x0</td><td>[15: 0] Ob_R_r</td></tr><tr><td><code>DSP2_FRONT_OB_GR_R</code></td><td>31:16</td><td>16</td><td>r</td><td>0x0</td><td>[31:16] Ob_Gr_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r13c">
+  <h4>0x13C — Ob_B_Gb</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_FRONT_OB_GB_R</code></td><td>15:0</td><td>16</td><td>r</td><td>0x0</td><td>[15: 0] Ob_Gb_r</td></tr><tr><td><code>DSP2_FRONT_OB_B_R</code></td><td>31:16</td><td>16</td><td>r</td><td>0x0</td><td>[31:16] Ob_B_r</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r150">
+  <h4>0x150 — gain_R_G</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_FRONT_RGAIN1_PRE</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x80</td><td>[10: 0] rgain1_pre</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>DSP2_FRONT_GGAIN1_PRE</code></td><td>26:16</td><td>11</td><td>r/w</td><td>0x80</td><td>[26:16] ggain1_pre</td></tr><tr><td><code>RESERVED_27_31</code></td><td>31:27</td><td>5</td><td>rsvd</td><td>0x0</td><td>[31:27] reserved_27_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r154">
+  <h4>0x154 — gain_B</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_FRONT_BGAIN1_PRE</code></td><td>10:0</td><td>11</td><td>r/w</td><td>0x80</td><td>[10: 0] bgain1_pre</td></tr><tr><td><code>RESERVED_11_31</code></td><td>31:11</td><td>21</td><td>rsvd</td><td>0x0</td><td>[31:11] reserved_11_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1d0">
+  <h4>0x1D0 — clp_rgr_gain</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_FRONT_CLP_GR_GAIN_PRE</code></td><td>14:0</td><td>15</td><td>r/w</td><td>0x1000</td><td>[14: 0] clp_gr_gain_pre</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>DSP2_FRONT_CLP_R_GAIN_PRE</code></td><td>30:16</td><td>15</td><td>r/w</td><td>0x1000</td><td>[30:16] clp_r_gain_pre</td></tr><tr><td><code>DSP2_FRONT_CLP_GAIN_EN_PRE</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] clp_gain_en_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1d4">
+  <h4>0x1D4 — clp_bgb_gain</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_FRONT_CLP_GB_GAIN_PRE</code></td><td>14:0</td><td>15</td><td>r/w</td><td>0x1000</td><td>[14: 0] clp_gb_gain_pre</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>DSP2_FRONT_CLP_B_GAIN_PRE</code></td><td>30:16</td><td>15</td><td>r/w</td><td>0x1000</td><td>[30:16] clp_b_gain_pre</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1f0">
+  <h4>0x1F0 — Image_select</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_FRONT_IMAGE_SELECT_PRE</code></td><td>1:0</td><td>2</td><td>r/w</td><td>0x0</td><td>[1: 0] Image_Select_pre</td></tr><tr><td><code>RESERVED_2_31</code></td><td>31:2</td><td>30</td><td>rsvd</td><td>0x0</td><td>[31: 2] reserved_2_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>dsp2_front_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

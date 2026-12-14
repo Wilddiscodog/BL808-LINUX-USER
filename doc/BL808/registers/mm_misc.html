@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MM_MISC 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">MM_MISC</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html" class="active">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>MM_MISC</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>mm_misc_reg.h</code></div>
+  <div><strong>基址</strong>：MM_MISC_BASE 0x30000000</div>
+  <div><strong>寄存器数</strong>：28　<strong>位域数</strong>：138</div>
+  <div><strong>M1s 使用</strong>：多媒体子系统杂项（含 VRAM 等）。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r0">CPU0_Boot</a> <a href="#r8">CPU_cfg</a> <a href="#rc">CPU_sts1</a> <a href="#r10">CPU_sts2</a> <a href="#r18">CPU_RTC</a> <a href="#r1c">tzc_mmsys_misc</a> <a href="#r20">peri_apb_ctrl</a> <a href="#r2c">mm_infra_qos_ctrl</a> <a href="#r40">dma_clk_ctrl</a> <a href="#r50">vram_ctrl</a> <a href="#r60">sram_parm</a> <a href="#ra0">MM_INT_STA0</a> <a href="#ra4">MM_INT_MASK0</a> <a href="#ra8">MM_INT_CLR_0</a> <a href="#rac">MM_INT_STA1</a> <a href="#rb0">MM_INT_MASK1</a> <a href="#rb4">MM_INT_CLR_1</a> <a href="#rf0">mmsys_debug_sel</a> <a href="#rfc">mmsys_misc_dummy</a> <a href="#r100">DDR_debug</a> <a href="#r140">mm_berr_cfg0</a> <a href="#r144">mm_berr_cfg1</a> <a href="#r148">mm_berr_cfg2</a> <a href="#r14c">mm_berr_cfg3</a> <a href="#r150">mm_berr_cfg4</a> <a href="#r154">mm_berr_cfg5</a> <a href="#r158">mm_berr_cfg6</a> <a href="#r15c">mm_berr_cfg7</a></p>
+
+<section id="r0">
+  <h4>0x000 — CPU0_Boot</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_REG_CPU0_RVBA</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x3eff0000</td><td>[31: 0] reg_cpu0_rvba</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — CPU_cfg</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_REG_CPU0_APB_BASE</code></td><td>12:0</td><td>13</td><td>r/w</td><td>0x1c</td><td>[12: 0] reg_cpu0_apb_base</td></tr><tr><td><code>RESERVED_13_27</code></td><td>27:13</td><td>15</td><td>rsvd</td><td>0x0</td><td>[27:13] reserved_13_27</td></tr><tr><td><code>MM_MISC_CPU0_NDM_RSTN_EN</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] cpu0_ndm_rstn_en</td></tr><tr><td><code>MM_MISC_CPU0_HART_RSTN_EN</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] cpu0_hart_rstn_en</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — CPU_sts1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_3</code></td><td>3:0</td><td>4</td><td>rsvd</td><td>0x0</td><td>[3: 0] reserved_0_3</td></tr><tr><td><code>MM_MISC_CPU0_LPMD_B</code></td><td>5:4</td><td>2</td><td>r</td><td>0x0</td><td>[5: 4] cpu0_lpmd_b</td></tr><tr><td><code>RESERVED_6_15</code></td><td>15:6</td><td>10</td><td>rsvd</td><td>0x0</td><td>[15: 6] reserved_6_15</td></tr><tr><td><code>MM_MISC_CPU0_RETIRE_PC_39_32</code></td><td>23:16</td><td>8</td><td>r</td><td>0x0</td><td>[23:16] cpu0_retire_pc_39_32</td></tr><tr><td><code>MM_MISC_CPU0_RETIRE</code></td><td>24</td><td>1</td><td>r</td><td>0x0</td><td>[24] cpu0_retire</td></tr><tr><td><code>MM_MISC_CPU0_PAD_HALTED</code></td><td>25</td><td>1</td><td>r</td><td>0x0</td><td>[25] cpu0_pad_halted</td></tr><tr><td><code>RESERVED_26_27</code></td><td>27:26</td><td>2</td><td>rsvd</td><td>0x0</td><td>[27:26] reserved_26_27</td></tr><tr><td><code>MM_MISC_CPU0_NDM_RSTN_REQ</code></td><td>28</td><td>1</td><td>r</td><td>0x0</td><td>[28] cpu0_ndm_rstn_req</td></tr><tr><td><code>MM_MISC_CPU0_HART_RSTN_REQ</code></td><td>29</td><td>1</td><td>r</td><td>0x0</td><td>[29] cpu0_hart_rstn_req</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — CPU_sts2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_CPU0_RETIRE_PC_31_0</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] cpu0_retire_pc_31_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — CPU_RTC</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_C906_RTC_DIV</code></td><td>9:0</td><td>10</td><td>r/w</td><td>0xa</td><td>[9: 0] c906_rtc_div</td></tr><tr><td><code>RESERVED_10_29</code></td><td>29:10</td><td>20</td><td>rsvd</td><td>0x0</td><td>[29:10] reserved_10_29</td></tr><tr><td><code>MM_MISC_C906_RTC_RST</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] c906_rtc_rst</td></tr><tr><td><code>MM_MISC_C906_RTC_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] c906_rtc_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — tzc_mmsys_misc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_TZC_MM_CPU0_LOCK</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] tzc_mm_cpu0_lock</td></tr><tr><td><code>RESERVED_1</code></td><td>1</td><td>1</td><td>rsvd</td><td>0x0</td><td>[1] reserved_1</td></tr><tr><td><code>MM_MISC_TZC_MM_SRAM_LOCK</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] tzc_mm_sram_lock</td></tr><tr><td><code>RESERVED_3_31</code></td><td>31:3</td><td>29</td><td>rsvd</td><td>0x0</td><td>[31: 3] reserved_3_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — peri_apb_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_REG_MMINFRA_BERR_INT_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_mminfra_berr_int_en</td></tr><tr><td><code>MM_MISC_REG_DSP2_BERR_INT_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] reg_dsp2_berr_int_en</td></tr><tr><td><code>MM_MISC_REG_CODEC_BERR_INT_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] reg_codec_berr_int_en</td></tr><tr><td><code>MM_MISC_REG_MMCPU_BERR_INT_EN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] reg_mmcpu_berr_int_en</td></tr><tr><td><code>RESERVED_4_7</code></td><td>7:4</td><td>4</td><td>rsvd</td><td>0x0</td><td>[7: 4] reserved_4_7</td></tr><tr><td><code>MM_MISC_REG_MM_X2HS_SP_BYPASS</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] reg_mm_x2hs_sp_bypass</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>MM_MISC_RG_PCLK_FORCE_ON</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] rg_pclk_force_on</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — mm_infra_qos_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_1</code></td><td>1:0</td><td>2</td><td>rsvd</td><td>0x0</td><td>[1: 0] reserved_0_1</td></tr><tr><td><code>MM_MISC_REG_MMCPU0_AWQOS</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] reg_mmcpu0_awqos</td></tr><tr><td><code>MM_MISC_REG_MMCPU0_ARQOS</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] reg_mmcpu0_arqos</td></tr><tr><td><code>RESERVED_4_15</code></td><td>15:4</td><td>12</td><td>rsvd</td><td>0x0</td><td>[15: 4] reserved_4_15</td></tr><tr><td><code>MM_MISC_REG_H_WTHRE_MM2CONN</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] reg_h_wthre_mm2conn</td></tr><tr><td><code>MM_MISC_REG_H_WTHRE_CONN2MM</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x0</td><td>[19:18] reg_h_wthre_conn2mm</td></tr><tr><td><code>MM_MISC_REG_X_WTHRE_MMHW2PA</code></td><td>21:20</td><td>2</td><td>r/w</td><td>0x0</td><td>[21:20] reg_x_wthre_mmhw2pA</td></tr><tr><td><code>MM_MISC_REG_X_WTHRE_MMHW2EXT</code></td><td>23:22</td><td>2</td><td>r/w</td><td>0x0</td><td>[23:22] reg_x_wthre_mmhw2ext</td></tr><tr><td><code>MM_MISC_REG_X_WTHRE_PUHS</code></td><td>25:24</td><td>2</td><td>r/w</td><td>0x0</td><td>[25:24] reg_x_wthre_pUHS</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — dma_clk_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_DMA_CLK_EN</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xff</td><td>[7: 0] dma_clk_en</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50">
+  <h4>0x050 — vram_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_REG_SYSRAM_SET</code></td><td>0</td><td>1</td><td>w1p</td><td>0x0</td><td>[0] reg_sysram_set</td></tr><tr><td><code>MM_MISC_REG_H2PF_SRAM_REL</code></td><td>2:1</td><td>2</td><td>r/w</td><td>0x0</td><td>[2: 1] reg_h2pf_sram_rel</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>MM_MISC_REG_VRAM_SRAM_REL</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] reg_vram_sram_rel</td></tr><tr><td><code>RESERVED_5</code></td><td>5</td><td>1</td><td>rsvd</td><td>0x0</td><td>[5] reserved_5</td></tr><tr><td><code>MM_MISC_REG_DSPL2_SRAM_REL</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] reg_dspl2_sram_rel</td></tr><tr><td><code>MM_MISC_REG_BLAI_SRAM_REL</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] reg_blai_sram_rel</td></tr><tr><td><code>MM_MISC_REG_H2PF_SRAM_SEL</code></td><td>10:8</td><td>3</td><td>r</td><td>0x0</td><td>[10: 8] reg_h2pf_sram_sel</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>MM_MISC_REG_VRAM_SRAM_SEL</code></td><td>12</td><td>1</td><td>r</td><td>0x0</td><td>[12] reg_vram_sram_sel</td></tr><tr><td><code>RESERVED_13</code></td><td>13</td><td>1</td><td>rsvd</td><td>0x0</td><td>[13] reserved_13</td></tr><tr><td><code>MM_MISC_REG_DSPL2_SRAM_SEL</code></td><td>14</td><td>1</td><td>r</td><td>0x0</td><td>[14] reg_dspl2_sram_sel</td></tr><tr><td><code>MM_MISC_REG_BLAI_SRAM_SEL</code></td><td>15</td><td>1</td><td>r</td><td>0x0</td><td>[15] reg_blai_sram_sel</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r60">
+  <h4>0x060 — sram_parm</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_REG_SRAM_CPU_RAM_DVS</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0xc</td><td>[3: 0] reg_sram_cpu_ram_dvs</td></tr><tr><td><code>MM_MISC_REG_SRAM_CPU_RAM_DVSE</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] reg_sram_cpu_ram_dvse</td></tr><tr><td><code>MM_MISC_REG_SRAM_CPU_RAM_NAP</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] reg_sram_cpu_ram_nap</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>MM_MISC_REG_SRAM_L2RAM_DVS</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0xc</td><td>[11: 8] reg_sram_l2ram_dvs</td></tr><tr><td><code>MM_MISC_REG_SRAM_L2RAM_DVSE</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] reg_sram_l2ram_dvse</td></tr><tr><td><code>MM_MISC_REG_SRAM_L2RAM_NAP</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] reg_sram_l2ram_nap</td></tr><tr><td><code>RESERVED_14_15</code></td><td>15:14</td><td>2</td><td>rsvd</td><td>0x0</td><td>[15:14] reserved_14_15</td></tr><tr><td><code>MM_MISC_REG_SRAM_CDC_RAM_DVS</code></td><td>19:16</td><td>4</td><td>r/w</td><td>0xc</td><td>[19:16] reg_sram_cdc_ram_dvs</td></tr><tr><td><code>MM_MISC_REG_SRAM_CDC_RAM_DVSE</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] reg_sram_cdc_ram_dvse</td></tr><tr><td><code>MM_MISC_REG_SRAM_CDC_RAM_NAP</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] reg_sram_cdc_ram_nap</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>MM_MISC_REG_SRAM_DSP2_RAM_DVS</code></td><td>27:24</td><td>4</td><td>r/w</td><td>0xc</td><td>[27:24] reg_sram_dsp2_ram_dvs</td></tr><tr><td><code>MM_MISC_REG_SRAM_DSP2_RAM_DVSE</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] reg_sram_dsp2_ram_dvse</td></tr><tr><td><code>MM_MISC_REG_SRAM_DSP2_RAM_NAP</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] reg_sram_dsp2_ram_nap</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra0">
+  <h4>0x0A0 — MM_INT_STA0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_MM_INT_STA0</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] mm_int_sta0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra4">
+  <h4>0x0A4 — MM_INT_MASK0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_MM_INT_MASK0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] mm_int_mask0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="ra8">
+  <h4>0x0A8 — MM_INT_CLR_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_MM_INT_CLR0</code></td><td>31:0</td><td>32</td><td>w1p</td><td>0x0</td><td>[31: 0] mm_int_clr0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rac">
+  <h4>0x0AC — MM_INT_STA1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_MM_INT_STA1</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] mm_int_sta1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rb0">
+  <h4>0x0B0 — MM_INT_MASK1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_MM_INT_MASK1</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] mm_int_mask1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rb4">
+  <h4>0x0B4 — MM_INT_CLR_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_MM_INT_CLR1</code></td><td>31:0</td><td>32</td><td>w1p</td><td>0x0</td><td>[31: 0] mm_int_clr1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf0">
+  <h4>0x0F0 — mmsys_debug_sel</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_MMSYS_DEBUG_SEL</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x0</td><td>[3: 0] mmsys_debug_sel</td></tr><tr><td><code>RESERVED_4_31</code></td><td>31:4</td><td>28</td><td>rsvd</td><td>0x0</td><td>[31: 4] reserved_4_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rfc">
+  <h4>0x0FC — mmsys_misc_dummy</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_PIR_CTRL_O</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] PIR_ctrl_o</td></tr><tr><td><code>MM_MISC_LIGHT_SENSOR_CTRL_O</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] Light_sensor_ctrl_o</td></tr><tr><td><code>MM_MISC_IR_CUT_CTRL_O</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] IR_cut_ctrl_o</td></tr><tr><td><code>MM_MISC_DVP_SENSOR_PWDN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] dvp_sensor_pwdn</td></tr><tr><td><code>MM_MISC_DUMMY_REG</code></td><td>31:4</td><td>28</td><td>r/w</td><td>0xfff0000</td><td>[31: 4] dummy_reg</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r100">
+  <h4>0x100 — DDR_debug</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_DDR_CALIB_DONE</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] ddr_calib_done</td></tr><tr><td><code>RESERVED_1_31</code></td><td>31:1</td><td>31</td><td>rsvd</td><td>0x0</td><td>[31: 1] reserved_1_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r140">
+  <h4>0x140 — mm_berr_cfg0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_REG_DSP2_BERR_EN</code></td><td>2:0</td><td>3</td><td>r/w</td><td>0x7</td><td>[2: 0] reg_dsp2_berr_en</td></tr><tr><td><code>RESERVED_3_7</code></td><td>7:3</td><td>5</td><td>rsvd</td><td>0x0</td><td>[7: 3] reserved_3_7</td></tr><tr><td><code>MM_MISC_REG_CODEC_BERR_EN</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x7</td><td>[10: 8] reg_codec_berr_en</td></tr><tr><td><code>RESERVED_11_15</code></td><td>15:11</td><td>5</td><td>rsvd</td><td>0x0</td><td>[15:11] reserved_11_15</td></tr><tr><td><code>MM_MISC_REG_MMCPU_BERR_EN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x1</td><td>[16] reg_mmcpu_berr_en</td></tr><tr><td><code>RESERVED_17_23</code></td><td>23:17</td><td>7</td><td>rsvd</td><td>0x0</td><td>[23:17] reserved_17_23</td></tr><tr><td><code>MM_MISC_REG_MMINFRA_BERR_EN</code></td><td>28:24</td><td>5</td><td>r/w</td><td>0x1f</td><td>[28:24] reg_mminfra_berr_en</td></tr><tr><td><code>RESERVED_29_31</code></td><td>31:29</td><td>3</td><td>rsvd</td><td>0x0</td><td>[31:29] reserved_29_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r144">
+  <h4>0x144 — mm_berr_cfg1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_REG_DSP2_BERR_CLR</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_dsp2_berr_clr</td></tr><tr><td><code>MM_MISC_REG_CODEC_BERR_CLR</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] reg_codec_berr_clr</td></tr><tr><td><code>MM_MISC_REG_MMCPU_BERR_CLR</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] reg_mmcpu_berr_clr</td></tr><tr><td><code>MM_MISC_REG_MMINFRA_BERR_CLR</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] reg_mminfra_berr_clr</td></tr><tr><td><code>RESERVED_4_7</code></td><td>7:4</td><td>4</td><td>rsvd</td><td>0x0</td><td>[7: 4] reserved_4_7</td></tr><tr><td><code>MM_MISC_REG_DSP2_BERR_LAST</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] reg_dsp2_berr_last</td></tr><tr><td><code>MM_MISC_REG_CODEC_BERR_LAST</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] reg_codec_berr_last</td></tr><tr><td><code>MM_MISC_REG_MMCPU_BERR_LAST</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] reg_mmcpu_berr_last</td></tr><tr><td><code>MM_MISC_REG_MMINFRA_BERR_LAST</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] reg_mminfra_berr_last</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>MM_MISC_STS_DSP2_BERR</code></td><td>16</td><td>1</td><td>r</td><td>0x0</td><td>[16] sts_dsp2_berr</td></tr><tr><td><code>MM_MISC_STS_CODEC_BERR</code></td><td>17</td><td>1</td><td>r</td><td>0x0</td><td>[17] sts_codec_berr</td></tr><tr><td><code>MM_MISC_STS_MMCPU_BERR</code></td><td>18</td><td>1</td><td>r</td><td>0x0</td><td>[18] sts_mmcpu_berr</td></tr><tr><td><code>MM_MISC_STS_MMINFRA_BERR</code></td><td>19</td><td>1</td><td>r</td><td>0x0</td><td>[19] sts_mminfra_berr</td></tr><tr><td><code>RESERVED_20_23</code></td><td>23:20</td><td>4</td><td>rsvd</td><td>0x0</td><td>[23:20] reserved_20_23</td></tr><tr><td><code>MM_MISC_STS_DSP2_BERR_WRITE</code></td><td>24</td><td>1</td><td>r</td><td>0x0</td><td>[24] sts_dsp2_berr_write</td></tr><tr><td><code>MM_MISC_STS_CODEC_BERR_WRITE</code></td><td>25</td><td>1</td><td>r</td><td>0x0</td><td>[25] sts_codec_berr_write</td></tr><tr><td><code>MM_MISC_STS_MMCPU_BERR_WRITE</code></td><td>26</td><td>1</td><td>r</td><td>0x0</td><td>[26] sts_mmcpu_berr_write</td></tr><tr><td><code>MM_MISC_STS_MMINFRA_BERR_WRITE</code></td><td>27</td><td>1</td><td>r</td><td>0x0</td><td>[27] sts_mminfra_berr_write</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r148">
+  <h4>0x148 — mm_berr_cfg2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_STS_DSP2_BERR_SRC</code></td><td>2:0</td><td>3</td><td>r</td><td>0x0</td><td>[2: 0] sts_dsp2_berr_src</td></tr><tr><td><code>RESERVED_3_7</code></td><td>7:3</td><td>5</td><td>rsvd</td><td>0x0</td><td>[7: 3] reserved_3_7</td></tr><tr><td><code>MM_MISC_STS_DSP2_BERR_ID</code></td><td>11:8</td><td>4</td><td>r</td><td>0x0</td><td>[11: 8] sts_dsp2_berr_id</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>MM_MISC_STS_CODEC_BERR_SRC</code></td><td>18:16</td><td>3</td><td>r</td><td>0x0</td><td>[18:16] sts_codec_berr_src</td></tr><tr><td><code>RESERVED_19_23</code></td><td>23:19</td><td>5</td><td>rsvd</td><td>0x0</td><td>[23:19] reserved_19_23</td></tr><tr><td><code>MM_MISC_STS_CODEC_BERR_ID</code></td><td>24</td><td>1</td><td>r</td><td>0x0</td><td>[24] sts_codec_berr_id</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14c">
+  <h4>0x14C — mm_berr_cfg3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_STS_MMCPU_BERR_SRC</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] sts_mmcpu_berr_src</td></tr><tr><td><code>RESERVED_1_7</code></td><td>7:1</td><td>7</td><td>rsvd</td><td>0x0</td><td>[7: 1] reserved_1_7</td></tr><tr><td><code>MM_MISC_STS_MMCPU_BERR_ID</code></td><td>11:8</td><td>4</td><td>r</td><td>0x0</td><td>[11: 8] sts_mmcpu_berr_id</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>MM_MISC_STS_MMINFRA_BERR_SRC</code></td><td>20:16</td><td>5</td><td>r</td><td>0x0</td><td>[20:16] sts_mminfra_berr_src</td></tr><tr><td><code>RESERVED_21_23</code></td><td>23:21</td><td>3</td><td>rsvd</td><td>0x0</td><td>[23:21] reserved_21_23</td></tr><tr><td><code>MM_MISC_STS_MMINFRA_BERR_ID</code></td><td>29:24</td><td>6</td><td>r</td><td>0x0</td><td>[29:24] sts_mminfra_berr_id</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r150">
+  <h4>0x150 — mm_berr_cfg4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_STS_DSP2_BERR_ADDR</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] sts_dsp2_berr_addr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r154">
+  <h4>0x154 — mm_berr_cfg5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_STS_CODEC_BERR_ADDR</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] sts_codec_berr_addr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r158">
+  <h4>0x158 — mm_berr_cfg6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_STS_MMCPU_BERR_ADDR</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] sts_mmcpu_berr_addr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r15c">
+  <h4>0x15C — mm_berr_cfg7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>MM_MISC_STS_MMINFRA_BERR_ADDR</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] sts_mminfra_berr_addr</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>mm_misc_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

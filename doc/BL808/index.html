@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BL808 外设与寄存器文档</title>
+<link rel="stylesheet" href="assets/common.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <h1>BL808 外设文档</h1>
+  <div class="sub">Sipeed M1s Linux SDK</div>
+  <nav>
+    <div class="sec">导航</div>
+    <a class="active" href="index.html">总览</a>
+    <a href="usage/overview.html">芯片与系统</a>
+    <a href="usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="registers/index.html">寄存器索引</a>
+    <a href="rm/index.html">官方参考手册 (RM)</a>
+  </nav>
+</aside>
+<main class="main">
+<h2>BL808 外设使用与寄存器说明</h2>
+<div class="note">
+本目录面向 <strong>Sipeed M1s（BL808）</strong>：汇总本 SDK 外设用法，并提供<strong>完整寄存器位域表</strong>（由驱动头文件生成），同时链接官方《BL808 参考手册》HTML（含各外设原理与寄存器章节）。
+</div>
+<div class="cards">
+  <div class="card"><strong><a href="usage/m1s_peripherals.html">外设使用</a></strong><span>本工程启用路径、基址、驱动入口</span></div>
+  <div class="card"><strong><a href="registers/index.html">寄存器全集</a></strong><span>69 模块 / 2958 寄存器 / 14677 位域</span></div>
+  <div class="card"><strong><a href="rm/index.html">官方 RM</a></strong><span>原理、时序、寄存器描述正文</span></div>
+  <div class="card"><strong><a href="usage/overview.html">系统概述</a></strong><span>三核、时钟、PSRAM、地址图</span></div>
+</div>
+<h3>如何查阅</h3>
+<ol>
+<li>先看 <a href="usage/m1s_peripherals.html">M1s 外设使用</a> 确认该模块在工程中的角色；</li>
+<li>打开对应 <a href="registers/index.html">寄存器页</a> 查偏移/位域/复位值；</li>
+<li>需要波形、状态机、电气说明时进入 <a href="rm/index.html">官方 RM</a> 同名章节。</li>
+</ol>
+<div class="warn">重新生成寄存器页：<code>python3 doc/BL808/tools/gen_reg_docs.py</code></div>
+</main></div>
+</body></html>

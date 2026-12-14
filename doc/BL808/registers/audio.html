@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUDIO 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">AUDIO</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html" class="active">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>AUDIO</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>audio_reg.h</code></div>
+  <div><strong>基址</strong>：AUDIO_BASE 0x20055000</div>
+  <div><strong>寄存器数</strong>：214　<strong>位域数</strong>：950</div>
+  <div><strong>M1s 使用</strong>：音频子系统。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/AUDIO.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">aud_top</a> <a href="#r4">aud_itf</a> <a href="#r8">adc_0</a> <a href="#rc">adc_1</a> <a href="#r10">dac_0</a> <a href="#r14">dac_1</a> <a href="#r18">aec_0</a> <a href="#r1c">pdm_0</a> <a href="#r20">rsvd0</a> <a href="#r24">dbg_0</a> <a href="#r28">dbg_1</a> <a href="#r2c">dbg_2</a> <a href="#r30">dbg_3</a> <a href="#r34">dbg_4</a> <a href="#r80">rx_fifo_ctrl</a> <a href="#r84">rx_fifo_status</a> <a href="#r88">rx_fifo_data</a> <a href="#r8c">tx_fifo_ctrl</a> <a href="#r90">tx_fifo_status</a> <a href="#r94">tx_fifo_data</a> <a href="#r200">peq_00_b0</a> <a href="#r204">peq_00_b1</a> <a href="#r208">peq_00_b2</a> <a href="#r20c">peq_00_a1</a> <a href="#r210">peq_00_a2</a> <a href="#r214">peq_01_b0</a> <a href="#r218">peq_01_b1</a> <a href="#r21c">peq_01_b2</a> <a href="#r220">peq_01_a1</a> <a href="#r224">peq_01_a2</a> <a href="#r228">peq_02_b0</a> <a href="#r22c">peq_02_b1</a> <a href="#r230">peq_02_b2</a> <a href="#r234">peq_02_a1</a> <a href="#r238">peq_02_a2</a> <a href="#r23c">peq_03_b0</a> <a href="#r240">peq_03_b1</a> <a href="#r244">peq_03_b2</a> <a href="#r248">peq_03_a1</a> <a href="#r24c">peq_03_a2</a> <a href="#r250">peq_04_b0</a> <a href="#r254">peq_04_b1</a> <a href="#r258">peq_04_b2</a> <a href="#r25c">peq_04_a1</a> <a href="#r260">peq_04_a2</a> <a href="#r264">peq_05_b0</a> <a href="#r268">peq_05_b1</a> <a href="#r26c">peq_05_b2</a> <a href="#r270">peq_05_a1</a> <a href="#r274">peq_05_a2</a> <a href="#r278">peq_06_b0</a> <a href="#r27c">peq_06_b1</a> <a href="#r280">peq_06_b2</a> <a href="#r284">peq_06_a1</a> <a href="#r288">peq_06_a2</a> <a href="#r28c">peq_07_b0</a> <a href="#r290">peq_07_b1</a> <a href="#r294">peq_07_b2</a> <a href="#r298">peq_07_a1</a> <a href="#r29c">peq_07_a2</a> <a href="#r2a0">peq_08_b0</a> <a href="#r2a4">peq_08_b1</a> <a href="#r2a8">peq_08_b2</a> <a href="#r2ac">peq_08_a1</a> <a href="#r2b0">peq_08_a2</a> <a href="#r2b4">peq_09_b0</a> <a href="#r2b8">peq_09_b1</a> <a href="#r2bc">peq_09_b2</a> <a href="#r2c0">peq_09_a1</a> <a href="#r2c4">peq_09_a2</a> <a href="#r2c8">peq_10_b0</a> <a href="#r2cc">peq_10_b1</a> <a href="#r2d0">peq_10_b2</a> <a href="#r2d4">peq_10_a1</a> <a href="#r2d8">peq_10_a2</a> <a href="#r2dc">peq_11_b0</a> <a href="#r2e0">peq_11_b1</a> <a href="#r2e4">peq_11_b2</a> <a href="#r2e8">peq_11_a1</a> <a href="#r2ec">peq_11_a2</a> …</p>
+
+<section id="r0">
+  <h4>0x000 — aud_top</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_CKG_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] audio_ckg_en</td></tr><tr><td><code>AUDIO_DAC_ITF_INV_SEL</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] dac_itf_inv_sel</td></tr><tr><td><code>AUDIO_ADC_ITF_INV_SEL</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] adc_itf_inv_sel</td></tr><tr><td><code>AUDIO_PDM_ITF_INV_SEL</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] pdm_itf_inv_sel</td></tr><tr><td><code>RESERVED_4_23</code></td><td>23:4</td><td>20</td><td>rsvd</td><td>0x0</td><td>[23: 4] reserved_4_23</td></tr><tr><td><code>AUDIO_DAC_RATE</code></td><td>26:24</td><td>3</td><td>r/w</td><td>0x4</td><td>[26:24] dac_rate</td></tr><tr><td><code>RESERVED_27</code></td><td>27</td><td>1</td><td>rsvd</td><td>0x0</td><td>[27] reserved_27</td></tr><tr><td><code>AUDIO_ADC_RATE</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x1</td><td>[30:28] adc_rate</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — aud_itf</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_ADC_0_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] adc_0_en</td></tr><tr><td><code>AUDIO_ADC_1_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] adc_1_en</td></tr><tr><td><code>AUDIO_ADC_2_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] adc_2_en</td></tr><tr><td><code>AUDIO_DAC_0_EN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] dac_0_en</td></tr><tr><td><code>AUDIO_DAC_1_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] dac_1_en</td></tr><tr><td><code>AUDIO_AEC_0_EN</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] aec_0_en</td></tr><tr><td><code>AUDIO_AEC_1_EN</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] aec_1_en</td></tr><tr><td><code>RESERVED_7_12</code></td><td>12:7</td><td>6</td><td>rsvd</td><td>0x0</td><td>[12: 7] reserved_7_12</td></tr><tr><td><code>AUDIO_AUD_RX0_SEL</code></td><td>15:13</td><td>3</td><td>r/w</td><td>0x0</td><td>[15:13] aud_rx0_sel</td></tr><tr><td><code>AUDIO_AUD_RX1_SEL</code></td><td>18:16</td><td>3</td><td>r/w</td><td>0x1</td><td>[18:16] aud_rx1_sel</td></tr><tr><td><code>AUDIO_AUD_RX2_SEL</code></td><td>21:19</td><td>3</td><td>r/w</td><td>0x2</td><td>[21:19] aud_rx2_sel</td></tr><tr><td><code>AUDIO_AUD_RX3_SEL</code></td><td>24:22</td><td>3</td><td>r/w</td><td>0x3</td><td>[24:22] aud_rx3_sel</td></tr><tr><td><code>AUDIO_AUD_RX4_SEL</code></td><td>27:25</td><td>3</td><td>r/w</td><td>0x4</td><td>[27:25] aud_rx4_sel</td></tr><tr><td><code>AUDIO_AUD_TX0_SEL</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] aud_tx0_sel</td></tr><tr><td><code>AUDIO_AUD_TX1_SEL</code></td><td>29</td><td>1</td><td>r/w</td><td>0x1</td><td>[29] aud_tx1_sel</td></tr><tr><td><code>AUDIO_ADC_ITF_EN</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] adc_itf_en</td></tr><tr><td><code>AUDIO_DAC_ITF_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] dac_itf_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — adc_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_ADC_0_FIR_MODE</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] adc_0_fir_mode</td></tr><tr><td><code>AUDIO_ADC_1_FIR_MODE</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] adc_1_fir_mode</td></tr><tr><td><code>AUDIO_ADC_2_FIR_MODE</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] adc_2_fir_mode</td></tr><tr><td><code>AUDIO_ADC_0_SCAL</code></td><td>8:3</td><td>6</td><td>r/w</td><td>0x20</td><td>[8: 3] adc_0_scal</td></tr><tr><td><code>AUDIO_ADC_1_SCAL</code></td><td>14:9</td><td>6</td><td>r/w</td><td>0x20</td><td>[14: 9] adc_1_scal</td></tr><tr><td><code>AUDIO_ADC_2_SCAL</code></td><td>20:15</td><td>6</td><td>r/w</td><td>0x20</td><td>[20:15] adc_2_scal</td></tr><tr><td><code>RESERVED_21_28</code></td><td>28:21</td><td>8</td><td>rsvd</td><td>0x0</td><td>[28:21] reserved_21_28</td></tr><tr><td><code>AUDIO_ADC_DITHER_DATA</code></td><td>29</td><td>1</td><td>r</td><td>0x1</td><td>[29] adc_dither_data</td></tr><tr><td><code>AUDIO_ADC_LFSR_MODE</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x0</td><td>[31:30] adc_lfsr_mode</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — adc_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_ADC_0_K1</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x8</td><td>[3: 0] adc_0_k1</td></tr><tr><td><code>AUDIO_ADC_0_K1_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] adc_0_k1_en</td></tr><tr><td><code>AUDIO_ADC_0_K2</code></td><td>8:5</td><td>4</td><td>r/w</td><td>0xd</td><td>[8: 5] adc_0_k2</td></tr><tr><td><code>AUDIO_ADC_0_K2_EN</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] adc_0_k2_en</td></tr><tr><td><code>AUDIO_ADC_1_K1</code></td><td>13:10</td><td>4</td><td>r/w</td><td>0x8</td><td>[13:10] adc_1_k1</td></tr><tr><td><code>AUDIO_ADC_1_K1_EN</code></td><td>14</td><td>1</td><td>r/w</td><td>0x1</td><td>[14] adc_1_k1_en</td></tr><tr><td><code>AUDIO_ADC_1_K2</code></td><td>18:15</td><td>4</td><td>r/w</td><td>0xd</td><td>[18:15] adc_1_k2</td></tr><tr><td><code>AUDIO_ADC_1_K2_EN</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] adc_1_k2_en</td></tr><tr><td><code>AUDIO_ADC_2_K1</code></td><td>23:20</td><td>4</td><td>r/w</td><td>0x8</td><td>[23:20] adc_2_k1</td></tr><tr><td><code>AUDIO_ADC_2_K1_EN</code></td><td>24</td><td>1</td><td>r/w</td><td>0x1</td><td>[24] adc_2_k1_en</td></tr><tr><td><code>AUDIO_ADC_2_K2</code></td><td>28:25</td><td>4</td><td>r/w</td><td>0xd</td><td>[28:25] adc_2_k2</td></tr><tr><td><code>AUDIO_ADC_2_K2_EN</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] adc_2_k2_en</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — dac_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_ADC_PDM_H</code></td><td>5:0</td><td>6</td><td>r/w</td><td>0x1</td><td>[5: 0] adc_pdm_h</td></tr><tr><td><code>AUDIO_ADC_PDM_L</code></td><td>11:6</td><td>6</td><td>r/w</td><td>0x3f</td><td>[11: 6] adc_pdm_l</td></tr><tr><td><code>AUDIO_ADC_0_SRC</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] adc_0_src</td></tr><tr><td><code>AUDIO_ADC_0_PDM_LVL_SWAP</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] adc_0_pdm_lvl_swap</td></tr><tr><td><code>AUDIO_ADC_0_MASH_BIT_SWAP</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] adc_0_mash_bit_swap</td></tr><tr><td><code>AUDIO_ADC_1_SRC</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] adc_1_src</td></tr><tr><td><code>AUDIO_ADC_1_PDM_LVL_SWAP</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] adc_1_pdm_lvl_swap</td></tr><tr><td><code>AUDIO_ADC_1_MASH_BIT_SWAP</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] adc_1_mash_bit_swap</td></tr><tr><td><code>AUDIO_ADC_2_SRC</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] adc_2_src</td></tr><tr><td><code>AUDIO_ADC_2_PDM_LVL_SWAP</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] adc_2_pdm_lvl_swap</td></tr><tr><td><code>AUDIO_ADC_2_MASH_BIT_SWAP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] adc_2_mash_bit_swap</td></tr><tr><td><code>AUDIO_MIX_0_SEL</code></td><td>22:21</td><td>2</td><td>r/w</td><td>0x0</td><td>[22:21] mix_0_sel</td></tr><tr><td><code>AUDIO_MIX_0_MODE</code></td><td>24:23</td><td>2</td><td>r/w</td><td>0x0</td><td>[24:23] mix_0_mode</td></tr><tr><td><code>AUDIO_MIX_0_ATT_MODE1</code></td><td>27:25</td><td>3</td><td>r/w</td><td>0x0</td><td>[27:25] mix_0_att_mode1</td></tr><tr><td><code>AUDIO_MIX_0_ATT_MODE2</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] mix_0_att_mode2</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — dac_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_DAC_DEM_BYPASS</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] dac_dem_bypass</td></tr><tr><td><code>AUDIO_DAC_DEM_OUT_SWAP</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] dac_dem_out_swap</td></tr><tr><td><code>RESERVED_2_4</code></td><td>4:2</td><td>3</td><td>rsvd</td><td>0x0</td><td>[4: 2] reserved_2_4</td></tr><tr><td><code>AUDIO_DAC_DSM_ORDER</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] dac_dsm_order</td></tr><tr><td><code>AUDIO_DAC_DSM_SCALING_FACTOR</code></td><td>9:6</td><td>4</td><td>r/w</td><td>0xf</td><td>[9: 6] dac_dsm_scaling_factor</td></tr><tr><td><code>AUDIO_DAC_DSM_SCALING_EN</code></td><td>10</td><td>1</td><td>r/w</td><td>0x1</td><td>[10] dac_dsm_scaling_en</td></tr><tr><td><code>AUDIO_DAC_DSM_DITHER_AMP</code></td><td>13:11</td><td>3</td><td>r/w</td><td>0x0</td><td>[13:11] dac_dsm_dither_amp</td></tr><tr><td><code>AUDIO_DAC_DSM_DITHER_EN</code></td><td>14</td><td>1</td><td>r/w</td><td>0x1</td><td>[14] dac_dsm_dither_en</td></tr><tr><td><code>AUDIO_DAC_DSM_DITHER_PRBS_MODE</code></td><td>16:15</td><td>2</td><td>r/w</td><td>0x0</td><td>[16:15] dac_dsm_dither_prbs_mode</td></tr><tr><td><code>RESERVED_17_20</code></td><td>20:17</td><td>4</td><td>rsvd</td><td>0x0</td><td>[20:17] reserved_17_20</td></tr><tr><td><code>AUDIO_MIX_1_SEL</code></td><td>22:21</td><td>2</td><td>r/w</td><td>0x0</td><td>[22:21] mix_1_sel</td></tr><tr><td><code>AUDIO_MIX_1_MODE</code></td><td>24:23</td><td>2</td><td>r/w</td><td>0x0</td><td>[24:23] mix_1_mode</td></tr><tr><td><code>AUDIO_MIX_1_ATT_MODE1</code></td><td>27:25</td><td>3</td><td>r/w</td><td>0x0</td><td>[27:25] mix_1_att_mode1</td></tr><tr><td><code>AUDIO_MIX_1_ATT_MODE2</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] mix_1_att_mode2</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — aec_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_4</code></td><td>4:0</td><td>5</td><td>rsvd</td><td>0x0</td><td>[4: 0] reserved_0_4</td></tr><tr><td><code>AUDIO_AEC_0_ATTEN_MODE</code></td><td>7:5</td><td>3</td><td>r/w</td><td>0x0</td><td>[7: 5] aec_0_atten_mode</td></tr><tr><td><code>AUDIO_AEC_1_ATTEN_MODE</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x0</td><td>[10: 8] aec_1_atten_mode</td></tr><tr><td><code>AUDIO_AEC_RECORD_VLD_4S_DIV</code></td><td>12:11</td><td>2</td><td>r/w</td><td>0x0</td><td>[12:11] aec_record_vld_4s_div</td></tr><tr><td><code>AUDIO_AEC_RECORD_VLD_4S_EN</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] aec_record_vld_4s_en</td></tr><tr><td><code>RESERVED_14_31</code></td><td>31:14</td><td>18</td><td>rsvd</td><td>0x0</td><td>[31:14] reserved_14_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — pdm_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PDM_0_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] pdm_0_en</td></tr><tr><td><code>AUDIO_PDM_1_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] pdm_1_en</td></tr><tr><td><code>AUDIO_PDM_2_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] pdm_2_en</td></tr><tr><td><code>AUDIO_ADC_0_PDM_SEL</code></td><td>5:3</td><td>3</td><td>r/w</td><td>0x0</td><td>[5: 3] adc_0_pdm_sel</td></tr><tr><td><code>AUDIO_ADC_1_PDM_SEL</code></td><td>8:6</td><td>3</td><td>r/w</td><td>0x1</td><td>[8: 6] adc_1_pdm_sel</td></tr><tr><td><code>AUDIO_ADC_2_PDM_SEL</code></td><td>11:9</td><td>3</td><td>r/w</td><td>0x2</td><td>[11: 9] adc_2_pdm_sel</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — rsvd0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RSVD0</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffff</td><td>[31: 0] rsvd0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — dbg_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_AUD_SIN_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] aud_sin_en</td></tr><tr><td><code>AUDIO_AUD_SIN_STEP</code></td><td>3:1</td><td>3</td><td>r/w</td><td>0x2</td><td>[3: 1] aud_sin_step</td></tr><tr><td><code>RESERVED_4_17</code></td><td>17:4</td><td>14</td><td>rsvd</td><td>0x0</td><td>[17: 4] reserved_4_17</td></tr><tr><td><code>AUDIO_TEST_OUT_SEL</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x0</td><td>[19:18] audio_test_out_sel</td></tr><tr><td><code>AUDIO_DAC_TEST_CLKIN_EN</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] dac_test_clkin_en</td></tr><tr><td><code>AUDIO_ADC_TEST_CLKIN_EN</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] adc_test_clkin_en</td></tr><tr><td><code>AUDIO_DAC_TEST_DIN_EN</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] dac_test_din_en</td></tr><tr><td><code>AUDIO_ADC_TEST_DIN_EN</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] adc_test_din_en</td></tr><tr><td><code>AUDIO_AUD_TEST_READ_SEL</code></td><td>29:24</td><td>6</td><td>r/w</td><td>0x0</td><td>[29:24] aud_test_read_sel</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — dbg_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_AUD_TEST_READ</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] aud_test_read</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — dbg_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_ADC_FIR_4S_VAL</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] adc_fir_4s_val</td></tr><tr><td><code>AUDIO_ADC_0_FIR_4S_EN</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] adc_0_fir_4s_en</td></tr><tr><td><code>AUDIO_ADC_1_FIR_4S_EN</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] adc_1_fir_4s_en</td></tr><tr><td><code>AUDIO_ADC_2_FIR_4S_EN</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] adc_2_fir_4s_en</td></tr><tr><td><code>AUDIO_ADC_IN_0_TEST_SEL</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] adc_in_0_test_sel</td></tr><tr><td><code>AUDIO_ADC_IN_1_TEST_SEL</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] adc_in_1_test_sel</td></tr><tr><td><code>AUDIO_ADC_IN_2_TEST_SEL</code></td><td>25</td><td>1</td><td>r/w</td><td>0x0</td><td>[25] adc_in_2_test_sel</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — dbg_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_DAC_4S_VAL</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] dac_4s_val</td></tr><tr><td><code>AUDIO_DAC_DWA_0_4S_EN</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] dac_dwa_0_4s_en</td></tr><tr><td><code>AUDIO_DAC_DWA_1_4S_EN</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] dac_dwa_1_4s_en</td></tr><tr><td><code>AUDIO_DAC_IN_0_TEST_SEL</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] dac_in_0_test_sel</td></tr><tr><td><code>AUDIO_DAC_IN_1_TEST_SEL</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] dac_in_1_test_sel</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34">
+  <h4>0x034 — dbg_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_ADC_IN_RATIO_4S_VAL</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] adc_in_ratio_4s_val</td></tr><tr><td><code>AUDIO_ADC_IN_CH0_RATIO_4S_VAL</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] adc_in_ch0_ratio_4s_val</td></tr><tr><td><code>AUDIO_ADC_IN_CH1_RATIO_4S_VAL</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] adc_in_ch1_ratio_4s_val</td></tr><tr><td><code>AUDIO_ADC_IN_CH2_RATIO_4S_VAL</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] adc_in_ch2_ratio_4s_val</td></tr><tr><td><code>AUDIO_PDM_IN_RATIO_4S_VAL</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] pdm_in_ratio_4s_val</td></tr><tr><td><code>AUDIO_PDM_IN_RATIO_4S</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] pdm_in_ratio_4s</td></tr><tr><td><code>AUDIO_DAC_OUT_RATIO_4S_VAL</code></td><td>7:6</td><td>2</td><td>r/w</td><td>0x0</td><td>[7: 6] dac_out_ratio_4s_val</td></tr><tr><td><code>AUDIO_AEC_FS_RATE_4S_VAL</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x0</td><td>[10: 8] aec_fs_rate_4s_val</td></tr><tr><td><code>RESERVED_11_31</code></td><td>31:11</td><td>21</td><td>rsvd</td><td>0x0</td><td>[31:11] reserved_11_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r80">
+  <h4>0x080 — rx_fifo_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_RX_FIFO_FLUSH</code></td><td>0</td><td>1</td><td>w1p</td><td>0x0</td><td>[0] rx_fifo_flush</td></tr><tr><td><code>AUDIO_RXO_INT_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] rxo_int_en</td></tr><tr><td><code>AUDIO_RXU_INT_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] rxu_int_en</td></tr><tr><td><code>AUDIO_RXA_INT_EN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] rxa_int_en</td></tr><tr><td><code>AUDIO_RX_DRQ_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] rx_drq_en</td></tr><tr><td><code>AUDIO_RX_DATA_RES</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] rx_data_res</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>AUDIO_RX_CH_EN</code></td><td>12:8</td><td>5</td><td>r/w</td><td>0x0</td><td>[12: 8] rx_ch_en</td></tr><tr><td><code>RESERVED_13</code></td><td>13</td><td>1</td><td>rsvd</td><td>0x0</td><td>[13] reserved_13</td></tr><tr><td><code>AUDIO_RX_DRQ_CNT</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x0</td><td>[15:14] rx_drq_cnt</td></tr><tr><td><code>AUDIO_RX_TRG_LEVEL</code></td><td>22:16</td><td>7</td><td>r/w</td><td>0x27</td><td>[22:16] rx_trg_level</td></tr><tr><td><code>RESERVED_23</code></td><td>23</td><td>1</td><td>rsvd</td><td>0x0</td><td>[23] reserved_23</td></tr><tr><td><code>AUDIO_RX_DATA_MODE</code></td><td>25:24</td><td>2</td><td>r/w</td><td>0x0</td><td>[25:24] rx_data_mode</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r84">
+  <h4>0x084 — rx_fifo_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>AUDIO_RXO_INT</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] rxo_int</td></tr><tr><td><code>AUDIO_RXU_INT</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] rxu_int</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>AUDIO_RXA_INT</code></td><td>4</td><td>1</td><td>r</td><td>0x0</td><td>[4] rxa_int</td></tr><tr><td><code>RESERVED_5_15</code></td><td>15:5</td><td>11</td><td>rsvd</td><td>0x0</td><td>[15: 5] reserved_5_15</td></tr><tr><td><code>AUDIO_RXA_CNT</code></td><td>22:16</td><td>7</td><td>r</td><td>0x0</td><td>[22:16] rxa_cnt</td></tr><tr><td><code>RESERVED_23</code></td><td>23</td><td>1</td><td>rsvd</td><td>0x0</td><td>[23] reserved_23</td></tr><tr><td><code>AUDIO_RXA</code></td><td>24</td><td>1</td><td>r</td><td>0x0</td><td>[24] rxa</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r88">
+  <h4>0x088 — rx_fifo_data</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_RX_DATA</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] rx_data</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8c">
+  <h4>0x08C — tx_fifo_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_TX_FIFO_FLUSH</code></td><td>0</td><td>1</td><td>w1p</td><td>0x0</td><td>[0] tx_fifo_flush</td></tr><tr><td><code>AUDIO_TXO_INT_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] txo_int_en</td></tr><tr><td><code>AUDIO_TXU_INT_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] txu_int_en</td></tr><tr><td><code>AUDIO_TXA_INT_EN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] txa_int_en</td></tr><tr><td><code>AUDIO_TX_DRQ_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] tx_drq_en</td></tr><tr><td><code>AUDIO_TX_DATA_RES</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] tx_data_res</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>AUDIO_TX_CH_EN</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x0</td><td>[9: 8] tx_ch_en</td></tr><tr><td><code>RESERVED_10_13</code></td><td>13:10</td><td>4</td><td>rsvd</td><td>0x0</td><td>[13:10] reserved_10_13</td></tr><tr><td><code>AUDIO_TX_DRQ_CNT</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x0</td><td>[15:14] tx_drq_cnt</td></tr><tr><td><code>AUDIO_TX_TRG_LEVEL</code></td><td>21:16</td><td>6</td><td>r/w</td><td>0xf</td><td>[21:16] tx_trg_level</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>AUDIO_TX_DATA_MODE</code></td><td>25:24</td><td>2</td><td>r/w</td><td>0x0</td><td>[25:24] tx_data_mode</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r90">
+  <h4>0x090 — tx_fifo_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>AUDIO_TXO_INT</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] txo_int</td></tr><tr><td><code>AUDIO_TXU_INT</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] txu_int</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>AUDIO_TXA_INT</code></td><td>4</td><td>1</td><td>r</td><td>0x0</td><td>[4] txa_int</td></tr><tr><td><code>RESERVED_5_15</code></td><td>15:5</td><td>11</td><td>rsvd</td><td>0x0</td><td>[15: 5] reserved_5_15</td></tr><tr><td><code>AUDIO_TXA_CNT</code></td><td>21:16</td><td>6</td><td>r</td><td>0x20</td><td>[21:16] txa_cnt</td></tr><tr><td><code>RESERVED_22_23</code></td><td>23:22</td><td>2</td><td>rsvd</td><td>0x0</td><td>[23:22] reserved_22_23</td></tr><tr><td><code>AUDIO_TXA</code></td><td>24</td><td>1</td><td>r</td><td>0x1</td><td>[24] txa</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r94">
+  <h4>0x094 — tx_fifo_data</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_TX_DATA</code></td><td>31:0</td><td>32</td><td>w</td><td>0x0</td><td>[31: 0] tx_data</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r200">
+  <h4>0x200 — peq_00_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_00_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_00_b0</td></tr><tr><td><code>AUDIO_PEQ_00_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_00_byp</td></tr><tr><td><code>AUDIO_PEQ_00_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_00_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r204">
+  <h4>0x204 — peq_00_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_00_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_00_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r208">
+  <h4>0x208 — peq_00_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_00_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_00_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20c">
+  <h4>0x20C — peq_00_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_00_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_00_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r210">
+  <h4>0x210 — peq_00_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_00_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_00_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r214">
+  <h4>0x214 — peq_01_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_01_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_01_b0</td></tr><tr><td><code>AUDIO_PEQ_01_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_01_byp</td></tr><tr><td><code>AUDIO_PEQ_01_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_01_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r218">
+  <h4>0x218 — peq_01_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_01_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_01_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r21c">
+  <h4>0x21C — peq_01_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_01_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_01_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r220">
+  <h4>0x220 — peq_01_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_01_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_01_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r224">
+  <h4>0x224 — peq_01_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_01_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_01_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r228">
+  <h4>0x228 — peq_02_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_02_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_02_b0</td></tr><tr><td><code>AUDIO_PEQ_02_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_02_byp</td></tr><tr><td><code>AUDIO_PEQ_02_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_02_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r22c">
+  <h4>0x22C — peq_02_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_02_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_02_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r230">
+  <h4>0x230 — peq_02_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_02_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_02_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r234">
+  <h4>0x234 — peq_02_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_02_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_02_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r238">
+  <h4>0x238 — peq_02_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_02_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_02_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r23c">
+  <h4>0x23C — peq_03_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_03_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_03_b0</td></tr><tr><td><code>AUDIO_PEQ_03_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_03_byp</td></tr><tr><td><code>AUDIO_PEQ_03_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_03_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r240">
+  <h4>0x240 — peq_03_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_03_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_03_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r244">
+  <h4>0x244 — peq_03_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_03_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_03_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r248">
+  <h4>0x248 — peq_03_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_03_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_03_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24c">
+  <h4>0x24C — peq_03_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_03_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_03_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r250">
+  <h4>0x250 — peq_04_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_04_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_04_b0</td></tr><tr><td><code>AUDIO_PEQ_04_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_04_byp</td></tr><tr><td><code>AUDIO_PEQ_04_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_04_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r254">
+  <h4>0x254 — peq_04_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_04_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_04_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r258">
+  <h4>0x258 — peq_04_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_04_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_04_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r25c">
+  <h4>0x25C — peq_04_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_04_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_04_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r260">
+  <h4>0x260 — peq_04_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_04_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_04_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r264">
+  <h4>0x264 — peq_05_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_05_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_05_b0</td></tr><tr><td><code>AUDIO_PEQ_05_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_05_byp</td></tr><tr><td><code>AUDIO_PEQ_05_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_05_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r268">
+  <h4>0x268 — peq_05_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_05_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_05_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r26c">
+  <h4>0x26C — peq_05_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_05_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_05_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r270">
+  <h4>0x270 — peq_05_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_05_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_05_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r274">
+  <h4>0x274 — peq_05_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_05_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_05_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r278">
+  <h4>0x278 — peq_06_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_06_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_06_b0</td></tr><tr><td><code>AUDIO_PEQ_06_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_06_byp</td></tr><tr><td><code>AUDIO_PEQ_06_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_06_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r27c">
+  <h4>0x27C — peq_06_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_06_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_06_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r280">
+  <h4>0x280 — peq_06_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_06_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_06_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r284">
+  <h4>0x284 — peq_06_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_06_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_06_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r288">
+  <h4>0x288 — peq_06_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_06_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_06_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28c">
+  <h4>0x28C — peq_07_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_07_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_07_b0</td></tr><tr><td><code>AUDIO_PEQ_07_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_07_byp</td></tr><tr><td><code>AUDIO_PEQ_07_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_07_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r290">
+  <h4>0x290 — peq_07_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_07_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_07_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r294">
+  <h4>0x294 — peq_07_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_07_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_07_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r298">
+  <h4>0x298 — peq_07_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_07_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_07_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r29c">
+  <h4>0x29C — peq_07_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_07_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_07_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2a0">
+  <h4>0x2A0 — peq_08_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_08_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_08_b0</td></tr><tr><td><code>AUDIO_PEQ_08_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_08_byp</td></tr><tr><td><code>AUDIO_PEQ_08_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_08_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2a4">
+  <h4>0x2A4 — peq_08_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_08_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_08_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2a8">
+  <h4>0x2A8 — peq_08_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_08_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_08_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2ac">
+  <h4>0x2AC — peq_08_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_08_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_08_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2b0">
+  <h4>0x2B0 — peq_08_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_08_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_08_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2b4">
+  <h4>0x2B4 — peq_09_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_09_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_09_b0</td></tr><tr><td><code>AUDIO_PEQ_09_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_09_byp</td></tr><tr><td><code>AUDIO_PEQ_09_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_09_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2b8">
+  <h4>0x2B8 — peq_09_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_09_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_09_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2bc">
+  <h4>0x2BC — peq_09_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_09_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_09_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c0">
+  <h4>0x2C0 — peq_09_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_09_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_09_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c4">
+  <h4>0x2C4 — peq_09_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_09_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_09_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c8">
+  <h4>0x2C8 — peq_10_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_10_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_10_b0</td></tr><tr><td><code>AUDIO_PEQ_10_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_10_byp</td></tr><tr><td><code>AUDIO_PEQ_10_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_10_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2cc">
+  <h4>0x2CC — peq_10_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_10_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_10_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2d0">
+  <h4>0x2D0 — peq_10_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_10_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_10_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2d4">
+  <h4>0x2D4 — peq_10_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_10_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_10_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2d8">
+  <h4>0x2D8 — peq_10_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_10_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_10_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2dc">
+  <h4>0x2DC — peq_11_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_11_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_11_b0</td></tr><tr><td><code>AUDIO_PEQ_11_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_11_byp</td></tr><tr><td><code>AUDIO_PEQ_11_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_11_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2e0">
+  <h4>0x2E0 — peq_11_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_11_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_11_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2e4">
+  <h4>0x2E4 — peq_11_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_11_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_11_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2e8">
+  <h4>0x2E8 — peq_11_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_11_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_11_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2ec">
+  <h4>0x2EC — peq_11_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_11_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_11_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2f0">
+  <h4>0x2F0 — peq_12_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_12_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_12_b0</td></tr><tr><td><code>AUDIO_PEQ_12_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_12_byp</td></tr><tr><td><code>AUDIO_PEQ_12_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_12_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2f4">
+  <h4>0x2F4 — peq_12_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_12_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_12_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2f8">
+  <h4>0x2F8 — peq_12_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_12_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_12_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2fc">
+  <h4>0x2FC — peq_12_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_12_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_12_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r300">
+  <h4>0x300 — peq_12_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_12_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_12_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r304">
+  <h4>0x304 — peq_13_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_13_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_13_b0</td></tr><tr><td><code>AUDIO_PEQ_13_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_13_byp</td></tr><tr><td><code>AUDIO_PEQ_13_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_13_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r308">
+  <h4>0x308 — peq_13_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_13_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_13_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30c">
+  <h4>0x30C — peq_13_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_13_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_13_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r310">
+  <h4>0x310 — peq_13_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_13_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_13_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r314">
+  <h4>0x314 — peq_13_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_13_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_13_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r318">
+  <h4>0x318 — peq_14_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_14_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_14_b0</td></tr><tr><td><code>AUDIO_PEQ_14_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_14_byp</td></tr><tr><td><code>AUDIO_PEQ_14_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_14_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r31c">
+  <h4>0x31C — peq_14_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_14_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_14_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r320">
+  <h4>0x320 — peq_14_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_14_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_14_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r324">
+  <h4>0x324 — peq_14_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_14_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_14_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r328">
+  <h4>0x328 — peq_14_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_14_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_14_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r32c">
+  <h4>0x32C — peq_15_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_15_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_15_b0</td></tr><tr><td><code>AUDIO_PEQ_15_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_15_byp</td></tr><tr><td><code>AUDIO_PEQ_15_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_15_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r330">
+  <h4>0x330 — peq_15_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_15_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_15_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r334">
+  <h4>0x334 — peq_15_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_15_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_15_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r338">
+  <h4>0x338 — peq_15_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_15_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_15_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r33c">
+  <h4>0x33C — peq_15_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_15_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_15_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r340">
+  <h4>0x340 — peq_16_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_16_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_16_b0</td></tr><tr><td><code>AUDIO_PEQ_16_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_16_byp</td></tr><tr><td><code>AUDIO_PEQ_16_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_16_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r344">
+  <h4>0x344 — peq_16_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_16_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_16_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r348">
+  <h4>0x348 — peq_16_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_16_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_16_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34c">
+  <h4>0x34C — peq_16_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_16_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_16_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r350">
+  <h4>0x350 — peq_16_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_16_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_16_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r354">
+  <h4>0x354 — peq_17_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_17_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_17_b0</td></tr><tr><td><code>AUDIO_PEQ_17_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_17_byp</td></tr><tr><td><code>AUDIO_PEQ_17_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_17_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r358">
+  <h4>0x358 — peq_17_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_17_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_17_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r35c">
+  <h4>0x35C — peq_17_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_17_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_17_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r360">
+  <h4>0x360 — peq_17_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_17_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_17_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r364">
+  <h4>0x364 — peq_17_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_17_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_17_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r368">
+  <h4>0x368 — peq_18_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_18_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_18_b0</td></tr><tr><td><code>AUDIO_PEQ_18_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_18_byp</td></tr><tr><td><code>AUDIO_PEQ_18_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_18_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r36c">
+  <h4>0x36C — peq_18_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_18_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_18_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r370">
+  <h4>0x370 — peq_18_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_18_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_18_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r374">
+  <h4>0x374 — peq_18_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_18_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_18_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r378">
+  <h4>0x378 — peq_18_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_18_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_18_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r37c">
+  <h4>0x37C — peq_19_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_19_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_19_b0</td></tr><tr><td><code>AUDIO_PEQ_19_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_19_byp</td></tr><tr><td><code>AUDIO_PEQ_19_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_19_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r380">
+  <h4>0x380 — peq_19_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_19_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_19_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r384">
+  <h4>0x384 — peq_19_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_19_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_19_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r388">
+  <h4>0x388 — peq_19_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_19_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_19_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r38c">
+  <h4>0x38C — peq_19_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_19_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_19_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r390">
+  <h4>0x390 — peq_20_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_20_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_20_b0</td></tr><tr><td><code>AUDIO_PEQ_20_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_20_byp</td></tr><tr><td><code>AUDIO_PEQ_20_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_20_qfmt</td></tr><tr><td><code>RESERVED_22_29</code></td><td>29:22</td><td>8</td><td>rsvd</td><td>0x0</td><td>[29:22] reserved_22_29</td></tr><tr><td><code>AUDIO_ADC_PEQ_IN_SEL</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x3</td><td>[31:30] adc_peq_in_sel</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r394">
+  <h4>0x394 — peq_20_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_20_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_20_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r398">
+  <h4>0x398 — peq_20_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_20_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_20_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r39c">
+  <h4>0x39C — peq_20_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_20_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_20_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3a0">
+  <h4>0x3A0 — peq_20_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_20_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_20_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3a4">
+  <h4>0x3A4 — peq_21_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_21_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_21_b0</td></tr><tr><td><code>AUDIO_PEQ_21_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_21_byp</td></tr><tr><td><code>AUDIO_PEQ_21_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_21_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3a8">
+  <h4>0x3A8 — peq_21_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_21_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_21_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3ac">
+  <h4>0x3AC — peq_21_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_21_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_21_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3b0">
+  <h4>0x3B0 — peq_21_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_21_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_21_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3b4">
+  <h4>0x3B4 — peq_21_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_21_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_21_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3b8">
+  <h4>0x3B8 — peq_22_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_22_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_22_b0</td></tr><tr><td><code>AUDIO_PEQ_22_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_22_byp</td></tr><tr><td><code>AUDIO_PEQ_22_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_22_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3bc">
+  <h4>0x3BC — peq_22_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_22_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_22_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c0">
+  <h4>0x3C0 — peq_22_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_22_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_22_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c4">
+  <h4>0x3C4 — peq_22_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_22_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_22_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3c8">
+  <h4>0x3C8 — peq_22_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_22_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_22_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3cc">
+  <h4>0x3CC — peq_23_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_23_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_23_b0</td></tr><tr><td><code>AUDIO_PEQ_23_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_23_byp</td></tr><tr><td><code>AUDIO_PEQ_23_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_23_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3d0">
+  <h4>0x3D0 — peq_23_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_23_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_23_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3d4">
+  <h4>0x3D4 — peq_23_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_23_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_23_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3d8">
+  <h4>0x3D8 — peq_23_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_23_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_23_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3dc">
+  <h4>0x3DC — peq_23_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_23_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_23_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3e0">
+  <h4>0x3E0 — peq_24_b0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_24_B0</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_24_b0</td></tr><tr><td><code>AUDIO_PEQ_24_BYP</code></td><td>20</td><td>1</td><td>r/w</td><td>0x1</td><td>[20] peq_24_byp</td></tr><tr><td><code>AUDIO_PEQ_24_QFMT</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] peq_24_qfmt</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3e4">
+  <h4>0x3E4 — peq_24_b1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_24_B1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_24_b1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3e8">
+  <h4>0x3E8 — peq_24_b2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_24_B2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_24_b2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3ec">
+  <h4>0x3EC — peq_24_a1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_24_A1</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_24_a1</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r3f0">
+  <h4>0x3F0 — peq_24_a2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PEQ_24_A2</code></td><td>19:0</td><td>20</td><td>r/w</td><td>0x0</td><td>[19: 0] peq_24_a2</td></tr><tr><td><code>RESERVED_20_31</code></td><td>31:20</td><td>12</td><td>rsvd</td><td>0x0</td><td>[31:20] reserved_20_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r400">
+  <h4>0x400 — adc_h</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_1</code></td><td>1:0</td><td>2</td><td>rsvd</td><td>0x0</td><td>[1: 0] reserved_0_1</td></tr><tr><td><code>AUDIO_ADC_H_CTRL_RMP_RATE</code></td><td>5:2</td><td>4</td><td>r/w</td><td>0x1</td><td>[5: 2] adc_h_ctrl_rmp_rate</td></tr><tr><td><code>AUDIO_ADC_H_CTRL_ZCD_RATE</code></td><td>9:6</td><td>4</td><td>r/w</td><td>0x2</td><td>[9: 6] adc_h_ctrl_zcd_rate</td></tr><tr><td><code>AUDIO_ADC_H_CTRL_MODE</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x0</td><td>[11:10] adc_h_ctrl_mode</td></tr><tr><td><code>AUDIO_ADC_H_VOLUME_UPDATE</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] adc_h_volume_update</td></tr><tr><td><code>AUDIO_ADC_H_VOLUME</code></td><td>21:13</td><td>9</td><td>r</td><td>0x0</td><td>[21:13] adc_h_volume</td></tr><tr><td><code>AUDIO_ADC_H_MUTE_RMPUP_RATE</code></td><td>25:22</td><td>4</td><td>r/w</td><td>0x1</td><td>[25:22] adc_h_mute_rmpup_rate</td></tr><tr><td><code>AUDIO_ADC_H_MUTE_RMPDN_RATE</code></td><td>29:26</td><td>4</td><td>r/w</td><td>0x1</td><td>[29:26] adc_h_mute_rmpdn_rate</td></tr><tr><td><code>AUDIO_ADC_H_MUTE_SOFTMODE</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] adc_h_mute_softmode</td></tr><tr><td><code>AUDIO_ADC_H_MUTE</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] adc_h_mute</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r404">
+  <h4>0x404 — adc_h_misc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_27</code></td><td>27:0</td><td>28</td><td>rsvd</td><td>0x0</td><td>[27: 0] reserved_0_27</td></tr><tr><td><code>AUDIO_ADC_H_CTRL_ZCD_TIMEOUT</code></td><td>31:28</td><td>4</td><td>r/w</td><td>0x4</td><td>[31:28] adc_h_ctrl_zcd_timeout</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r408">
+  <h4>0x408 — adc_s0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_1</code></td><td>1:0</td><td>2</td><td>rsvd</td><td>0x0</td><td>[1: 0] reserved_0_1</td></tr><tr><td><code>AUDIO_ADC_S0_CTRL_RMP_RATE</code></td><td>5:2</td><td>4</td><td>r/w</td><td>0x1</td><td>[5: 2] adc_s0_ctrl_rmp_rate</td></tr><tr><td><code>AUDIO_ADC_S0_CTRL_ZCD_RATE</code></td><td>9:6</td><td>4</td><td>r/w</td><td>0x2</td><td>[9: 6] adc_s0_ctrl_zcd_rate</td></tr><tr><td><code>AUDIO_ADC_S0_CTRL_MODE</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x2</td><td>[11:10] adc_s0_ctrl_mode</td></tr><tr><td><code>AUDIO_ADC_S0_VOLUME_UPDATE</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] adc_s0_volume_update</td></tr><tr><td><code>AUDIO_ADC_S0_VOLUME</code></td><td>21:13</td><td>9</td><td>r/w</td><td>0x0</td><td>[21:13] adc_s0_volume</td></tr><tr><td><code>AUDIO_ADC_S0_MUTE_RMPUP_RATE</code></td><td>25:22</td><td>4</td><td>r/w</td><td>0x1</td><td>[25:22] adc_s0_mute_rmpup_rate</td></tr><tr><td><code>AUDIO_ADC_S0_MUTE_RMPDN_RATE</code></td><td>29:26</td><td>4</td><td>r/w</td><td>0x1</td><td>[29:26] adc_s0_mute_rmpdn_rate</td></tr><tr><td><code>AUDIO_ADC_S0_MUTE_SOFTMODE</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] adc_s0_mute_softmode</td></tr><tr><td><code>AUDIO_ADC_S0_MUTE</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] adc_s0_mute</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40c">
+  <h4>0x40C — adc_s0_misc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_ADC_S012_VOLUME_UPDATE</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] adc_s012_volume_update</td></tr><tr><td><code>AUDIO_ADC_S012_MUTE</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] adc_s012_mute</td></tr><tr><td><code>RESERVED_2_27</code></td><td>27:2</td><td>26</td><td>rsvd</td><td>0x0</td><td>[27: 2] reserved_2_27</td></tr><tr><td><code>AUDIO_ADC_S0_CTRL_ZCD_TIMEOUT</code></td><td>31:28</td><td>4</td><td>r/w</td><td>0x4</td><td>[31:28] adc_s0_ctrl_zcd_timeout</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r410">
+  <h4>0x410 — adc_s1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_1</code></td><td>1:0</td><td>2</td><td>rsvd</td><td>0x0</td><td>[1: 0] reserved_0_1</td></tr><tr><td><code>AUDIO_ADC_S1_CTRL_RMP_RATE</code></td><td>5:2</td><td>4</td><td>r/w</td><td>0x1</td><td>[5: 2] adc_s1_ctrl_rmp_rate</td></tr><tr><td><code>AUDIO_ADC_S1_CTRL_ZCD_RATE</code></td><td>9:6</td><td>4</td><td>r/w</td><td>0x2</td><td>[9: 6] adc_s1_ctrl_zcd_rate</td></tr><tr><td><code>AUDIO_ADC_S1_CTRL_MODE</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x2</td><td>[11:10] adc_s1_ctrl_mode</td></tr><tr><td><code>AUDIO_ADC_S1_VOLUME_UPDATE</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] adc_s1_volume_update</td></tr><tr><td><code>AUDIO_ADC_S1_VOLUME</code></td><td>21:13</td><td>9</td><td>r/w</td><td>0x0</td><td>[21:13] adc_s1_volume</td></tr><tr><td><code>AUDIO_ADC_S1_MUTE_RMPUP_RATE</code></td><td>25:22</td><td>4</td><td>r/w</td><td>0x1</td><td>[25:22] adc_s1_mute_rmpup_rate</td></tr><tr><td><code>AUDIO_ADC_S1_MUTE_RMPDN_RATE</code></td><td>29:26</td><td>4</td><td>r/w</td><td>0x1</td><td>[29:26] adc_s1_mute_rmpdn_rate</td></tr><tr><td><code>AUDIO_ADC_S1_MUTE_SOFTMODE</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] adc_s1_mute_softmode</td></tr><tr><td><code>AUDIO_ADC_S1_MUTE</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] adc_s1_mute</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r414">
+  <h4>0x414 — adc_s1_misc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_27</code></td><td>27:0</td><td>28</td><td>rsvd</td><td>0x0</td><td>[27: 0] reserved_0_27</td></tr><tr><td><code>AUDIO_ADC_S1_CTRL_ZCD_TIMEOUT</code></td><td>31:28</td><td>4</td><td>r/w</td><td>0x4</td><td>[31:28] adc_s1_ctrl_zcd_timeout</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r418">
+  <h4>0x418 — adc_s2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_1</code></td><td>1:0</td><td>2</td><td>rsvd</td><td>0x0</td><td>[1: 0] reserved_0_1</td></tr><tr><td><code>AUDIO_ADC_S2_CTRL_RMP_RATE</code></td><td>5:2</td><td>4</td><td>r/w</td><td>0x1</td><td>[5: 2] adc_s2_ctrl_rmp_rate</td></tr><tr><td><code>AUDIO_ADC_S2_CTRL_ZCD_RATE</code></td><td>9:6</td><td>4</td><td>r/w</td><td>0x2</td><td>[9: 6] adc_s2_ctrl_zcd_rate</td></tr><tr><td><code>AUDIO_ADC_S2_CTRL_MODE</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x2</td><td>[11:10] adc_s2_ctrl_mode</td></tr><tr><td><code>AUDIO_ADC_S2_VOLUME_UPDATE</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] adc_s2_volume_update</td></tr><tr><td><code>AUDIO_ADC_S2_VOLUME</code></td><td>21:13</td><td>9</td><td>r/w</td><td>0x0</td><td>[21:13] adc_s2_volume</td></tr><tr><td><code>AUDIO_ADC_S2_MUTE_RMPUP_RATE</code></td><td>25:22</td><td>4</td><td>r/w</td><td>0x1</td><td>[25:22] adc_s2_mute_rmpup_rate</td></tr><tr><td><code>AUDIO_ADC_S2_MUTE_RMPDN_RATE</code></td><td>29:26</td><td>4</td><td>r/w</td><td>0x1</td><td>[29:26] adc_s2_mute_rmpdn_rate</td></tr><tr><td><code>AUDIO_ADC_S2_MUTE_SOFTMODE</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] adc_s2_mute_softmode</td></tr><tr><td><code>AUDIO_ADC_S2_MUTE</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] adc_s2_mute</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r41c">
+  <h4>0x41C — adc_s2_misc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_27</code></td><td>27:0</td><td>28</td><td>rsvd</td><td>0x0</td><td>[27: 0] reserved_0_27</td></tr><tr><td><code>AUDIO_ADC_S2_CTRL_ZCD_TIMEOUT</code></td><td>31:28</td><td>4</td><td>r/w</td><td>0x4</td><td>[31:28] adc_s2_ctrl_zcd_timeout</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r420">
+  <h4>0x420 — adc_agc_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_ADC_AGC_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] adc_agc_en</td></tr><tr><td><code>RESERVED_1_2</code></td><td>2:1</td><td>2</td><td>rsvd</td><td>0x0</td><td>[2: 1] reserved_1_2</td></tr><tr><td><code>AUDIO_AGC_MIN_GAIN_QDB</code></td><td>11:3</td><td>9</td><td>r/w</td><td>0x1a0</td><td>[11: 3] agc_min_gain_qdb</td></tr><tr><td><code>AUDIO_AGC_MAX_GAIN_QDB</code></td><td>20:12</td><td>9</td><td>r/w</td><td>0x18</td><td>[20:12] agc_max_gain_qdb</td></tr><tr><td><code>AUDIO_AGC_FORCE_GAIN_IND</code></td><td>30:21</td><td>10</td><td>r/w</td><td>0x0</td><td>[30:21] agc_force_gain_ind</td></tr><tr><td><code>AUDIO_AGC_FORCE_GAIN_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] agc_force_gain_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r424">
+  <h4>0x424 — adc_agc_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_ADC0_PGA_HW_CTRL</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] adc0_pga_hw_ctrl</td></tr><tr><td><code>AUDIO_ADC1_PGA_HW_CTRL</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] adc1_pga_hw_ctrl</td></tr><tr><td><code>AUDIO_ADC2_PGA_HW_CTRL</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] adc2_pga_hw_ctrl</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>AUDIO_AGC_ATTACK_TIME_MS</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0x1</td><td>[7: 4] agc_attack_time_ms</td></tr><tr><td><code>AUDIO_AGC_DECAY_TIME_MS</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0x5</td><td>[11: 8] agc_decay_time_ms</td></tr><tr><td><code>AUDIO_AGC_HOLD_TIME_MS</code></td><td>15:12</td><td>4</td><td>r/w</td><td>0x6</td><td>[15:12] agc_hold_time_ms</td></tr><tr><td><code>AUDIO_AGC_LEVEL_HYST_DECAY</code></td><td>20:16</td><td>5</td><td>r/w</td><td>0x4</td><td>[20:16] agc_level_hyst_decay</td></tr><tr><td><code>AUDIO_AGC_LEVEL_HYST_ATTACK</code></td><td>25:21</td><td>5</td><td>r/w</td><td>0x4</td><td>[25:21] agc_level_hyst_attack</td></tr><tr><td><code>AUDIO_AGC_LEVEL_TARGET</code></td><td>31:26</td><td>6</td><td>r/w</td><td>0x34</td><td>[31:26] agc_level_target</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r428">
+  <h4>0x428 — adc_agc_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_AGC_NOISE_ENTER_TIME_MS</code></td><td>6:0</td><td>7</td><td>r/w</td><td>0x32</td><td>[6: 0] agc_noise_enter_time_ms</td></tr><tr><td><code>AUDIO_AGC_SILENCE_GAIN_WAIT_MS</code></td><td>10:7</td><td>4</td><td>r/w</td><td>0x0</td><td>[10: 7] agc_silence_gain_wait_ms</td></tr><tr><td><code>AUDIO_AGC_SILENCE_GAIN_QDB</code></td><td>20:11</td><td>10</td><td>r/w</td><td>0x0</td><td>[20:11] agc_silence_gain_qdb</td></tr><tr><td><code>AUDIO_AGC_NOISE_GATE_HYST</code></td><td>23:21</td><td>3</td><td>r/w</td><td>0x2</td><td>[23:21] agc_noise_gate_hyst</td></tr><tr><td><code>AUDIO_AGC_NOISE_GATE_TH</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xba</td><td>[31:24] agc_noise_gate_th</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r42c">
+  <h4>0x42C — adc_agc_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_1</code></td><td>1:0</td><td>2</td><td>rsvd</td><td>0x0</td><td>[1: 0] reserved_0_1</td></tr><tr><td><code>AUDIO_AGC_PGA_CTRL_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] agc_pga_ctrl_en</td></tr><tr><td><code>AUDIO_AGC_AVERAGE_TIME</code></td><td>7:3</td><td>5</td><td>r/w</td><td>0x4</td><td>[7: 3] agc_average_time</td></tr><tr><td><code>AUDIO_AGC_RELEASE_TIME</code></td><td>12:8</td><td>5</td><td>r/w</td><td>0x10</td><td>[12: 8] agc_release_time</td></tr><tr><td><code>AUDIO_AGC_ATTACK_TIME</code></td><td>17:13</td><td>5</td><td>r/w</td><td>0x6</td><td>[17:13] agc_attack_time</td></tr><tr><td><code>AUDIO_AGC_DETECT_MODE</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] agc_detect_mode</td></tr><tr><td><code>AUDIO_AGC_SRC_SELECT</code></td><td>20:19</td><td>2</td><td>r/w</td><td>0x3</td><td>[20:19] agc_src_select</td></tr><tr><td><code>AUDIO_AGC_DBV_SETTLE_TIME</code></td><td>24:21</td><td>4</td><td>r/w</td><td>0x5</td><td>[24:21] agc_dbv_settle_time</td></tr><tr><td><code>AUDIO_AGC_NOISE_EXIT_TIME_MS</code></td><td>31:25</td><td>7</td><td>r/w</td><td>0x1</td><td>[31:25] agc_noise_exit_time_ms</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r430">
+  <h4>0x430 — audio_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_ADC_H0_BUSY</code></td><td>0</td><td>1</td><td>r</td><td>0x0</td><td>[0] adc_h0_busy</td></tr><tr><td><code>AUDIO_ADC_H0_MUTE_DONE</code></td><td>1</td><td>1</td><td>r</td><td>0x1</td><td>[1] adc_h0_mute_done</td></tr><tr><td><code>AUDIO_ADC_H1_BUSY</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] adc_h1_busy</td></tr><tr><td><code>AUDIO_ADC_H1_MUTE_DONE</code></td><td>3</td><td>1</td><td>r</td><td>0x1</td><td>[3] adc_h1_mute_done</td></tr><tr><td><code>AUDIO_ADC_H2_BUSY</code></td><td>4</td><td>1</td><td>r</td><td>0x0</td><td>[4] adc_h2_busy</td></tr><tr><td><code>AUDIO_ADC_H2_MUTE_DONE</code></td><td>5</td><td>1</td><td>r</td><td>0x1</td><td>[5] adc_h2_mute_done</td></tr><tr><td><code>AUDIO_ADC_S0_INT</code></td><td>6</td><td>1</td><td>r</td><td>0x0</td><td>[6] adc_s0_int</td></tr><tr><td><code>AUDIO_ADC_S0_INT_CLR</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] adc_s0_int_clr</td></tr><tr><td><code>AUDIO_ADC_S1_INT</code></td><td>8</td><td>1</td><td>r</td><td>0x0</td><td>[8] adc_s1_int</td></tr><tr><td><code>AUDIO_ADC_S1_INT_CLR</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] adc_s1_int_clr</td></tr><tr><td><code>AUDIO_ADC_S2_INT</code></td><td>10</td><td>1</td><td>r</td><td>0x0</td><td>[10] adc_s2_int</td></tr><tr><td><code>AUDIO_ADC_S2_INT_CLR</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] adc_s2_int_clr</td></tr><tr><td><code>AUDIO_DAC_H0_BUSY</code></td><td>12</td><td>1</td><td>r</td><td>0x0</td><td>[12] dac_h0_busy</td></tr><tr><td><code>AUDIO_DAC_H0_MUTE_DONE</code></td><td>13</td><td>1</td><td>r</td><td>0x1</td><td>[13] dac_h0_mute_done</td></tr><tr><td><code>AUDIO_DAC_H1_BUSY</code></td><td>14</td><td>1</td><td>r</td><td>0x0</td><td>[14] dac_h1_busy</td></tr><tr><td><code>AUDIO_DAC_H1_MUTE_DONE</code></td><td>15</td><td>1</td><td>r</td><td>0x1</td><td>[15] dac_h1_mute_done</td></tr><tr><td><code>AUDIO_DAC_S0_INT</code></td><td>16</td><td>1</td><td>r</td><td>0x0</td><td>[16] dac_s0_int</td></tr><tr><td><code>AUDIO_DAC_S0_INT_CLR</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] dac_s0_int_clr</td></tr><tr><td><code>AUDIO_DAC_S1_INT</code></td><td>18</td><td>1</td><td>r</td><td>0x0</td><td>[18] dac_s1_int</td></tr><tr><td><code>AUDIO_DAC_S1_INT_CLR</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] dac_s1_int_clr</td></tr><tr><td><code>AUDIO_NGT_AMUTE</code></td><td>20</td><td>1</td><td>r</td><td>0x0</td><td>[20] ngt_amute</td></tr><tr><td><code>AUDIO_NGT_DMUTE</code></td><td>21</td><td>1</td><td>r</td><td>0x0</td><td>[21] ngt_dmute</td></tr><tr><td><code>AUDIO_NGT_DMUTE_DONE</code></td><td>22</td><td>1</td><td>r</td><td>0x1</td><td>[22] ngt_dmute_done</td></tr><tr><td><code>AUDIO_ZD_AMUTE</code></td><td>23</td><td>1</td><td>r</td><td>0x0</td><td>[23] zd_amute</td></tr><tr><td><code>AUDIO_INT_ALL</code></td><td>24</td><td>1</td><td>r</td><td>0x0</td><td>[24] audio_int_all</td></tr><tr><td><code>AUDIO_VAD_INT</code></td><td>25</td><td>1</td><td>r</td><td>0x0</td><td>[25] vad_int</td></tr><tr><td><code>AUDIO_VAD_INT_CLR</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] vad_int_clr</td></tr><tr><td><code>AUDIO_VAD_INT_SET</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] vad_int_set</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r434">
+  <h4>0x434 — dac_s0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_1</code></td><td>1:0</td><td>2</td><td>rsvd</td><td>0x0</td><td>[1: 0] reserved_0_1</td></tr><tr><td><code>AUDIO_DAC_S0_CTRL_RMP_RATE</code></td><td>5:2</td><td>4</td><td>r/w</td><td>0x6</td><td>[5: 2] dac_s0_ctrl_rmp_rate</td></tr><tr><td><code>AUDIO_DAC_S0_CTRL_ZCD_RATE</code></td><td>9:6</td><td>4</td><td>r/w</td><td>0x2</td><td>[9: 6] dac_s0_ctrl_zcd_rate</td></tr><tr><td><code>AUDIO_DAC_S0_CTRL_MODE</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x2</td><td>[11:10] dac_s0_ctrl_mode</td></tr><tr><td><code>AUDIO_DAC_S0_VOLUME_UPDATE</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] dac_s0_volume_update</td></tr><tr><td><code>AUDIO_DAC_S0_VOLUME</code></td><td>21:13</td><td>9</td><td>r/w</td><td>0x0</td><td>[21:13] dac_s0_volume</td></tr><tr><td><code>AUDIO_DAC_S0_MUTE_RMPUP_RATE</code></td><td>25:22</td><td>4</td><td>r/w</td><td>0x0</td><td>[25:22] dac_s0_mute_rmpup_rate</td></tr><tr><td><code>AUDIO_DAC_S0_MUTE_RMPDN_RATE</code></td><td>29:26</td><td>4</td><td>r/w</td><td>0x6</td><td>[29:26] dac_s0_mute_rmpdn_rate</td></tr><tr><td><code>AUDIO_DAC_S0_MUTE_SOFTMODE</code></td><td>30</td><td>1</td><td>r/w</td><td>0x1</td><td>[30] dac_s0_mute_softmode</td></tr><tr><td><code>AUDIO_DAC_S0_MUTE</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] dac_s0_mute</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r438">
+  <h4>0x438 — dac_s0_misc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_DAC_S01_VOLUME_UPDATE</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] dac_s01_volume_update</td></tr><tr><td><code>AUDIO_DAC_S01_MUTE</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] dac_s01_mute</td></tr><tr><td><code>RESERVED_2_27</code></td><td>27:2</td><td>26</td><td>rsvd</td><td>0x0</td><td>[27: 2] reserved_2_27</td></tr><tr><td><code>AUDIO_DAC_S0_CTRL_ZCD_TIMEOUT</code></td><td>31:28</td><td>4</td><td>r/w</td><td>0x4</td><td>[31:28] dac_s0_ctrl_zcd_timeout</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r43c">
+  <h4>0x43C — dac_s1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_1</code></td><td>1:0</td><td>2</td><td>rsvd</td><td>0x0</td><td>[1: 0] reserved_0_1</td></tr><tr><td><code>AUDIO_DAC_S1_CTRL_RMP_RATE</code></td><td>5:2</td><td>4</td><td>r/w</td><td>0x6</td><td>[5: 2] dac_s1_ctrl_rmp_rate</td></tr><tr><td><code>AUDIO_DAC_S1_CTRL_ZCD_RATE</code></td><td>9:6</td><td>4</td><td>r/w</td><td>0x2</td><td>[9: 6] dac_s1_ctrl_zcd_rate</td></tr><tr><td><code>AUDIO_DAC_S1_CTRL_MODE</code></td><td>11:10</td><td>2</td><td>r/w</td><td>0x2</td><td>[11:10] dac_s1_ctrl_mode</td></tr><tr><td><code>AUDIO_DAC_S1_VOLUME_UPDATE</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] dac_s1_volume_update</td></tr><tr><td><code>AUDIO_DAC_S1_VOLUME</code></td><td>21:13</td><td>9</td><td>r/w</td><td>0x0</td><td>[21:13] dac_s1_volume</td></tr><tr><td><code>AUDIO_DAC_S1_MUTE_RMPUP_RATE</code></td><td>25:22</td><td>4</td><td>r/w</td><td>0x0</td><td>[25:22] dac_s1_mute_rmpup_rate</td></tr><tr><td><code>AUDIO_DAC_S1_MUTE_RMPDN_RATE</code></td><td>29:26</td><td>4</td><td>r/w</td><td>0x6</td><td>[29:26] dac_s1_mute_rmpdn_rate</td></tr><tr><td><code>AUDIO_DAC_S1_MUTE_SOFTMODE</code></td><td>30</td><td>1</td><td>r/w</td><td>0x1</td><td>[30] dac_s1_mute_softmode</td></tr><tr><td><code>AUDIO_DAC_S1_MUTE</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] dac_s1_mute</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r440">
+  <h4>0x440 — dac_s1_misc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_27</code></td><td>27:0</td><td>28</td><td>rsvd</td><td>0x0</td><td>[27: 0] reserved_0_27</td></tr><tr><td><code>AUDIO_DAC_S1_CTRL_ZCD_TIMEOUT</code></td><td>31:28</td><td>4</td><td>r/w</td><td>0x4</td><td>[31:28] dac_s1_ctrl_zcd_timeout</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r444">
+  <h4>0x444 — dac_drc_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_7</code></td><td>7:0</td><td>8</td><td>rsvd</td><td>0x0</td><td>[7: 0] reserved_0_7</td></tr><tr><td><code>AUDIO_DRC_NGT_DOWNSAMPLE_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] drc_ngt_downsample_en</td></tr><tr><td><code>AUDIO_DRC_RLS_TIME</code></td><td>13:9</td><td>5</td><td>r/w</td><td>0x4</td><td>[13: 9] drc_rls_time</td></tr><tr><td><code>AUDIO_DRC_ATT_TIME</code></td><td>18:14</td><td>5</td><td>r/w</td><td>0xa</td><td>[18:14] drc_att_time</td></tr><tr><td><code>AUDIO_DRC_AVG_TIME</code></td><td>23:19</td><td>5</td><td>r/w</td><td>0x8</td><td>[23:19] drc_avg_time</td></tr><tr><td><code>AUDIO_DRC_AVG_EN</code></td><td>24</td><td>1</td><td>r/w</td><td>0x1</td><td>[24] drc_avg_en</td></tr><tr><td><code>AUDIO_DRC_AVG_SEL</code></td><td>26:25</td><td>2</td><td>r/w</td><td>0x3</td><td>[26:25] drc_avg_sel</td></tr><tr><td><code>AUDIO_DRC_PEAK_SEL</code></td><td>28:27</td><td>2</td><td>r/w</td><td>0x3</td><td>[28:27] drc_peak_sel</td></tr><tr><td><code>AUDIO_DRC_RAW_SEL</code></td><td>30:29</td><td>2</td><td>r/w</td><td>0x3</td><td>[30:29] drc_raw_sel</td></tr><tr><td><code>AUDIO_DRC_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] drc_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r448">
+  <h4>0x448 — dac_drc_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_DRC_RELEASE_TIME</code></td><td>3:0</td><td>4</td><td>r/w</td><td>0x1</td><td>[3: 0] drc_release_time</td></tr><tr><td><code>AUDIO_DRC_ATTACK_TIME</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0x1</td><td>[7: 4] drc_attack_time</td></tr><tr><td><code>AUDIO_DRC_MAKEUP_GAIN</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0x0</td><td>[11: 8] drc_makeup_gain</td></tr><tr><td><code>AUDIO_DRC_SLOPE_MODE_E</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x1</td><td>[13:12] drc_slope_mode_e</td></tr><tr><td><code>AUDIO_DRC_SLOPE_MODE_C</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x1</td><td>[15:14] drc_slope_mode_c</td></tr><tr><td><code>AUDIO_DRC_THRESHOLD_E</code></td><td>21:16</td><td>6</td><td>r/w</td><td>0x24</td><td>[21:16] drc_threshold_e</td></tr><tr><td><code>AUDIO_DRC_THRESHOLD_C</code></td><td>26:22</td><td>5</td><td>r/w</td><td>0x10</td><td>[26:22] drc_threshold_c</td></tr><tr><td><code>AUDIO_DRC_THRESHOLD_L</code></td><td>31:27</td><td>5</td><td>r/w</td><td>0x8</td><td>[31:27] drc_threshold_l</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r44c">
+  <h4>0x44C — dac_ngt_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_1</code></td><td>1:0</td><td>2</td><td>rsvd</td><td>0x0</td><td>[1: 0] reserved_0_1</td></tr><tr><td><code>AUDIO_NGT_AMUTE_ON</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] ngt_amute_on</td></tr><tr><td><code>AUDIO_NGT_DMUTE_ON</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] ngt_dmute_on</td></tr><tr><td><code>AUDIO_NGT_SIGNAL_HOLD_TIME_K</code></td><td>7:4</td><td>4</td><td>r/w</td><td>0x2</td><td>[7: 4] ngt_signal_hold_time_k</td></tr><tr><td><code>AUDIO_NGT_SIGNAL_HOLD_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x1</td><td>[8] ngt_signal_hold_en</td></tr><tr><td><code>AUDIO_NGT_NOISE_HOLD_TIME_K</code></td><td>12:9</td><td>4</td><td>r/w</td><td>0x8</td><td>[12: 9] ngt_noise_hold_time_k</td></tr><tr><td><code>AUDIO_NGT_NOISE_HOLD_EN</code></td><td>13</td><td>1</td><td>r/w</td><td>0x1</td><td>[13] ngt_noise_hold_en</td></tr><tr><td><code>AUDIO_NGT_HYSTERESIS</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x2</td><td>[15:14] ngt_hysteresis</td></tr><tr><td><code>AUDIO_NGT_THRESHOLD</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xb5</td><td>[23:16] ngt_threshold</td></tr><tr><td><code>AUDIO_NGT_AVG_TIME</code></td><td>28:24</td><td>5</td><td>r/w</td><td>0x2</td><td>[28:24] ngt_avg_time</td></tr><tr><td><code>AUDIO_NGT_SRC_SEL</code></td><td>30:29</td><td>2</td><td>r/w</td><td>0x3</td><td>[30:29] ngt_src_sel</td></tr><tr><td><code>AUDIO_NGT_EN</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] ngt_en</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r450">
+  <h4>0x450 — dac_zd_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_ZD_TIME</code></td><td>14:0</td><td>15</td><td>r/w</td><td>0x200</td><td>[14: 0] zd_time</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>AUDIO_ZD_EN</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] zd_en</td></tr><tr><td><code>RESERVED_18_29</code></td><td>29:18</td><td>12</td><td>rsvd</td><td>0x0</td><td>[29:18] reserved_18_29</td></tr><tr><td><code>AUDIO_DAC_MUTE_HW_CTRL</code></td><td>30</td><td>1</td><td>r/w</td><td>0x1</td><td>[30] dac_mute_hw_ctrl</td></tr><tr><td><code>AUDIO_DAC_MUTE</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] dac_mute</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r600">
+  <h4>0x600 — vad_ctrl_0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_VAD_NTH_MINLMT_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] vad_nth_minlmt_en</td></tr><tr><td><code>AUDIO_VAD_NTH_MAXLMT_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x1</td><td>[1] vad_nth_maxlmt_en</td></tr><tr><td><code>AUDIO_VAD_NBUF_MONIT_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] vad_nbuf_monit_en</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>AUDIO_VAD_NBUF_MONIT_CTRL</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x1</td><td>[5: 4] vad_nbuf_monit_ctrl</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>AUDIO_VAD_NBUF_LEN_CTRL</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x2</td><td>[10: 8] vad_nbuf_len_ctrl</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>AUDIO_VAD_OUT_SEL</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x1</td><td>[13:12] vad_out_sel</td></tr><tr><td><code>AUDIO_VAD_FRAMETIME_CTRL</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x1</td><td>[15:14] vad_frametime_ctrl</td></tr><tr><td><code>AUDIO_VAD_FRAMESHIFT_CTRL</code></td><td>18:16</td><td>3</td><td>r/w</td><td>0x0</td><td>[18:16] vad_frameshift_ctrl</td></tr><tr><td><code>AUDIO_VAD_OUT</code></td><td>19</td><td>1</td><td>r</td><td>0x0</td><td>[19] vad_out</td></tr><tr><td><code>AUDIO_VAD_IN_SEL</code></td><td>22:20</td><td>3</td><td>r/w</td><td>0x0</td><td>[22:20] vad_in_sel</td></tr><tr><td><code>AUDIO_VAD_EN</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] vad_en</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r604">
+  <h4>0x604 — vad_ctrl_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_VAD_NTH_SCALE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x33</td><td>[7: 0] vad_nth_scale</td></tr><tr><td><code>AUDIO_VAD_NTH_BIAS</code></td><td>23:8</td><td>16</td><td>r/w</td><td>0x33</td><td>[23: 8] vad_nth_bias</td></tr><tr><td><code>AUDIO_VAD_NBUF_DISCARD</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x10</td><td>[31:24] vad_nbuf_discard</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r608">
+  <h4>0x608 — vad_ctrl_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_VAD_NTH_MINLMT</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x66</td><td>[15: 0] vad_nth_minlmt</td></tr><tr><td><code>AUDIO_VAD_NTH_MAXLMT</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x1400</td><td>[31:16] vad_nth_maxlmt</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r60c">
+  <h4>0x60C — vad_ctrl_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_VAD_SMOOTH_FALL</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x80</td><td>[7: 0] vad_smooth_fall</td></tr><tr><td><code>AUDIO_VAD_SMOOTH_RISE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x10</td><td>[15: 8] vad_smooth_rise</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r610">
+  <h4>0x610 — vad_ctrl_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_VAD_EK</code></td><td>23:0</td><td>24</td><td>r</td><td>0x0</td><td>[23: 0] vad_ek</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r614">
+  <h4>0x614 — vad_ctrl_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_VAD_NOISE_TH</code></td><td>23:0</td><td>24</td><td>r</td><td>0x6600</td><td>[23: 0] vad_noise_th</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r700">
+  <h4>0x700 — codec_power1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_MICBIAS_PU</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] micbias_pu</td></tr><tr><td><code>AUDIO_MICBIAS_CHOP_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] micbias_chop_en</td></tr><tr><td><code>AUDIO_MICBIAS_CLK_CHOP_SEL</code></td><td>3:2</td><td>2</td><td>r/w</td><td>0x2</td><td>[3: 2] micbias_clk_chop_sel</td></tr><tr><td><code>AUDIO_MICBIAS_VSEL</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x2</td><td>[5: 4] micbias_vsel</td></tr><tr><td><code>AUDIO_PADC_IBIAS_SOURCE</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] padc_ibias_source</td></tr><tr><td><code>AUDIO_PADC_POWER_TEN</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] padc_power_ten</td></tr><tr><td><code>AUDIO_PADC_POWER_TMUX</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x0</td><td>[10: 8] padc_power_tmux</td></tr><tr><td><code>RESERVED_11</code></td><td>11</td><td>1</td><td>rsvd</td><td>0x0</td><td>[11] reserved_11</td></tr><tr><td><code>AUDIO_CODEC_VRDA_EN</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] codec_vrda_en</td></tr><tr><td><code>AUDIO_CODEC_ICTRL_VCM</code></td><td>14:13</td><td>2</td><td>r/w</td><td>0x2</td><td>[14:13] codec_ictrl_vcm</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>AUDIO_CODEC_IBIAS_CTRL</code></td><td>18:16</td><td>3</td><td>r/w</td><td>0x4</td><td>[18:16] codec_ibias_ctrl</td></tr><tr><td><code>RESERVED_19_31</code></td><td>31:19</td><td>13</td><td>rsvd</td><td>0x0</td><td>[31:19] reserved_19_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r704">
+  <h4>0x704 — codec_power2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_HPBG_CHOP_SEL</code></td><td>2:0</td><td>3</td><td>r/w</td><td>0x0</td><td>[2: 0] hpbg_chop_sel</td></tr><tr><td><code>AUDIO_HPBG_CHOP_EN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] hpbg_chop_en</td></tr><tr><td><code>AUDIO_HPBG_PU</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] hpbg_pu</td></tr><tr><td><code>AUDIO_HPBG_FILT_RSEL</code></td><td>6:5</td><td>2</td><td>r/w</td><td>0x1</td><td>[6: 5] hpbg_filt_rsel</td></tr><tr><td><code>AUDIO_HPBG_BYPASS</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] hpbg_bypass</td></tr><tr><td><code>AUDIO_HPBG_ADJUST_FINE</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0x1</td><td>[11: 8] hpbg_adjust_fine</td></tr><tr><td><code>AUDIO_HPBG_ADJUST_COARSE</code></td><td>15:12</td><td>4</td><td>r/w</td><td>0x1</td><td>[15:12] hpbg_adjust_coarse</td></tr><tr><td><code>AUDIO_HPBG_COMPST_EN</code></td><td>16</td><td>1</td><td>r/w</td><td>0x1</td><td>[16] hpbg_compst_en</td></tr><tr><td><code>AUDIO_LDO25_SSTART_EN</code></td><td>17</td><td>1</td><td>r/w</td><td>0x1</td><td>[17] ldo25_sstart_en</td></tr><tr><td><code>AUDIO_LDO25_SSTART_DELAY</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x1</td><td>[19:18] ldo25_sstart_delay</td></tr><tr><td><code>AUDIO_LDO25_PULLDOWN_SEL</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] ldo25_pulldown_sel</td></tr><tr><td><code>AUDIO_LDO25_PULLDOWN</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] ldo25_pulldown</td></tr><tr><td><code>AUDIO_LDO25_PU</code></td><td>22</td><td>1</td><td>r/w</td><td>0x1</td><td>[22] ldo25_pu</td></tr><tr><td><code>RESERVED_23</code></td><td>23</td><td>1</td><td>rsvd</td><td>0x0</td><td>[23] reserved_23</td></tr><tr><td><code>AUDIO_LDO25_CHOP_SEL</code></td><td>26:24</td><td>3</td><td>r/w</td><td>0x1</td><td>[26:24] ldo25_chop_sel</td></tr><tr><td><code>AUDIO_LDO25_CHOP_EN</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] ldo25_chop_en</td></tr><tr><td><code>AUDIO_LDO25_CC_SEL</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] ldo25_cc_sel</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r708">
+  <h4>0x708 — codec_dac</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_DACR_LINEOUT_GAIN</code></td><td>2:0</td><td>3</td><td>r/w</td><td>0x0</td><td>[2: 0] dacr_lineout_gain</td></tr><tr><td><code>AUDIO_DACR_EN_LINEOUT</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] dacr_en_lineout</td></tr><tr><td><code>AUDIO_DACR_EN_DAC</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] dacr_en_dac</td></tr><tr><td><code>RESERVED_5</code></td><td>5</td><td>1</td><td>rsvd</td><td>0x0</td><td>[5] reserved_5</td></tr><tr><td><code>AUDIO_DACR_LINEOUT_MODE</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] dacr_lineout_mode</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>AUDIO_DACR_ICTRL_LINEOUT</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x2</td><td>[9: 8] dacr_ictrl_lineout</td></tr><tr><td><code>AUDIO_DACR_SDAC_LINEOUT</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] dacr_sdac_lineout</td></tr><tr><td><code>AUDIO_DACR_SDEBUG_LINEOUT</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] dacr_sdebug_lineout</td></tr><tr><td><code>AUDIO_DACR_ICTRL_DAC</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x1</td><td>[13:12] dacr_ictrl_dac</td></tr><tr><td><code>AUDIO_DACR_CKB_EN</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] dacr_ckb_en</td></tr><tr><td><code>RESERVED_15</code></td><td>15</td><td>1</td><td>rsvd</td><td>0x0</td><td>[15] reserved_15</td></tr><tr><td><code>AUDIO_DACL_LINEOUT_GAIN</code></td><td>18:16</td><td>3</td><td>r/w</td><td>0x0</td><td>[18:16] dacl_lineout_gain</td></tr><tr><td><code>AUDIO_DACL_EN_LINEOUT</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] dacl_en_lineout</td></tr><tr><td><code>AUDIO_DACL_EN_DAC</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] dacl_en_dac</td></tr><tr><td><code>RESERVED_21</code></td><td>21</td><td>1</td><td>rsvd</td><td>0x0</td><td>[21] reserved_21</td></tr><tr><td><code>AUDIO_DACL_LINEOUT_MODE</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] dacl_lineout_mode</td></tr><tr><td><code>RESERVED_23</code></td><td>23</td><td>1</td><td>rsvd</td><td>0x0</td><td>[23] reserved_23</td></tr><tr><td><code>AUDIO_DACL_ICTRL_LINEOUT</code></td><td>25:24</td><td>2</td><td>r/w</td><td>0x2</td><td>[25:24] dacl_ictrl_lineout</td></tr><tr><td><code>AUDIO_DACL_SDAC_LINEOUT</code></td><td>26</td><td>1</td><td>r/w</td><td>0x0</td><td>[26] dacl_sdac_lineout</td></tr><tr><td><code>AUDIO_DACL_SDEBUG_LINEOUT</code></td><td>27</td><td>1</td><td>r/w</td><td>0x0</td><td>[27] dacl_sdebug_lineout</td></tr><tr><td><code>AUDIO_DACL_ICTRL_DAC</code></td><td>29:28</td><td>2</td><td>r/w</td><td>0x1</td><td>[29:28] dacl_ictrl_dac</td></tr><tr><td><code>AUDIO_DACL_CKB_EN</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] dacl_ckb_en</td></tr><tr><td><code>AUDIO_DAC_RG_LO_VREF_RAMP_DCL_BUSY</code></td><td>31</td><td>1</td><td>r</td><td>0x0</td><td>[31] dac_rg_lo_vref_ramp_dcl_busy</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r70c">
+  <h4>0x70C — codec_dac_ramp</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_DAC_RG_LO_VREF_RAMP_DCL_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] dac_rg_lo_vref_ramp_dcl_en</td></tr><tr><td><code>AUDIO_DAC_RG_LINEOUT_VO_PULLDOWN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] dac_rg_lineout_vo_pulldown</td></tr><tr><td><code>AUDIO_DAC_RG_PU_VREF_RAMP</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] dac_rg_pu_vref_ramp</td></tr><tr><td><code>AUDIO_DAC_RG_PU_LINEOUT</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] dac_rg_pu_lineout</td></tr><tr><td><code>AUDIO_DAC_RG_VREF_RAMP_STEP_T</code></td><td>6:4</td><td>3</td><td>r/w</td><td>0x0</td><td>[6: 4] dac_rg_vref_ramp_step_t</td></tr><tr><td><code>AUDIO_DAC_RG_SW_VREF</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] dac_rg_sw_vref</td></tr><tr><td><code>AUDIO_DAC_RG_VREF_RAMP_DELAY</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x1</td><td>[9: 8] dac_rg_vref_ramp_delay</td></tr><tr><td><code>AUDIO_DAC_RG_LO_VREF_RAMP_DVLD</code></td><td>10</td><td>1</td><td>r</td><td>0x0</td><td>[10] dac_rg_lo_vref_ramp_dvld</td></tr><tr><td><code>AUDIO_DAC_AUTOMUTE_EN</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] dac_automute_en</td></tr><tr><td><code>AUDIO_DG_DAC_MUTE</code></td><td>12</td><td>1</td><td>r</td><td>0x0</td><td>[12] dg_dac_mute</td></tr><tr><td><code>AUDIO_DG_VO_PULLDOWN</code></td><td>13</td><td>1</td><td>r</td><td>0x0</td><td>[13] dg_vo_pulldown</td></tr><tr><td><code>AUDIO_DG_PU_VREF_RAMP</code></td><td>14</td><td>1</td><td>r</td><td>0x0</td><td>[14] dg_pu_vref_ramp</td></tr><tr><td><code>AUDIO_DG_VREF_RAMP_STEP</code></td><td>26:15</td><td>12</td><td>r</td><td>0x0</td><td>[26:15] dg_vref_ramp_step</td></tr><tr><td><code>AUDIO_DG_SW_VREF</code></td><td>27</td><td>1</td><td>r</td><td>0x0</td><td>[27] dg_sw_vref</td></tr><tr><td><code>AUDIO_DG_DACR_EN_LINEOUT</code></td><td>28</td><td>1</td><td>r</td><td>0x0</td><td>[28] dg_dacr_en_lineout</td></tr><tr><td><code>AUDIO_DG_DACL_EN_LINEOUT</code></td><td>29</td><td>1</td><td>r</td><td>0x0</td><td>[29] dg_dacl_en_lineout</td></tr><tr><td><code>AUDIO_DAC_RG_VREF_RAMP_DCL_MODE</code></td><td>31:30</td><td>2</td><td>r/w</td><td>0x0</td><td>[31:30] dac_rg_vref_ramp_dcl_mode</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r710">
+  <h4>0x710 — codec_adc0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_ADC0_SDM_LP</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] adc0_sdm_lp</td></tr><tr><td><code>AUDIO_ADC0_CKB_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] adc0_ckb_en</td></tr><tr><td><code>AUDIO_ADC0_REG_RESEV</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] adc0_reg_resev</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>AUDIO_ADC0_PGA_RCM_SEL</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x0</td><td>[5: 4] adc0_pga_rcm_sel</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>AUDIO_ADC0_PGA_GAIN</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0x0</td><td>[11: 8] adc0_pga_gain</td></tr><tr><td><code>AUDIO_ADC0_ICTRL_MIC</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x2</td><td>[13:12] adc0_ictrl_mic</td></tr><tr><td><code>AUDIO_ADC0_ICTRL_ADC2</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x2</td><td>[15:14] adc0_ictrl_adc2</td></tr><tr><td><code>AUDIO_ADC0_ICTRL_ADC1</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x2</td><td>[17:16] adc0_ictrl_adc1</td></tr><tr><td><code>AUDIO_ADC0_ICTRL_AAF</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x2</td><td>[19:18] adc0_ictrl_aaf</td></tr><tr><td><code>AUDIO_ADC0_EN_SDM</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] adc0_en_sdm</td></tr><tr><td><code>AUDIO_ADC0_EN_PGA</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] adc0_en_pga</td></tr><tr><td><code>AUDIO_ADC_DITHER_SEL</code></td><td>23:22</td><td>2</td><td>r/w</td><td>0x2</td><td>[23:22] adc_dither_sel</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r714">
+  <h4>0x714 — codec_adc1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_ADC1_SDM_LP</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] adc1_sdm_lp</td></tr><tr><td><code>AUDIO_ADC1_CKB_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] adc1_ckb_en</td></tr><tr><td><code>AUDIO_ADC1_REG_RESEV</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] adc1_reg_resev</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>AUDIO_ADC1_PGA_RCM_SEL</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x0</td><td>[5: 4] adc1_pga_rcm_sel</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>AUDIO_ADC1_PGA_GAIN</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0x0</td><td>[11: 8] adc1_pga_gain</td></tr><tr><td><code>AUDIO_ADC1_ICTRL_MIC</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x2</td><td>[13:12] adc1_ictrl_mic</td></tr><tr><td><code>AUDIO_ADC1_ICTRL_ADC2</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x2</td><td>[15:14] adc1_ictrl_adc2</td></tr><tr><td><code>AUDIO_ADC1_ICTRL_ADC1</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x2</td><td>[17:16] adc1_ictrl_adc1</td></tr><tr><td><code>AUDIO_ADC1_ICTRL_AAF</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x2</td><td>[19:18] adc1_ictrl_aaf</td></tr><tr><td><code>AUDIO_ADC1_EN_SDM</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] adc1_en_sdm</td></tr><tr><td><code>AUDIO_ADC1_EN_PGA</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] adc1_en_pga</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r718">
+  <h4>0x718 — codec_adc2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_ADC2_SDM_LP</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] adc2_sdm_lp</td></tr><tr><td><code>AUDIO_ADC2_CKB_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] adc2_ckb_en</td></tr><tr><td><code>AUDIO_ADC2_REG_RESEV</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] adc2_reg_resev</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>AUDIO_ADC2_PGA_RCM_SEL</code></td><td>5:4</td><td>2</td><td>r/w</td><td>0x0</td><td>[5: 4] adc2_pga_rcm_sel</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>AUDIO_ADC2_PGA_GAIN</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0x0</td><td>[11: 8] adc2_pga_gain</td></tr><tr><td><code>AUDIO_ADC2_ICTRL_MIC</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x2</td><td>[13:12] adc2_ictrl_mic</td></tr><tr><td><code>AUDIO_ADC2_ICTRL_ADC2</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x2</td><td>[15:14] adc2_ictrl_adc2</td></tr><tr><td><code>AUDIO_ADC2_ICTRL_ADC1</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x2</td><td>[17:16] adc2_ictrl_adc1</td></tr><tr><td><code>AUDIO_ADC2_ICTRL_AAF</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x2</td><td>[19:18] adc2_ictrl_aaf</td></tr><tr><td><code>AUDIO_ADC2_EN_SDM</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] adc2_en_sdm</td></tr><tr><td><code>AUDIO_ADC2_EN_PGA</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] adc2_en_pga</td></tr><tr><td><code>RESERVED_22_31</code></td><td>31:22</td><td>10</td><td>rsvd</td><td>0x0</td><td>[31:22] reserved_22_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r800">
+  <h4>0x800 — padc_ana_cfg1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_PGA_CHOP_CKSEL</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] padc_pga_chop_cksel</td></tr><tr><td><code>AUDIO_PADC_PGA_CHOP_FREQ</code></td><td>3:1</td><td>3</td><td>r/w</td><td>0x4</td><td>[3: 1] padc_pga_chop_freq</td></tr><tr><td><code>AUDIO_PADC_PGA_CHOP_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] padc_pga_chop_en</td></tr><tr><td><code>AUDIO_PADC_PGA_NOISCTRL</code></td><td>6:5</td><td>2</td><td>r/w</td><td>0x3</td><td>[6: 5] padc_pga_noisctrl</td></tr><tr><td><code>AUDIO_PADC_ICTRL_PGA_BUF</code></td><td>8:7</td><td>2</td><td>r/w</td><td>0x1</td><td>[8: 7] padc_ictrl_pga_buf</td></tr><tr><td><code>AUDIO_PADC_ICTRL_PGA_IA</code></td><td>10:9</td><td>2</td><td>r/w</td><td>0x1</td><td>[10: 9] padc_ictrl_pga_ia</td></tr><tr><td><code>AUDIO_PADC_PGA_FORCE</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] padc_pga_force</td></tr><tr><td><code>AUDIO_PADC_PGA_AUTOBPS_BUF</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] padc_pga_autobps_buf</td></tr><tr><td><code>AUDIO_PADC_PGA_AUTOBPS_IA</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] padc_pga_autobps_ia</td></tr><tr><td><code>AUDIO_PADC_PGA_MODE</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x2</td><td>[15:14] padc_pga_mode</td></tr><tr><td><code>AUDIO_PADC_AFEVCM_ROUT</code></td><td>17:16</td><td>2</td><td>r/w</td><td>0x0</td><td>[17:16] padc_afevcm_rout</td></tr><tr><td><code>AUDIO_PADC_AFEVCM_SEL</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] padc_afevcm_sel</td></tr><tr><td><code>AUDIO_PADC_CKB_EN</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] padc_ckb_en</td></tr><tr><td><code>AUDIO_PADC_SEL_EDGE</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] padc_sel_edge</td></tr><tr><td><code>RESERVED_21_31</code></td><td>31:21</td><td>11</td><td>rsvd</td><td>0x0</td><td>[31:21] reserved_21_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r804">
+  <h4>0x804 — padc_ana_cfg2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_SDM_CHOP_PHAS</code></td><td>0</td><td>1</td><td>r/w</td><td>0x1</td><td>[0] padc_sdm_chop_phas</td></tr><tr><td><code>AUDIO_PADC_SDM_CHOP_FREQ</code></td><td>3:1</td><td>3</td><td>r/w</td><td>0x4</td><td>[3: 1] padc_sdm_chop_freq</td></tr><tr><td><code>AUDIO_PADC_SDM_CHOP_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x1</td><td>[4] padc_sdm_chop_en</td></tr><tr><td><code>AUDIO_PADC_DITHER_ORDER</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] padc_dither_order</td></tr><tr><td><code>AUDIO_PADC_DITHER_SEL</code></td><td>7:6</td><td>2</td><td>r/w</td><td>0x0</td><td>[7: 6] padc_dither_sel</td></tr><tr><td><code>AUDIO_PADC_QUAN_GAIN</code></td><td>9:8</td><td>2</td><td>r/w</td><td>0x1</td><td>[9: 8] padc_quan_gain</td></tr><tr><td><code>AUDIO_PADC_DEM_EN</code></td><td>10</td><td>1</td><td>r/w</td><td>0x1</td><td>[10] padc_dem_en</td></tr><tr><td><code>AUDIO_PADC_NCTRL_ADC2</code></td><td>11</td><td>1</td><td>r/w</td><td>0x0</td><td>[11] padc_nctrl_adc2</td></tr><tr><td><code>RESERVED_12</code></td><td>12</td><td>1</td><td>rsvd</td><td>0x0</td><td>[12] reserved_12</td></tr><tr><td><code>AUDIO_PADC_NCTRL_ADC1</code></td><td>14:13</td><td>2</td><td>r/w</td><td>0x0</td><td>[14:13] padc_nctrl_adc1</td></tr><tr><td><code>AUDIO_PADC_ICTRL_ADC</code></td><td>16:15</td><td>2</td><td>r/w</td><td>0x1</td><td>[16:15] padc_ictrl_adc</td></tr><tr><td><code>AUDIO_PADC_RESERVED</code></td><td>20:17</td><td>4</td><td>r/w</td><td>0x0</td><td>[20:17] padc_reserved</td></tr><tr><td><code>RESERVED_21_31</code></td><td>31:21</td><td>11</td><td>rsvd</td><td>0x0</td><td>[31:21] reserved_21_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r808">
+  <h4>0x808 — padc_ana_cmd</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_1</code></td><td>1:0</td><td>2</td><td>rsvd</td><td>0x0</td><td>[1: 0] reserved_0_1</td></tr><tr><td><code>AUDIO_PADC_SELF_TEST_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] padc_self_test_en</td></tr><tr><td><code>AUDIO_PADC_SDM_LP_EN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] padc_sdm_lp_en</td></tr><tr><td><code>AUDIO_PADC_PGA_LP_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] padc_pga_lp_en</td></tr><tr><td><code>AUDIO_PADC_DIAG_GSW</code></td><td>6:5</td><td>2</td><td>r/w</td><td>0x0</td><td>[6: 5] padc_diag_gsw</td></tr><tr><td><code>AUDIO_PADC_DIAG_PSW</code></td><td>8:7</td><td>2</td><td>r/w</td><td>0x0</td><td>[8: 7] padc_diag_psw</td></tr><tr><td><code>AUDIO_PADC_ICTRL_DIAG</code></td><td>10:9</td><td>2</td><td>r/w</td><td>0x0</td><td>[10: 9] padc_ictrl_diag</td></tr><tr><td><code>AUDIO_PADC_PGA_GAIN</code></td><td>13:11</td><td>3</td><td>r/w</td><td>0x0</td><td>[13:11] padc_pga_gain</td></tr><tr><td><code>AUDIO_PADC_INV_SIG</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] padc_inv_sig</td></tr><tr><td><code>AUDIO_PADC_SINGLE_MODE</code></td><td>16:15</td><td>2</td><td>r/w</td><td>0x0</td><td>[16:15] padc_single_mode</td></tr><tr><td><code>AUDIO_PADC_SINGLE_CFG</code></td><td>20:17</td><td>4</td><td>r/w</td><td>0x0</td><td>[20:17] padc_single_cfg</td></tr><tr><td><code>AUDIO_PADC_CHANNEL_SEL</code></td><td>22:21</td><td>2</td><td>r/w</td><td>0x0</td><td>[22:21] padc_channel_sel</td></tr><tr><td><code>AUDIO_PADC_CHANNEL_EN</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] padc_channel_en</td></tr><tr><td><code>AUDIO_PADC_CONV_DELAY</code></td><td>27:24</td><td>4</td><td>r/w</td><td>0x3</td><td>[27:24] padc_conv_delay</td></tr><tr><td><code>AUDIO_PADC_CONV</code></td><td>28</td><td>1</td><td>r/w</td><td>0x0</td><td>[28] padc_conv</td></tr><tr><td><code>AUDIO_PADC_EN_CALDAC</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] padc_en_caldac</td></tr><tr><td><code>AUDIO_PADC_SDM_PU</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] padc_sdm_pu</td></tr><tr><td><code>AUDIO_PADC_PGA_PU</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] padc_pga_pu</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r80c">
+  <h4>0x80C — padc_out_cfg</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_20</code></td><td>20:0</td><td>21</td><td>rsvd</td><td>0x0</td><td>[20: 0] reserved_0_20</td></tr><tr><td><code>AUDIO_PADC_VALID_4S_VAL</code></td><td>21</td><td>1</td><td>r/w</td><td>0x0</td><td>[21] padc_valid_4s_val</td></tr><tr><td><code>AUDIO_PADC_VALID_4S_EN</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] padc_valid_4s_en</td></tr><tr><td><code>AUDIO_PADC_GLOBAL_CHOP_EN</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] padc_global_chop_en</td></tr><tr><td><code>AUDIO_PADC_FILTER_TYPE</code></td><td>24</td><td>1</td><td>r/w</td><td>0x0</td><td>[24] padc_filter_type</td></tr><tr><td><code>AUDIO_PADC_ODR</code></td><td>28:25</td><td>4</td><td>r/w</td><td>0x3</td><td>[28:25] padc_odr</td></tr><tr><td><code>RESERVED_29_31</code></td><td>31:29</td><td>3</td><td>rsvd</td><td>0x0</td><td>[31:29] reserved_29_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r810">
+  <h4>0x810 — padc_calib_cmd</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_15</code></td><td>15:0</td><td>16</td><td>rsvd</td><td>0x0</td><td>[15: 0] reserved_0_15</td></tr><tr><td><code>AUDIO_PADC_CALIB_AVERAGE</code></td><td>18:16</td><td>3</td><td>r/w</td><td>0x4</td><td>[18:16] padc_calib_average</td></tr><tr><td><code>AUDIO_PADC_CALIB_DISCARD</code></td><td>21:19</td><td>3</td><td>r/w</td><td>0x4</td><td>[21:19] padc_calib_discard</td></tr><tr><td><code>AUDIO_PADC_CALIB_RUN</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] padc_calib_run</td></tr><tr><td><code>AUDIO_PADC_CALIB_LVL</code></td><td>24:23</td><td>2</td><td>r/w</td><td>0x2</td><td>[24:23] padc_calib_lvl</td></tr><tr><td><code>AUDIO_PADC_CALIB_GAIN</code></td><td>27:25</td><td>3</td><td>r/w</td><td>0x0</td><td>[27:25] padc_calib_gain</td></tr><tr><td><code>AUDIO_PADC_CALIB_MODE</code></td><td>29:28</td><td>2</td><td>r/w</td><td>0x0</td><td>[29:28] padc_calib_mode</td></tr><tr><td><code>AUDIO_PADC_CALIB_START</code></td><td>30</td><td>1</td><td>w1p</td><td>0x0</td><td>[30] padc_calib_start</td></tr><tr><td><code>AUDIO_PADC_CALIB_METHOD</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] padc_calib_method</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r814">
+  <h4>0x814 — padc_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_1</code></td><td>1:0</td><td>2</td><td>rsvd</td><td>0x0</td><td>[1: 0] reserved_0_1</td></tr><tr><td><code>AUDIO_PADC_SOFT_RST</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] padc_soft_rst</td></tr><tr><td><code>AUDIO_PADC_FILTER_RDY</code></td><td>3</td><td>1</td><td>r</td><td>0x0</td><td>[3] padc_filter_rdy</td></tr><tr><td><code>RESERVED_4_23</code></td><td>23:4</td><td>20</td><td>rsvd</td><td>0x0</td><td>[23: 4] reserved_4_23</td></tr><tr><td><code>AUDIO_PADC_CALIB_ST</code></td><td>26:24</td><td>3</td><td>r</td><td>0x0</td><td>[26:24] padc_calib_st</td></tr><tr><td><code>AUDIO_PADC_CALIB_BUSY</code></td><td>27</td><td>1</td><td>r</td><td>0x0</td><td>[27] padc_calib_busy</td></tr><tr><td><code>AUDIO_PADC_INT</code></td><td>28</td><td>1</td><td>r</td><td>0x0</td><td>[28] padc_int</td></tr><tr><td><code>AUDIO_PADC_INT_CLR</code></td><td>29</td><td>1</td><td>r/w</td><td>0x0</td><td>[29] padc_int_clr</td></tr><tr><td><code>AUDIO_PADC_INT_SET</code></td><td>30</td><td>1</td><td>r/w</td><td>0x0</td><td>[30] padc_int_set</td></tr><tr><td><code>RESERVED_31</code></td><td>31</td><td>1</td><td>rsvd</td><td>0x0</td><td>[31] reserved_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r818">
+  <h4>0x818 — padc_data</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_RAW_DATA</code></td><td>23:0</td><td>24</td><td>r</td><td>0x0</td><td>[23: 0] padc_raw_data</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r81c">
+  <h4>0x81C — padc_calib_cfg1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_OEC</code></td><td>23:0</td><td>24</td><td>r</td><td>0x0</td><td>[23: 0] padc_oec</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r820">
+  <h4>0x820 — padc_calib_cfg2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_GEC</code></td><td>23:0</td><td>24</td><td>r</td><td>0x800000</td><td>[23: 0] padc_gec</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r824">
+  <h4>0x824 — padc_calib_cfg3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r828">
+  <h4>0x828 — padc_calib_cfg4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r82c">
+  <h4>0x82C — padc_calib_cfg5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_GAINCAL_REF</code></td><td>23:0</td><td>24</td><td>r/w</td><td>0x0</td><td>[23: 0] padc_gaincal_ref</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r830">
+  <h4>0x830 — padc_calib_cfg6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r834">
+  <h4>0x834 — padc_calib_cfg7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_31</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0x0</td><td>[31: 0] reserved_0_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r838">
+  <h4>0x838 — padc_oec_w1p</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_WR_OEC</code></td><td>23:0</td><td>24</td><td>r/w</td><td>0x0</td><td>[23: 0] padc_wr_oec</td></tr><tr><td><code>AUDIO_PADC_OEC_W1P_G0</code></td><td>24</td><td>1</td><td>w1p</td><td>0x0</td><td>[24] padc_oec_w1p_g0</td></tr><tr><td><code>AUDIO_PADC_OEC_W1P_G1</code></td><td>25</td><td>1</td><td>w1p</td><td>0x0</td><td>[25] padc_oec_w1p_g1</td></tr><tr><td><code>AUDIO_PADC_OEC_W1P_G2</code></td><td>26</td><td>1</td><td>w1p</td><td>0x0</td><td>[26] padc_oec_w1p_g2</td></tr><tr><td><code>AUDIO_PADC_OEC_W1P_G3</code></td><td>27</td><td>1</td><td>w1p</td><td>0x0</td><td>[27] padc_oec_w1p_g3</td></tr><tr><td><code>AUDIO_PADC_OEC_W1P_G4</code></td><td>28</td><td>1</td><td>w1p</td><td>0x0</td><td>[28] padc_oec_w1p_g4</td></tr><tr><td><code>AUDIO_PADC_OEC_W1P_G5</code></td><td>29</td><td>1</td><td>w1p</td><td>0x0</td><td>[29] padc_oec_w1p_g5</td></tr><tr><td><code>AUDIO_PADC_OEC_W1P_G6</code></td><td>30</td><td>1</td><td>w1p</td><td>0x0</td><td>[30] padc_oec_w1p_g6</td></tr><tr><td><code>AUDIO_PADC_OEC_W1P_G7</code></td><td>31</td><td>1</td><td>w1p</td><td>0x0</td><td>[31] padc_oec_w1p_g7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r83c">
+  <h4>0x83C — padc_gec_w1p</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_WR_GEC</code></td><td>23:0</td><td>24</td><td>r/w</td><td>0x0</td><td>[23: 0] padc_wr_gec</td></tr><tr><td><code>AUDIO_PADC_GEC_W1P_G0</code></td><td>24</td><td>1</td><td>w1p</td><td>0x0</td><td>[24] padc_gec_w1p_g0</td></tr><tr><td><code>AUDIO_PADC_GEC_W1P_G1</code></td><td>25</td><td>1</td><td>w1p</td><td>0x0</td><td>[25] padc_gec_w1p_g1</td></tr><tr><td><code>AUDIO_PADC_GEC_W1P_G2</code></td><td>26</td><td>1</td><td>w1p</td><td>0x0</td><td>[26] padc_gec_w1p_g2</td></tr><tr><td><code>AUDIO_PADC_GEC_W1P_G3</code></td><td>27</td><td>1</td><td>w1p</td><td>0x0</td><td>[27] padc_gec_w1p_g3</td></tr><tr><td><code>AUDIO_PADC_GEC_W1P_G4</code></td><td>28</td><td>1</td><td>w1p</td><td>0x0</td><td>[28] padc_gec_w1p_g4</td></tr><tr><td><code>AUDIO_PADC_GEC_W1P_G5</code></td><td>29</td><td>1</td><td>w1p</td><td>0x0</td><td>[29] padc_gec_w1p_g5</td></tr><tr><td><code>AUDIO_PADC_GEC_W1P_G6</code></td><td>30</td><td>1</td><td>w1p</td><td>0x0</td><td>[30] padc_gec_w1p_g6</td></tr><tr><td><code>AUDIO_PADC_GEC_W1P_G7</code></td><td>31</td><td>1</td><td>w1p</td><td>0x0</td><td>[31] padc_gec_w1p_g7</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r840">
+  <h4>0x840 — padc_oec_cfg0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_OEC_G0</code></td><td>23:0</td><td>24</td><td>r</td><td>0x0</td><td>[23: 0] padc_oec_g0</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r844">
+  <h4>0x844 — padc_oec_cfg1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_OEC_G1</code></td><td>23:0</td><td>24</td><td>r</td><td>0x0</td><td>[23: 0] padc_oec_g1</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r848">
+  <h4>0x848 — padc_oec_cfg2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_OEC_G2</code></td><td>23:0</td><td>24</td><td>r</td><td>0x0</td><td>[23: 0] padc_oec_g2</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r84c">
+  <h4>0x84C — padc_oec_cfg3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_OEC_G3</code></td><td>23:0</td><td>24</td><td>r</td><td>0x0</td><td>[23: 0] padc_oec_g3</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r850">
+  <h4>0x850 — padc_oec_cfg4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_OEC_G4</code></td><td>23:0</td><td>24</td><td>r</td><td>0x0</td><td>[23: 0] padc_oec_g4</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r854">
+  <h4>0x854 — padc_oec_cfg5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_OEC_G5</code></td><td>23:0</td><td>24</td><td>r</td><td>0x0</td><td>[23: 0] padc_oec_g5</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r858">
+  <h4>0x858 — padc_oec_cfg6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_OEC_G6</code></td><td>23:0</td><td>24</td><td>r</td><td>0x0</td><td>[23: 0] padc_oec_g6</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r85c">
+  <h4>0x85C — padc_oec_cfg7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_OEC_G7</code></td><td>23:0</td><td>24</td><td>r</td><td>0x0</td><td>[23: 0] padc_oec_g7</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r860">
+  <h4>0x860 — padc_gec_cfg0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_GEC_G0</code></td><td>23:0</td><td>24</td><td>r</td><td>0x800000</td><td>[23: 0] padc_gec_g0</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r864">
+  <h4>0x864 — padc_gec_cfg1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_GEC_G1</code></td><td>23:0</td><td>24</td><td>r</td><td>0x800000</td><td>[23: 0] padc_gec_g1</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r868">
+  <h4>0x868 — padc_gec_cfg2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_GEC_G2</code></td><td>23:0</td><td>24</td><td>r</td><td>0x800000</td><td>[23: 0] padc_gec_g2</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r86c">
+  <h4>0x86C — padc_gec_cfg3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_GEC_G3</code></td><td>23:0</td><td>24</td><td>r</td><td>0x800000</td><td>[23: 0] padc_gec_g3</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r870">
+  <h4>0x870 — padc_gec_cfg4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_GEC_G4</code></td><td>23:0</td><td>24</td><td>r</td><td>0x800000</td><td>[23: 0] padc_gec_g4</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r874">
+  <h4>0x874 — padc_gec_cfg5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_GEC_G5</code></td><td>23:0</td><td>24</td><td>r</td><td>0x800000</td><td>[23: 0] padc_gec_g5</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r878">
+  <h4>0x878 — padc_gec_cfg6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_GEC_G6</code></td><td>23:0</td><td>24</td><td>r</td><td>0x800000</td><td>[23: 0] padc_gec_g6</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r87c">
+  <h4>0x87C — padc_gec_cfg7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_GEC_G7</code></td><td>23:0</td><td>24</td><td>r</td><td>0x800000</td><td>[23: 0] padc_gec_g7</td></tr><tr><td><code>RESERVED_24_31</code></td><td>31:24</td><td>8</td><td>rsvd</td><td>0x0</td><td>[31:24] reserved_24_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r900">
+  <h4>0x900 — padc_rx_fifo_ctrl</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_RX_FIFO_FLUSH</code></td><td>0</td><td>1</td><td>w1p</td><td>0x0</td><td>[0] padc_rx_fifo_flush</td></tr><tr><td><code>AUDIO_PADC_RXO_INT_EN</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] padc_rxo_int_en</td></tr><tr><td><code>AUDIO_PADC_RXU_INT_EN</code></td><td>2</td><td>1</td><td>r/w</td><td>0x0</td><td>[2] padc_rxu_int_en</td></tr><tr><td><code>AUDIO_PADC_RXA_INT_EN</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] padc_rxa_int_en</td></tr><tr><td><code>AUDIO_PADC_RX_DRQ_EN</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] padc_rx_drq_en</td></tr><tr><td><code>AUDIO_PADC_RX_DATA_RES</code></td><td>5</td><td>1</td><td>r/w</td><td>0x0</td><td>[5] padc_rx_data_res</td></tr><tr><td><code>RESERVED_6_7</code></td><td>7:6</td><td>2</td><td>rsvd</td><td>0x0</td><td>[7: 6] reserved_6_7</td></tr><tr><td><code>AUDIO_PADC_RX_CH_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] padc_rx_ch_en</td></tr><tr><td><code>RESERVED_9_13</code></td><td>13:9</td><td>5</td><td>rsvd</td><td>0x0</td><td>[13: 9] reserved_9_13</td></tr><tr><td><code>AUDIO_PADC_RX_DRQ_CNT</code></td><td>15:14</td><td>2</td><td>r/w</td><td>0x0</td><td>[15:14] padc_rx_drq_cnt</td></tr><tr><td><code>AUDIO_PADC_RX_TRG_LEVEL</code></td><td>19:16</td><td>4</td><td>r/w</td><td>0x3</td><td>[19:16] padc_rx_trg_level</td></tr><tr><td><code>RESERVED_20_23</code></td><td>23:20</td><td>4</td><td>rsvd</td><td>0x0</td><td>[23:20] reserved_20_23</td></tr><tr><td><code>AUDIO_PADC_RX_DATA_MODE</code></td><td>25:24</td><td>2</td><td>r/w</td><td>0x0</td><td>[25:24] padc_rx_data_mode</td></tr><tr><td><code>RESERVED_26_31</code></td><td>31:26</td><td>6</td><td>rsvd</td><td>0x0</td><td>[31:26] reserved_26_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r904">
+  <h4>0x904 — padc_rx_fifo_status</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0</code></td><td>0</td><td>1</td><td>rsvd</td><td>0x0</td><td>[0] reserved_0</td></tr><tr><td><code>AUDIO_PADC_RXO_INT</code></td><td>1</td><td>1</td><td>r</td><td>0x0</td><td>[1] padc_rxo_int</td></tr><tr><td><code>AUDIO_PADC_RXU_INT</code></td><td>2</td><td>1</td><td>r</td><td>0x0</td><td>[2] padc_rxu_int</td></tr><tr><td><code>RESERVED_3</code></td><td>3</td><td>1</td><td>rsvd</td><td>0x0</td><td>[3] reserved_3</td></tr><tr><td><code>AUDIO_PADC_RXA_INT</code></td><td>4</td><td>1</td><td>r</td><td>0x0</td><td>[4] padc_rxa_int</td></tr><tr><td><code>RESERVED_5_15</code></td><td>15:5</td><td>11</td><td>rsvd</td><td>0x0</td><td>[15: 5] reserved_5_15</td></tr><tr><td><code>AUDIO_PADC_RXA_CNT</code></td><td>19:16</td><td>4</td><td>r</td><td>0x0</td><td>[19:16] padc_rxa_cnt</td></tr><tr><td><code>RESERVED_20_23</code></td><td>23:20</td><td>4</td><td>rsvd</td><td>0x0</td><td>[23:20] reserved_20_23</td></tr><tr><td><code>AUDIO_PADC_RXA</code></td><td>24</td><td>1</td><td>r</td><td>0x0</td><td>[24] padc_rxa</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r908">
+  <h4>0x908 — padc_rx_fifo_data</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>AUDIO_PADC_RX_DATA</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] padc_rx_data</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>audio_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

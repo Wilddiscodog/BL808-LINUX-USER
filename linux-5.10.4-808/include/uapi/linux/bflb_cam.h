@@ -1,0 +1,70 @@
+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+#ifndef _UAPI_LINUX_BFLB_CAM_H
+#define _UAPI_LINUX_BFLB_CAM_H
+
+#include <linux/types.h>
+#include <linux/ioctl.h>
+
+#define BFLB_CAM_IOC_MAGIC	'C'
+
+/*
+ * Hardware NV12 capture:
+ *   Scaler A → OSD A (blend datetime) → YUV Adjust A → YUV420_0 → CAM0/CAM1.
+ * Default: sensor 1600×1200 → scaled 1280×720 NV12.
+ *
+ * mmap layout (two DMA rings, contiguous):
+ *   [Y0][Y1]...[Yn-1][UV0][UV1]...[UVn-1]
+ * GET_FRAME returns Y offset and UV offset within that mmap.
+ * frame_size = out_w * out_h * 3 / 2 (full NV12 bytes).
+ *
+ * Note: OV2685 outputs YUV422; DSP2 Bayer ISP is not in this path.
+ * ISP_* ioctls drive post-scaler YUV Adjust A (OEM DSP2_MISC), which is the
+ * supported live picture control on this board. Sensor on-chip AWB/AE are
+ * tuned separately via userspace I2C / init tables.
+ */
+struct bflb_cam_start {
+	__u32 src_width;	/* sensor width (default 1600) */
+	__u32 src_height;	/* sensor height (default 1200) */
+	__u32 out_width;	/* scaled output width (default 1280) */
+	__u32 out_height;	/* scaled output height (default 720) */
+	__u32 buf_count;	/* number of frame buffers (2..4, default 2) */
+	/* out: */
+	__u32 frame_size;	/* NV12 bytes per frame (W*H*3/2) */
+	__u32 buf_size;		/* total mmap size in bytes */
+	__u32 y_size;		/* Y plane bytes (W*H) */
+	__u32 uv_size;		/* UV plane bytes (W*H/2) */
+};
+
+struct bflb_cam_frame {
+	__u32 timeout_ms;	/* in: max wait time in ms */
+	/* out: */
+	__u32 offset;		/* Y plane byte offset within mmap */
+	__u32 uv_offset;	/* UV plane byte offset within mmap */
+	__u32 size;		/* NV12 frame size (y_size + uv_size) */
+	__u32 valid_frames;	/* queued frames before pop (min of Y/UV) */
+	__u32 csi_status;	/* CSI INT_STATUS for diagnostics */
+	__u32 cam_status;	/* CAM0 (Y) STATUS_AND_ERROR */
+};
+
+/*
+ * Picture control via YUV Adjust A (live, works while streaming).
+ *   brightness: -128..127  → y_luma (OEM default 0)
+ *   contrast:     50..200  → % of OEM y_mul0/1 (100 = stock)
+ *   saturation:   50..200  → % of OEM uv_mul0/1 (100 = stock)
+ */
+struct bflb_cam_isp {
+	__s32 brightness;
+	__u32 contrast;
+	__u32 saturation;
+	__u32 reserved;
+};
+
+#define BFLB_CAM_IOC_START	_IOWR(BFLB_CAM_IOC_MAGIC, 1, struct bflb_cam_start)
+#define BFLB_CAM_IOC_STOP	_IO(BFLB_CAM_IOC_MAGIC, 2)
+#define BFLB_CAM_IOC_GET_FRAME	_IOWR(BFLB_CAM_IOC_MAGIC, 3, struct bflb_cam_frame)
+#define BFLB_CAM_IOC_POP_FRAME	_IO(BFLB_CAM_IOC_MAGIC, 4)
+#define BFLB_CAM_IOC_ENABLE	_IO(BFLB_CAM_IOC_MAGIC, 5)	/* CAM_Enable after sensor streams */
+#define BFLB_CAM_IOC_GET_ISP	_IOR(BFLB_CAM_IOC_MAGIC, 6, struct bflb_cam_isp)
+#define BFLB_CAM_IOC_SET_ISP	_IOW(BFLB_CAM_IOC_MAGIC, 7, struct bflb_cam_isp)
+
+#endif /* _UAPI_LINUX_BFLB_CAM_H */

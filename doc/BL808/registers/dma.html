@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMA 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">DMA</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html" class="active">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>DMA</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>dma_reg.h</code></div>
+  <div><strong>基址</strong>：DMA0 0x2000c000 · DMA1 0x20071000 · DMA2 0x30001000</div>
+  <div><strong>寄存器数</strong>：56　<strong>位域数</strong>：264</div>
+  <div><strong>M1s 使用</strong>：外设搬运；摄像/编码路径常用 MM DMA。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/DMA.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">DMA_SrcAddr</a> <a href="#r4">DMA_DstAddr</a> <a href="#r8">DMA_LLI</a> <a href="#rc">DMA_Control</a> <a href="#r10">DMA_Config</a> <a href="#r14">DMA_RawIntTCStatus</a> <a href="#r18">DMA_RawIntErrorStatus</a> <a href="#r1c">DMA_EnbldChns</a> <a href="#r20">DMA_SoftBReq</a> <a href="#r24">DMA_SoftSReq</a> <a href="#r28">DMA_SoftLBReq</a> <a href="#r2c">DMA_SoftLSReq</a> <a href="#r30">DMA_Top_Config</a> <a href="#r34">DMA_Sync</a> <a href="#r100">DMA_C0SrcAddr</a> <a href="#r104">DMA_C0DstAddr</a> <a href="#r108">DMA_C0LLI</a> <a href="#r10c">DMA_C0Control</a> <a href="#r110">DMA_C0Config</a> <a href="#r11c">DMA_C0RSVD</a> <a href="#r200">DMA_C1SrcAddr</a> <a href="#r204">DMA_C1DstAddr</a> <a href="#r208">DMA_C1LLI</a> <a href="#r20c">DMA_C1Control</a> <a href="#r210">DMA_C1Config</a> <a href="#r21c">DMA_C1RSVD</a> <a href="#r300">DMA_C2SrcAddr</a> <a href="#r304">DMA_C2DstAddr</a> <a href="#r308">DMA_C2LLI</a> <a href="#r30c">DMA_C2Control</a> <a href="#r310">DMA_C3Config</a> <a href="#r31c">DMA_C3RSVD</a> <a href="#r500">DMA_C4SrcAddr</a> <a href="#r504">DMA_C4DstAddr</a> <a href="#r508">DMA_C4LLI</a> <a href="#r50c">DMA_C4Control</a> <a href="#r510">DMA_C4Config</a> <a href="#r51c">DMA_C4RSVD</a> <a href="#r600">DMA_C5SrcAddr</a> <a href="#r604">DMA_C5DstAddr</a> <a href="#r608">DMA_C5LLI</a> <a href="#r60c">DMA_C5Control</a> <a href="#r610">DMA_C5Config</a> <a href="#r61c">DMA_C5RSVD</a> <a href="#r700">DMA_C6SrcAddr</a> <a href="#r704">DMA_C6DstAddr</a> <a href="#r708">DMA_C6LLI</a> <a href="#r70c">DMA_C6Control</a> <a href="#r710">DMA_C6Config</a> <a href="#r71c">DMA_C6RSVD</a> <a href="#r800">DMA_C7SrcAddr</a> <a href="#r804">DMA_C7DstAddr</a> <a href="#r808">DMA_C7LLI</a> <a href="#r80c">DMA_C7Control</a> <a href="#r810">DMA_C7Config</a> <a href="#r81c">DMA_C7RSVD</a></p>
+
+<section id="r0">
+  <h4>0x000 — DMA_SrcAddr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_INTSTATUS</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] IntStatus</td></tr><tr><td><code>DMA_SRCADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] SrcAddr</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — DMA_DstAddr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_INTTCSTATUS</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] IntTCStatus</td></tr><tr><td><code>DMA_DSTADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] DstAddr</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — DMA_LLI</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_INTTCCLEAR</code></td><td>7:0</td><td>8</td><td>w</td><td>0x0</td><td>[7: 0] IntTCClear</td></tr><tr><td><code>DMA_LLI</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] LLI</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — DMA_Control</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_INTERRORSTATUS</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] IntErrorStatus</td></tr><tr><td><code>DMA_TRANSFERSIZE</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] TransferSize</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr><tr><td><code>DMA_SBSIZE</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x1</td><td>[13:12] SBSize</td></tr><tr><td><code>DMA_DST_MIN_MODE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] dst_min_mode</td></tr><tr><td><code>DMA_DBSIZE</code></td><td>16:15</td><td>2</td><td>r/w</td><td>0x1</td><td>[16:15] DBSize</td></tr><tr><td><code>DMA_DST_ADD_MODE</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] dst_add_mode</td></tr><tr><td><code>DMA_SWIDTH</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x2</td><td>[19:18] SWidth</td></tr><tr><td><code>RESERVED_20</code></td><td>20</td><td>1</td><td>rsvd</td><td>0x0</td><td>[20] reserved_20</td></tr><tr><td><code>DMA_DWIDTH</code></td><td>22:21</td><td>2</td><td>r/w</td><td>0x2</td><td>[22:21] DWidth</td></tr><tr><td><code>DMA_FIX_CNT</code></td><td>25:23</td><td>3</td><td>r/w</td><td>0x0</td><td>[25:23] fix_cnt</td></tr><tr><td><code>DMA_SI</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] SI</td></tr><tr><td><code>DMA_DI</code></td><td>27</td><td>1</td><td>r/w</td><td>0x1</td><td>[27] DI</td></tr><tr><td><code>DMA_PROT</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] Prot</td></tr><tr><td><code>DMA_I</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] I</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — DMA_Config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_INTERRCLR</code></td><td>7:0</td><td>8</td><td>w</td><td>0x0</td><td>[7: 0] IntErrClr</td></tr><tr><td><code>DMA_E</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] E</td></tr><tr><td><code>DMA_SRCPERIPHERAL</code></td><td>5:1</td><td>5</td><td>r/w</td><td>0x0</td><td>[5: 1] SrcPeripheral</td></tr><tr><td><code>DMA_DSTPERIPHERAL</code></td><td>10:6</td><td>5</td><td>r/w</td><td>0x0</td><td>[10: 6] DstPeripheral</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr><tr><td><code>DMA_FLOWCNTRL</code></td><td>13:11</td><td>3</td><td>r/w</td><td>0x0</td><td>[13:11] FlowCntrl</td></tr><tr><td><code>DMA_IE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] IE</td></tr><tr><td><code>DMA_ITC</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] ITC</td></tr><tr><td><code>DMA_L</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] L</td></tr><tr><td><code>DMA_A</code></td><td>17</td><td>1</td><td>r</td><td>0x0</td><td>[17] A</td></tr><tr><td><code>DMA_H</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] H</td></tr><tr><td><code>RESERVED_19</code></td><td>19</td><td>1</td><td>rsvd</td><td>0x0</td><td>[19] reserved_19</td></tr><tr><td><code>DMA_LLICOUNTER</code></td><td>29:20</td><td>10</td><td>r</td><td>0x0</td><td>[29:20] LLICounter</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — DMA_RawIntTCStatus</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_RAWINTTCSTATUS</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] RawIntTCStatus</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — DMA_RawIntErrorStatus</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_RAWINTERRORSTATUS</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] RawIntErrorStatus</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — DMA_EnbldChns</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_ENABLEDCHANNELS</code></td><td>7:0</td><td>8</td><td>r</td><td>0x0</td><td>[7: 0] EnabledChannels</td></tr><tr><td><code>RESERVED_8_31</code></td><td>31:8</td><td>24</td><td>rsvd</td><td>0x0</td><td>[31: 8] reserved_8_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — DMA_SoftBReq</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_SOFTBREQ</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] SoftBReq</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r24">
+  <h4>0x024 — DMA_SoftSReq</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_SOFTSREQ</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] SoftSReq</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r28">
+  <h4>0x028 — DMA_SoftLBReq</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_SOFTLBREQ</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] SoftLBReq</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r2c">
+  <h4>0x02C — DMA_SoftLSReq</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_SOFTLSREQ</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] SoftLSReq</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — DMA_Top_Config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_E</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] E</td></tr><tr><td><code>DMA_M</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] M</td></tr><tr><td><code>RESERVED_2_31</code></td><td>31:2</td><td>30</td><td>rsvd</td><td>0x0</td><td>[31: 2] reserved_2_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34">
+  <h4>0x034 — DMA_Sync</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_SYNC</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] DMA_Sync</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r100">
+  <h4>0x100 — DMA_C0SrcAddr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_SRCADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] SrcAddr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r104">
+  <h4>0x104 — DMA_C0DstAddr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_DSTADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] DstAddr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r108">
+  <h4>0x108 — DMA_C0LLI</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_LLI</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] LLI</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10c">
+  <h4>0x10C — DMA_C0Control</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_TRANSFERSIZE</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] TransferSize</td></tr><tr><td><code>DMA_SBSIZE</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x1</td><td>[13:12] SBSize</td></tr><tr><td><code>DMA_DST_MIN_MODE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] dst_min_mode</td></tr><tr><td><code>DMA_DBSIZE</code></td><td>16:15</td><td>2</td><td>r/w</td><td>0x1</td><td>[16:15] DBSize</td></tr><tr><td><code>DMA_DST_ADD_MODE</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] dst_add_mode</td></tr><tr><td><code>DMA_SWIDTH</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x2</td><td>[19:18] SWidth</td></tr><tr><td><code>RESERVED_20</code></td><td>20</td><td>1</td><td>rsvd</td><td>0x0</td><td>[20] reserved_20</td></tr><tr><td><code>DMA_DWIDTH</code></td><td>22:21</td><td>2</td><td>r/w</td><td>0x2</td><td>[22:21] DWidth</td></tr><tr><td><code>DMA_FIX_CNT</code></td><td>25:23</td><td>3</td><td>r/w</td><td>0x0</td><td>[25:23] fix_cnt</td></tr><tr><td><code>DMA_SI</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] SI</td></tr><tr><td><code>DMA_DI</code></td><td>27</td><td>1</td><td>r/w</td><td>0x1</td><td>[27] DI</td></tr><tr><td><code>DMA_PROT</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] Prot</td></tr><tr><td><code>DMA_I</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] I</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r110">
+  <h4>0x110 — DMA_C0Config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_E</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] E</td></tr><tr><td><code>DMA_SRCPERIPHERAL</code></td><td>5:1</td><td>5</td><td>r/w</td><td>0x0</td><td>[5: 1] SrcPeripheral</td></tr><tr><td><code>DMA_DSTPERIPHERAL</code></td><td>10:6</td><td>5</td><td>r/w</td><td>0x0</td><td>[10: 6] DstPeripheral</td></tr><tr><td><code>DMA_FLOWCNTRL</code></td><td>13:11</td><td>3</td><td>r/w</td><td>0x0</td><td>[13:11] FlowCntrl</td></tr><tr><td><code>DMA_IE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] IE</td></tr><tr><td><code>DMA_ITC</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] ITC</td></tr><tr><td><code>DMA_L</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] L</td></tr><tr><td><code>DMA_A</code></td><td>17</td><td>1</td><td>r</td><td>0x0</td><td>[17] A</td></tr><tr><td><code>DMA_H</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] H</td></tr><tr><td><code>RESERVED_19</code></td><td>19</td><td>1</td><td>rsvd</td><td>0x0</td><td>[19] reserved_19</td></tr><tr><td><code>DMA_LLICOUNTER</code></td><td>29:20</td><td>10</td><td>r</td><td>0x0</td><td>[29:20] LLICounter</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r11c">
+  <h4>0x11C — DMA_C0RSVD</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_2</code></td><td>2:0</td><td>3</td><td>rsvd</td><td>0x0</td><td>[2: 0] reserved_0_2</td></tr><tr><td><code>DMA_DSTREMNSGLE</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] DstRemnSgle</td></tr><tr><td><code>DMA_SRCREMNSGLE</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] SrcRemnSgle</td></tr><tr><td><code>RESERVED_5_31</code></td><td>31:5</td><td>27</td><td>rsvd</td><td>0x0</td><td>[31: 5] reserved_5_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r200">
+  <h4>0x200 — DMA_C1SrcAddr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_SRCADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] SrcAddr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r204">
+  <h4>0x204 — DMA_C1DstAddr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_DSTADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] DstAddr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r208">
+  <h4>0x208 — DMA_C1LLI</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_LLI</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] LLI</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20c">
+  <h4>0x20C — DMA_C1Control</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_TRANSFERSIZE</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] TransferSize</td></tr><tr><td><code>DMA_SBSIZE</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x1</td><td>[13:12] SBSize</td></tr><tr><td><code>DMA_DST_MIN_MODE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] dst_min_mode</td></tr><tr><td><code>DMA_DBSIZE</code></td><td>16:15</td><td>2</td><td>r/w</td><td>0x1</td><td>[16:15] DBSize</td></tr><tr><td><code>DMA_DST_ADD_MODE</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] dst_add_mode</td></tr><tr><td><code>DMA_SWIDTH</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x2</td><td>[19:18] SWidth</td></tr><tr><td><code>RESERVED_20</code></td><td>20</td><td>1</td><td>rsvd</td><td>0x0</td><td>[20] reserved_20</td></tr><tr><td><code>DMA_DWIDTH</code></td><td>22:21</td><td>2</td><td>r/w</td><td>0x2</td><td>[22:21] DWidth</td></tr><tr><td><code>DMA_FIX_CNT</code></td><td>25:23</td><td>3</td><td>r/w</td><td>0x0</td><td>[25:23] fix_cnt</td></tr><tr><td><code>DMA_SI</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] SI</td></tr><tr><td><code>DMA_DI</code></td><td>27</td><td>1</td><td>r/w</td><td>0x1</td><td>[27] DI</td></tr><tr><td><code>DMA_PROT</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] Prot</td></tr><tr><td><code>DMA_I</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] I</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r210">
+  <h4>0x210 — DMA_C1Config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_E</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] E</td></tr><tr><td><code>DMA_SRCPERIPHERAL</code></td><td>5:1</td><td>5</td><td>r/w</td><td>0x0</td><td>[5: 1] SrcPeripheral</td></tr><tr><td><code>DMA_DSTPERIPHERAL</code></td><td>10:6</td><td>5</td><td>r/w</td><td>0x0</td><td>[10: 6] DstPeripheral</td></tr><tr><td><code>DMA_FLOWCNTRL</code></td><td>13:11</td><td>3</td><td>r/w</td><td>0x0</td><td>[13:11] FlowCntrl</td></tr><tr><td><code>DMA_IE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] IE</td></tr><tr><td><code>DMA_ITC</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] ITC</td></tr><tr><td><code>DMA_L</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] L</td></tr><tr><td><code>DMA_A</code></td><td>17</td><td>1</td><td>r</td><td>0x0</td><td>[17] A</td></tr><tr><td><code>DMA_H</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] H</td></tr><tr><td><code>RESERVED_19_31</code></td><td>31:19</td><td>13</td><td>rsvd</td><td>0x0</td><td>[31:19] reserved_19_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r21c">
+  <h4>0x21C — DMA_C1RSVD</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_2</code></td><td>2:0</td><td>3</td><td>rsvd</td><td>0x0</td><td>[2: 0] reserved_0_2</td></tr><tr><td><code>DMA_DSTREMNSGLE</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] DstRemnSgle</td></tr><tr><td><code>DMA_SRCREMNSGLE</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] SrcRemnSgle</td></tr><tr><td><code>RESERVED_5_31</code></td><td>31:5</td><td>27</td><td>rsvd</td><td>0x0</td><td>[31: 5] reserved_5_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r300">
+  <h4>0x300 — DMA_C2SrcAddr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_SRCADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] SrcAddr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r304">
+  <h4>0x304 — DMA_C2DstAddr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_DSTADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] DstAddr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r308">
+  <h4>0x308 — DMA_C2LLI</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_LLI</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] LLI</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30c">
+  <h4>0x30C — DMA_C2Control</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_TRANSFERSIZE</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] TransferSize</td></tr><tr><td><code>DMA_SBSIZE</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x1</td><td>[13:12] SBSize</td></tr><tr><td><code>DMA_DST_MIN_MODE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] dst_min_mode</td></tr><tr><td><code>DMA_DBSIZE</code></td><td>16:15</td><td>2</td><td>r/w</td><td>0x1</td><td>[16:15] DBSize</td></tr><tr><td><code>DMA_DST_ADD_MODE</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] dst_add_mode</td></tr><tr><td><code>DMA_SWIDTH</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x2</td><td>[19:18] SWidth</td></tr><tr><td><code>RESERVED_20</code></td><td>20</td><td>1</td><td>rsvd</td><td>0x0</td><td>[20] reserved_20</td></tr><tr><td><code>DMA_DWIDTH</code></td><td>22:21</td><td>2</td><td>r/w</td><td>0x2</td><td>[22:21] DWidth</td></tr><tr><td><code>DMA_FIX_CNT</code></td><td>25:23</td><td>3</td><td>r/w</td><td>0x0</td><td>[25:23] fix_cnt</td></tr><tr><td><code>DMA_SI</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] SI</td></tr><tr><td><code>DMA_DI</code></td><td>27</td><td>1</td><td>r/w</td><td>0x1</td><td>[27] DI</td></tr><tr><td><code>DMA_PROT</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] Prot</td></tr><tr><td><code>DMA_I</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] I</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r310">
+  <h4>0x310 — DMA_C3Config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_E</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] E</td></tr><tr><td><code>DMA_SRCPERIPHERAL</code></td><td>5:1</td><td>5</td><td>r/w</td><td>0x0</td><td>[5: 1] SrcPeripheral</td></tr><tr><td><code>DMA_DSTPERIPHERAL</code></td><td>10:6</td><td>5</td><td>r/w</td><td>0x0</td><td>[10: 6] DstPeripheral</td></tr><tr><td><code>DMA_FLOWCNTRL</code></td><td>13:11</td><td>3</td><td>r/w</td><td>0x0</td><td>[13:11] FlowCntrl</td></tr><tr><td><code>DMA_IE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] IE</td></tr><tr><td><code>DMA_ITC</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] ITC</td></tr><tr><td><code>DMA_L</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] L</td></tr><tr><td><code>DMA_A</code></td><td>17</td><td>1</td><td>r</td><td>0x0</td><td>[17] A</td></tr><tr><td><code>DMA_H</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] H</td></tr><tr><td><code>RESERVED_19_31</code></td><td>31:19</td><td>13</td><td>rsvd</td><td>0x0</td><td>[31:19] reserved_19_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r31c">
+  <h4>0x31C — DMA_C3RSVD</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_2</code></td><td>2:0</td><td>3</td><td>rsvd</td><td>0x0</td><td>[2: 0] reserved_0_2</td></tr><tr><td><code>DMA_DSTREMNSGLE</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] DstRemnSgle</td></tr><tr><td><code>DMA_SRCREMNSGLE</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] SrcRemnSgle</td></tr><tr><td><code>RESERVED_5_31</code></td><td>31:5</td><td>27</td><td>rsvd</td><td>0x0</td><td>[31: 5] reserved_5_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r500">
+  <h4>0x500 — DMA_C4SrcAddr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_SRCADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] SrcAddr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r504">
+  <h4>0x504 — DMA_C4DstAddr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_DSTADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] DstAddr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r508">
+  <h4>0x508 — DMA_C4LLI</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_LLI</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] LLI</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50c">
+  <h4>0x50C — DMA_C4Control</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_TRANSFERSIZE</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] TransferSize</td></tr><tr><td><code>DMA_SBSIZE</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x1</td><td>[13:12] SBSize</td></tr><tr><td><code>DMA_DST_MIN_MODE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] dst_min_mode</td></tr><tr><td><code>DMA_DBSIZE</code></td><td>16:15</td><td>2</td><td>r/w</td><td>0x1</td><td>[16:15] DBSize</td></tr><tr><td><code>DMA_DST_ADD_MODE</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] dst_add_mode</td></tr><tr><td><code>DMA_SWIDTH</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x2</td><td>[19:18] SWidth</td></tr><tr><td><code>RESERVED_20</code></td><td>20</td><td>1</td><td>rsvd</td><td>0x0</td><td>[20] reserved_20</td></tr><tr><td><code>DMA_DWIDTH</code></td><td>22:21</td><td>2</td><td>r/w</td><td>0x2</td><td>[22:21] DWidth</td></tr><tr><td><code>DMA_FIX_CNT</code></td><td>25:23</td><td>3</td><td>r/w</td><td>0x0</td><td>[25:23] fix_cnt</td></tr><tr><td><code>DMA_SI</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] SI</td></tr><tr><td><code>DMA_DI</code></td><td>27</td><td>1</td><td>r/w</td><td>0x1</td><td>[27] DI</td></tr><tr><td><code>DMA_PROT</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] Prot</td></tr><tr><td><code>DMA_I</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] I</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r510">
+  <h4>0x510 — DMA_C4Config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_E</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] E</td></tr><tr><td><code>DMA_SRCPERIPHERAL</code></td><td>5:1</td><td>5</td><td>r/w</td><td>0x0</td><td>[5: 1] SrcPeripheral</td></tr><tr><td><code>DMA_DSTPERIPHERAL</code></td><td>10:6</td><td>5</td><td>r/w</td><td>0x0</td><td>[10: 6] DstPeripheral</td></tr><tr><td><code>DMA_FLOWCNTRL</code></td><td>13:11</td><td>3</td><td>r/w</td><td>0x0</td><td>[13:11] FlowCntrl</td></tr><tr><td><code>DMA_IE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] IE</td></tr><tr><td><code>DMA_ITC</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] ITC</td></tr><tr><td><code>DMA_L</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] L</td></tr><tr><td><code>DMA_A</code></td><td>17</td><td>1</td><td>r</td><td>0x0</td><td>[17] A</td></tr><tr><td><code>DMA_H</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] H</td></tr><tr><td><code>RESERVED_19_31</code></td><td>31:19</td><td>13</td><td>rsvd</td><td>0x0</td><td>[31:19] reserved_19_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r51c">
+  <h4>0x51C — DMA_C4RSVD</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_2</code></td><td>2:0</td><td>3</td><td>rsvd</td><td>0x0</td><td>[2: 0] reserved_0_2</td></tr><tr><td><code>DMA_DSTREMNSGLE</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] DstRemnSgle</td></tr><tr><td><code>DMA_SRCREMNSGLE</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] SrcRemnSgle</td></tr><tr><td><code>RESERVED_5_31</code></td><td>31:5</td><td>27</td><td>rsvd</td><td>0x0</td><td>[31: 5] reserved_5_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r600">
+  <h4>0x600 — DMA_C5SrcAddr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_SRCADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] SrcAddr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r604">
+  <h4>0x604 — DMA_C5DstAddr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_DSTADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] DstAddr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r608">
+  <h4>0x608 — DMA_C5LLI</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_LLI</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] LLI</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r60c">
+  <h4>0x60C — DMA_C5Control</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_TRANSFERSIZE</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] TransferSize</td></tr><tr><td><code>DMA_SBSIZE</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x1</td><td>[13:12] SBSize</td></tr><tr><td><code>DMA_DST_MIN_MODE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] dst_min_mode</td></tr><tr><td><code>DMA_DBSIZE</code></td><td>16:15</td><td>2</td><td>r/w</td><td>0x1</td><td>[16:15] DBSize</td></tr><tr><td><code>DMA_DST_ADD_MODE</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] dst_add_mode</td></tr><tr><td><code>DMA_SWIDTH</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x2</td><td>[19:18] SWidth</td></tr><tr><td><code>RESERVED_20</code></td><td>20</td><td>1</td><td>rsvd</td><td>0x0</td><td>[20] reserved_20</td></tr><tr><td><code>DMA_DWIDTH</code></td><td>22:21</td><td>2</td><td>r/w</td><td>0x2</td><td>[22:21] DWidth</td></tr><tr><td><code>DMA_FIX_CNT</code></td><td>25:23</td><td>3</td><td>r/w</td><td>0x0</td><td>[25:23] fix_cnt</td></tr><tr><td><code>DMA_SI</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] SI</td></tr><tr><td><code>DMA_DI</code></td><td>27</td><td>1</td><td>r/w</td><td>0x1</td><td>[27] DI</td></tr><tr><td><code>DMA_PROT</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] Prot</td></tr><tr><td><code>DMA_I</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] I</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r610">
+  <h4>0x610 — DMA_C5Config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_E</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] E</td></tr><tr><td><code>DMA_SRCPERIPHERAL</code></td><td>5:1</td><td>5</td><td>r/w</td><td>0x0</td><td>[5: 1] SrcPeripheral</td></tr><tr><td><code>DMA_DSTPERIPHERAL</code></td><td>10:6</td><td>5</td><td>r/w</td><td>0x0</td><td>[10: 6] DstPeripheral</td></tr><tr><td><code>DMA_FLOWCNTRL</code></td><td>13:11</td><td>3</td><td>r/w</td><td>0x0</td><td>[13:11] FlowCntrl</td></tr><tr><td><code>DMA_IE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] IE</td></tr><tr><td><code>DMA_ITC</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] ITC</td></tr><tr><td><code>DMA_L</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] L</td></tr><tr><td><code>DMA_A</code></td><td>17</td><td>1</td><td>r</td><td>0x0</td><td>[17] A</td></tr><tr><td><code>DMA_H</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] H</td></tr><tr><td><code>RESERVED_19_31</code></td><td>31:19</td><td>13</td><td>rsvd</td><td>0x0</td><td>[31:19] reserved_19_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r61c">
+  <h4>0x61C — DMA_C5RSVD</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_2</code></td><td>2:0</td><td>3</td><td>rsvd</td><td>0x0</td><td>[2: 0] reserved_0_2</td></tr><tr><td><code>DMA_DSTREMNSGLE</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] DstRemnSgle</td></tr><tr><td><code>DMA_SRCREMNSGLE</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] SrcRemnSgle</td></tr><tr><td><code>RESERVED_5_31</code></td><td>31:5</td><td>27</td><td>rsvd</td><td>0x0</td><td>[31: 5] reserved_5_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r700">
+  <h4>0x700 — DMA_C6SrcAddr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_SRCADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] SrcAddr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r704">
+  <h4>0x704 — DMA_C6DstAddr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_DSTADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] DstAddr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r708">
+  <h4>0x708 — DMA_C6LLI</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_LLI</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] LLI</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r70c">
+  <h4>0x70C — DMA_C6Control</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_TRANSFERSIZE</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] TransferSize</td></tr><tr><td><code>DMA_SBSIZE</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x1</td><td>[13:12] SBSize</td></tr><tr><td><code>DMA_DST_MIN_MODE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] dst_min_mode</td></tr><tr><td><code>DMA_DBSIZE</code></td><td>16:15</td><td>2</td><td>r/w</td><td>0x1</td><td>[16:15] DBSize</td></tr><tr><td><code>DMA_DST_ADD_MODE</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] dst_add_mode</td></tr><tr><td><code>DMA_SWIDTH</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x2</td><td>[19:18] SWidth</td></tr><tr><td><code>RESERVED_20</code></td><td>20</td><td>1</td><td>rsvd</td><td>0x0</td><td>[20] reserved_20</td></tr><tr><td><code>DMA_DWIDTH</code></td><td>22:21</td><td>2</td><td>r/w</td><td>0x2</td><td>[22:21] DWidth</td></tr><tr><td><code>DMA_FIX_CNT</code></td><td>25:23</td><td>3</td><td>r/w</td><td>0x0</td><td>[25:23] fix_cnt</td></tr><tr><td><code>DMA_SI</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] SI</td></tr><tr><td><code>DMA_DI</code></td><td>27</td><td>1</td><td>r/w</td><td>0x1</td><td>[27] DI</td></tr><tr><td><code>DMA_PROT</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] Prot</td></tr><tr><td><code>DMA_I</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] I</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r710">
+  <h4>0x710 — DMA_C6Config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_E</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] E</td></tr><tr><td><code>DMA_SRCPERIPHERAL</code></td><td>5:1</td><td>5</td><td>r/w</td><td>0x0</td><td>[5: 1] SrcPeripheral</td></tr><tr><td><code>DMA_DSTPERIPHERAL</code></td><td>10:6</td><td>5</td><td>r/w</td><td>0x0</td><td>[10: 6] DstPeripheral</td></tr><tr><td><code>DMA_FLOWCNTRL</code></td><td>13:11</td><td>3</td><td>r/w</td><td>0x0</td><td>[13:11] FlowCntrl</td></tr><tr><td><code>DMA_IE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] IE</td></tr><tr><td><code>DMA_ITC</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] ITC</td></tr><tr><td><code>DMA_L</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] L</td></tr><tr><td><code>DMA_A</code></td><td>17</td><td>1</td><td>r</td><td>0x0</td><td>[17] A</td></tr><tr><td><code>DMA_H</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] H</td></tr><tr><td><code>RESERVED_19_31</code></td><td>31:19</td><td>13</td><td>rsvd</td><td>0x0</td><td>[31:19] reserved_19_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r71c">
+  <h4>0x71C — DMA_C6RSVD</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_2</code></td><td>2:0</td><td>3</td><td>rsvd</td><td>0x0</td><td>[2: 0] reserved_0_2</td></tr><tr><td><code>DMA_DSTREMNSGLE</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] DstRemnSgle</td></tr><tr><td><code>DMA_SRCREMNSGLE</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] SrcRemnSgle</td></tr><tr><td><code>RESERVED_5_31</code></td><td>31:5</td><td>27</td><td>rsvd</td><td>0x0</td><td>[31: 5] reserved_5_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r800">
+  <h4>0x800 — DMA_C7SrcAddr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_SRCADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] SrcAddr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r804">
+  <h4>0x804 — DMA_C7DstAddr</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_DSTADDR</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] DstAddr</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r808">
+  <h4>0x808 — DMA_C7LLI</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_LLI</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x0</td><td>[31: 0] LLI</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r80c">
+  <h4>0x80C — DMA_C7Control</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_TRANSFERSIZE</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] TransferSize</td></tr><tr><td><code>DMA_SBSIZE</code></td><td>13:12</td><td>2</td><td>r/w</td><td>0x1</td><td>[13:12] SBSize</td></tr><tr><td><code>DMA_DST_MIN_MODE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] dst_min_mode</td></tr><tr><td><code>DMA_DBSIZE</code></td><td>16:15</td><td>2</td><td>r/w</td><td>0x1</td><td>[16:15] DBSize</td></tr><tr><td><code>DMA_DST_ADD_MODE</code></td><td>17</td><td>1</td><td>r/w</td><td>0x0</td><td>[17] dst_add_mode</td></tr><tr><td><code>DMA_SWIDTH</code></td><td>19:18</td><td>2</td><td>r/w</td><td>0x2</td><td>[19:18] SWidth</td></tr><tr><td><code>RESERVED_20</code></td><td>20</td><td>1</td><td>rsvd</td><td>0x0</td><td>[20] reserved_20</td></tr><tr><td><code>DMA_DWIDTH</code></td><td>22:21</td><td>2</td><td>r/w</td><td>0x2</td><td>[22:21] DWidth</td></tr><tr><td><code>DMA_FIX_CNT</code></td><td>25:23</td><td>3</td><td>r/w</td><td>0x0</td><td>[25:23] fix_cnt</td></tr><tr><td><code>DMA_SI</code></td><td>26</td><td>1</td><td>r/w</td><td>0x1</td><td>[26] SI</td></tr><tr><td><code>DMA_DI</code></td><td>27</td><td>1</td><td>r/w</td><td>0x1</td><td>[27] DI</td></tr><tr><td><code>DMA_PROT</code></td><td>30:28</td><td>3</td><td>r/w</td><td>0x0</td><td>[30:28] Prot</td></tr><tr><td><code>DMA_I</code></td><td>31</td><td>1</td><td>r/w</td><td>0x0</td><td>[31] I</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r810">
+  <h4>0x810 — DMA_C7Config</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DMA_E</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] E</td></tr><tr><td><code>DMA_SRCPERIPHERAL</code></td><td>5:1</td><td>5</td><td>r/w</td><td>0x0</td><td>[5: 1] SrcPeripheral</td></tr><tr><td><code>DMA_DSTPERIPHERAL</code></td><td>10:6</td><td>5</td><td>r/w</td><td>0x0</td><td>[10: 6] DstPeripheral</td></tr><tr><td><code>DMA_FLOWCNTRL</code></td><td>13:11</td><td>3</td><td>r/w</td><td>0x0</td><td>[13:11] FlowCntrl</td></tr><tr><td><code>DMA_IE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] IE</td></tr><tr><td><code>DMA_ITC</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] ITC</td></tr><tr><td><code>DMA_L</code></td><td>16</td><td>1</td><td>r/w</td><td>0x0</td><td>[16] L</td></tr><tr><td><code>DMA_A</code></td><td>17</td><td>1</td><td>r</td><td>0x0</td><td>[17] A</td></tr><tr><td><code>DMA_H</code></td><td>18</td><td>1</td><td>r/w</td><td>0x0</td><td>[18] H</td></tr><tr><td><code>RESERVED_19_31</code></td><td>31:19</td><td>13</td><td>rsvd</td><td>0x0</td><td>[31:19] reserved_19_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r81c">
+  <h4>0x81C — DMA_C7RSVD</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_0_2</code></td><td>2:0</td><td>3</td><td>rsvd</td><td>0x0</td><td>[2: 0] reserved_0_2</td></tr><tr><td><code>DMA_DSTREMNSGLE</code></td><td>3</td><td>1</td><td>r/w</td><td>0x0</td><td>[3] DstRemnSgle</td></tr><tr><td><code>DMA_SRCREMNSGLE</code></td><td>4</td><td>1</td><td>r/w</td><td>0x0</td><td>[4] SrcRemnSgle</td></tr><tr><td><code>RESERVED_5_31</code></td><td>31:5</td><td>27</td><td>rsvd</td><td>0x0</td><td>[31: 5] reserved_5_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>dma_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

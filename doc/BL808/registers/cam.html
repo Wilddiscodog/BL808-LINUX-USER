@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM / DVP2AXI 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">CAM / DVP2AXI</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html" class="active">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>CAM / DVP2AXI</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>cam_reg.h</code></div>
+  <div><strong>基址</strong>：DVP0..7 0x30012000+</div>
+  <div><strong>寄存器数</strong>：20　<strong>位域数</strong>：80</div>
+  <div><strong>M1s 使用</strong>：摄像头接收；Linux bflb_cam。</div>
+  <div><strong>手册</strong>：<a href="../rm/content/Cam.html">打开官方 RM 章节</a></div>
+</div>
+<p class="toc-inline"><a href="#r0">dvp2axi_configue</a> <a href="#r4">dvp2axi_addr_start</a> <a href="#r8">dvp2axi_mem_bcnt</a> <a href="#rc">dvp_status_and_error</a> <a href="#r10">dvp2axi_frame_bcnt</a> <a href="#r14">dvp_frame_fifo_pop</a> <a href="#r18">dvp2axi_frame_vld</a> <a href="#r1c">dvp2axi_frame_period</a> <a href="#r20">dvp2axi_misc</a> <a href="#r30">dvp2axi_hsync_crop</a> <a href="#r34">dvp2axi_vsync_crop</a> <a href="#r38">dvp2axi_fram_exm</a> <a href="#r40">frame_start_addr0</a> <a href="#r48">frame_start_addr1</a> <a href="#r50">frame_start_addr2</a> <a href="#r58">frame_start_addr3</a> <a href="#r60">frame_id_sts01</a> <a href="#r64">frame_id_sts23</a> <a href="#rf0">dvp_debug</a> <a href="#rfc">dvp_dummy_reg</a></p>
+
+<section id="r0">
+  <h4>0x000 — dvp2axi_configue</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_REG_DVP_ENABLE</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_dvp_enable</td></tr><tr><td><code>CAM_REG_SW_MODE</code></td><td>1</td><td>1</td><td>r/w</td><td>0x0</td><td>[1] reg_sw_mode</td></tr><tr><td><code>CAM_REG_FRAM_VLD_POL</code></td><td>2</td><td>1</td><td>r/w</td><td>0x1</td><td>[2] reg_fram_vld_pol</td></tr><tr><td><code>CAM_REG_LINE_VLD_POL</code></td><td>3</td><td>1</td><td>r/w</td><td>0x1</td><td>[3] reg_line_vld_pol</td></tr><tr><td><code>CAM_REG_XLEN</code></td><td>6:4</td><td>3</td><td>r/w</td><td>0x3</td><td>[6: 4] reg_xlen</td></tr><tr><td><code>RESERVED_7</code></td><td>7</td><td>1</td><td>rsvd</td><td>0x0</td><td>[7] reserved_7</td></tr><tr><td><code>CAM_REG_DVP_MODE</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x0</td><td>[10: 8] reg_dvp_mode</td></tr><tr><td><code>CAM_REG_HW_MODE_FWRAP</code></td><td>11</td><td>1</td><td>r/w</td><td>0x1</td><td>[11] reg_hw_mode_fwrap</td></tr><tr><td><code>CAM_REG_DROP_EN</code></td><td>12</td><td>1</td><td>r/w</td><td>0x0</td><td>[12] reg_drop_en</td></tr><tr><td><code>CAM_REG_DROP_EVEN</code></td><td>13</td><td>1</td><td>r/w</td><td>0x0</td><td>[13] reg_drop_even</td></tr><tr><td><code>CAM_REG_QOS_SW_MODE</code></td><td>14</td><td>1</td><td>r/w</td><td>0x0</td><td>[14] reg_qos_sw_mode</td></tr><tr><td><code>CAM_REG_QOS_SW</code></td><td>15</td><td>1</td><td>r/w</td><td>0x0</td><td>[15] reg_qos_sw</td></tr><tr><td><code>CAM_REG_DVP_DATA_MODE</code></td><td>18:16</td><td>3</td><td>r/w</td><td>0x0</td><td>[18:16] reg_dvp_data_mode</td></tr><tr><td><code>CAM_REG_DVP_DATA_BSEL</code></td><td>19</td><td>1</td><td>r/w</td><td>0x0</td><td>[19] reg_dvp_data_bsel</td></tr><tr><td><code>CAM_REG_DVP_PIX_CLK_CG</code></td><td>20</td><td>1</td><td>r/w</td><td>0x0</td><td>[20] reg_dvp_pix_clk_cg</td></tr><tr><td><code>RESERVED_21</code></td><td>21</td><td>1</td><td>rsvd</td><td>0x0</td><td>[21] reserved_21</td></tr><tr><td><code>CAM_REG_V_SUBSAMPLE_EN</code></td><td>22</td><td>1</td><td>r/w</td><td>0x0</td><td>[22] reg_v_subsample_en</td></tr><tr><td><code>CAM_REG_V_SUBSAMPLE_POL</code></td><td>23</td><td>1</td><td>r/w</td><td>0x0</td><td>[23] reg_v_subsample_pol</td></tr><tr><td><code>CAM_REG_DVP_WAIT_CYCLE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x40</td><td>[31:24] reg_dvp_wait_cycle</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r4">
+  <h4>0x004 — dvp2axi_addr_start</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_REG_ADDR_START</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x80000000</td><td>[31: 0] reg_addr_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8">
+  <h4>0x008 — dvp2axi_mem_bcnt</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_REG_MEM_BURST_CNT</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xc000</td><td>[31: 0] reg_mem_burst_cnt</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rc">
+  <h4>0x00C — dvp_status_and_error</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_REG_FRAME_CNT_TRGR_INT</code></td><td>4:0</td><td>5</td><td>r/w</td><td>0x0</td><td>[4: 0] reg_frame_cnt_trgr_int</td></tr><tr><td><code>RESERVED_5</code></td><td>5</td><td>1</td><td>rsvd</td><td>0x0</td><td>[5] reserved_5</td></tr><tr><td><code>CAM_REG_INT_HCNT_EN</code></td><td>6</td><td>1</td><td>r/w</td><td>0x0</td><td>[6] reg_int_hcnt_en</td></tr><tr><td><code>CAM_REG_INT_VCNT_EN</code></td><td>7</td><td>1</td><td>r/w</td><td>0x0</td><td>[7] reg_int_vcnt_en</td></tr><tr><td><code>CAM_REG_INT_NORMAL_EN</code></td><td>8</td><td>1</td><td>r/w</td><td>0x0</td><td>[8] reg_int_normal_en</td></tr><tr><td><code>CAM_REG_INT_MEM_EN</code></td><td>9</td><td>1</td><td>r/w</td><td>0x0</td><td>[9] reg_int_mem_en</td></tr><tr><td><code>CAM_REG_INT_FRAME_EN</code></td><td>10</td><td>1</td><td>r/w</td><td>0x0</td><td>[10] reg_int_frame_en</td></tr><tr><td><code>CAM_REG_INT_FIFO_EN</code></td><td>11</td><td>1</td><td>r/w</td><td>0x1</td><td>[11] reg_int_fifo_en</td></tr><tr><td><code>CAM_STS_NORMAL_INT</code></td><td>12</td><td>1</td><td>r</td><td>0x0</td><td>[12] sts_normal_int</td></tr><tr><td><code>CAM_STS_MEM_INT</code></td><td>13</td><td>1</td><td>r</td><td>0x0</td><td>[13] sts_mem_int</td></tr><tr><td><code>CAM_STS_FRAME_INT</code></td><td>14</td><td>1</td><td>r</td><td>0x0</td><td>[14] sts_frame_int</td></tr><tr><td><code>CAM_STS_FIFO_INT</code></td><td>15</td><td>1</td><td>r</td><td>0x0</td><td>[15] sts_fifo_int</td></tr><tr><td><code>CAM_FRAME_VALID_CNT</code></td><td>20:16</td><td>5</td><td>r</td><td>0x0</td><td>[20:16] frame_valid_cnt</td></tr><tr><td><code>CAM_STS_HCNT_INT</code></td><td>21</td><td>1</td><td>r</td><td>0x0</td><td>[21] sts_hcnt_int</td></tr><tr><td><code>CAM_STS_VCNT_INT</code></td><td>22</td><td>1</td><td>r</td><td>0x0</td><td>[22] sts_vcnt_int</td></tr><tr><td><code>RESERVED_23</code></td><td>23</td><td>1</td><td>rsvd</td><td>0x0</td><td>[23] reserved_23</td></tr><tr><td><code>CAM_ST_BUS_IDLE</code></td><td>24</td><td>1</td><td>r</td><td>0x1</td><td>[24] st_bus_idle</td></tr><tr><td><code>CAM_ST_BUS_FUNC</code></td><td>25</td><td>1</td><td>r</td><td>0x0</td><td>[25] st_bus_func</td></tr><tr><td><code>CAM_ST_BUS_WAIT</code></td><td>26</td><td>1</td><td>r</td><td>0x0</td><td>[26] st_bus_wait</td></tr><tr><td><code>CAM_ST_BUS_FLSH</code></td><td>27</td><td>1</td><td>r</td><td>0x0</td><td>[27] st_bus_flsh</td></tr><tr><td><code>CAM_AXI_IDLE</code></td><td>28</td><td>1</td><td>r</td><td>0x1</td><td>[28] axi_idle</td></tr><tr><td><code>CAM_ST_DVP_IDLE</code></td><td>29</td><td>1</td><td>r</td><td>0x1</td><td>[29] st_dvp_idle</td></tr><tr><td><code>RESERVED_30_31</code></td><td>31:30</td><td>2</td><td>rsvd</td><td>0x0</td><td>[31:30] reserved_30_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r10">
+  <h4>0x010 — dvp2axi_frame_bcnt</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_REG_FRAME_BYTE_CNT</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0x7e90</td><td>[31: 0] reg_frame_byte_cnt</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r14">
+  <h4>0x014 — dvp_frame_fifo_pop</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_RFIFO_POP</code></td><td>0</td><td>1</td><td>w1p</td><td>0x0</td><td>[0] rfifo_pop</td></tr><tr><td><code>RESERVED_1_3</code></td><td>3:1</td><td>3</td><td>rsvd</td><td>0x0</td><td>[3: 1] reserved_1_3</td></tr><tr><td><code>CAM_REG_INT_NORMAL_CLR</code></td><td>4</td><td>1</td><td>w1p</td><td>0x0</td><td>[4] reg_int_normal_clr</td></tr><tr><td><code>CAM_REG_INT_MEM_CLR</code></td><td>5</td><td>1</td><td>w1p</td><td>0x0</td><td>[5] reg_int_mem_clr</td></tr><tr><td><code>CAM_REG_INT_FRAME_CLR</code></td><td>6</td><td>1</td><td>w1p</td><td>0x0</td><td>[6] reg_int_frame_clr</td></tr><tr><td><code>CAM_REG_INT_FIFO_CLR</code></td><td>7</td><td>1</td><td>w1p</td><td>0x0</td><td>[7] reg_int_fifo_clr</td></tr><tr><td><code>CAM_REG_INT_HCNT_CLR</code></td><td>8</td><td>1</td><td>w1p</td><td>0x0</td><td>[8] reg_int_hcnt_clr</td></tr><tr><td><code>CAM_REG_INT_VCNT_CLR</code></td><td>9</td><td>1</td><td>w1p</td><td>0x0</td><td>[9] reg_int_vcnt_clr</td></tr><tr><td><code>RESERVED_10_31</code></td><td>31:10</td><td>22</td><td>rsvd</td><td>0x0</td><td>[31:10] reserved_10_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r18">
+  <h4>0x018 — dvp2axi_frame_vld</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_REG_FRAME_N_VLD</code></td><td>31:0</td><td>32</td><td>r/w</td><td>0xffffffff</td><td>[31: 0] reg_frame_n_vld</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r1c">
+  <h4>0x01C — dvp2axi_frame_period</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_REG_FRAME_PERIOD</code></td><td>4:0</td><td>5</td><td>r/w</td><td>0x0</td><td>[4: 0] reg_frame_period</td></tr><tr><td><code>RESERVED_5_31</code></td><td>31:5</td><td>27</td><td>rsvd</td><td>0x0</td><td>[31: 5] reserved_5_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r20">
+  <h4>0x020 — dvp2axi_misc</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_REG_ALPHA</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] reg_alpha</td></tr><tr><td><code>CAM_REG_FORMAT_565</code></td><td>10:8</td><td>3</td><td>r/w</td><td>0x0</td><td>[10: 8] reg_format_565</td></tr><tr><td><code>RESERVED_11_31</code></td><td>31:11</td><td>21</td><td>rsvd</td><td>0x0</td><td>[31:11] reserved_11_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r30">
+  <h4>0x030 — dvp2axi_hsync_crop</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_REG_HSYNC_ACT_END</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xffff</td><td>[15: 0] reg_hsync_act_end</td></tr><tr><td><code>CAM_REG_HSYNC_ACT_START</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] reg_hsync_act_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r34">
+  <h4>0x034 — dvp2axi_vsync_crop</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_REG_VSYNC_ACT_END</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0xffff</td><td>[15: 0] reg_vsync_act_end</td></tr><tr><td><code>CAM_REG_VSYNC_ACT_START</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] reg_vsync_act_start</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r38">
+  <h4>0x038 — dvp2axi_fram_exm</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_REG_TOTAL_HCNT</code></td><td>15:0</td><td>16</td><td>r/w</td><td>0x0</td><td>[15: 0] reg_total_hcnt</td></tr><tr><td><code>CAM_REG_TOTAL_VCNT</code></td><td>31:16</td><td>16</td><td>r/w</td><td>0x0</td><td>[31:16] reg_total_vcnt</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r40">
+  <h4>0x040 — frame_start_addr0</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_FRAME_START_ADDR_0</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] frame_start_addr_0</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r48">
+  <h4>0x048 — frame_start_addr1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_FRAME_START_ADDR_1</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] frame_start_addr_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r50">
+  <h4>0x050 — frame_start_addr2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_FRAME_START_ADDR_2</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] frame_start_addr_2</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r58">
+  <h4>0x058 — frame_start_addr3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_FRAME_START_ADDR_3</code></td><td>31:0</td><td>32</td><td>r</td><td>0x0</td><td>[31: 0] frame_start_addr_3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r60">
+  <h4>0x060 — frame_id_sts01</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_FRAME_ID_0</code></td><td>15:0</td><td>16</td><td>r</td><td>0x0</td><td>[15: 0] frame_id_0</td></tr><tr><td><code>CAM_FRAME_ID_1</code></td><td>31:16</td><td>16</td><td>r</td><td>0x0</td><td>[31:16] frame_id_1</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r64">
+  <h4>0x064 — frame_id_sts23</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_FRAME_ID_2</code></td><td>15:0</td><td>16</td><td>r</td><td>0x0</td><td>[15: 0] frame_id_2</td></tr><tr><td><code>CAM_FRAME_ID_3</code></td><td>31:16</td><td>16</td><td>r</td><td>0x0</td><td>[31:16] frame_id_3</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rf0">
+  <h4>0x0F0 — dvp_debug</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>CAM_REG_DVP_DBG_EN</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] reg_dvp_dbg_en</td></tr><tr><td><code>CAM_REG_DVP_DBG_SEL</code></td><td>3:1</td><td>3</td><td>r/w</td><td>0x0</td><td>[3: 1] reg_dvp_dbg_sel</td></tr><tr><td><code>RESERVED_4_7</code></td><td>7:4</td><td>4</td><td>rsvd</td><td>0x0</td><td>[7: 4] reserved_4_7</td></tr><tr><td><code>CAM_REG_ID_LATCH_LINE</code></td><td>11:8</td><td>4</td><td>r/w</td><td>0x5</td><td>[11: 8] reg_id_latch_line</td></tr><tr><td><code>RESERVED_12_31</code></td><td>31:12</td><td>20</td><td>rsvd</td><td>0x0</td><td>[31:12] reserved_12_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="rfc">
+  <h4>0x0FC — dvp_dummy_reg</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>RESERVED_31_0</code></td><td>31:0</td><td>32</td><td>rsvd</td><td>0xf0f0f0f0</td><td>[31: 0] RESERVED_31_0</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>cam_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

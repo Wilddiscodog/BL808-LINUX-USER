@@ -38,6 +38,11 @@ if [ -f /lib/modules/xram_net.ko ]; then
     ifconfig bleth0 up 2>/dev/null
     udhcpc -i bleth0 -s /usr/share/udhcpc/default.script -b >/dev/null 2>&1 &
 fi
+
+if command -v telnetd >/dev/null 2>&1; then
+    telnetd >/dev/null 2>&1 &
+fi
+
 # Disable fbcon blinking cursor before starting LVGL UI
 if [ -w /sys/class/graphics/fbcon/cursor_blink ]; then
     echo 0 > /sys/class/graphics/fbcon/cursor_blink
@@ -45,4 +50,15 @@ fi
 if [ -x /usr/bin/m1s_launcher ]; then
     echo "Starting m1s_launcher (LVGL UI)..."
     /usr/bin/m1s_launcher >/dev/null 2>&1 &
+fi
+
+# Desktop MJPEG + camera H.264 RTSP (after Wi-Fi/bleth0 and UI)
+if [ -x /usr/bin/m1s_screen_stream ]; then
+    echo "Starting m1s_screen_stream (MJPEG :8081)..."
+    /usr/bin/m1s_screen_stream -h 8081 -r 0 -f 5 -p /tmp/m1s_mjpeg.pid >/tmp/mjpeg.log 2>&1 &
+fi
+if [ -x /usr/bin/m1s_cam_stream ]; then
+    echo "Starting m1s_cam_stream (RTSP :8554/cam)..."
+    # Delay so launcher/fb and network settle; cam needs free DMA RAM.
+    ( sleep 3; /usr/bin/m1s_cam_stream -f 10 -p /tmp/m1s_cam_rtsp.pid >/tmp/cam_rtsp.log 2>&1 ) &
 fi

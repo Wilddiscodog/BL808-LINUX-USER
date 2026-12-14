@@ -27,6 +27,10 @@
 #define FB_DEV		"/dev/fb0"
 #define H264_DEV	"/dev/bflb_h264"
 #define STREAM_CAP	(4 * 1024 * 1024)
+/* Desktop FB smoke test stays at 800×480; camera path uses 1280×720. */
+#define ENC_W		800
+#define ENC_H		480
+#define ENC_IN_SIZE	(ENC_W * ENC_H * 3 / 2)
 
 static uint16_t *fb_mem;
 static size_t fb_mem_size;
@@ -72,13 +76,13 @@ static inline int clamp8(int v)
 static void fb_to_nv12(uint8_t *dst)
 {
 	uint8_t *yp = dst;
-	uint8_t *uvp = dst + BFLB_H264_WIDTH * BFLB_H264_HEIGHT;
+	uint8_t *uvp = dst + ENC_W * ENC_H;
 
-	for (uint32_t y = 0; y < BFLB_H264_HEIGHT; y += 2) {
+	for (uint32_t y = 0; y < ENC_H; y += 2) {
 		const uint16_t *r0 = fb_mem + (size_t)y * fb_stride_px;
 		const uint16_t *r1 = r0 + fb_stride_px;
 
-		for (uint32_t x = 0; x < BFLB_H264_WIDTH; x += 2) {
+		for (uint32_t x = 0; x < ENC_W; x += 2) {
 			int R[4], G[4], B[4];
 			const uint16_t p[4] = { r0[x], r0[x + 1], r1[x], r1[x + 1] };
 
@@ -89,8 +93,8 @@ static void fb_to_nv12(uint8_t *dst)
 				G[i] = (g << 2) | (g >> 4);
 				B[i] = (b << 3) | (b >> 2);
 				int yv = ((66 * R[i] + 129 * G[i] + 25 * B[i] + 128) >> 8) + 16;
-				uint8_t *out = (i & 2) ? yp + (size_t)(y + 1) * BFLB_H264_WIDTH
-						       : yp + (size_t)y * BFLB_H264_WIDTH;
+				uint8_t *out = (i & 2) ? yp + (size_t)(y + 1) * ENC_W
+						       : yp + (size_t)y * ENC_W;
 				out[x + (i & 1)] = (uint8_t)clamp8(yv);
 			}
 
@@ -99,7 +103,7 @@ static void fb_to_nv12(uint8_t *dst)
 			int ab = (B[0] + B[1] + B[2] + B[3]) / 4;
 			int u = ((-38 * ar - 74 * ag + 112 * ab + 128) >> 8) + 128;
 			int v = ((112 * ar - 94 * ag - 18 * ab + 128) >> 8) + 128;
-			uint8_t *uv = uvp + (size_t)(y / 2) * BFLB_H264_WIDTH + x;
+			uint8_t *uv = uvp + (size_t)(y / 2) * ENC_W + x;
 
 			uv[0] = (uint8_t)clamp8(u);
 			uv[1] = (uint8_t)clamp8(v);
@@ -133,9 +137,9 @@ int main(int argc, char **argv)
 
 	if (fb_open())
 		return 1;
-	if (fb_w != BFLB_H264_WIDTH || fb_h != BFLB_H264_HEIGHT) {
-		fprintf(stderr, "screen %ux%u, encoder needs %ux%u\n",
-			fb_w, fb_h, BFLB_H264_WIDTH, BFLB_H264_HEIGHT);
+	if (fb_w != ENC_W || fb_h != ENC_H) {
+		fprintf(stderr, "screen %ux%u, encoder smoke test needs %ux%u\n",
+			fb_w, fb_h, ENC_W, ENC_H);
 		return 1;
 	}
 
@@ -152,7 +156,7 @@ int main(int argc, char **argv)
 	}
 	bs_map = in_map + BFLB_H264_BS_OFFSET;
 
-	tmp_nv12 = malloc(BFLB_H264_IN_SIZE);
+	tmp_nv12 = malloc(ENC_IN_SIZE);
 	stream = malloc(STREAM_CAP);
 	if (!tmp_nv12 || !stream) {
 		fprintf(stderr, "out of memory\n");
@@ -160,18 +164,18 @@ int main(int argc, char **argv)
 	}
 
 	printf("m1s_h264_test: %d frames of %ux%u NV12 -> H.264 (in-memory)\n",
-	       frames, BFLB_H264_WIDTH, BFLB_H264_HEIGHT);
+	       frames, ENC_W, ENC_H);
 
 	for (int i = 0; i < frames; i++) {
 		struct bflb_h264_encode req;
 		double t0, dt;
 
 		fb_to_nv12(tmp_nv12);
-		memcpy(in_map + BFLB_H264_IN_Y_OFFSET, tmp_nv12, BFLB_H264_IN_SIZE);
+		memcpy(in_map + BFLB_H264_IN_Y_OFFSET, tmp_nv12, ENC_IN_SIZE);
 
 		memset(&req, 0, sizeof(req));
-		req.width = BFLB_H264_WIDTH;
-		req.height = BFLB_H264_HEIGHT;
+		req.width = ENC_W;
+		req.height = ENC_H;
 
 		t0 = now_ms();
 		if (ioctl(hw, BFLB_H264_IOC_ENCODE, &req) < 0) {

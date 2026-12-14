@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSP2 Middle2 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">DSP2 Middle2</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html" class="active">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>DSP2 Middle2</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>dsp2_middle2_reg.h</code></div>
+  <div><strong>基址</strong>：DSP2</div>
+  <div><strong>寄存器数</strong>：44　<strong>位域数</strong>：165</div>
+  <div><strong>M1s 使用</strong>：ISP 中级2。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r800">BDM_1</a> <a href="#r804">BDM_2</a> <a href="#r808">BDM_3</a> <a href="#r80c">BDM_4</a> <a href="#r810">BDM_5</a> <a href="#r814">BDM_6</a> <a href="#r818">BDM_7</a> <a href="#r81c">BDM_8</a> <a href="#r820">BDM_9</a> <a href="#r824">BDM_10</a> <a href="#r828">BDM_11</a> <a href="#r82c">BDM_12</a> <a href="#r830">BDM_13</a> <a href="#r834">BDM_14</a> <a href="#r838">BDM_15</a> <a href="#r83c">BDM_16</a> <a href="#r840">BDM_17</a> <a href="#r844">BDM_18</a> <a href="#r848">BDM_19</a> <a href="#r84c">BDM_20</a> <a href="#r850">BDM_21</a> <a href="#r854">BDM_22</a> <a href="#r858">BDM_23</a> <a href="#r85c">BDM_24</a> <a href="#r860">BDM_25</a> <a href="#r864">BDM_26</a> <a href="#r868">BDM_27</a> <a href="#r870">BDM_28</a> <a href="#r874">BDM_29</a> <a href="#r878">BDM_30</a> <a href="#r87c">BDM_31</a> <a href="#r880">BDM_32</a> <a href="#r884">BDM_33</a> <a href="#r888">BDM_34</a> <a href="#r88c">BDM_35</a> <a href="#r890">BDM_36</a> <a href="#r894">BDM_37</a> <a href="#r898">BDM_38</a> <a href="#r89c">BDM_39</a> <a href="#r8a0">BDM_40</a> <a href="#r8a4">BDM_41</a> <a href="#r8a8">BDM_42</a> <a href="#r8ac">BDM_43</a> <a href="#r8b0">BDM_44</a></p>
+
+<section id="r800">
+  <h4>0x800 — BDM_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_BDM_EB_PRE</code></td><td>0</td><td>1</td><td>r/w</td><td>0x0</td><td>[0] bdm_eb_pre</td></tr><tr><td><code>RESERVED_1_7</code></td><td>7:1</td><td>7</td><td>rsvd</td><td>0x0</td><td>[7: 1] reserved_1_7</td></tr><tr><td><code>DSP2_MIDDLE2_GW_THR_PRE</code></td><td>12:8</td><td>5</td><td>r/w</td><td>0x5</td><td>[12: 8] gw_thr_pre</td></tr><tr><td><code>RESERVED_13_15</code></td><td>15:13</td><td>3</td><td>rsvd</td><td>0x0</td><td>[15:13] reserved_13_15</td></tr><tr><td><code>DSP2_MIDDLE2_G_SCAL_FACTOR_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x40</td><td>[24:16] g_scal_factor_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r804">
+  <h4>0x804 — BDM_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_R_SCAL_FACTOR_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x40</td><td>[8: 0] r_scal_factor_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_B_SCAL_FACTOR_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x40</td><td>[24:16] b_scal_factor_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r808">
+  <h4>0x808 — BDM_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_NR_PROFILE10_PRE</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] nr_profile10_pre</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>DSP2_MIDDLE2_NR_PROFILE00_PRE</code></td><td>27:16</td><td>12</td><td>r/w</td><td>0x0</td><td>[27:16] nr_profile00_pre</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r80c">
+  <h4>0x80C — BDM_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_NR_PROFILE30_PRE</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] nr_profile30_pre</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>DSP2_MIDDLE2_NR_PROFILE20_PRE</code></td><td>27:16</td><td>12</td><td>r/w</td><td>0x0</td><td>[27:16] nr_profile20_pre</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r810">
+  <h4>0x810 — BDM_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_NR_PROFILE50_PRE</code></td><td>11:0</td><td>12</td><td>r/w</td><td>0x0</td><td>[11: 0] nr_profile50_pre</td></tr><tr><td><code>RESERVED_12_15</code></td><td>15:12</td><td>4</td><td>rsvd</td><td>0x0</td><td>[15:12] reserved_12_15</td></tr><tr><td><code>DSP2_MIDDLE2_NR_PROFILE40_PRE</code></td><td>27:16</td><td>12</td><td>r/w</td><td>0x0</td><td>[27:16] nr_profile40_pre</td></tr><tr><td><code>RESERVED_28_31</code></td><td>31:28</td><td>4</td><td>rsvd</td><td>0x0</td><td>[31:28] reserved_28_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r814">
+  <h4>0x814 — BDM_6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_NR_PROFILE01_PRE</code></td><td>16:0</td><td>17</td><td>r/w</td><td>0x0</td><td>[16: 0] nr_profile01_pre</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r818">
+  <h4>0x818 — BDM_7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_NR_PROFILE11_PRE</code></td><td>16:0</td><td>17</td><td>r/w</td><td>0x0</td><td>[16: 0] nr_profile11_pre</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r81c">
+  <h4>0x81C — BDM_8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_NR_PROFILE21_PRE</code></td><td>16:0</td><td>17</td><td>r/w</td><td>0x0</td><td>[16: 0] nr_profile21_pre</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r820">
+  <h4>0x820 — BDM_9</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_NR_PROFILE31_PRE</code></td><td>16:0</td><td>17</td><td>r/w</td><td>0x0</td><td>[16: 0] nr_profile31_pre</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r824">
+  <h4>0x824 — BDM_10</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_NR_PROFILE41_PRE</code></td><td>16:0</td><td>17</td><td>r/w</td><td>0x0</td><td>[16: 0] nr_profile41_pre</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r828">
+  <h4>0x828 — BDM_11</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_NR_PROFILE51_PRE</code></td><td>16:0</td><td>17</td><td>r/w</td><td>0x0</td><td>[16: 0] nr_profile51_pre</td></tr><tr><td><code>RESERVED_17_31</code></td><td>31:17</td><td>15</td><td>rsvd</td><td>0x0</td><td>[31:17] reserved_17_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r82c">
+  <h4>0x82C — BDM_12</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_G_W1_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_g_w1_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_G_W0_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_g_w0_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r830">
+  <h4>0x830 — BDM_13</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_G_W3_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_g_w3_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_G_W2_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_g_w2_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r834">
+  <h4>0x834 — BDM_14</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_G_W5_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_g_w5_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_G_W4_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_g_w4_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r838">
+  <h4>0x838 — BDM_15</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_G_W7_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_g_w7_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_G_W6_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_g_w6_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r83c">
+  <h4>0x83C — BDM_16</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_G_W9_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_g_w9_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_G_W8_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_g_w8_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r840">
+  <h4>0x840 — BDM_17</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_G_W11_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_g_w11_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_G_W10_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_g_w10_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r844">
+  <h4>0x844 — BDM_18</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_G_W13_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_g_w13_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_G_W12_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_g_w12_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r848">
+  <h4>0x848 — BDM_19</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_G_W15_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_g_w15_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_G_W14_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_g_w14_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r84c">
+  <h4>0x84C — BDM_20</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_G_W17_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_g_w17_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_G_W16_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_g_w16_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r850">
+  <h4>0x850 — BDM_21</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_G_W19_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_g_w19_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_G_W18_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_g_w18_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r854">
+  <h4>0x854 — BDM_22</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_G_W21_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_g_w21_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_G_W20_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_g_w20_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r858">
+  <h4>0x858 — BDM_23</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_G_W23_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_g_w23_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_G_W22_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_g_w22_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r85c">
+  <h4>0x85C — BDM_24</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_G_W25_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_g_w25_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_G_W24_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_g_w24_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r860">
+  <h4>0x860 — BDM_25</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_G_W27_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_g_w27_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_G_W26_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_g_w26_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r864">
+  <h4>0x864 — BDM_26</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_G_W29_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_g_w29_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_G_W28_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_g_w28_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r868">
+  <h4>0x868 — BDM_27</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_G_W31_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_g_w31_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_G_W30_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_g_w30_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r870">
+  <h4>0x870 — BDM_28</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W1_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_br_w1_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W0_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_br_w0_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r874">
+  <h4>0x874 — BDM_29</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W3_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_br_w3_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W2_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_br_w2_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r878">
+  <h4>0x878 — BDM_30</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W5_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_br_w5_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W4_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_br_w4_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r87c">
+  <h4>0x87C — BDM_31</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W7_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_br_w7_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W6_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_br_w6_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r880">
+  <h4>0x880 — BDM_32</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W9_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_br_w9_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W8_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_br_w8_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r884">
+  <h4>0x884 — BDM_33</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W11_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_br_w11_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W10_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_br_w10_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r888">
+  <h4>0x888 — BDM_34</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W13_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_br_w13_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W12_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_br_w12_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r88c">
+  <h4>0x88C — BDM_35</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W15_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_br_w15_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W14_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_br_w14_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r890">
+  <h4>0x890 — BDM_36</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W17_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_br_w17_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W16_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_br_w16_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r894">
+  <h4>0x894 — BDM_37</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W19_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_br_w19_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W18_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_br_w18_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r898">
+  <h4>0x898 — BDM_38</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W21_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_br_w21_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W20_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_br_w20_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r89c">
+  <h4>0x89C — BDM_39</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W23_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_br_w23_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W22_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_br_w22_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8a0">
+  <h4>0x8A0 — BDM_40</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W25_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_br_w25_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W24_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_br_w24_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8a4">
+  <h4>0x8A4 — BDM_41</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W27_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_br_w27_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W26_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_br_w26_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8a8">
+  <h4>0x8A8 — BDM_42</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W29_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_br_w29_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W28_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_br_w28_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8ac">
+  <h4>0x8AC — BDM_43</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W31_PRE</code></td><td>8:0</td><td>9</td><td>r/w</td><td>0x80</td><td>[8: 0] luma_br_w31_pre</td></tr><tr><td><code>RESERVED_9_15</code></td><td>15:9</td><td>7</td><td>rsvd</td><td>0x0</td><td>[15: 9] reserved_9_15</td></tr><tr><td><code>DSP2_MIDDLE2_LUMA_BR_W30_PRE</code></td><td>24:16</td><td>9</td><td>r/w</td><td>0x80</td><td>[24:16] luma_br_w30_pre</td></tr><tr><td><code>RESERVED_25_31</code></td><td>31:25</td><td>7</td><td>rsvd</td><td>0x0</td><td>[31:25] reserved_25_31</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r8b0">
+  <h4>0x8B0 — BDM_44</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_MIDDLE2_G_COREW_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] g_corew_pre</td></tr><tr><td><code>DSP2_MIDDLE2_BR_COREW_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x0</td><td>[15: 8] br_corew_pre</td></tr><tr><td><code>RESERVED_16_31</code></td><td>31:16</td><td>16</td><td>rsvd</td><td>0x0</td><td>[31:16] reserved_16_31</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>dsp2_middle2_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

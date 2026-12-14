@@ -17,13 +17,13 @@ sequenceDiagram
     participant M0 as M0 核 (E907 RTOS)
     participant D0 as D0 核 (C906 Linux)
 
-    ROM->>M0: 从 FW 活跃槽 (Slot 0: 0x010000 / Slot 1: 0x0D8000)<br/>启动 e907_rtos_m0.bin
+    ROM->>M0: 从 FW 活跃槽 (Slot 0: 0x010000 / Slot 1: 0x110000)<br/>启动 e907_rtos_m0.bin
 
     Note over M0: 1. 初始化系统时钟 / UHS PSRAM (64MB) / Flash<br/>2. 读取 para 参数区 (0xFF0000 A/B 槽)，检查 OTA 状态<br/>   (若上次刷写中断则留在 Rescue HTTP 恢复模式)<br/>3. 初始化 Wi-Fi / lwIP / XRAM (0x22020000)
 
-    M0->>D0: 4. 从 D0FW (0x1A0000) 拷贝 low_load_bl808_d0.bin<br/>至 PSRAM 0x53000000，清 D-Cache 后释放 C906 复位
+    M0->>D0: 4. 从 D0FW (0x210000) 拷贝 low_load_bl808_d0.bin<br/>至 PSRAM 0x53000000，清 D-Cache 后释放 C906 复位
 
-    Note over D0: 5. low_load_bl808_d0 根据当前 XIP 偏移计算 media (0x1C0000):<br/>• Image.lz4 -> 0x50000000 (Linux 内核)<br/>• hw.dtb.5M -> 0x51ff8000 (设备树)<br/>• fw_jump.bin -> 0x53e00000 (OpenSBI)<br/>• ramdisk.lz4 -> 0x52000000 (根文件系统)<br/>6. 配置 8 项 PMP 内存保护，跳转 OpenSBI (0x53e00000)
+    Note over D0: 5. low_load_bl808_d0 根据当前 XIP 偏移计算 media (0x230000):<br/>• Image.lz4 -> 0x50000000 (Linux 内核)<br/>• hw.dtb.5M -> 0x51ff8000 (设备树)<br/>• fw_jump.bin -> 0x53e00000 (OpenSBI)<br/>• ramdisk.lz4 -> 0x52000000 (根文件系统)<br/>6. 配置 8 项 PMP 内存保护，跳转 OpenSBI (0x53e00000)
 
     Note over D0: 7. OpenSBI v0.6 初始化 M-Mode 环境<br/>跳转到 0x50000000 启动 Linux 5.10.4 (S-Mode)
 
@@ -36,7 +36,7 @@ sequenceDiagram
 
 | 阶段 | M0 (E907, RV32) | D0 (C906, RV64) |
 |---|---|---|
-| **上电引导** | 运行 `e907_rtos_m0.bin`：初始化时钟/PSRAM/Wi-Fi/XRAM，检查 `para` OTA 状态，搬运 `D0FW` 到 `0x53000000` 并启动 D0 | 运行 `low_load_bl808_d0.bin`：从 `media` (`0x1C0000`) 解压内核/DTB/OpenSBI/rootfs 到 PSRAM，配置 PMP 后跳转 OpenSBI |
+| **上电引导** | 运行 `e907_rtos_m0.bin`：初始化时钟/PSRAM/Wi-Fi/XRAM，检查 `para` OTA 状态，搬运 `D0FW` 到 `0x53000000` 并启动 D0 | 运行 `low_load_bl808_d0.bin`：从 `media` (`0x230000`) 解压内核/DTB/OpenSBI/rootfs 到 PSRAM，配置 PMP 后跳转 OpenSBI |
 | **正常运行态** | 专职运行 **Wi-Fi 射频/协议栈 + `xram_net` 转发 + 参数存储** | 运行 Linux 5.10.4、DPI 显示、GT911 触摸、SD 卡与 `m1s_launcher` LVGL 桌面 |
 | **无线 OTA 模式** | 断开 Linux 网卡转发，接管 lwIP STA 并开启 `:8080` HTTP 升级网页，直收镜像至 PSRAM `0x53200000` 并刷写 Flash（支持 C906 镜像与 E907 A/B 槽自升级） | 保持 XRAM 控制通道轮询 E907 升级进度并在屏幕显示；刷写开始时由 E907 暂停 C906，刷完后整机重启 |
 
@@ -50,26 +50,26 @@ sequenceDiagram
 |---|---|---|---|---|
 | `Boot2` | `0x000000` ~ `0x00DFFF` | 56 KB | Boot2 | 二级引导程序 |
 | `PT0` / `PT1` | `0x00E000` ~ `0x00FFFF` | 8 KB | 分区表 | 主/备分区表（各 4 KB） |
-| `FW` (Slot 0) | `0x010000` ~ `0x0D7FFF` | 800 KB | `out/e907_rtos_m0.bin` | E907 RTOS 固件 A 槽（当前约 457 KB） |
-| `FW` (Slot 1) | `0x0D8000` ~ `0x19FFFF` | 800 KB | `out/e907_rtos_m0.bin` | E907 RTOS 固件 B 槽（A/B 双槽自升级） |
-| `D0FW` | `0x1A0000` ~ `0x1BFFFF` | 128 KB | `out/low_load_bl808_d0.bin` | C906 引导程序（当前约 29 KB） |
-| `media` | `0x1C0000` ~ `0xFDFFFF` | 14.125 MB | `out/whole_img_d0.bin` | Linux 打包镜像（当前约 10.12 MB），C906 OTA 目标区 |
+| `FW` (Slot 0) | `0x010000` ~ `0x10FFFF` | 1 MB | `out/e907_rtos_m0.bin` | E907 RTOS 固件 A 槽 |
+| `FW` (Slot 1) | `0x110000` ~ `0x20FFFF` | 1 MB | `out/e907_rtos_m0.bin` | E907 RTOS 固件 B 槽（A/B 双槽自升级） |
+| `D0FW` | `0x210000` ~ `0x22FFFF` | 128 KB | `out/low_load_bl808_d0.bin` | C906 引导程序 |
+| `media` | `0x230000` ~ `0xFDFFFF` | ≈13.56 MB (`0xDB0000`) | `out/whole_img_d0.bin` | Linux 打包镜像，C906 OTA 目标区 |
 | `factory` | `0xFE0000` ~ `0xFEFFFF` | 64 KB | 出厂校准数据 | OTA 禁止擦写 |
 | `para` | `0xFF0000` ~ `0xFFFFFF` | 64 KB | 系统参数 | Wi-Fi 配置与 OTA 状态机（A/B 双扇区），OTA 禁止擦写 |
 
-### 2. `whole_img_d0.bin` 内部布局（烧录基址 `0x1C0000`）
+### 2. `whole_img_d0.bin` 内部布局（烧录基址 `0x230000`）
 
 | 镜像内偏移 | Flash 物理地址 | 预留槽位 | 实际内容 |
 |---|---|---|---|
-| `0x000000` | `0x1C0000` | 64 KB | `pre_build_bin/spl_bl808_d0.bin`（历史保留头） |
-| `0x010000` | `0x1D0000` | 64 KB | `hw.dtb.5M`（设备树 DTB） |
-| `0x020000` | `0x1E0000` | 64 KB | `fw_jump.bin`（OpenSBI v0.6） |
-| `0x02FFF8` | `0x1EFFF8` | 8 B | 内核压缩标记 + 4 字节小端长度头 |
-| `0x030000` | `0x1F0000` | 4.8 MB | `Image.lz4`（LZ4 压缩的 Linux 5.10.4 内核） |
-| `0x4FFFF8` | `0x6BFFF8` | 8 B | rootfs 压缩标记 + 4 字节小端长度头 |
-| `0x500000` | `0x6C0000` | 剩余空间 | `ramdisk.lz4`（LZ4 压缩的 ext2 rootfs，含 `xram_net.ko`、`m1s_launcher`、`m1s_ota`、`m1s_ctl`） |
+| `0x000000` | `0x230000` | 64 KB | `pre_build_bin/spl_bl808_d0.bin`（历史保留头） |
+| `0x010000` | `0x240000` | 64 KB | `hw.dtb.5M`（设备树 DTB） |
+| `0x020000` | `0x250000` | 64 KB | `fw_jump.bin`（OpenSBI v0.6） |
+| `0x02FFF8` | `0x25FFF8` | 8 B | 内核压缩标记 + 4 字节小端长度头 |
+| `0x030000` | `0x260000` | 4.8 MB | `Image.lz4`（LZ4 压缩的 Linux 5.10.4 内核） |
+| `0x4FFFF8` | `0x72FFF8` | 8 B | rootfs 压缩标记 + 4 字节小端长度头 |
+| `0x500000` | `0x730000` | 剩余空间 | `ramdisk.lz4`（LZ4 压缩的 ext2 rootfs） |
 
-> 注：`low_load_bl808_d0` 通过 `SF_Ctrl_Get_Flash_Image_Offset()` 动态计算 `media` (`0x1C0000`) 对应的 XIP 地址，因此无论 E907 从 `FW` Slot 0 还是 Slot 1 启动，C906 都能正确加载 Linux。
+> 注：`low_load_bl808_d0` 通过 `SF_Ctrl_Get_Flash_Image_Offset()` 动态计算 `media` (`0x230000`) 对应的 XIP 地址，因此无论 E907 从 `FW` Slot 0 还是 Slot 1 启动，C906 都能正确加载 Linux。
 
 ---
 

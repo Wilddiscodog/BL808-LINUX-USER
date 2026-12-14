@@ -5,7 +5,7 @@
 #include <stdbool.h>
 #include "m1s_para.h"
 
-#define M1S_OTA_FLASH_MIN_ADDR   (0x001C0000U)
+#define M1S_OTA_FLASH_MIN_ADDR   (0x00230000U)
 #define M1S_OTA_FLASH_MAX_END    (0x00FE0000U) /* Do not touch factory (0xFE0000) or para (0xFF0000) */
 #define M1S_OTA_RESCUE_PORT      (8080)
 

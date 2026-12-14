@@ -295,7 +295,16 @@ struct fotg210_regs {
 	u32     otgisr;
 #define OTGISR_OVC	(1 << 10)
 
-	u32     reserved3[15];
+	/* OTG_IER: offset 0x78 */
+	u32     otgier;
+
+	u32     reserved3[14];
+
+	/* GLB_ISR: offset 0xB0 */
+	u32     glb_isr;
+#define GLB_ISR_DEV_INT	(1 << 0)
+#define GLB_ISR_OTG_INT	(1 << 1)
+#define GLB_ISR_HC_INT	(1 << 2)
 
 	/* GMIR: offset 0xB4 */
 	u32     gmir;

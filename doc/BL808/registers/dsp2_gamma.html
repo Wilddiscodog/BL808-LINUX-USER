@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSP2 Gamma 寄存器 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <h1>BL808 寄存器</h1>
+  <div class="sub">DSP2 Gamma</div>
+  <input class="search" placeholder="过滤…" oninput="filterNav(this.value)">
+  <nav id="sideNav">
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="../usage/overview.html">芯片与系统</a>
+    <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方 RM</a>
+    <div class="sec">外设寄存器</div>
+    <a href="glb.html">GLB 全局控制</a><a href="mm_glb.html">MM_GLB / CLKRST（多媒体时钟）</a><a href="aon.html">AON 常开域 / DCDC</a><a href="hbn.html">HBN 休眠</a><a href="pds.html">PDS 电源休眠</a><a href="uart.html">UART</a><a href="i2c.html">I2C</a><a href="spi.html">SPI</a><a href="timer.html">TIMER</a><a href="pwm.html">PWM</a><a href="dma.html">DMA</a><a href="dma2d.html">DMA2D</a><a href="sf_ctrl.html">SF_CTRL / Flash</a><a href="ef_ctrl.html">EFUSE CTRL</a><a href="ef_data_0.html">EFUSE DATA0</a><a href="ef_data_1.html">EFUSE DATA1</a><a href="sec_eng.html">SEC_ENG</a><a href="sec_dbg.html">SEC_DBG</a><a href="tzc_sec.html">TZC SEC</a><a href="tzc_nsec.html">TZC NSEC</a><a href="psram.html">PSRAM（普通）</a><a href="psram_uhs.html">PSRAM UHS</a><a href="usb.html">USB</a><a href="sdh.html">SDH</a><a href="emac.html">EMAC</a><a href="ir.html">IR</a><a href="i2s.html">I2S</a><a href="pdm.html">PDM</a><a href="audio.html">AUDIO</a><a href="lz4.html">LZ4D</a><a href="ipc.html">IPC</a><a href="cci.html">CCI</a><a href="mcu_misc.html">MCU_MISC / L1C</a><a href="mm_misc.html">MM_MISC</a><a href="emi_misc.html">EMI_MISC</a><a href="gpip.html">GPIP / ADC-DAC 通路</a><a href="cam.html">CAM / DVP2AXI</a><a href="csi.html">CSI</a><a href="dsi.html">DSI</a><a href="dbi.html">DBI</a><a href="dtsrc.html">DVP TSRC</a><a href="mjpeg.html">MJPEG</a><a href="mjpeg_q.html">MJPEG Q 表</a><a href="mjdec.html">MJDEC / JDEC</a><a href="cnn.html">CNN / NPU</a><a href="codec_misc.html">CODEC_MISC</a><a href="dsp2_misc.html">DSP2_MISC</a><a href="dsp2_front.html">DSP2 Front</a><a href="dsp2_back.html">DSP2 Back</a><a href="dsp2_blback.html">DSP2 BL Back</a><a href="dsp2_middle.html">DSP2 Middle</a><a href="dsp2_middle2.html">DSP2 Middle2</a><a href="dsp2_middle3.html">DSP2 Middle3</a><a href="dsp2_middle4.html">DSP2 Middle4</a><a href="dsp2_middle5.html">DSP2 Middle5</a><a href="dsp2_gamma.html" class="active">DSP2 Gamma</a><a href="dsp2_tg.html">DSP2 TG</a><a href="dsp2_auto.html">DSP2 Auto</a><a href="dsp2_blae.html">DSP2 BLAE</a><a href="dsp2_blawb.html">DSP2 BLAWB</a><a href="dsp2_axi_ctrl.html">DSP2 AXI CTRL</a><a href="osd_blend.html">OSD Blend</a><a href="osd_draw.html">OSD Draw</a><a href="osd_draw_h.html">OSD Draw High</a><a href="osd_draw_l.html">OSD Draw Low</a><a href="osd_pb.html">OSD PB</a><a href="osd_probe.html">OSD Probe</a><a href="can.html">CAN</a><a href="iso11898.html">ISO11898</a>
+  </nav>
+</aside>
+<script>
+function filterNav(q){q=(q||'').toLowerCase();document.querySelectorAll('#sideNav a').forEach(a=>{a.style.display=!q||a.textContent.toLowerCase().includes(q)?'block':'none';});}
+</script>
+
+<main class="main">
+
+<h2>DSP2 Gamma</h2>
+<div class="meta">
+  <div><strong>头文件</strong>：<code>dsp2_gamma_reg.h</code></div>
+  <div><strong>基址</strong>：DSP2</div>
+  <div><strong>寄存器数</strong>：64　<strong>位域数</strong>：256</div>
+  <div><strong>M1s 使用</strong>：Gamma。</div>
+  <div><strong>手册</strong>：（RM 无独立章节，见手册目录）</div>
+</div>
+<p class="toc-inline"><a href="#r700">GAMMA_CRUVE_1</a> <a href="#r704">GAMMA_CRUVE_2</a> <a href="#r708">GAMMA_CRUVE_3</a> <a href="#r70c">GAMMA_CRUVE_4</a> <a href="#r710">GAMMA_CRUVE_5</a> <a href="#r714">GAMMA_CRUVE_6</a> <a href="#r718">GAMMA_CRUVE_7</a> <a href="#r71c">GAMMA_CRUVE_8</a> <a href="#r720">GAMMA_CRUVE_9</a> <a href="#r724">GAMMA_CRUVE_10</a> <a href="#r728">GAMMA_CRUVE_11</a> <a href="#r72c">GAMMA_CRUVE_12</a> <a href="#r730">GAMMA_CRUVE_13</a> <a href="#r734">GAMMA_CRUVE_14</a> <a href="#r738">GAMMA_CRUVE_15</a> <a href="#r73c">GAMMA_CRUVE_16</a> <a href="#r740">GAMMA_CRUVE_17</a> <a href="#r744">GAMMA_CRUVE_18</a> <a href="#r748">GAMMA_CRUVE_19</a> <a href="#r74c">GAMMA_CRUVE_20</a> <a href="#r750">GAMMA_CRUVE_21</a> <a href="#r754">GAMMA_CRUVE_22</a> <a href="#r758">GAMMA_CRUVE_23</a> <a href="#r75c">GAMMA_CRUVE_24</a> <a href="#r760">GAMMA_CRUVE_25</a> <a href="#r764">GAMMA_CRUVE_26</a> <a href="#r768">GAMMA_CRUVE_27</a> <a href="#r76c">GAMMA_CRUVE_28</a> <a href="#r770">GAMMA_CRUVE_29</a> <a href="#r774">GAMMA_CRUVE_30</a> <a href="#r778">GAMMA_CRUVE_31</a> <a href="#r77c">GAMMA_CRUVE_32</a> <a href="#r780">GAMMA_CRUVE_33</a> <a href="#r784">GAMMA_CRUVE_34</a> <a href="#r788">GAMMA_CRUVE_35</a> <a href="#r78c">GAMMA_CRUVE_36</a> <a href="#r790">GAMMA_CRUVE_37</a> <a href="#r794">GAMMA_CRUVE_38</a> <a href="#r798">GAMMA_CRUVE_39</a> <a href="#r79c">GAMMA_CRUVE_40</a> <a href="#r7a0">GAMMA_CRUVE_41</a> <a href="#r7a4">GAMMA_CRUVE_42</a> <a href="#r7a8">GAMMA_CRUVE_43</a> <a href="#r7ac">GAMMA_CRUVE_44</a> <a href="#r7b0">GAMMA_CRUVE_45</a> <a href="#r7b4">GAMMA_CRUVE_46</a> <a href="#r7b8">GAMMA_CRUVE_47</a> <a href="#r7bc">GAMMA_CRUVE_48</a> <a href="#r7c0">GAMMA_CRUVE_49</a> <a href="#r7c4">GAMMA_CRUVE_50</a> <a href="#r7c8">GAMMA_CRUVE_51</a> <a href="#r7cc">GAMMA_CRUVE_52</a> <a href="#r7d0">GAMMA_CRUVE_53</a> <a href="#r7d4">GAMMA_CRUVE_54</a> <a href="#r7d8">GAMMA_CRUVE_55</a> <a href="#r7dc">GAMMA_CRUVE_56</a> <a href="#r7e0">GAMMA_CRUVE_57</a> <a href="#r7e4">GAMMA_CRUVE_58</a> <a href="#r7e8">GAMMA_CRUVE_59</a> <a href="#r7ec">GAMMA_CRUVE_60</a> <a href="#r7f0">GAMMA_CRUVE_61</a> <a href="#r7f4">GAMMA_CRUVE_62</a> <a href="#r7f8">GAMMA_CRUVE_63</a> <a href="#r7fc">GAMMA_CRUVE_64</a></p>
+
+<section id="r700">
+  <h4>0x700 — GAMMA_CRUVE_1</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C0_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x0</td><td>[7: 0] c0_pre</td></tr><tr><td><code>DSP2_GAMMA_C1_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x5</td><td>[15: 8] c1_pre</td></tr><tr><td><code>DSP2_GAMMA_C2_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x7</td><td>[23:16] c2_pre</td></tr><tr><td><code>DSP2_GAMMA_C3_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xa</td><td>[31:24] c3_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r704">
+  <h4>0x704 — GAMMA_CRUVE_2</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C4_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xd</td><td>[7: 0] c4_pre</td></tr><tr><td><code>DSP2_GAMMA_C5_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x11</td><td>[15: 8] c5_pre</td></tr><tr><td><code>DSP2_GAMMA_C6_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x14</td><td>[23:16] c6_pre</td></tr><tr><td><code>DSP2_GAMMA_C7_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x17</td><td>[31:24] c7_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r708">
+  <h4>0x708 — GAMMA_CRUVE_3</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C8_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x1a</td><td>[7: 0] c8_pre</td></tr><tr><td><code>DSP2_GAMMA_C9_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x1e</td><td>[15: 8] c9_pre</td></tr><tr><td><code>DSP2_GAMMA_C10_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x21</td><td>[23:16] c10_pre</td></tr><tr><td><code>DSP2_GAMMA_C11_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x24</td><td>[31:24] c11_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r70c">
+  <h4>0x70C — GAMMA_CRUVE_4</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C12_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x27</td><td>[7: 0] c12_pre</td></tr><tr><td><code>DSP2_GAMMA_C13_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x2a</td><td>[15: 8] c13_pre</td></tr><tr><td><code>DSP2_GAMMA_C14_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x2d</td><td>[23:16] c14_pre</td></tr><tr><td><code>DSP2_GAMMA_C15_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x30</td><td>[31:24] c15_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r710">
+  <h4>0x710 — GAMMA_CRUVE_5</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C16_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x34</td><td>[7: 0] c16_pre</td></tr><tr><td><code>DSP2_GAMMA_C17_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x36</td><td>[15: 8] c17_pre</td></tr><tr><td><code>DSP2_GAMMA_C18_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x39</td><td>[23:16] c18_pre</td></tr><tr><td><code>DSP2_GAMMA_C19_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x3c</td><td>[31:24] c19_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r714">
+  <h4>0x714 — GAMMA_CRUVE_6</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C20_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x3f</td><td>[7: 0] c20_pre</td></tr><tr><td><code>DSP2_GAMMA_C21_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x42</td><td>[15: 8] c21_pre</td></tr><tr><td><code>DSP2_GAMMA_C22_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x45</td><td>[23:16] c22_pre</td></tr><tr><td><code>DSP2_GAMMA_C23_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x47</td><td>[31:24] c23_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r718">
+  <h4>0x718 — GAMMA_CRUVE_7</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C24_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x4a</td><td>[7: 0] c24_pre</td></tr><tr><td><code>DSP2_GAMMA_C25_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x4d</td><td>[15: 8] c25_pre</td></tr><tr><td><code>DSP2_GAMMA_C26_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x4f</td><td>[23:16] c26_pre</td></tr><tr><td><code>DSP2_GAMMA_C27_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x52</td><td>[31:24] c27_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r71c">
+  <h4>0x71C — GAMMA_CRUVE_8</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C28_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x54</td><td>[7: 0] c28_pre</td></tr><tr><td><code>DSP2_GAMMA_C29_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x57</td><td>[15: 8] c29_pre</td></tr><tr><td><code>DSP2_GAMMA_C30_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x59</td><td>[23:16] c30_pre</td></tr><tr><td><code>DSP2_GAMMA_C31_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x5b</td><td>[31:24] c31_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r720">
+  <h4>0x720 — GAMMA_CRUVE_9</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C32_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x5e</td><td>[7: 0] c32_pre</td></tr><tr><td><code>DSP2_GAMMA_C33_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x60</td><td>[15: 8] c33_pre</td></tr><tr><td><code>DSP2_GAMMA_C34_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x62</td><td>[23:16] c34_pre</td></tr><tr><td><code>DSP2_GAMMA_C35_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x64</td><td>[31:24] c35_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r724">
+  <h4>0x724 — GAMMA_CRUVE_10</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C36_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x66</td><td>[7: 0] c36_pre</td></tr><tr><td><code>DSP2_GAMMA_C37_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x68</td><td>[15: 8] c37_pre</td></tr><tr><td><code>DSP2_GAMMA_C38_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x6a</td><td>[23:16] c38_pre</td></tr><tr><td><code>DSP2_GAMMA_C39_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x6c</td><td>[31:24] c39_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r728">
+  <h4>0x728 — GAMMA_CRUVE_11</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C40_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x6e</td><td>[7: 0] c40_pre</td></tr><tr><td><code>DSP2_GAMMA_C41_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x70</td><td>[15: 8] c41_pre</td></tr><tr><td><code>DSP2_GAMMA_C42_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x72</td><td>[23:16] c42_pre</td></tr><tr><td><code>DSP2_GAMMA_C43_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x74</td><td>[31:24] c43_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r72c">
+  <h4>0x72C — GAMMA_CRUVE_12</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C44_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x76</td><td>[7: 0] c44_pre</td></tr><tr><td><code>DSP2_GAMMA_C45_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x78</td><td>[15: 8] c45_pre</td></tr><tr><td><code>DSP2_GAMMA_C46_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x7a</td><td>[23:16] c46_pre</td></tr><tr><td><code>DSP2_GAMMA_C47_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x7b</td><td>[31:24] c47_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r730">
+  <h4>0x730 — GAMMA_CRUVE_13</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C48_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x7d</td><td>[7: 0] c48_pre</td></tr><tr><td><code>DSP2_GAMMA_C49_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x7f</td><td>[15: 8] c49_pre</td></tr><tr><td><code>DSP2_GAMMA_C50_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x80</td><td>[23:16] c50_pre</td></tr><tr><td><code>DSP2_GAMMA_C51_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x82</td><td>[31:24] c51_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r734">
+  <h4>0x734 — GAMMA_CRUVE_14</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C52_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x84</td><td>[7: 0] c52_pre</td></tr><tr><td><code>DSP2_GAMMA_C53_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x85</td><td>[15: 8] c53_pre</td></tr><tr><td><code>DSP2_GAMMA_C54_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x87</td><td>[23:16] c54_pre</td></tr><tr><td><code>DSP2_GAMMA_C55_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x88</td><td>[31:24] c55_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r738">
+  <h4>0x738 — GAMMA_CRUVE_15</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C56_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x8a</td><td>[7: 0] c56_pre</td></tr><tr><td><code>DSP2_GAMMA_C57_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x8b</td><td>[15: 8] c57_pre</td></tr><tr><td><code>DSP2_GAMMA_C58_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x8d</td><td>[23:16] c58_pre</td></tr><tr><td><code>DSP2_GAMMA_C59_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x8e</td><td>[31:24] c59_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r73c">
+  <h4>0x73C — GAMMA_CRUVE_16</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C60_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x90</td><td>[7: 0] c60_pre</td></tr><tr><td><code>DSP2_GAMMA_C61_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x91</td><td>[15: 8] c61_pre</td></tr><tr><td><code>DSP2_GAMMA_C62_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x92</td><td>[23:16] c62_pre</td></tr><tr><td><code>DSP2_GAMMA_C63_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x94</td><td>[31:24] c63_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r740">
+  <h4>0x740 — GAMMA_CRUVE_17</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C64_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x95</td><td>[7: 0] c64_pre</td></tr><tr><td><code>DSP2_GAMMA_C65_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x96</td><td>[15: 8] c65_pre</td></tr><tr><td><code>DSP2_GAMMA_C66_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x98</td><td>[23:16] c66_pre</td></tr><tr><td><code>DSP2_GAMMA_C67_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x99</td><td>[31:24] c67_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r744">
+  <h4>0x744 — GAMMA_CRUVE_18</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C68_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0x9a</td><td>[7: 0] c68_pre</td></tr><tr><td><code>DSP2_GAMMA_C69_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0x9c</td><td>[15: 8] c69_pre</td></tr><tr><td><code>DSP2_GAMMA_C70_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0x9d</td><td>[23:16] c70_pre</td></tr><tr><td><code>DSP2_GAMMA_C71_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0x9e</td><td>[31:24] c71_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r748">
+  <h4>0x748 — GAMMA_CRUVE_19</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C72_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xa0</td><td>[7: 0] c72_pre</td></tr><tr><td><code>DSP2_GAMMA_C73_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xa1</td><td>[15: 8] c73_pre</td></tr><tr><td><code>DSP2_GAMMA_C74_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xa2</td><td>[23:16] c74_pre</td></tr><tr><td><code>DSP2_GAMMA_C75_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xa3</td><td>[31:24] c75_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r74c">
+  <h4>0x74C — GAMMA_CRUVE_20</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C76_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xa5</td><td>[7: 0] c76_pre</td></tr><tr><td><code>DSP2_GAMMA_C77_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xa6</td><td>[15: 8] c77_pre</td></tr><tr><td><code>DSP2_GAMMA_C78_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xa7</td><td>[23:16] c78_pre</td></tr><tr><td><code>DSP2_GAMMA_C79_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xa8</td><td>[31:24] c79_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r750">
+  <h4>0x750 — GAMMA_CRUVE_21</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C80_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xa9</td><td>[7: 0] c80_pre</td></tr><tr><td><code>DSP2_GAMMA_C81_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xab</td><td>[15: 8] c81_pre</td></tr><tr><td><code>DSP2_GAMMA_C82_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xac</td><td>[23:16] c82_pre</td></tr><tr><td><code>DSP2_GAMMA_C83_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xad</td><td>[31:24] c83_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r754">
+  <h4>0x754 — GAMMA_CRUVE_22</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C84_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xae</td><td>[7: 0] c84_pre</td></tr><tr><td><code>DSP2_GAMMA_C85_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xaf</td><td>[15: 8] c85_pre</td></tr><tr><td><code>DSP2_GAMMA_C86_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xb0</td><td>[23:16] c86_pre</td></tr><tr><td><code>DSP2_GAMMA_C87_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xb1</td><td>[31:24] c87_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r758">
+  <h4>0x758 — GAMMA_CRUVE_23</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C88_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xb3</td><td>[7: 0] c88_pre</td></tr><tr><td><code>DSP2_GAMMA_C89_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xb4</td><td>[15: 8] c89_pre</td></tr><tr><td><code>DSP2_GAMMA_C90_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xb5</td><td>[23:16] c90_pre</td></tr><tr><td><code>DSP2_GAMMA_C91_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xb6</td><td>[31:24] c91_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r75c">
+  <h4>0x75C — GAMMA_CRUVE_24</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C92_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xb7</td><td>[7: 0] c92_pre</td></tr><tr><td><code>DSP2_GAMMA_C93_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xb8</td><td>[15: 8] c93_pre</td></tr><tr><td><code>DSP2_GAMMA_C94_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xb9</td><td>[23:16] c94_pre</td></tr><tr><td><code>DSP2_GAMMA_C95_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xba</td><td>[31:24] c95_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r760">
+  <h4>0x760 — GAMMA_CRUVE_25</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C96_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xbb</td><td>[7: 0] c96_pre</td></tr><tr><td><code>DSP2_GAMMA_C97_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xbc</td><td>[15: 8] c97_pre</td></tr><tr><td><code>DSP2_GAMMA_C98_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xbd</td><td>[23:16] c98_pre</td></tr><tr><td><code>DSP2_GAMMA_C99_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xbe</td><td>[31:24] c99_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r764">
+  <h4>0x764 — GAMMA_CRUVE_26</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C100_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xbf</td><td>[7: 0] c100_pre</td></tr><tr><td><code>DSP2_GAMMA_C101_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xc0</td><td>[15: 8] c101_pre</td></tr><tr><td><code>DSP2_GAMMA_C102_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xc1</td><td>[23:16] c102_pre</td></tr><tr><td><code>DSP2_GAMMA_C103_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xc2</td><td>[31:24] c103_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r768">
+  <h4>0x768 — GAMMA_CRUVE_27</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C104_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xc3</td><td>[7: 0] c104_pre</td></tr><tr><td><code>DSP2_GAMMA_C105_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xc4</td><td>[15: 8] c105_pre</td></tr><tr><td><code>DSP2_GAMMA_C106_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xc5</td><td>[23:16] c106_pre</td></tr><tr><td><code>DSP2_GAMMA_C107_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xc6</td><td>[31:24] c107_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r76c">
+  <h4>0x76C — GAMMA_CRUVE_28</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C108_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xc7</td><td>[7: 0] c108_pre</td></tr><tr><td><code>DSP2_GAMMA_C109_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xc8</td><td>[15: 8] c109_pre</td></tr><tr><td><code>DSP2_GAMMA_C110_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xc8</td><td>[23:16] c110_pre</td></tr><tr><td><code>DSP2_GAMMA_C111_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xc9</td><td>[31:24] c111_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r770">
+  <h4>0x770 — GAMMA_CRUVE_29</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C112_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xca</td><td>[7: 0] c112_pre</td></tr><tr><td><code>DSP2_GAMMA_C113_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xcb</td><td>[15: 8] c113_pre</td></tr><tr><td><code>DSP2_GAMMA_C114_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xcc</td><td>[23:16] c114_pre</td></tr><tr><td><code>DSP2_GAMMA_C115_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xcd</td><td>[31:24] c115_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r774">
+  <h4>0x774 — GAMMA_CRUVE_30</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C116_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xcd</td><td>[7: 0] c116_pre</td></tr><tr><td><code>DSP2_GAMMA_C117_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xce</td><td>[15: 8] c117_pre</td></tr><tr><td><code>DSP2_GAMMA_C118_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xcf</td><td>[23:16] c118_pre</td></tr><tr><td><code>DSP2_GAMMA_C119_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xd0</td><td>[31:24] c119_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r778">
+  <h4>0x778 — GAMMA_CRUVE_31</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C120_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xd1</td><td>[7: 0] c120_pre</td></tr><tr><td><code>DSP2_GAMMA_C121_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xd1</td><td>[15: 8] c121_pre</td></tr><tr><td><code>DSP2_GAMMA_C122_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xd2</td><td>[23:16] c122_pre</td></tr><tr><td><code>DSP2_GAMMA_C123_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xd3</td><td>[31:24] c123_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r77c">
+  <h4>0x77C — GAMMA_CRUVE_32</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C124_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xd4</td><td>[7: 0] c124_pre</td></tr><tr><td><code>DSP2_GAMMA_C125_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xd4</td><td>[15: 8] c125_pre</td></tr><tr><td><code>DSP2_GAMMA_C126_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xd5</td><td>[23:16] c126_pre</td></tr><tr><td><code>DSP2_GAMMA_C127_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xd6</td><td>[31:24] c127_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r780">
+  <h4>0x780 — GAMMA_CRUVE_33</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C128_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xd6</td><td>[7: 0] c128_pre</td></tr><tr><td><code>DSP2_GAMMA_C129_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xd7</td><td>[15: 8] c129_pre</td></tr><tr><td><code>DSP2_GAMMA_C130_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xd8</td><td>[23:16] c130_pre</td></tr><tr><td><code>DSP2_GAMMA_C131_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xd8</td><td>[31:24] c131_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r784">
+  <h4>0x784 — GAMMA_CRUVE_34</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C132_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xd9</td><td>[7: 0] c132_pre</td></tr><tr><td><code>DSP2_GAMMA_C133_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xda</td><td>[15: 8] c133_pre</td></tr><tr><td><code>DSP2_GAMMA_C134_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xda</td><td>[23:16] c134_pre</td></tr><tr><td><code>DSP2_GAMMA_C135_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xdb</td><td>[31:24] c135_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r788">
+  <h4>0x788 — GAMMA_CRUVE_35</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C136_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xdb</td><td>[7: 0] c136_pre</td></tr><tr><td><code>DSP2_GAMMA_C137_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xdc</td><td>[15: 8] c137_pre</td></tr><tr><td><code>DSP2_GAMMA_C138_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xdd</td><td>[23:16] c138_pre</td></tr><tr><td><code>DSP2_GAMMA_C139_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xdd</td><td>[31:24] c139_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r78c">
+  <h4>0x78C — GAMMA_CRUVE_36</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C140_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xde</td><td>[7: 0] c140_pre</td></tr><tr><td><code>DSP2_GAMMA_C141_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xde</td><td>[15: 8] c141_pre</td></tr><tr><td><code>DSP2_GAMMA_C142_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xdf</td><td>[23:16] c142_pre</td></tr><tr><td><code>DSP2_GAMMA_C143_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xdf</td><td>[31:24] c143_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r790">
+  <h4>0x790 — GAMMA_CRUVE_37</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C144_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xe0</td><td>[7: 0] c144_pre</td></tr><tr><td><code>DSP2_GAMMA_C145_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xe1</td><td>[15: 8] c145_pre</td></tr><tr><td><code>DSP2_GAMMA_C146_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xe1</td><td>[23:16] c146_pre</td></tr><tr><td><code>DSP2_GAMMA_C147_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xe2</td><td>[31:24] c147_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r794">
+  <h4>0x794 — GAMMA_CRUVE_38</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C148_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xe2</td><td>[7: 0] c148_pre</td></tr><tr><td><code>DSP2_GAMMA_C149_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xe3</td><td>[15: 8] c149_pre</td></tr><tr><td><code>DSP2_GAMMA_C150_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xe3</td><td>[23:16] c150_pre</td></tr><tr><td><code>DSP2_GAMMA_C151_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xe4</td><td>[31:24] c151_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r798">
+  <h4>0x798 — GAMMA_CRUVE_39</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C152_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xe4</td><td>[7: 0] c152_pre</td></tr><tr><td><code>DSP2_GAMMA_C153_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xe5</td><td>[15: 8] c153_pre</td></tr><tr><td><code>DSP2_GAMMA_C154_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xe5</td><td>[23:16] c154_pre</td></tr><tr><td><code>DSP2_GAMMA_C155_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xe5</td><td>[31:24] c155_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r79c">
+  <h4>0x79C — GAMMA_CRUVE_40</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C156_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xe6</td><td>[7: 0] c156_pre</td></tr><tr><td><code>DSP2_GAMMA_C157_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xe6</td><td>[15: 8] c157_pre</td></tr><tr><td><code>DSP2_GAMMA_C158_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xe7</td><td>[23:16] c158_pre</td></tr><tr><td><code>DSP2_GAMMA_C159_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xe7</td><td>[31:24] c159_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7a0">
+  <h4>0x7A0 — GAMMA_CRUVE_41</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C160_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xe8</td><td>[7: 0] c160_pre</td></tr><tr><td><code>DSP2_GAMMA_C161_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xe8</td><td>[15: 8] c161_pre</td></tr><tr><td><code>DSP2_GAMMA_C162_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xe9</td><td>[23:16] c162_pre</td></tr><tr><td><code>DSP2_GAMMA_C163_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xe9</td><td>[31:24] c163_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7a4">
+  <h4>0x7A4 — GAMMA_CRUVE_42</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C164_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xe9</td><td>[7: 0] c164_pre</td></tr><tr><td><code>DSP2_GAMMA_C165_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xea</td><td>[15: 8] c165_pre</td></tr><tr><td><code>DSP2_GAMMA_C166_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xea</td><td>[23:16] c166_pre</td></tr><tr><td><code>DSP2_GAMMA_C167_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xeb</td><td>[31:24] c167_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7a8">
+  <h4>0x7A8 — GAMMA_CRUVE_43</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C168_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xeb</td><td>[7: 0] c168_pre</td></tr><tr><td><code>DSP2_GAMMA_C169_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xeb</td><td>[15: 8] c169_pre</td></tr><tr><td><code>DSP2_GAMMA_C170_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xec</td><td>[23:16] c170_pre</td></tr><tr><td><code>DSP2_GAMMA_C171_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xec</td><td>[31:24] c171_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7ac">
+  <h4>0x7AC — GAMMA_CRUVE_44</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C172_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xec</td><td>[7: 0] c172_pre</td></tr><tr><td><code>DSP2_GAMMA_C173_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xed</td><td>[15: 8] c173_pre</td></tr><tr><td><code>DSP2_GAMMA_C174_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xed</td><td>[23:16] c174_pre</td></tr><tr><td><code>DSP2_GAMMA_C175_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xed</td><td>[31:24] c175_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7b0">
+  <h4>0x7B0 — GAMMA_CRUVE_45</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C176_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xee</td><td>[7: 0] c176_pre</td></tr><tr><td><code>DSP2_GAMMA_C177_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xee</td><td>[15: 8] c177_pre</td></tr><tr><td><code>DSP2_GAMMA_C178_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xee</td><td>[23:16] c178_pre</td></tr><tr><td><code>DSP2_GAMMA_C179_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xef</td><td>[31:24] c179_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7b4">
+  <h4>0x7B4 — GAMMA_CRUVE_46</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C180_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xef</td><td>[7: 0] c180_pre</td></tr><tr><td><code>DSP2_GAMMA_C181_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xef</td><td>[15: 8] c181_pre</td></tr><tr><td><code>DSP2_GAMMA_C182_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xf0</td><td>[23:16] c182_pre</td></tr><tr><td><code>DSP2_GAMMA_C183_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf0</td><td>[31:24] c183_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7b8">
+  <h4>0x7B8 — GAMMA_CRUVE_47</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C184_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xf0</td><td>[7: 0] c184_pre</td></tr><tr><td><code>DSP2_GAMMA_C185_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xf1</td><td>[15: 8] c185_pre</td></tr><tr><td><code>DSP2_GAMMA_C186_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xf1</td><td>[23:16] c186_pre</td></tr><tr><td><code>DSP2_GAMMA_C187_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf1</td><td>[31:24] c187_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7bc">
+  <h4>0x7BC — GAMMA_CRUVE_48</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C188_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xf2</td><td>[7: 0] c188_pre</td></tr><tr><td><code>DSP2_GAMMA_C189_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xf2</td><td>[15: 8] c189_pre</td></tr><tr><td><code>DSP2_GAMMA_C190_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xf2</td><td>[23:16] c190_pre</td></tr><tr><td><code>DSP2_GAMMA_C191_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf2</td><td>[31:24] c191_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7c0">
+  <h4>0x7C0 — GAMMA_CRUVE_49</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C192_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xf3</td><td>[7: 0] c192_pre</td></tr><tr><td><code>DSP2_GAMMA_C193_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xf3</td><td>[15: 8] c193_pre</td></tr><tr><td><code>DSP2_GAMMA_C194_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xf3</td><td>[23:16] c194_pre</td></tr><tr><td><code>DSP2_GAMMA_C195_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf3</td><td>[31:24] c195_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7c4">
+  <h4>0x7C4 — GAMMA_CRUVE_50</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C196_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xf4</td><td>[7: 0] c196_pre</td></tr><tr><td><code>DSP2_GAMMA_C197_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xf4</td><td>[15: 8] c197_pre</td></tr><tr><td><code>DSP2_GAMMA_C198_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xf4</td><td>[23:16] c198_pre</td></tr><tr><td><code>DSP2_GAMMA_C199_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf4</td><td>[31:24] c199_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7c8">
+  <h4>0x7C8 — GAMMA_CRUVE_51</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C200_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xf5</td><td>[7: 0] c200_pre</td></tr><tr><td><code>DSP2_GAMMA_C201_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xf5</td><td>[15: 8] c201_pre</td></tr><tr><td><code>DSP2_GAMMA_C202_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xf5</td><td>[23:16] c202_pre</td></tr><tr><td><code>DSP2_GAMMA_C203_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf5</td><td>[31:24] c203_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7cc">
+  <h4>0x7CC — GAMMA_CRUVE_52</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C204_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xf6</td><td>[7: 0] c204_pre</td></tr><tr><td><code>DSP2_GAMMA_C205_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xf6</td><td>[15: 8] c205_pre</td></tr><tr><td><code>DSP2_GAMMA_C206_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xf6</td><td>[23:16] c206_pre</td></tr><tr><td><code>DSP2_GAMMA_C207_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf6</td><td>[31:24] c207_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7d0">
+  <h4>0x7D0 — GAMMA_CRUVE_53</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C208_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xf7</td><td>[7: 0] c208_pre</td></tr><tr><td><code>DSP2_GAMMA_C209_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xf7</td><td>[15: 8] c209_pre</td></tr><tr><td><code>DSP2_GAMMA_C210_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xf7</td><td>[23:16] c210_pre</td></tr><tr><td><code>DSP2_GAMMA_C211_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf7</td><td>[31:24] c211_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7d4">
+  <h4>0x7D4 — GAMMA_CRUVE_54</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C212_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xf7</td><td>[7: 0] c212_pre</td></tr><tr><td><code>DSP2_GAMMA_C213_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xf8</td><td>[15: 8] c213_pre</td></tr><tr><td><code>DSP2_GAMMA_C214_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xf8</td><td>[23:16] c214_pre</td></tr><tr><td><code>DSP2_GAMMA_C215_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf8</td><td>[31:24] c215_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7d8">
+  <h4>0x7D8 — GAMMA_CRUVE_55</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C216_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xf8</td><td>[7: 0] c216_pre</td></tr><tr><td><code>DSP2_GAMMA_C217_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xf8</td><td>[15: 8] c217_pre</td></tr><tr><td><code>DSP2_GAMMA_C218_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xf9</td><td>[23:16] c218_pre</td></tr><tr><td><code>DSP2_GAMMA_C219_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xf9</td><td>[31:24] c219_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7dc">
+  <h4>0x7DC — GAMMA_CRUVE_56</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C220_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xf9</td><td>[7: 0] c220_pre</td></tr><tr><td><code>DSP2_GAMMA_C221_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xf9</td><td>[15: 8] c221_pre</td></tr><tr><td><code>DSP2_GAMMA_C222_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xf9</td><td>[23:16] c222_pre</td></tr><tr><td><code>DSP2_GAMMA_C223_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xfa</td><td>[31:24] c223_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7e0">
+  <h4>0x7E0 — GAMMA_CRUVE_57</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C224_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xfa</td><td>[7: 0] c224_pre</td></tr><tr><td><code>DSP2_GAMMA_C225_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xfa</td><td>[15: 8] c225_pre</td></tr><tr><td><code>DSP2_GAMMA_C226_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xfa</td><td>[23:16] c226_pre</td></tr><tr><td><code>DSP2_GAMMA_C227_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xfa</td><td>[31:24] c227_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7e4">
+  <h4>0x7E4 — GAMMA_CRUVE_58</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C228_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xfb</td><td>[7: 0] c228_pre</td></tr><tr><td><code>DSP2_GAMMA_C229_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xfb</td><td>[15: 8] c229_pre</td></tr><tr><td><code>DSP2_GAMMA_C230_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xfb</td><td>[23:16] c230_pre</td></tr><tr><td><code>DSP2_GAMMA_C231_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xfb</td><td>[31:24] c231_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7e8">
+  <h4>0x7E8 — GAMMA_CRUVE_59</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C232_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xfb</td><td>[7: 0] c232_pre</td></tr><tr><td><code>DSP2_GAMMA_C233_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xfb</td><td>[15: 8] c233_pre</td></tr><tr><td><code>DSP2_GAMMA_C234_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xfc</td><td>[23:16] c234_pre</td></tr><tr><td><code>DSP2_GAMMA_C235_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xfc</td><td>[31:24] c235_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7ec">
+  <h4>0x7EC — GAMMA_CRUVE_60</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C236_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xfc</td><td>[7: 0] c236_pre</td></tr><tr><td><code>DSP2_GAMMA_C237_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xfc</td><td>[15: 8] c237_pre</td></tr><tr><td><code>DSP2_GAMMA_C238_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xfc</td><td>[23:16] c238_pre</td></tr><tr><td><code>DSP2_GAMMA_C239_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xfc</td><td>[31:24] c239_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7f0">
+  <h4>0x7F0 — GAMMA_CRUVE_61</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C240_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xfd</td><td>[7: 0] c240_pre</td></tr><tr><td><code>DSP2_GAMMA_C241_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xfd</td><td>[15: 8] c241_pre</td></tr><tr><td><code>DSP2_GAMMA_C242_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xfd</td><td>[23:16] c242_pre</td></tr><tr><td><code>DSP2_GAMMA_C243_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xfd</td><td>[31:24] c243_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7f4">
+  <h4>0x7F4 — GAMMA_CRUVE_62</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C244_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xfd</td><td>[7: 0] c244_pre</td></tr><tr><td><code>DSP2_GAMMA_C245_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xfd</td><td>[15: 8] c245_pre</td></tr><tr><td><code>DSP2_GAMMA_C246_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xfe</td><td>[23:16] c246_pre</td></tr><tr><td><code>DSP2_GAMMA_C247_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xfe</td><td>[31:24] c247_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7f8">
+  <h4>0x7F8 — GAMMA_CRUVE_63</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C248_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xfe</td><td>[7: 0] c248_pre</td></tr><tr><td><code>DSP2_GAMMA_C249_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xfe</td><td>[15: 8] c249_pre</td></tr><tr><td><code>DSP2_GAMMA_C250_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xfe</td><td>[23:16] c250_pre</td></tr><tr><td><code>DSP2_GAMMA_C251_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xfe</td><td>[31:24] c251_pre</td></tr></tbody>
+  </table>
+</section>
+
+<section id="r7fc">
+  <h4>0x7FC — GAMMA_CRUVE_64</h4>
+  <table class="reg">
+    <thead><tr><th>字段</th><th>位</th><th>宽度</th><th>访问</th><th>复位</th><th>说明</th></tr></thead>
+    <tbody><tr><td><code>DSP2_GAMMA_C252_PRE</code></td><td>7:0</td><td>8</td><td>r/w</td><td>0xff</td><td>[7: 0] c252_pre</td></tr><tr><td><code>DSP2_GAMMA_C253_PRE</code></td><td>15:8</td><td>8</td><td>r/w</td><td>0xff</td><td>[15: 8] c253_pre</td></tr><tr><td><code>DSP2_GAMMA_C254_PRE</code></td><td>23:16</td><td>8</td><td>r/w</td><td>0xff</td><td>[23:16] c254_pre</td></tr><tr><td><code>DSP2_GAMMA_C255_PRE</code></td><td>31:24</td><td>8</td><td>r/w</td><td>0xff</td><td>[31:24] c255_pre</td></tr></tbody>
+  </table>
+</section>
+
+
+<div class="footer">源：<code>dsp2_gamma_reg.h</code> · 生成脚本 tools/gen_reg_docs.py</div>
+</main></div></body></html>

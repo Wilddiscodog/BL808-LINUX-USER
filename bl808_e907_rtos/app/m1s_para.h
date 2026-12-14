@@ -17,7 +17,7 @@
 
 #define M1S_OTA_PSRAM_BASE     (0x53200000U)
 #define M1S_OTA_PSRAM_SIZE     (12U * 1024U * 1024U)
-#define M1S_OTA_FLASH_MEDIA    (0x001C0000U)
+#define M1S_OTA_FLASH_MEDIA    (0x00230000U)
 
 typedef enum {
     M1S_OTA_STATE_IDLE        = 0,

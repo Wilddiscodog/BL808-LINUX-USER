@@ -1,4 +1,5 @@
 #include "ui_app.h"
+#include "ui_isp.h"
 #include "wifi_mgr.h"
 #include "hal_linux.h"
 #include "m1s_xram_ctl.h"
@@ -26,12 +27,14 @@ static lv_obj_t *g_panel_wifi = NULL;
 static lv_obj_t *g_panel_disp = NULL;
 static lv_obj_t *g_panel_ota = NULL;
 static lv_obj_t *g_panel_stream = NULL;
+static lv_obj_t *g_panel_isp = NULL;
 static lv_obj_t *g_panel_about = NULL;
 
 static lv_obj_t *g_nav_wifi_btn = NULL;
 static lv_obj_t *g_nav_disp_btn = NULL;
 static lv_obj_t *g_nav_ota_btn = NULL;
 static lv_obj_t *g_nav_stream_btn = NULL;
+static lv_obj_t *g_nav_isp_btn = NULL;
 static lv_obj_t *g_nav_about_btn = NULL;
 
 /* Stream panel widgets */
@@ -631,7 +634,6 @@ static void forget_btn_cb(lv_event_t *e)
 }
 
 #define STREAM_MJPEG_PID   "/tmp/m1s_mjpeg.pid"
-#define STREAM_RTSP_PID    "/tmp/m1s_rtsp.pid"
 #define STREAM_PENDING_MS  4000
 
 /* One switchable stream service = one m1s_screen_stream process */
@@ -644,7 +646,7 @@ typedef struct {
 } stream_svc_t;
 
 static stream_svc_t g_svc_mjpeg = { "-h 8081 -r 0",  STREAM_MJPEG_PID, NULL, false, 0 };
-static stream_svc_t g_svc_rtsp  = { "-h 0 -r 8554", STREAM_RTSP_PID,  NULL, false, 0 };
+/* Desktop RTSP removed: camera RTSP is m1s_cam_stream; screen keeps HTTP MJPEG only. */
 
 static pid_t stream_read_pid(const char *path)
 {
@@ -710,22 +712,19 @@ static void sync_stream_status(const wifi_status_t *wst)
         return;
 
     bool m = stream_is_running(STREAM_MJPEG_PID);
-    bool r = stream_is_running(STREAM_RTSP_PID);
 
     stream_sync_switch(&g_svc_mjpeg, m);
-    stream_sync_switch(&g_svc_rtsp, r);
 
-    lv_label_set_text_fmt(g_stream_status_lbl, "MJPEG: %s      RTSP H.264: %s",
-                          m ? "RUNNING" : "STOPPED", r ? "RUNNING" : "STOPPED");
+    lv_label_set_text_fmt(g_stream_status_lbl, "MJPEG: %s",
+                          m ? "RUNNING" : "STOPPED");
     lv_obj_set_style_text_color(g_stream_status_lbl,
-                                (m || r) ? lv_color_hex(0x22C55E) : lv_color_hex(0x94A3B8), 0);
+                                m ? lv_color_hex(0x22C55E) : lv_color_hex(0x94A3B8), 0);
 
     if (g_stream_url_lbl && wst) {
         const char *ip = (wst->state == WIFI_STATE_CONNECTED && wst->ip_addr[0])
                              ? wst->ip_addr : "<device-ip>";
         lv_label_set_text_fmt(g_stream_url_lbl,
-                              "HTTP / MJPEG:  http://%s:8081/\n"
-                              "RTSP / H.264:  rtsp://%s:8554/screen", ip, ip);
+                              "HTTP / MJPEG:  http://%s:8081/stream", ip);
     }
 }
 
@@ -751,12 +750,16 @@ static void select_tab(int tab)
     lv_obj_add_flag(g_panel_disp, LV_OBJ_FLAG_HIDDEN);
     lv_obj_add_flag(g_panel_ota, LV_OBJ_FLAG_HIDDEN);
     lv_obj_add_flag(g_panel_stream, LV_OBJ_FLAG_HIDDEN);
+    if (g_panel_isp)
+        lv_obj_add_flag(g_panel_isp, LV_OBJ_FLAG_HIDDEN);
     lv_obj_add_flag(g_panel_about, LV_OBJ_FLAG_HIDDEN);
 
     lv_obj_set_style_bg_color(g_nav_wifi_btn, lv_color_hex(0x334155), 0);
     lv_obj_set_style_bg_color(g_nav_disp_btn, lv_color_hex(0x334155), 0);
     lv_obj_set_style_bg_color(g_nav_ota_btn, lv_color_hex(0x334155), 0);
     lv_obj_set_style_bg_color(g_nav_stream_btn, lv_color_hex(0x334155), 0);
+    if (g_nav_isp_btn)
+        lv_obj_set_style_bg_color(g_nav_isp_btn, lv_color_hex(0x334155), 0);
     lv_obj_set_style_bg_color(g_nav_about_btn, lv_color_hex(0x334155), 0);
 
     if (tab == 0) {
@@ -775,6 +778,12 @@ static void select_tab(int tab)
         wifi_status_t st;
         wifi_mgr_get_status(&st);
         sync_stream_status(&st);
+    } else if (tab == 4) {
+        if (g_panel_isp)
+            lv_obj_clear_flag(g_panel_isp, LV_OBJ_FLAG_HIDDEN);
+        if (g_nav_isp_btn)
+            lv_obj_set_style_bg_color(g_nav_isp_btn, lv_color_hex(0x2563EB), 0);
+        ui_isp_refresh();
     } else {
         lv_obj_clear_flag(g_panel_about, LV_OBJ_FLAG_HIDDEN);
         lv_obj_set_style_bg_color(g_nav_about_btn, lv_color_hex(0x2563EB), 0);
@@ -785,7 +794,8 @@ static void nav_wifi_cb(lv_event_t *e)   { (void)e; select_tab(0); }
 static void nav_disp_cb(lv_event_t *e)   { (void)e; select_tab(1); }
 static void nav_ota_cb(lv_event_t *e)    { (void)e; select_tab(2); }
 static void nav_stream_cb(lv_event_t *e) { (void)e; select_tab(3); }
-static void nav_about_cb(lv_event_t *e)  { (void)e; select_tab(4); }
+static void nav_isp_cb(lv_event_t *e)    { (void)e; select_tab(4); }
+static void nav_about_cb(lv_event_t *e)  { (void)e; select_tab(5); }
 
 void ui_settings_sync_wifi(void)
 {
@@ -922,6 +932,14 @@ lv_obj_t *ui_settings_create(lv_obj_t *parent)
     lv_obj_t *lstream = lv_label_create(g_nav_stream_btn);
     lv_label_set_text(lstream, LV_SYMBOL_VIDEO "  Stream");
     lv_obj_align(lstream, LV_ALIGN_LEFT_MID, 6, 0);
+
+    g_nav_isp_btn = lv_btn_create(sidebar);
+    lv_obj_set_size(g_nav_isp_btn, LV_PCT(100), 46);
+    lv_obj_set_style_bg_color(g_nav_isp_btn, lv_color_hex(0x334155), 0);
+    lv_obj_add_event_cb(g_nav_isp_btn, nav_isp_cb, LV_EVENT_CLICKED, NULL);
+    lv_obj_t *lisp = lv_label_create(g_nav_isp_btn);
+    lv_label_set_text(lisp, LV_SYMBOL_IMAGE "  ISP");
+    lv_obj_align(lisp, LV_ALIGN_LEFT_MID, 6, 0);
 
     g_nav_about_btn = lv_btn_create(sidebar);
     lv_obj_set_size(g_nav_about_btn, LV_PCT(100), 46);
@@ -1297,7 +1315,7 @@ lv_obj_t *ui_settings_create(lv_obj_t *parent)
     g_ota_status_lbl = lv_label_create(g_panel_ota);
     lv_obj_set_width(g_ota_status_lbl, LV_PCT(100));
     lv_label_set_long_mode(g_ota_status_lbl, LV_LABEL_LONG_WRAP);
-    lv_label_set_text(g_ota_status_lbl, "Ready. Target: Flash 0x1C0000 (12 MB PSRAM staging @ 0x53200000).");
+    lv_label_set_text(g_ota_status_lbl, "Ready. Target: Flash 0x230000 (12 MB PSRAM staging @ 0x53200000).");
     lv_obj_set_style_text_font(g_ota_status_lbl, &lv_font_montserrat_14, 0);
     lv_obj_set_style_text_color(g_ota_status_lbl, lv_color_hex(0xE2E8F0), 0);
     lv_obj_align(g_ota_status_lbl, LV_ALIGN_TOP_LEFT, 0, 314);
@@ -1318,7 +1336,7 @@ lv_obj_t *ui_settings_create(lv_obj_t *parent)
     lv_obj_align(st_title, LV_ALIGN_TOP_LEFT, 0, 0);
 
     lv_obj_t *card_st = lv_obj_create(g_panel_stream);
-    lv_obj_set_size(card_st, LV_PCT(100), 230);
+    lv_obj_set_size(card_st, LV_PCT(100), 180);
     lv_obj_align(card_st, LV_ALIGN_TOP_MID, 0, 40);
     lv_obj_set_style_bg_color(card_st, lv_color_hex(0x1E293B), 0);
     lv_obj_set_style_border_width(card_st, 0, 0);
@@ -1326,15 +1344,14 @@ lv_obj_t *ui_settings_create(lv_obj_t *parent)
     lv_obj_set_style_pad_all(card_st, 16, 0);
 
     g_stream_status_lbl = lv_label_create(card_st);
-    lv_label_set_text(g_stream_status_lbl, "MJPEG: STOPPED      RTSP H.264: STOPPED");
+    lv_label_set_text(g_stream_status_lbl, "MJPEG: STOPPED");
     lv_obj_set_style_text_font(g_stream_status_lbl, &lv_font_montserrat_16, 0);
     lv_obj_set_style_text_color(g_stream_status_lbl, lv_color_hex(0x94A3B8), 0);
     lv_obj_align(g_stream_status_lbl, LV_ALIGN_TOP_LEFT, 0, 0);
 
     g_stream_url_lbl = lv_label_create(card_st);
     lv_label_set_text(g_stream_url_lbl,
-                      "HTTP / MJPEG:  http://<device-ip>:8081/\n"
-                      "RTSP / H.264:  rtsp://<device-ip>:8554/screen");
+                      "HTTP / MJPEG:  http://<device-ip>:8081/stream");
     lv_obj_set_style_text_font(g_stream_url_lbl, &lv_font_montserrat_14, 0);
     lv_obj_set_style_text_color(g_stream_url_lbl, lv_color_hex(0x93C5FD), 0);
     lv_obj_set_style_text_line_space(g_stream_url_lbl, 6, 0);
@@ -1352,26 +1369,17 @@ lv_obj_t *ui_settings_create(lv_obj_t *parent)
     lv_obj_set_style_bg_color(g_svc_mjpeg.sw, lv_color_hex(0x2563EB), LV_PART_INDICATOR | LV_STATE_CHECKED);
     lv_obj_add_event_cb(g_svc_mjpeg.sw, stream_switch_cb, LV_EVENT_VALUE_CHANGED, &g_svc_mjpeg);
 
-    /* Row 2: RTSP H.264 switch */
-    lv_obj_t *lbl_rt = lv_label_create(card_st);
-    lv_label_set_text(lbl_rt, "RTSP H.264  (VLC / ffplay)");
-    lv_obj_set_style_text_font(lbl_rt, &lv_font_montserrat_16, 0);
-    lv_obj_set_style_text_color(lbl_rt, lv_color_hex(0xE2E8F0), 0);
-    lv_obj_align(lbl_rt, LV_ALIGN_TOP_LEFT, 0, 148);
+    /* Desktop RTSP removed — use m1s_cam_stream for camera H.264 RTSP. */
+    lv_obj_t *hint_cam = lv_label_create(card_st);
+    lv_label_set_text(hint_cam, "Camera RTSP: m1s_cam_stream  (rtsp://ip:8554/cam)");
+    lv_obj_set_style_text_font(hint_cam, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(hint_cam, lv_color_hex(0x64748B), 0);
+    lv_obj_align(hint_cam, LV_ALIGN_TOP_LEFT, 0, 148);
 
-    g_svc_rtsp.sw = lv_switch_create(card_st);
-    lv_obj_align(g_svc_rtsp.sw, LV_ALIGN_TOP_RIGHT, 0, 142);
-    lv_obj_set_style_bg_color(g_svc_rtsp.sw, lv_color_hex(0x2563EB), LV_PART_INDICATOR | LV_STATE_CHECKED);
-    lv_obj_add_event_cb(g_svc_rtsp.sw, stream_switch_cb, LV_EVENT_VALUE_CHANGED, &g_svc_rtsp);
+    /* ================= Panel 5: ISP / Picture ================= */
+    g_panel_isp = ui_isp_create_panel(page);
 
-    /* Player hint: VLC buffers 1 s by default, which is most of the RTSP lag */
-    lv_obj_t *hint_rt = lv_label_create(card_st);
-    lv_label_set_text(hint_rt, "VLC: Preferences > Input/Codecs > Network caching = 200 ms");
-    lv_obj_set_style_text_font(hint_rt, &lv_font_montserrat_14, 0);
-    lv_obj_set_style_text_color(hint_rt, lv_color_hex(0x64748B), 0);
-    lv_obj_align(hint_rt, LV_ALIGN_TOP_LEFT, 0, 190);
-
-    /* ================= Panel 5: About ================= */
+    /* ================= Panel 6: About ================= */
     g_panel_about = lv_obj_create(page);
     lv_obj_remove_style_all(g_panel_about);
     lv_obj_set_pos(g_panel_about, 180, 0);
@@ -1387,9 +1395,9 @@ lv_obj_t *ui_settings_create(lv_obj_t *parent)
     lv_obj_t *ab_body = lv_label_create(g_panel_about);
     lv_label_set_text(ab_body,
         "Board: Sipeed M1s (BL808)\n"
-        "CPU: T-Head C906 @ 400MHz (RV64) + E907 (M0 Wi-Fi/OTA)\n"
+        "CPU: T-Head C906 @ 480MHz (RV64) + E907 (M0 Wi-Fi/OTA)\n"
         "Memory: 49MB Linux + 1MB OpenSBI + 12MB OTA + 2MB E907\n"
-        "Flash: 16MB (FW 0x10000, media 0x120000, para 0xFF0000)\n"
+        "Flash: 16MB (FW 0x10000/1MB A/B, media 0x230000, para 0xFF0000)\n"
         "Display: 800x480 RGB565 DPI (/dev/fb0) + GT911 Touch\n"
         "Wi-Fi: E907 auto-connect (para) + blwnet_xram (bleth0)\n"
         "OTA: PSRAM 12MB staging + E907 Flasher + Power-loss Rescue");

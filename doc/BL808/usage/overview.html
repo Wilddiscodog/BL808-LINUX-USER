@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>芯片与系统概述 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <h1>BL808 外设文档</h1>
+  <div class="sub">Sipeed M1s / BL808</div>
+  <nav>
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a class="active" href="overview.html">芯片与系统</a>
+    <a href="m1s_peripherals.html">M1s 外设使用</a>
+    <a href="../registers/index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方参考手册 (RM)</a>
+  </nav>
+</aside>
+<main class="main">
+<h2>BL808 / M1s 系统概述</h2>
+<div class="meta">
+  BL808：三核（E907 M0 + E902 LP + C906 D0）。M1s Dock 上 Linux 跑在 <strong>C906</strong>，Wi‑Fi/BT/OTA 跑在 <strong>E907</strong>，共享 <strong>64MB UHS PSRAM</strong> 与 16MB Flash。
+</div>
+<div class="cards">
+  <div class="card"><strong>C906 @ 480MHz</strong><span>CPUPLL 480 + DCDC11 1.20V（mm_clk_config）</span></div>
+  <div class="card"><strong>E907</strong><span>Wi‑Fi / BT / OTA / 启动 C906</span></div>
+  <div class="card"><strong>PSRAM</strong><span>UHS x16 2000Mbps，峰值约 4GB/s</span></div>
+  <div class="card"><strong>Flash 16MB</strong><span>FW A/B 1MB + media @0x230000</span></div>
+</div>
+<h3>地址空间要点</h3>
+<table class="reg">
+<thead><tr><th>区域</th><th>地址</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>MCU 外设</td><td>0x2000_0000</td><td>GLB / UART0 / DMA0 / PDS / HBN / USB / SDH…</td></tr>
+<tr><td>MM 外设</td><td>0x3000_0000</td><td>UART3 / I2C / ISP / CSI / DPI / PSRAM_UHS…</td></tr>
+<tr><td>UHS PSRAM</td><td>0x5000_0000</td><td>64MB；Linux 可用约 49MB</td></tr>
+<tr><td>Flash XIP</td><td>0x5800_0000</td><td>XIP 映射</td></tr>
+</tbody>
+</table>
+<h3>时钟与核压（本工程）</h3>
+<ul>
+  <li>E907 <code>mm_clk_config()</code>：先写 <code>AON_DCDC_TOP_0</code> 将 DCDC11 设为 <strong>1.20V</strong>，再配置 <code>cpuPllCfg_480M</code>。</li>
+  <li>MMU 侧 UART/I2C 时钟选 XTAL；BCLK 选 MUXPLL 160M。</li>
+  <li>详细位域见 <a href="../registers/aon.html">AON</a>、<a href="../registers/mm_glb.html">MM_GLB</a>、<a href="../registers/cci.html">CCI</a>。</li>
+</ul>
+<h3>文档结构</h3>
+<ul>
+  <li><a href="m1s_peripherals.html">M1s 外设使用情况</a> — 本工程实际启用路径</li>
+  <li><a href="../registers/index.html">完整寄存器位域表</a> — 由全部 <code>*_reg.h</code> 生成</li>
+  <li><a href="../rm/index.html">官方 BL808 参考手册 HTML</a> — 外设原理与寄存器描述正文</li>
+</ul>
+<div class="footer">doc/BL808 · M1s Linux SDK</div>
+</main>
+</div>
+</body>
+</html>
