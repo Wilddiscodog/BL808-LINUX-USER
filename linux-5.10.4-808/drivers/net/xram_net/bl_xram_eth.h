@@ -8,6 +8,7 @@
 #include <linux/netdevice.h>
 #include "config.h"
 #include "wifi.h"
+#include "bl_net_psram.h"
 
 #define BUSY_DROP_PKT
 
@@ -65,6 +66,8 @@ struct bl_xram_txrx_desc {
     struct sk_buff *cur_skb;
     size_t processed;
     size_t left;
+    bool have_hdr;
+    u8 pending_hdr[16]; /* xram_net_data_hdr_t */
 };
 
 #define BL_XRAM_DBG_STATS_TX 0
@@ -83,6 +86,8 @@ struct bl_eth_device {
     struct ipc_regs __iomem *ipc0_regs;
     struct ipc_regs __iomem *ipc2_regs;
     uint8_t __iomem *xram;
+    uint8_t __iomem *psram_pool;
+    struct bl_net_psram_meta __iomem *psram_meta;
     unsigned int irq;
     bool irq_requested;
     u8 net_ring_events;
@@ -174,7 +179,9 @@ typedef struct xram_net_data_hdr {
 #define XRAM_NET_DATA_FLAG_FRAG     (0x1 << 0)
 #define XRAM_NET_DATA_FLAG_AP_FRAME (0x1 << 1)
 #define XRAM_NET_DATA_FLAG_SNIFFER_FRAME (0x1 << 2)
+#define XRAM_NET_DATA_FLAG_PSRAM    (0x1 << 3)
 #define XRAM_NET_DATA_IS_FRAG(flag) ((flag & XRAM_NET_DATA_FLAG_FRAG) == XRAM_NET_DATA_FLAG_FRAG)
+#define XRAM_NET_DATA_IS_PSRAM(flag) (((flag) & XRAM_NET_DATA_FLAG_PSRAM) == XRAM_NET_DATA_FLAG_PSRAM)
 
 #define BL_NEEDED_HEADROOM_LEN XRAM_NET_DATA_HDR_LEN
 

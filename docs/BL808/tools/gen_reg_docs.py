@@ -562,7 +562,7 @@ function filterNav(q){{q=(q||'').toLowerCase();document.querySelectorAll('#sideN
 <li>打开对应 <a href="registers/index.html">寄存器页</a> 查偏移/位域/复位值；</li>
 <li>需要波形、状态机、电气说明时进入 <a href="rm/index.html">官方 RM</a> 同名章节。</li>
 </ol>
-<div class="warn">重新生成寄存器页：<code>python3 doc/BL808/tools/gen_reg_docs.py</code></div>
+<div class="warn">重新生成寄存器页：<code>python3 docs/BL808/tools/gen_reg_docs.py</code></div>
 </main></div>
 </body></html>
 """

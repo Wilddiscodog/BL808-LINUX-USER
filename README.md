@@ -1,28 +1,32 @@
-# bl808_linux
+# M1s BL808 Linux SDK
 
-bl808 Linux
+Sipeed M1s Dock（BL808）双核 Linux SDK：E907 (M0) 跑 Wi‑Fi / RTOS，C906 (D0) 跑 Linux 5.10.4。
 
-```bash
+```text
 .
-├── bl808_dts         # kernel dts file
-├── bl_mcu_sdk_bl808  # bl_mcu_sdk for build low load bin
-├── build.sh          # build script
-├── linux-5.10.4-808  # linux kernel code
-├── opensbi-0.6-808   # opensbi code
-├── out               # bin file output dir
-├── toolchain         # build need toolchain
-└── README.md         # readme file
+├── bl808_dts/            # 设备树源码与编译产物
+├── bl808_e907_rtos/      # E907 Wi‑Fi + XRAM-net + OTA 固件
+├── bl_mcu_sdk_bl808/     # D0 low_load 引导
+├── linux-5.10.4-808/     # Linux 内核（含 xram_net / 显示 / 摄像头等）
+├── opensbi-0.6-808/      # OpenSBI
+├── pre_build_bin/        # rootfs、预置二进制
+├── scripts/              # 网速测试等辅助脚本
+├── docs/                 # 工程文档（布局 / 启动 / 外设 HTML）
+├── out/                  # 编译输出
+├── toolchain/            # 工具链（需自行下载）
+├── build.sh
+└── README.md
 ```
 
-## Environment Setup
+## 环境
 
-Ubuntu20.04 needs to use apt to install the package:
+Ubuntu 20.04+：
 
 ```bash
 sudo apt install flex bison libncurses-dev device-tree-compiler lz4
 ```
 
-Download toolchains
+工具链：
 
 ```bash
 mkdir -p toolchain/cmake toolchain/elf_newlib_toolchain toolchain/linux_toolchain
@@ -31,9 +35,7 @@ curl https://occ-oss-prod.oss-cn-hangzhou.aliyuncs.com/resource//1663142243961/X
 curl https://occ-oss-prod.oss-cn-hangzhou.aliyuncs.com/resource//1663142514282/Xuantie-900-gcc-linux-5.10.4-glibc-x86_64-V2.6.1-20220906.tar.gz | tar xz -C toolchain/linux_toolchain/ --strip-components=1
 ```
 
-## Compile
-
-Step by step
+## 编译
 
 ```bash
 ./build.sh --help
@@ -43,45 +45,86 @@ Step by step
 ./build.sh dtb
 ./build.sh low_load
 ./build.sh whole_bin
-```
-
-Or
-
-```bash
+# 或一次性：
 ./build.sh all
 ```
 
-Then find the firmwares under out
+E907 RTOS（Wi‑Fi / XRAM-net）在 `bl808_e907_rtos` 内单独编译，产物一般为 `out/e907_rtos_m0.bin`。
 
-```bash
-├── fw_jump.bin
-├── hw.dtb.5M
-├── Image.lz4
-├── squashfs_test.img 
-├── low_load_bl808_d0.bin 
-├── low_load_bl808_m0.bin 
-├── merge_7_5Mbin.py
-└── whole_img_linux.bin
+主要输出（`out/`）：
+
+| 文件 | 用途 |
+|------|------|
+| `e907_rtos_m0.bin` | M0 Group0：E907 固件 |
+| `low_load_bl808_d0.bin` | 写入 Flash `D0FW`，由 E907 拉起 C906 |
+| `whole_img_d0.bin` | Linux 整合镜像（内核 / DTB / OpenSBI / rootfs） |
+| `fw_jump.bin` / `Image.lz4` / `hw.dtb.5M` | 打包用中间件 |
+
+## 烧录
+
+1. 下载 [DevCube](http://dev.bouffalolab.com/download)，USB 连接板子并进入下载模式（BOOT + RESET）。
+2. **MCU 页**，波特率 `2000000`：
+   - M0 Group0 @ `0x58000000` → `out/e907_rtos_m0.bin`
+   - D0 Group1 @ `0x58000000` → `out/low_load_bl808_d0.bin`（若分区里已有可用 D0FW，可只更 M0 / media）
+3. **IOT 页**，Single Download，地址 `0x230000` → `out/whole_img_d0.bin`（media 区；体积须 **&lt; 12 MB**，受 PSRAM OTA 暂存限制）。
+
+复位后：E907 日志 IO14(TX)/IO15(RX)；C906 控制台以当前引脚配置为准（本工程常用 UART3：GPIO40/41）。
+
+## 运行与连网
+
+开机后 `xram_net.ko` 注册 `bleth0`（STA）/ `bleth1`（AP）：
+
+```sh
+blctl wifi_scan
+blctl wifi_scan_results
+blctl connect_ap <SSID> [PASSWORD]
+udhcpc -i bleth0
 ```
 
-## Download Firmware
+核间网络：**XRAM 传描述符 + PSRAM 传以太网载荷**（池 `0x53120000`，896 KB，magic `NPS3`）。详见 `docs/MEMORY_AND_FLASH_LAYOUT.md`。
 
-- Get the latest version of DevCube from http://dev.bouffalolab.com/download
-- Connect BL808 board with PC by USB cable
-- Set BL808 board to programming mode
-    + Press BOOT button
-    + Press RESET button
-    + Release RESET button
-    + Release BOOT button
-- Run DevCube, select [BL808], and switch to [MCU] page
-- Select the uart port and set baudrate with 2000000
-- M0 Group[Group0] Image Addr [0x58000000] [PATH to low_load_bl808_m0.bin]
-- D0 Group[Group1] Image Addr [0x58000000] [PATH to low_load_bl808_d0.bin]
-- Click 'Create & Download' and wait until it's done
-- Switch to [IOT] page
-- Enable 'Single Download', set Address with 0xD2000, choose [PATH to whole_image_linux.bin]
-- Click 'Create & Download' again and wait until it's done
+### 网速测试
 
-## Boot BL808 board
+PC：
 
-Press and release RESET button, E907 will output log by IO14(TX)/IO15(RX) and C906 by IO5(RX)/IO8(TX)
+```bash
+python3 scripts/net_speed_test_host.py
+```
+
+板子（rootfs 已含同名脚本）：
+
+```sh
+net_speed_test.sh <PC_IP> 16
+```
+
+参考实测（PSRAM 载荷模式、16 MB TCP）：下载约 **11 Mbps**，上传约 **8–9 Mbps**（受 2.4G Wi‑Fi + 逐包 IPC 限制，非有线百兆）。
+
+## 文档（`docs/`）
+
+原 `doc/` 与 `docs/` 已合并为统一目录 `docs/`：
+
+| 路径 | 内容 |
+|------|------|
+| [`docs/MEMORY_AND_FLASH_LAYOUT.md`](docs/MEMORY_AND_FLASH_LAYOUT.md) | Flash / SRAM / 64MB PSRAM 布局 |
+| [`docs/boot_flow_and_flash_layout.md`](docs/boot_flow_and_flash_layout.md) | 启动流程与双核协作 |
+| [`docs/D0_M0_interrupt_architecture.md`](docs/D0_M0_interrupt_architecture.md) | D0/M0 中断架构 |
+| [`docs/BL808/index.html`](docs/BL808/index.html) | 外设与寄存器 HTML 文档入口 |
+
+重新生成寄存器页：
+
+```bash
+python3 docs/BL808/tools/gen_reg_docs.py
+```
+
+## PSRAM 简图（64 MB）
+
+```text
+0x50000000  Linux 主内存 (49 MB)
+0x53100000  OpenSBI (128 KB)
+0x53120000  XRAM-net 载荷池 (896 KB)
+0x53200000  OTA 暂存 (12 MB)
+0x53E00000  E907 ram_psram (2 MB)
+0x54000000
+```
+
+完整分区表与注意事项见 `docs/MEMORY_AND_FLASH_LAYOUT.md`。

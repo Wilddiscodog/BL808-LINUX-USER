@@ -57,34 +57,25 @@
 
 ```text
 0x50000000 +--------------------------------------------------+
-           |                                                  |
-           |   Linux 主内存 (49 MB, 0x03100000)                |
-           |   - Linux Kernel / initramfs rootfs              |
-           |   - 用户态应用 (m1s_launcher 等)                  |
-           |   - DPI Framebuffer DMA 显存 (800x480x2 ≈ 750KB) |
-           |                                                  |
+           |   Linux 主内存 (49 MB)                            |
 0x53100000 +--------------------------------------------------+
-           |   保留隔离间隙 (1 MB, 0x00100000)                 |
+           |   OpenSBI (128 KB, FW_TEXT_START)                 |
+0x53120000 +--------------------------------------------------+
+           |   XRAM-net 载荷池 (896 KB)                        |
 0x53200000 +--------------------------------------------------+
-           |                                                  |
-           |   OTA 镜像暂存区 (12 MB, 0x00C00000)              |
-           |   - E907 直收 HTTP 服务器写入新镜像               |
-           |   - C906 镜像校验 CRC32 后刷写至 Flash 0x230000   |
-           |   - E907 镜像刷写至非活跃 FW 槽 (0x010000/0x110000)|
-           |                                                  |
+           |   OTA 镜像暂存区 (12 MB)                          |
 0x53E00000 +--------------------------------------------------+
-           |   E907 ram_psram + OpenSBI (2 MB, 0x00200000)    |
-           |   - E907 lwIP / Wi-Fi / FreeRTOS 代码与数据       |
-           |   - Linux 严禁访问                                |
+           |   E907 ram_psram (2 MB, Wi-Fi/lwIP/FreeRTOS)      |
 0x54000000 +--------------------------------------------------+
 ```
 
 | 区域 | 起始地址 | 结束地址 | 大小 | 使用核心 | 说明 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Linux Main RAM | `0x50000000` | `0x530FFFFF` | 49 MB | C906 (D0) | 设备树 `memory@0` 声明的可用内存（其中 `0x53000000 ~ 0x5301FFFF` 在 Linux 启动前暂作 `low_load_bl808_d0` 运行区） |
-| Guard Gap | `0x53100000` | `0x531FFFFF` | 1 MB | 保留 | Linux 与 OTA 缓冲区之间的安全隔离带 |
-| OTA Staging | `0x53200000` | `0x53DFFFFF` | 12 MB | E907 写 / 读 | `M1S_OTA_PSRAM_BASE`，最大支持 12 MB 的 `whole_img_d0.bin` 或 1 MB 的 `e907_rtos_m0.bin` |
-| E907 + OpenSBI | `0x53E00000` | `0x53FFFFFF` | 2 MB | E907 (M0) / OpenSBI | `bl808_flash.ld` 中的 `ram_psram`，存放 Wi-Fi / lwIP / FreeRTOS 运行段 |
+| Linux Main RAM | `0x50000000` | `0x530FFFFF` | 49 MB | C906 (D0) | 设备树 `memory@0` |
+| OpenSBI | `0x53100000` | `0x5311FFFF` | 128 KB | C906 M-Mode | `FW_TEXT_START`；镜像约 41KB，预留 128KB |
+| Net PSRAM pool | `0x53120000` | `0x531FFFFF` | 896 KB | E907 + C906 | `xram_net` 以太网载荷（`bl_net_psram.h`） |
+| OTA Staging | `0x53200000` | `0x53DFFFFF` | 12 MB | E907 写 / 读 | `M1S_OTA_PSRAM_BASE` |
+| E907 ram_psram | `0x53E00000` | `0x53FFFFFF` | 2 MB | E907 (M0) | Wi-Fi / lwIP / FreeRTOS |
 
 ---
 

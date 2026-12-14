@@ -220,6 +220,7 @@ static void bl_reset_txrx(struct bl_eth_device *dev)
 
         d->processed = 0;
         d->left = 0;
+        d->have_hdr = false;
     }
 
     dev->reset = true;
@@ -256,6 +257,61 @@ static void xram_net_info_cvt(struct bl_eth_device *dev, const xram_net_data_hdr
             dev->dbg_stats.xram_eth_bytes[f_idx][BL_XRAM_DBG_STATS_STA] += hdr->len;
         }
     }
+}
+
+static void bl_psram_advance_e2l_cons(struct bl_eth_device *dev)
+{
+    u32 prod, cons;
+
+    if (!dev->psram_meta)
+        return;
+    /*
+     * Always advance after a PSRAM frame was taken from the XRAM ring.
+     * Do NOT skip when prod==cons: that race (desc visible before prod++)
+     * caused a permanent +1 slot offset desync under RTSP load.
+     * Only snap back if cons somehow ran ahead of prod.
+     */
+    prod = readl(&dev->psram_meta->e2l_prod.v);
+    cons = readl(&dev->psram_meta->e2l_cons.v);
+    if ((s32)(prod - cons) < 0) {
+        pr_warn_ratelimited("e2l_cons snap-back prod=%u cons=%u\n", prod, cons);
+        writel(prod, &dev->psram_meta->e2l_cons.v);
+        return;
+    }
+    writel(cons + 1, &dev->psram_meta->e2l_cons.v);
+}
+
+static int bl_psram_alloc_l2e_slot(struct bl_eth_device *dev, u32 *offset_out)
+{
+    u32 prod, cons, offset;
+    int retry;
+
+    if (!dev->psram_meta || !dev->psram_pool)
+        return -ENODEV;
+
+    for (retry = 0; retry < 5; retry++) {
+        int hs;
+        prod = readl(&dev->psram_meta->l2e_prod.v);
+        cons = readl(&dev->psram_meta->l2e_cons.v);
+        hs = bl_net_psram_has_slot(prod, cons, BL_NET_PSRAM_SLOTS);
+        if (hs < 0) {
+            writel(prod, &dev->psram_meta->l2e_cons.v);
+            continue;
+        }
+        if (hs > 0) {
+            offset = bl_net_psram_slot_offset(BL_NET_PSRAM_L2E_OFF, prod);
+            *offset_out = offset;
+            return 0;
+        }
+        msleep(1);
+    }
+    return -EBUSY;
+}
+
+static void bl_psram_commit_l2e_slot(struct bl_eth_device *dev)
+{
+    u32 prod = readl(&dev->psram_meta->l2e_prod.v);
+    writel(prod + 1, &dev->psram_meta->l2e_prod.v);
 }
 
 static void bl_read_progress(struct bl_eth_device *dev)
@@ -295,17 +351,54 @@ static void bl_read_progress(struct bl_eth_device *dev)
         } else {
             xram_net_data_hdr_t hdr;
             struct bl_skb_info *info;
+            u32 offset = 0;
 
-            if (!(len >= XRAM_NET_DATA_HDR_LEN)) {
-                break;
-            }
-            ring_read(dev, (u8 *)&hdr, XRAM_NET_DATA_HDR_LEN);
-            // TODO? more check
-            if (memcmp(&hdr.header, XRAM_NET_HEADER, 4)) {
-                pr_err("xram header magic wrong\n");
-                break;
+            if (xfer->have_hdr) {
+                memcpy(&hdr, xfer->pending_hdr, sizeof(hdr));
+            } else {
+                if (!(len >= XRAM_NET_DATA_HDR_LEN)) {
+                    break;
+                }
+                ring_read(dev, (u8 *)&hdr, XRAM_NET_DATA_HDR_LEN);
+                if (memcmp(&hdr.header, XRAM_NET_HEADER, 4)) {
+                    pr_err("xram header magic wrong\n");
+                    break;
+                }
             }
 
+            if (XRAM_NET_DATA_IS_PSRAM(hdr.flag)) {
+                if (ring_used_size(ring) < (ssize_t)BL_NET_PSRAM_DESC_LEN) {
+                    memcpy(xfer->pending_hdr, &hdr, sizeof(hdr));
+                    xfer->have_hdr = true;
+                    break;
+                }
+                xfer->have_hdr = false;
+                if (!dev->psram_pool || hdr.len == 0 || hdr.len > BL_NET_PSRAM_SLOT_SIZE) {
+                    pr_err("psram rx bad len %u\n", hdr.len);
+                    break;
+                }
+                ring_read(dev, (u8 *)&offset, BL_NET_PSRAM_DESC_LEN);
+                if (offset < BL_NET_PSRAM_E2L_OFF ||
+                    offset + hdr.len > BL_NET_PSRAM_SIZE) {
+                    pr_err("psram rx bad offset %u len %u\n", offset, hdr.len);
+                    break;
+                }
+                skb = dev_alloc_skb(hdr.len);
+                if (!skb) {
+                    /* Header+offset already consumed — drop payload and advance cons */
+                    bl_psram_advance_e2l_cons(dev);
+                    continue;
+                }
+                skb_put(skb, hdr.len);
+                memcpy_fromio(skb->data, dev->psram_pool + offset, hdr.len);
+                bl_psram_advance_e2l_cons(dev);
+                info = (struct bl_skb_info *)skb->cb;
+                xram_net_info_cvt(dev, &hdr, info);
+                skb_queue_tail(&dev->rx_sk_list, skb);
+                continue;
+            }
+
+            xfer->have_hdr = false;
             skb = dev_alloc_skb(hdr.len);
             if (!skb) {
                 break;
@@ -358,41 +451,107 @@ static void bl_write_progress(struct bl_eth_device *dev)
                 xfer->left -= len;
             }
         } else {
+            struct bl_skb_info *info;
+            u32 need;
+
             skb = skb_dequeue(&dev->tx_sk_list);
             if (!skb) {
                 break;
             }
+            info = (struct bl_skb_info *)skb->cb;
+
+            /* ETH frames: payload -> PSRAM, XRAM gets hdr + 4-byte offset */
+            if (info->type == BL_SKB_ETH_FRAME && dev->psram_pool) {
+                xram_net_data_hdr_t hdr;
+                u32 offset = 0;
+                u8 desc[XRAM_NET_DATA_HDR_LEN + BL_NET_PSRAM_DESC_LEN];
+
+                if (skb->len == 0 || skb->len > BL_NET_PSRAM_SLOT_SIZE) {
+                    dev_kfree_skb_any(skb);
+                    continue;
+                }
+                if (bl_psram_alloc_l2e_slot(dev, &offset)) {
+                    pr_info_ratelimited("D0 tx PSRAM slots full, drop %u\n", skb->len);
+                    dev_kfree_skb_any(skb);
+                    continue;
+                }
+                need = XRAM_NET_DATA_HDR_LEN + BL_NET_PSRAM_DESC_LEN;
+#ifdef BUSY_DROP_PKT
+                {
+                    int retry_cnt = 0;
+                    int buffer_ok = 0;
+
+                    while (retry_cnt < 5) {
+                        len = ring_free_size(ring);
+                        if (len >= (ssize_t)need) {
+                            buffer_ok = 1;
+                            break;
+                        }
+                        retry_cnt++;
+                        msleep(1);
+                    }
+                    if (!buffer_ok) {
+                        printk("D0 tx desc need:%u remain:%ld\n", need, len);
+                        dev_kfree_skb_any(skb);
+                        continue;
+                    }
+                }
+#else
+                if (ring_free_size(ring) < (ssize_t)need) {
+                    skb_queue_head(&dev->tx_sk_list, skb);
+                    break;
+                }
+#endif
+                memcpy_toio(dev->psram_pool + offset, skb->data, skb->len);
+                /* Commit prod before XRAM notify (same race fix as E907 e2l path). */
+                bl_psram_commit_l2e_slot(dev);
+                memset(&hdr, 0, sizeof(hdr));
+                memcpy(&hdr.header, XRAM_NET_HEADER, 4);
+                hdr.len = skb->len;
+                hdr.type = XRAM_NET_DATA_TYPE_MAKE(XRAM_NET_MSG_TYPE_FRAME, XRAM_NET_DEV_TYPE_WIFI);
+                if (info->iface == BL_SKB_AP)
+                    hdr.flag = XRAM_NET_DATA_FLAG_AP_FRAME;
+                hdr.flag |= XRAM_NET_DATA_FLAG_PSRAM;
+                memcpy(desc, &hdr, sizeof(hdr));
+                memcpy(desc + sizeof(hdr), &offset, BL_NET_PSRAM_DESC_LEN);
+                ring_write(dev, desc, need);
+                {
+                    size_t f_idx = BL_XRAM_DBG_STATS_TX;
+                    size_t iface = (info->iface == BL_SKB_AP) ?
+                                   BL_XRAM_DBG_STATS_AP : BL_XRAM_DBG_STATS_STA;
+                    dev->dbg_stats.xram_eth_pkts[f_idx][iface]++;
+                    dev->dbg_stats.xram_eth_bytes[f_idx][iface] += skb->len;
+                }
+                dev_kfree_skb_any(skb);
+                continue;
+            }
+
             if (bl_append_xram_hdr(dev, skb)) {
                 dev_kfree_skb_any(skb);
                 continue;
             }
 
-	    //printk("XRAM_NET_HEADER:%x skb len:%d\n", 
-			    //*((uint32_t *)(skb->data)), skb->len);
 #ifdef BUSY_DROP_PKT
-	    int retry_cnt = 0;
-	    int buffer_ok = 0;
-	    while(retry_cnt < 5)
-	    {
-	    	len = ring_free_size(ring);
-	    	if(len < (skb->len))
-	    	{
-			retry_cnt++;
-			msleep(1);
-			continue;
-	   	}
-		else
-		{
-			buffer_ok = 1;
-			break;
-		}
-	    }
-	    if(!buffer_ok)
-	    {
-		printk("D0 tx req: %d remain:%ld\n", skb->len, len);
-		dev_kfree_skb_any(skb);
-		continue;
-	    }
+            {
+                int retry_cnt = 0;
+                int buffer_ok = 0;
+
+                while (retry_cnt < 5) {
+                    len = ring_free_size(ring);
+                    if (len < (skb->len)) {
+                        retry_cnt++;
+                        msleep(1);
+                        continue;
+                    }
+                    buffer_ok = 1;
+                    break;
+                }
+                if (!buffer_ok) {
+                    printk("D0 tx req: %d remain:%ld\n", skb->len, len);
+                    dev_kfree_skb_any(skb);
+                    continue;
+                }
+            }
 #endif
             xfer->cur_skb = skb;
             xfer->processed = 0;
@@ -616,6 +775,11 @@ static void bl_ipc_deinit(struct bl_eth_device *dev)
         iounmap(dev->xram);
         dev->xram = NULL;
     }
+    if (dev->psram_pool) {
+        iounmap(dev->psram_pool);
+        dev->psram_pool = NULL;
+        dev->psram_meta = NULL;
+    }
     if (dev->irq_requested) {
         free_irq(dev->irq, dev);
         dev->irq_requested = false;
@@ -637,6 +801,21 @@ static int bl_ipc_init(struct bl_eth_device *dev)
     if ((dev->xram = ioremap(BL_XRAM_ADDR, BL_XRAM_LEN)) == NULL) {
         goto err;
     }
+    if ((dev->psram_pool = ioremap(BL_NET_PSRAM_BASE, BL_NET_PSRAM_SIZE)) == NULL) {
+        pr_err("failed to map net PSRAM pool @0x%08x\n", BL_NET_PSRAM_BASE);
+        goto err;
+    }
+    dev->psram_meta = (struct bl_net_psram_meta __iomem *)dev->psram_pool;
+    /* E907 owns meta init. Never reset counters from Linux — that desyncs
+     * with in-flight XRAM descriptors and makes cons run ahead of prod. */
+    if (readl(&dev->psram_meta->magic.v) != BL_NET_PSRAM_MAGIC) {
+        pr_warn("net PSRAM magic mismatch (got 0x%x), waiting for E907 init\n",
+                readl(&dev->psram_meta->magic.v));
+    }
+    pr_info("net PSRAM payload pool @0x%08x size=%uKB slots/dir=%u prod=%u cons=%u\n",
+            BL_NET_PSRAM_BASE, BL_NET_PSRAM_SIZE / 1024, BL_NET_PSRAM_SLOTS,
+            readl(&dev->psram_meta->e2l_prod.v),
+            readl(&dev->psram_meta->e2l_cons.v));
 
     dev->tx_ring.read = (u32 *)(dev->xram + BL_NET_RING_TX_READ_OFFSET);
     dev->tx_ring.write = (u32 *)(dev->xram + BL_NET_RING_TX_WRITE_OFFSET);

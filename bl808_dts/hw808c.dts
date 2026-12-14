@@ -8,10 +8,29 @@
 
 	memory@0 {
 		device_type = "memory";
-		/* 0x50000000~0x53DFFFFF; 0x53E00000~0x53FFFFFF is OpenSBI + M0 WiFi fw */
+		/* 0x50000000~0x530FFFFF (49MB); OpenSBI @0x53100000; E907 @0x53E00000 */
 		reg = <0x0 0x50000000 0x0 0x3100000>;
 	};
 
+	reserved-memory {
+		#address-cells = <0x2>;
+		#size-cells = <0x2>;
+		ranges;
+
+		/* OpenSBI FW_TEXT_START — do not use for DMA/net */
+		opensbi_resv: opensbi@53100000 {
+			compatible = "shared-dma-pool";
+			reg = <0x0 0x53100000 0x0 0x20000>; /* 128KB */
+			no-map;
+		};
+
+		/* XRAM-net ethernet payload pool (control stays in 16KB XRAM) */
+		net_psram_pool: net-psram@53120000 {
+			compatible = "shared-dma-pool";
+			reg = <0x0 0x53120000 0x0 0xe0000>; /* 896KB */
+			no-map;
+		};
+	};
 
 	cpus {
 		#address-cells = <0x1>;

@@ -41,9 +41,58 @@
 
 #include "xram.h"
 #include "xram_net.h"
+#include "bl_net_psram.h"
 
-/* Max wait (ms) for XRAM TX ring space before dropping a frame */
+#ifdef XRAM_CPU_E907
+#include <core_rv32.h>
+#include <csi_rv32_gcc.h>
+#endif
+
+/* Max wait (ms) for XRAM TX ring / PSRAM slot before dropping a frame */
 #define XRAM_NET_TX_WAIT_MS 20
+
+#ifdef XRAM_CPU_E907
+static struct bl_net_psram_meta *bl_net_psram_meta_ptr(void)
+{
+    return (struct bl_net_psram_meta *)(uintptr_t)BL_NET_PSRAM_BASE;
+}
+
+/* Per-counter ops: each counter owns a full cache line (see bl_net_psram.h). */
+static void bl_net_psram_ctr_invalidate(volatile uint32_t *p)
+{
+    csi_dcache_invalid_range((uint32_t *)p, (int32_t)sizeof(uint32_t));
+}
+
+static void bl_net_psram_ctr_clean(volatile uint32_t *p)
+{
+    csi_dcache_clean_range((uint32_t *)p, (int32_t)sizeof(uint32_t));
+}
+
+static uint32_t bl_net_psram_ctr_read(volatile uint32_t *p)
+{
+    bl_net_psram_ctr_invalidate(p);
+    return *p;
+}
+
+static void bl_net_psram_ctr_write(volatile uint32_t *p, uint32_t v)
+{
+    *p = v;
+    bl_net_psram_ctr_clean(p);
+}
+
+static void bl_net_psram_pool_init(void)
+{
+    struct bl_net_psram_meta *m = bl_net_psram_meta_ptr();
+
+    memset(m, 0, BL_NET_PSRAM_META_SIZE);
+    m->magic.v = BL_NET_PSRAM_MAGIC;
+    csi_dcache_clean_range((uint32_t *)m, (int32_t)BL_NET_PSRAM_META_SIZE);
+    printf("[XRAM-NET] PSRAM payload pool @0x%08lx %luKB, slots/dir=%lu (meta v2)\r\n",
+           (unsigned long)BL_NET_PSRAM_BASE,
+           (unsigned long)(BL_NET_PSRAM_SIZE / 1024u),
+           (unsigned long)BL_NET_PSRAM_SLOTS);
+}
+#endif
 
 /* ---- Network diagnostics (read by xram_mon_task, printed every 1 s) ---- */
 volatile uint32_t g_dbg_wifi_in = 0;     /* frames entering xram_net_tx() (Wi-Fi/lwIP -> queue) */
@@ -65,7 +114,7 @@ extern "C" {
 #define XRAM_NET_READ_TIMEOUT (5)
 
 #ifdef XRAM_CPU_E907
-#define XRAM_ETH_RX_DESC_CNT (2)
+#define XRAM_ETH_RX_DESC_CNT (8)
 #else
 #define XRAM_ETH_RX_DESC_CNT (13)
 #endif
@@ -233,16 +282,72 @@ int xram_net_output(xram_net_t *netdev, struct xram_net_data_config *tx_config)
     int ret = 0;
     static uint8_t s_tx_buf[XRAM_NET_DATA_HDR_LEN];
     struct xram_net_data_hdr *hdr = (struct xram_net_data_hdr *)&s_tx_buf[0];
+    int use_psram = 0;
 
     // if (IS_XRAM_ETH_TX_DATA_VALID(tx_config) && IS_XRAM_NETDEV_UP(netdev))
     if (IS_XRAM_NETDEV_UP(netdev) || tx_config->type == XRAM_NET_MSG_TYPE_COMMAND) {
-        /* Reserve space for the whole frame (header + payload) BEFORE writing anything.
+#ifdef XRAM_CPU_E907
+        /* Ethernet / sniffer frames: payload in PSRAM, XRAM only carries hdr+offset */
+        if (tx_config->type == XRAM_NET_MSG_TYPE_FRAME ||
+            tx_config->type == XRAM_NET_MSG_TYPE_SNIFFER_PKT) {
+            use_psram = 1;
+        }
+#endif
+        /* Reserve space for the whole XRAM descriptor BEFORE writing anything.
          * Avoids partial frames in the 4KB XRAM ring and never blocks the Wi-Fi/TX path forever.
          * Wait at most XRAM_NET_TX_WAIT_MS, then drop the frame (TCP will retransmit). */
         {
-            uint32_t need = XRAM_NET_DATA_HDR_LEN + tx_config->len;
+            uint32_t need = use_psram ?
+                            (XRAM_NET_DATA_HDR_LEN + BL_NET_PSRAM_DESC_LEN) :
+                            (XRAM_NET_DATA_HDR_LEN + tx_config->len);
             uint32_t waited = 0;
             g_dbg_tx_stage = 3;
+
+#ifdef XRAM_CPU_E907
+            if (use_psram) {
+                struct bl_net_psram_meta *m = bl_net_psram_meta_ptr();
+                uint32_t prod, cons;
+                if (tx_config->len == 0 || tx_config->len > BL_NET_PSRAM_SLOT_SIZE ||
+                    tx_config->buf == NULL) {
+                    return -1;
+                }
+                while (waited < XRAM_NET_TX_WAIT_MS) {
+                    int hs;
+                    prod = bl_net_psram_ctr_read(&m->e2l_prod.v);
+                    cons = bl_net_psram_ctr_read(&m->e2l_cons.v);
+                    hs = bl_net_psram_has_slot(prod, cons, BL_NET_PSRAM_SLOTS);
+                    if (hs < 0) {
+                        /* cons ahead of prod: Linux/E907 desync — snap cons back */
+                        printf("[XRAM-TX] e2l desync prod=%lu cons=%lu, repair cons=prod\r\n",
+                               (unsigned long)prod, (unsigned long)cons);
+                        bl_net_psram_ctr_write(&m->e2l_cons.v, prod);
+                        break;
+                    }
+                    if (hs > 0) {
+                        break;
+                    }
+                    vTaskDelay(pdMS_TO_TICKS(1));
+                    waited++;
+                }
+                prod = bl_net_psram_ctr_read(&m->e2l_prod.v);
+                cons = bl_net_psram_ctr_read(&m->e2l_cons.v);
+                if (bl_net_psram_has_slot(prod, cons, BL_NET_PSRAM_SLOTS) < 0) {
+                    bl_net_psram_ctr_write(&m->e2l_cons.v, prod);
+                    cons = prod;
+                }
+                if (bl_net_psram_has_slot(prod, cons, BL_NET_PSRAM_SLOTS) <= 0) {
+                    g_dbg_tx_drop++;
+                    if ((g_dbg_tx_drop & 0x3FU) == 1U) {
+                        printf("[XRAM-TX] PSRAM slots full, dropped %lu (prod=%lu cons=%lu)\r\n",
+                               (unsigned long)g_dbg_tx_drop,
+                               (unsigned long)prod, (unsigned long)cons);
+                    }
+                    g_dbg_tx_stage = 2;
+                    return -1;
+                }
+                waited = 0;
+            }
+#endif
             while (XRAMRingTxFreeLength(XRAM_RING_ID_NET) < need && waited < XRAM_NET_TX_WAIT_MS) {
                 vTaskDelay(pdMS_TO_TICKS(1));
                 waited++;
@@ -266,6 +371,47 @@ int xram_net_output(xram_net_t *netdev, struct xram_net_data_config *tx_config)
         hdr->type = XRAM_NET_DATA_TYPE_MAKE(tx_config->type, netdev->type);
         hdr->flag = tx_config->flag;
         hdr->crc16 = 0x0;
+
+#ifdef XRAM_CPU_E907
+        if (use_psram) {
+            struct bl_net_psram_meta *m = bl_net_psram_meta_ptr();
+            uint32_t prod, offset;
+            uint8_t *dst;
+            uint32_t off32;
+
+            /* Only touch the prod cache line — never clean cons (owned by Linux).
+             * Increment prod BEFORE posting the XRAM descriptor so Linux never
+             * sees a frame while prod==cons (that used to skip cons++ and desync). */
+            prod = bl_net_psram_ctr_read(&m->e2l_prod.v);
+            offset = bl_net_psram_slot_offset(BL_NET_PSRAM_E2L_OFF, prod);
+            dst = (uint8_t *)(uintptr_t)(BL_NET_PSRAM_BASE + offset);
+            memcpy(dst, tx_config->buf, tx_config->len);
+            csi_dcache_clean_range((uint32_t *)dst, (int32_t)tx_config->len);
+
+            bl_net_psram_ctr_write(&m->e2l_prod.v, prod + 1u);
+
+            hdr->flag |= XRAM_NET_DATA_FLAG_PSRAM;
+            off32 = offset;
+
+            xram_log("send net psram type: %x len: %d off: %lu\r\n",
+                     (uint16_t)hdr->type, hdr->len, (unsigned long)offset);
+
+            ret += XRAMRingWrite(XRAM_RING_ID_NET, s_tx_buf, XRAM_NET_DATA_HDR_LEN);
+            ret += XRAMRingWrite(XRAM_RING_ID_NET, (uint8_t *)&off32, BL_NET_PSRAM_DESC_LEN);
+
+            {
+                uint32_t expect = XRAM_NET_DATA_HDR_LEN + BL_NET_PSRAM_DESC_LEN;
+                g_dbg_tx_pkts++;
+                g_dbg_tx_bytes += hdr->len;
+                if ((uint32_t)ret != expect) {
+                    printf("[XRAM-TX] SHORT WRITE! ret=%d expect=%lu pkts=%lu bytes=%lu\r\n",
+                           ret, (unsigned long)expect, (unsigned long)g_dbg_tx_pkts, (unsigned long)g_dbg_tx_bytes);
+                }
+            }
+            /* Compat with tx thread: report logical hdr+payload length */
+            return (int)(XRAM_NET_DATA_HDR_LEN + hdr->len);
+        }
+#endif
 
         xram_log("send net data type: %x len: %d flag: %x\r\n", (uint16_t)hdr->type, hdr->len, hdr->flag);
 
@@ -347,6 +493,33 @@ static int xram_net_data_handler(xram_net_data_hdr_t *hdr)
                 dst = LWIP_MEM_ALIGN(rx_blk->buf + sizeof(xram_net_data_hdr_t));
 #endif
 
+#ifdef XRAM_CPU_E907
+            if (XRAM_NET_DATA_IS_PSRAM(hdr->flag)) {
+                uint32_t offset = 0;
+                uint8_t *src;
+
+                len = XRAMRingRead(XRAM_RING_ID_NET, (uint8_t *)&offset, BL_NET_PSRAM_DESC_LEN);
+                if (len != BL_NET_PSRAM_DESC_LEN ||
+                    offset < BL_NET_PSRAM_L2E_OFF ||
+                    offset + data_hdr->len > BL_NET_PSRAM_SIZE) {
+                    utils_rbb_blk_free(g_rx_rbb_t, rx_blk);
+                    ret = -1;
+                } else {
+                    src = (uint8_t *)(uintptr_t)(BL_NET_PSRAM_BASE + offset);
+                    csi_dcache_invalid_range((uint32_t *)src, (int32_t)data_hdr->len);
+                    memcpy(dst, src, data_hdr->len);
+
+                    {
+                        struct bl_net_psram_meta *m = bl_net_psram_meta_ptr();
+                        uint32_t cons = bl_net_psram_ctr_read(&m->l2e_cons.v);
+                        bl_net_psram_ctr_write(&m->l2e_cons.v, cons + 1u);
+                    }
+
+                    utils_rbb_blk_put(rx_blk);
+                }
+            } else
+#endif
+            {
 #ifdef XRAM_USE_TIMEOUT
             len = XRAMRingReadTimeout(XRAM_RING_ID_NET,
 #else
@@ -369,6 +542,7 @@ static int xram_net_data_handler(xram_net_data_hdr_t *hdr)
 
                 utils_rbb_blk_free(g_rx_rbb_t, rx_blk);
                 ret = -1;
+            }
             }
         } else {
             xram_log("Alloc rblk fail %" PRId32 "\r\n", alloc_len);
@@ -1129,6 +1303,7 @@ void xram_net_init(void *arg)
 #ifdef XRAM_CPU_E907
     g_rbb_buf = mem_malloc(XRAM_NET_DATA_MAX_LEN);
     assert(g_rbb_buf);
+    bl_net_psram_pool_init();
 #endif
 
     utils_rbb_init(g_rx_rbb_t, g_rbb_buf, XRAM_NET_DATA_MAX_LEN, (utils_rbb_blk_t)g_rbb_blk_desc, XRAM_ETH_RX_DESC_CNT);

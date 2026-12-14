@@ -111,7 +111,10 @@ typedef struct xram_net_data_hdr
 #define XRAM_NET_DATA_FLAG_FRAG     (0x1 << 0)
 #define XRAM_NET_DATA_FLAG_AP_FRAME (0x1 << 1)
 #define XRAM_NET_DATA_FLAG_SNIFFER_FRAME (0x1 << 2)
+/* Payload lives in shared PSRAM pool; XRAM body is 4-byte offset (see bl_net_psram.h) */
+#define XRAM_NET_DATA_FLAG_PSRAM    (0x1 << 3)
 #define XRAM_NET_DATA_IS_FRAG(flag) ((flag & XRAM_NET_DATA_FLAG_FRAG) == XRAM_NET_DATA_FLAG_FRAG)
+#define XRAM_NET_DATA_IS_PSRAM(flag) (((flag) & XRAM_NET_DATA_FLAG_PSRAM) == XRAM_NET_DATA_FLAG_PSRAM)
 
 #pragma pack(pop)
 

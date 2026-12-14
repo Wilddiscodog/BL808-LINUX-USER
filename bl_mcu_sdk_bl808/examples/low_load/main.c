@@ -43,9 +43,10 @@ extern void unlz4(const void *aSource, void *aDestination, uint32_t FileLen);
 #define VM_LINUX_DST_ADDR 0x50000000
 
 /* Run opensbi directly at its link address (config.mk FW_TEXT_START).
- * New 64MB PSRAM layout:
+ * 64MB PSRAM layout:
  *   0x50000000~0x530FFFFF (49MB): Linux memory
- *   0x53100000~0x531FFFFF ( 1MB): OpenSBI (FW_TEXT_START)
+ *   0x53100000~0x5311FFFF (128KB): OpenSBI (FW_TEXT_START; image ~41KB)
+ *   0x53120000~0x531FFFFF (896KB): XRAM-net payload pool (E907 + Linux)
  *   0x53200000~0x53DFFFFF (12MB): OTA staging buffer
  *   0x53E00000~0x53FFFFFF ( 2MB): E907 (M0) FreeRTOS + Wi-Fi RAM */
 #define OPENSBI_DST_ADDR 0x53100000

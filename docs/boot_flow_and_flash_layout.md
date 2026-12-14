@@ -79,6 +79,8 @@ sequenceDiagram
 |---|---|---|
 | `0x50000000` ~ `0x530FFFFF` | 49 MB | Linux 主内存（DTS `memory@0`；启动期 `0x53000000~0x5301FFFF` 暂作 `low_load_bl808_d0` 运行区，启动后归还 Linux） |
 | `0x53100000` ~ `0x531FFFFF` | 1 MB | 保留隔离带 |
+| `0x53100000` ~ `0x5311FFFF` | 128 KB | **OpenSBI**（`FW_TEXT_START`） |
+| `0x53120000` ~ `0x531FFFFF` | 896 KB | **XRAM-net 以太网载荷池**（见 `bl_net_psram.h`） |
 | `0x53200000` ~ `0x53DFFFFF` | 12 MB | **OTA 镜像暂存区**（`M1S_OTA_PSRAM_BASE`，E907 直收 HTTP 写入） |
 | `0x53E00000` ~ `0x53FFFFFF` | 2 MB | **OpenSBI (`0x53E00000`) + E907 `ram_psram`**（Linux 严禁访问） |
 
