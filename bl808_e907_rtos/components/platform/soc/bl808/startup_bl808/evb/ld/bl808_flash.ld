@@ -24,9 +24,15 @@ BOOT2_FLASHCFG_ADDR = 0x22057c18;
 MEMORY
 {
     flash    (rxai!w) : ORIGIN = 0x58000000, LENGTH = 4M
-    xram_memory (!rx) : ORIGIN = 0x40000000, LENGTH = 16K 
-    ram_memory  (!rx) : ORIGIN = 0x22024000, LENGTH = 48K
-    ram_wifi    (!rx) : ORIGIN = 0x22030000, LENGTH = 96K 
+    xram_memory (!rx) : ORIGIN = 0x40000000, LENGTH = 16K
+    /*
+     * OCRAM 64KB @ 0x22020000:
+     *   [0x22020000, 0x22024000) 16KB — M0 .nocache_ram (this region)
+     *   [0x22024000, 0x22030000) 48KB — reserved for C906 EMAC DMA pool
+     * Do not extend ram_memory into 0x22024000+; Linux DTS owns that window.
+     */
+    ram_memory  (!rx) : ORIGIN = 0x22020000, LENGTH = 16K
+    ram_wifi    (!rx) : ORIGIN = 0x22030000, LENGTH = 96K
     ram_psram  (!rx)  : ORIGIN = 0x53E00000, LENGTH = 2M
     bugkill   (rxai!w) : ORIGIN = 0xD0000000, LENGTH = 16M
 }

@@ -72,6 +72,8 @@ E907 RTOS（Wi‑Fi / XRAM-net）在 `bl808_e907_rtos` 内单独编译，产物�
 
 ## 运行与连网
 
+### Wi‑Fi（bleth0）
+
 开机后 `xram_net.ko` 注册 `bleth0`（STA）/ `bleth1`（AP）：
 
 ```sh
@@ -82,6 +84,15 @@ udhcpc -i bleth0
 ```
 
 核间网络：**XRAM 传描述符 + PSRAM 传以太网载荷**（池 `0x53120000`，896 KB，magic `NPS3`）。详见 `docs/MEMORY_AND_FLASH_LAYOUT.md`。
+
+### 有线 EMAC（eth0）
+
+OpenCores EMAC + RMII，驱动 `bflb_emac.c`，环缓冲在 OCRAM `0x22024000`（48 KB）。与 `bleth0` 独立。布线良好时 TCP 约 **35↓ / 25↑ Mbps**，UDP 下行约 **53 Mbps**。详见 [`docs/EMAC_LINUX.md`](docs/EMAC_LINUX.md)。
+
+```sh
+ip link set eth0 up
+ip addr add 192.168.1.241/24 dev eth0   # 按实际网段修改
+```
 
 ### 网速测试
 
@@ -97,7 +108,7 @@ python3 scripts/net_speed_test_host.py
 net_speed_test.sh <PC_IP> 16
 ```
 
-参考实测（PSRAM 载荷模式、16 MB TCP）：下载约 **11 Mbps**，上传约 **8–9 Mbps**（受 2.4G Wi‑Fi + 逐包 IPC 限制，非有线百兆）。
+参考实测：`bleth0`（Wi‑Fi，16 MB TCP）下载约 **11 Mbps**、上传约 **8–9 Mbps**；`eth0` 见上（OCRAM + 驱动 v3）。
 
 ## 文档（`docs/`）
 
@@ -107,7 +118,9 @@ net_speed_test.sh <PC_IP> 16
 |------|------|
 | [`docs/MEMORY_AND_FLASH_LAYOUT.md`](docs/MEMORY_AND_FLASH_LAYOUT.md) | Flash / SRAM / 64MB PSRAM 布局 |
 | [`docs/boot_flow_and_flash_layout.md`](docs/boot_flow_and_flash_layout.md) | 启动流程与双核协作 |
+| [`docs/CLOCK_AND_BUS.md`](docs/CLOCK_AND_BUS.md) | 时钟树与总线矩阵图（含本工程默认配置） |
 | [`docs/D0_M0_interrupt_architecture.md`](docs/D0_M0_interrupt_architecture.md) | D0/M0 中断架构 |
+| [`docs/EMAC_LINUX.md`](docs/EMAC_LINUX.md) | Linux eth0 EMAC（OCRAM / 布线 / 测速） |
 | [`docs/BL808/index.html`](docs/BL808/index.html) | 外设与寄存器 HTML 文档入口 |
 
 重新生成寄存器页：

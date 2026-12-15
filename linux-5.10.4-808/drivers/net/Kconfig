@@ -592,6 +592,15 @@ config NET_FAILOVER
 	  an alternate low latency datapath. It also enables live migration of
 	  a VM with direct attached VF by failing over to the paravirtual
 	  datapath when the VF is unplugged.
+config BFLB_EMAC
+	tristate "BL808 EMAC (RMII, no MDIO)"
+	depends on OF && HAS_IOMEM
+	default y
+	help
+	  Bouffalo BL808 Ethernet MAC in RMII mode. The PHY is strapped
+	  (RTL8201F) and MDIO is not used; the link is fixed at 100 Mbps
+	  full duplex. GPIO24-31 carry the RMII data and clock.
+
 config XRAM_NET
 	tristate "xram net"
 	default m

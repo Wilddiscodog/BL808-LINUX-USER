@@ -30,6 +30,17 @@
 			reg = <0x0 0x53120000 0x0 0xe0000>; /* 896KB */
 			no-map;
 		};
+
+		/*
+		 * EMAC TX/RX rings in MCU OCRAM (scheme A).
+		 * OCRAM 64KB @ 0x22020000: low 16KB is E907 .nocache_ram;
+		 * this 48KB tail is owned by Linux EMAC (16 TX + 16 RX × 1536).
+		 */
+		emac_ocram: emac-ocram@22024000 {
+			compatible = "shared-dma-pool";
+			reg = <0x0 0x22024000 0x0 0xc000>; /* 48KB */
+			no-map;
+		};
 	};
 
 	cpus {
@@ -227,6 +238,28 @@
 			reg = <0x0 0x20072000 0x0 0x1000>;
 			interrupt-parent = <&m0ic>;
 			interrupts = <21>;
+			status = "okay";
+		};
+
+		/*
+		 * BL808 EMAC, RMII to a strapped RTL8201F. Linux owns the MAC.
+		 * No MDIO: GPIO33 is CAM_MCLK and GPIO38 is taken, and those
+		 * are the only MDIO pads. PHY must output 50 MHz on TXC into
+		 * GPIO24 (strap RXD3/CLK_CTL low) and select RMII (pull RXDV
+		 * up before reset). Link is fixed at 100 Mbps full duplex.
+		 * GPIO21 is PHYRSTB, active low. GPIO24 REF_CLK, 25 TXD0,
+		 * 26 TXD1, 27 RXD0, 28 RXD1, 29 RXERR, 30 TX_EN, 31 CRS_DV.
+		 * GPIO32/33/37/38 stay free.
+		 */
+		emac0: ethernet@20070000 {
+			compatible = "bflb,bl808-emac";
+			reg = <0x0 0x20070000 0x0 0x1000>;
+			interrupt-parent = <&m0ic>;
+			interrupts = <24>;
+			reset-gpios = <&pinctrl 21 1>; /* GPIO_ACTIVE_LOW */
+			memory-region = <&emac_ocram>;
+			local-mac-address = [18 b0 09 00 12 34];
+			phy-mode = "rmii";
 			status = "okay";
 		};
 

@@ -2,6 +2,8 @@
 
 本文档整理当前 `M1s_BL808_Linux_SDK-sdcard` 工程的 **16 MB SPI Flash**、**片内 SRAM** 与 **64 MB UHS PSRAM** 地址空间划分，所有地址均与当前工程代码及配置文件一致。
 
+时钟树与总线矩阵见 [`CLOCK_AND_BUS.md`](CLOCK_AND_BUS.md)。
+
 ---
 
 ## 一、16 MB SPI Flash 分区布局 (`0x000000 ~ 0xFFFFFF`)
@@ -29,15 +31,23 @@
 
 ---
 
-## 二、片内 SRAM 布局 (`0x22020000 ~ 0x22057FFF`)
+## 二、片内 SRAM 布局
 
-配置来源：`bl808_e907_rtos/components/platform/soc/bl808/startup_bl808/evb/ld/bl808_flash.ld`、`linux-5.10.4-808/drivers/net/xram_net/bl_xram_eth.h`
+配置来源：`bl808_e907_rtos/components/platform/soc/bl808/startup_bl808/evb/ld/bl808_flash.ld`、`components/xram/bl808_ring/include/ring.h`、`linux-5.10.4-808/drivers/net/xram_net/bl_xram_eth.h`
+
+### XRAM（核间 ring）
 
 | 区域名 | 起始地址 | 结束地址 | 大小 | 使用核心 | 用途与说明 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `xram_memory` | `0x22020000` | `0x22023FFF` | 16 KB | E907 + C906 | **双核共享内存（XRAM）**，`xram_net` 核间网络与控制通道（RX Ring `@+0x0348` 4088 B、TX Ring `@+0x1348` 4088 B 及读写指针） |
-| `ram_memory` | `0x22024000` | `0x2202FFFF` | 48 KB | E907 (M0) | E907 系统 RAM（`.data`、`.bss`、任务栈与堆） |
-| `ram_wifi` | `0x22030000` | `0x22047FFF` | 96 KB | E907 (M0) | Wi-Fi MAC / PHY 专用 RAM |
+| `xram_memory` | `0x40000000` | `0x40003FFF` | 16 KB | E907 + C906 | **双核共享 XRAM**。段 `.static_xram_region`。`XRAM_RING_ADDRESS` 与 `BL_XRAM_ADDR` 都是这个地址。网络环每个方向 `4096 - 8` 字节 |
+
+### OCRAM / WRAM（`0x22020000 ~ 0x22057FFF`）
+
+| 区域名 | 起始地址 | 结束地址 | 大小 | 使用核心 | 用途与说明 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `ram_memory` | `0x22020000` | `0x22023FFF` | 16 KB | E907 (M0) | OCRAM 低 16 KB：`.nocache_ram`。核间 ring 不在 OCRAM |
+| `emac_ocram` | `0x22024000` | `0x2202FFFF` | 48 KB | C906 Linux EMAC | OCRAM 尾 48 KB：`eth0` TX/RX 环（16+16×1536）。E907 链接脚本不得占用；DTS `memory-region` |
+| `ram_wifi` | `0x22030000` | `0x22047FFF` | 96 KB | E907 (M0) | WRAM 上的 Wi-Fi MAC / PHY 专用 RAM |
 | `Boot2 Info` | `0x22057C00` | `0x22057FFF` | 1 KB | Boot2 -> M0 | `BOOT2_PT_ADDR` (`0x22057C00`)、`BOOT2_FLASHCFG_ADDR` (`0x22057C18`) |
 
 ### MM 域（C906 / 多媒体域）片内 SRAM (`0x3EF80000 ~ 0x3F007FFF`)

@@ -24,10 +24,10 @@ BL808 内部有一根总线矩阵（Bus Matrix），两个核都挂在上面。�
 
 | 地址段 | 所属域 | 典型外设 | 依据 |
 |---|---|---|---|
-| `0x2000_0000` ~ | MCU 域 | GLB/GPIO `0x200008c4`、m0ic `0x20000050`、SDHCI `0x20060000`、PDS `0x2000e000` | [源码 DTS] |
+| `0x2000_0000` ~ | MCU 域 | GLB/GPIO `0x200008c4`、m0ic `0x20000050`、SDHCI `0x20060000`、EMAC `0x20070000`、PDS `0x2000e000` | [源码 DTS] |
 | `0x3000_0000` ~ | MM 域 | UART3 `0x30002000`、IPC2 `0x30005000`、DPI `0x30012900` | [日志] [源码 DTS] |
 | `0xe000_0000` | 中断控制器 | D0 PLIC | [源码 DTS] |
-| `0x2202_0000` | 共享 XRAM | D0 与 M0 的 Wi-Fi 与控制数据通道 | [源码 `bl_xram_eth.h`] |
+| `0x4000_0000` | 共享 XRAM | D0 与 M0 的 Wi-Fi 与控制数据通道 | [源码 `bl_xram_eth.h` 的 `BL_XRAM_ADDR`] |
 | `0x5000_0000` ~ | PSRAM | Linux 主内存 (49MB)、OTA 暂存区 (`0x53200000`)、OpenSBI + E907 `ram_psram` (`0x53e00000`) | [源码 DTS] [源码 `bl808_flash.ld`] |
 
 只要总线矩阵允许 D0 访问 `0x2000_0000` 段，D0 的 Linux 驱动就能像访问自己的寄存器一样访问 SDHCI、GPIO，这一点是普通 `ioremap` 就能完成的。
@@ -134,7 +134,7 @@ SD 卡走的路径更短：SDHCI（bit 17）-> m0ic -> PLIC 81 -> D0，没有第
 ### 5.1 已确认的部分
 
 - M0（E907）上电即由 Boot2 从 Flash `FW` 活跃槽直接启动 `e907_rtos_m0.bin`（XIP 执行 + `ram_psram` 位于 `0x53e00000`），并负责搬运 `D0FW` 启动 C906。 [源码 `bl808_e907_rtos/app/main.c`、`boot_cpu0.c`]
-- D0 与 M0 的 Wi-Fi 及控制数据不走 `m0ic`，而是通过**共享 XRAM（`0x22020000`）+ IPC 中断**。 [源码 `bl_xram_eth.h`、`bl_xram_eth.c`]
+- D0 与 M0 的 Wi-Fi 及控制数据不走 `m0ic`，而是通过**共享 XRAM（`0x40000000`）+ IPC 中断**。 [源码 `bl_xram_eth.h`、`bl_xram_eth.c`]
   - IPC 中断由 D0 PLIC IRQ 3 接收（日志：`bl_ipc_init dev->irq:3`）。
   - 通信用的是 IPC 的 IPI 索引 1（`BL_D0_NET_IPI_IDX = 1`）。
 
@@ -154,6 +154,7 @@ SD 卡走的路径更短：SDHCI（bit 17）-> m0ic -> PLIC 81 -> D0，没有第
 | 外设 | 中断路径 | 归属 | 注意事项 |
 |---|---|---|---|
 | SD 卡 SDHCI | m0ic bit 17 -> PLIC 81 | D0 Linux | M0 固件不得操作 `0x20060000` |
+| EMAC eth0 | m0ic bit 24 -> PLIC 81 | D0 Linux | 基址 `0x20070000`；环在 OCRAM `emac_ocram`；见 `docs/EMAC_LINUX.md` |
 | GPIO / 触摸 GT911 | m0ic bit 44 -> PLIC 81 | D0 Linux | M0 固件不得 ack bit 44 |
 | UART3 | PLIC IRQ 2 | D0 Linux | 直连 PLIC，与 m0ic 无关 |
 | DPI 显示 | PLIC IRQ 63 | D0 Linux | 直连 PLIC |
@@ -171,6 +172,7 @@ SD 卡走的路径更短：SDHCI（bit 17）-> m0ic -> PLIC 81 -> D0，没有第
 | 触摸屏驱动 | `linux-5.10.4-808/drivers/input/touchscreen/`（goodix） |
 | SD 驱动 | `linux-5.10.4-808/drivers/mmc/host/`（sdhci-bflb 相关） |
 | xram_net 驱动 | `linux-5.10.4-808/drivers/net/xram_net/` |
+| EMAC 驱动 | `linux-5.10.4-808/drivers/net/bflb_emac.c` |
 | E907 RTOS 固件源码 | `bl808_e907_rtos/app/` |
 
 ---

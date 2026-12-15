@@ -16,6 +16,10 @@
     <a href="../index.html">总览</a>
     <a class="active" href="overview.html">芯片与系统</a>
     <a href="m1s_peripherals.html">M1s 外设使用</a>
+    <a href="video.html">CSI / H.264 / MJPEG</a>
+    <a href="bus.html">AXI 与总线</a>
+    <a href="can.html">CAN / PeliCAN</a>
+    <a href="emac.html">EMAC / eth0</a>
     <a href="../registers/index.html">寄存器索引</a>
     <a href="../rm/index.html">官方参考手册 (RM)</a>
   </nav>
@@ -35,9 +39,10 @@
 <table class="reg">
 <thead><tr><th>区域</th><th>地址</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td>MCU 外设</td><td>0x2000_0000</td><td>GLB / UART0 / DMA0 / PDS / HBN / USB / SDH…</td></tr>
+<tr><td>MCU 外设</td><td>0x2000_0000</td><td>GLB / UART0 / DMA0 / PDS / HBN / USB / SDH / EMAC…</td></tr>
 <tr><td>MM 外设</td><td>0x3000_0000</td><td>UART3 / I2C / ISP / CSI / DPI / PSRAM_UHS…</td></tr>
 <tr><td>UHS PSRAM</td><td>0x5000_0000</td><td>64MB；Linux 可用约 49MB</td></tr>
+<tr><td>XRAM</td><td>0x4000_0000</td><td>16KB 核间 ring。OCRAM 在 0x2202_0000，ring 不在那里</td></tr>
 <tr><td>Flash XIP</td><td>0x5800_0000</td><td>XIP 映射</td></tr>
 </tbody>
 </table>
@@ -45,10 +50,16 @@
 <ul>
   <li>E907 <code>mm_clk_config()</code>：先写 <code>AON_DCDC_TOP_0</code> 将 DCDC11 设为 <strong>1.20V</strong>，再配置 <code>cpuPllCfg_480M</code>。</li>
   <li>MMU 侧 UART/I2C 时钟选 XTAL；BCLK 选 MUXPLL 160M。</li>
+  <li>AXI 主设备、访存从设备和核间 XRAM 见 <a href="bus.html">AXI 与总线</a>。时钟树见 <a href="../../CLOCK_AND_BUS.md">docs/CLOCK_AND_BUS.md</a>。</li>
   <li>详细位域见 <a href="../registers/aon.html">AON</a>、<a href="../registers/mm_glb.html">MM_GLB</a>、<a href="../registers/cci.html">CCI</a>。</li>
 </ul>
 <h3>文档结构</h3>
 <ul>
+  <li><a href="video.html">MIPI CSI、H.264、MJPEG</a> — 摄像头与编码用法</li>
+  <li><a href="bus.html">AXI 与总线</a> — 主设备、存储器从设备、寄存器总线</li>
+  <li><a href="can.html">CAN / PeliCAN</a> — ISO11898 用法，跑在 E907</li>
+  <li><a href="emac.html">EMAC / eth0</a> — OpenCores RMII，Linux 有线网卡</li>
+  <li><a href="../../CLOCK_AND_BUS.md">时钟树与总线图</a> — Mermaid 总图 + 本工程默认路径</li>
   <li><a href="m1s_peripherals.html">M1s 外设使用情况</a> — 本工程实际启用路径</li>
   <li><a href="../registers/index.html">完整寄存器位域表</a> — 由全部 <code>*_reg.h</code> 生成</li>
   <li><a href="../rm/index.html">官方 BL808 参考手册 HTML</a> — 外设原理与寄存器描述正文</li>

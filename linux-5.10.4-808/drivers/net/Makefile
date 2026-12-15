@@ -85,3 +85,4 @@ obj-$(CONFIG_USB4_NET) += thunderbolt-net.o
 obj-$(CONFIG_NETDEVSIM) += netdevsim/
 obj-$(CONFIG_NET_FAILOVER) += net_failover.o
 obj-$(CONFIG_XRAM_NET) += xram_net/
+obj-$(CONFIG_BFLB_EMAC) += bflb_emac.o

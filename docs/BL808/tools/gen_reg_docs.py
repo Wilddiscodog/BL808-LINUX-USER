@@ -24,7 +24,7 @@ PERIPH_META = OrderedDict(
         ("aon", ("AON 常开域 / DCDC", ["AON_BASE 0x2000f000"], "content/LowPower.html", "DCDC11 核压（1.10V/1.20V）；480M 前抬压写 AON_DCDC_TOP_0。")),
         ("hbn", ("HBN 休眠", ["HBN_BASE 0x2000f000"], "content/LowPower.html", "深度休眠、LDO11、唤醒源。")),
         ("pds", ("PDS 电源休眠", ["PDS_BASE 0x2000e000"], "content/LowPower.html", "PDS GPIO keep、SDH 时钟门控等。")),
-        ("uart", ("UART", ["UART0 0x2000a000", "UART1 0x2000a100", "UART2 0x2000aa00", "UART3 0x30002000"], "content/UART.html", "C906 控制台 UART3（GPIO40/41）；MCU 侧 UART0 常作 E907 log。")),
+        ("uart", ("UART", ["UART0 0x2000a000", "UART1 0x2000a100", "UART2 0x2000aa00", "UART3 0x30002000"], "content/UART.html", "C906 调试串口 UART3（GPIO16/17）；MCU 侧 UART0 常作 E907 log。")),
         ("i2c", ("I2C", ["I2C0 0x2000a300", "I2C1 0x2000a900", "I2C2 0x30003000", "I2C3 0x30004000"], "content/I2C.html", "摄像头/触摸（GT911）走 MM 域 I2C。")),
         ("spi", ("SPI", ["SPI0 0x2000a200", "SPI1 0x30008000"], "content/SPI.html", "通用 SPI；屏/外设视板级接线。")),
         ("timer", ("TIMER", ["TIMER0 0x2000a500", "TIMER1 0x30009000"], "content/TIMER.html", "通用定时/mtimer 相关配置见启动代码。")),
@@ -86,8 +86,8 @@ PERIPH_META = OrderedDict(
         ("osd_draw_l", ("OSD Draw Low", ["OSD"], None, "OSD 低区绘制。")),
         ("osd_pb", ("OSD PB", ["OSD"], None, "OSD PB。")),
         ("osd_probe", ("OSD Probe", ["OSD_PROBE_BASE"], None, "OSD Probe。")),
-        ("can", ("CAN", ["ISO11898/CAN"], None, "CAN 控制器（与部分 UART2 基址复用视封装）。")),
-        ("iso11898", ("ISO11898", ["ISO11898_BASE 0x2000aa00"], None, "CAN ISO11898。")),
+        ("can", ("CAN", ["ISO11898/CAN"], None, "与 UART2 共用 0x2000AA00。用 iso11898 驱动，见 can.html。bl808_can.c 缺少 CAN_FD 符号，不能编译。")),
+        ("iso11898", ("ISO11898", ["ISO11898_BASE 0x2000aa00"], None, "PeliCAN，经典 CAN 2.0，0～8 字节。用法见 can.html。")),
     ]
 )
 
@@ -196,6 +196,9 @@ def render_sidebar(active: str, extra_links: list[tuple[str, str]] | None = None
         ("../index.html", "总览"),
         ("../usage/overview.html", "芯片与系统"),
         ("../usage/m1s_peripherals.html", "M1s 外设使用"),
+        ("../usage/video.html", "CSI / H.264 / MJPEG"),
+        ("../usage/bus.html", "AXI 与总线"),
+        ("../usage/can.html", "CAN / PeliCAN"),
         ("index.html" if "registers" in active or active == "regindex" else "../registers/index.html", "寄存器索引"),
         ("../rm/index.html", "官方参考手册 (RM)"),
     ]
@@ -324,11 +327,15 @@ def write_usage_pages():
 <tr><td>MCU 外设</td><td>0x2000_0000</td><td>GLB/UART0/DMA0/PDS/HBN/USB/SDH…</td></tr>
 <tr><td>MM 外设</td><td>0x3000_0000</td><td>UART3/I2C/ISP/CSI/DPI/PSRAM_UHS…</td></tr>
 <tr><td>UHS PSRAM</td><td>0x5000_0000</td><td>64MB；Linux 可用约 49MB</td></tr>
+<tr><td>XRAM</td><td>0x4000_0000</td><td>16KB 核间 ring。OCRAM 在 0x2202_0000，ring 不在那里</td></tr>
 <tr><td>Flash XIP</td><td>0x5800_0000</td><td>XIP 映射</td></tr>
 </tbody>
 </table>
 <h3>文档结构</h3>
 <ul>
+  <li><a href="video.html">MIPI CSI、H.264、MJPEG</a> — 摄像头与编码用法</li>
+  <li><a href="bus.html">AXI 与总线</a> — 主设备、存储器从设备、寄存器总线</li>
+  <li><a href="can.html">CAN / PeliCAN</a> — ISO11898 用法，跑在 E907</li>
   <li><a href="m1s_peripherals.html">M1s 外设使用情况</a> — 本工程实际启用路径</li>
   <li><a href="../registers/index.html">完整寄存器位域表</a> — 由全部 <code>*_reg.h</code> 生成</li>
   <li><a href="../rm/index.html">官方 BL808 参考手册 HTML</a> — 含外设原理与寄存器描述章节</li>
@@ -343,6 +350,9 @@ def write_usage_pages():
     overview = overview.replace('href="../index.html"', 'href="../index.html"')
     overview = overview.replace('href="../usage/overview.html"', 'href="overview.html"')
     overview = overview.replace('href="../usage/m1s_peripherals.html"', 'href="m1s_peripherals.html"')
+    overview = overview.replace('href="../usage/video.html"', 'href="video.html"')
+    overview = overview.replace('href="../usage/bus.html"', 'href="bus.html"')
+    overview = overview.replace('href="../usage/can.html"', 'href="can.html"')
     overview = overview.replace('href="index.html"', 'href="../registers/index.html"')
     (OUT_USAGE / "overview.html").write_text(overview, encoding="utf-8")
 
@@ -379,6 +389,9 @@ def write_usage_pages():
     <a href="../index.html">总览</a>
     <a href="overview.html">芯片与系统</a>
     <a class="active" href="m1s_peripherals.html">M1s 外设使用</a>
+    <a href="video.html">CSI / H.264 / MJPEG</a>
+    <a href="bus.html">AXI 与总线</a>
+    <a href="can.html">CAN / PeliCAN</a>
     <a href="../registers/index.html">寄存器索引</a>
     <a href="../rm/index.html">官方参考手册 (RM)</a>
   </nav>
@@ -398,6 +411,9 @@ def write_usage_pages():
 <li><code>hal_boot2_custom()</code> — UHS PSRAM 2000Mbps 初始化</li>
 <li><code>linux-5.10.4-808/drivers/net/xram_net/</code> — C906↔E907 网络</li>
 <li><code>apps/m1s_launcher</code> / <code>m1s_cam_stream</code> — 显示与摄像用户态</li>
+<li><a href="video.html">MIPI CSI、H.264、MJPEG 详细用法</a></li>
+<li><a href="bus.html">AXI 与总线</a></li>
+<li><a href="can.html">CAN / PeliCAN</a></li>
 </ul>
 <div class="footer">自动生成 · gen_reg_docs.py</div>
 </main></div>
@@ -445,6 +461,8 @@ def main():
     <a href="../index.html">总览</a>
     <a href="../usage/overview.html">芯片与系统</a>
     <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="../usage/bus.html">AXI 与总线</a>
+    <a href="../usage/can.html">CAN / PeliCAN</a>
     <a href="index.html">寄存器索引</a>
     <a href="../rm/index.html">官方 RM</a>
     <div class="sec">外设寄存器</div>
@@ -500,6 +518,8 @@ function filterNav(q){{q=(q||'').toLowerCase();document.querySelectorAll('#sideN
     <a href="../index.html">总览</a>
     <a href="../usage/overview.html">芯片与系统</a>
     <a href="../usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="../usage/bus.html">AXI 与总线</a>
+    <a href="../usage/can.html">CAN / PeliCAN</a>
     <a class="active" href="index.html">寄存器索引</a>
     <a href="../rm/index.html">官方 RM</a>
   </nav>
@@ -541,6 +561,9 @@ function filterNav(q){{q=(q||'').toLowerCase();document.querySelectorAll('#sideN
     <a class="active" href="index.html">总览</a>
     <a href="usage/overview.html">芯片与系统</a>
     <a href="usage/m1s_peripherals.html">M1s 外设使用</a>
+    <a href="usage/video.html">CSI / H.264 / MJPEG</a>
+    <a href="usage/bus.html">AXI 与总线</a>
+    <a href="usage/can.html">CAN / PeliCAN</a>
     <a href="registers/index.html">寄存器索引</a>
     <a href="rm/index.html">官方参考手册 (RM)</a>
   </nav>
@@ -554,6 +577,9 @@ function filterNav(q){{q=(q||'').toLowerCase();document.querySelectorAll('#sideN
   <div class="card"><strong><a href="usage/m1s_peripherals.html">外设使用</a></strong><span>本工程启用路径、基址、驱动入口</span></div>
   <div class="card"><strong><a href="registers/index.html">寄存器全集</a></strong><span>{len(headers)} 模块 / {total_regs} 寄存器 / {total_fields} 位域</span></div>
   <div class="card"><strong><a href="rm/index.html">官方 RM</a></strong><span>原理、时序、寄存器描述正文</span></div>
+  <div class="card"><strong><a href="usage/video.html">CSI / H.264 / MJPEG</a></strong><span>摄像头、编码 ioctl 与用户态程序</span></div>
+  <div class="card"><strong><a href="usage/bus.html">AXI 与总线</a></strong><span>主设备、访存从设备、核间 XRAM</span></div>
+  <div class="card"><strong><a href="usage/can.html">CAN / PeliCAN</a></strong><span>ISO11898，经典 CAN 2.0，E907 驱动</span></div>
   <div class="card"><strong><a href="usage/overview.html">系统概述</a></strong><span>三核、时钟、PSRAM、地址图</span></div>
 </div>
 <h3>如何查阅</h3>

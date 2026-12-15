@@ -69,16 +69,17 @@ const pmp_config_entry_t pmp_entry_tab[8] = {
         .entry_pa_length = PMP_REG_SZ_1M,
     },
 
+    /* OCRAM 64KB is not 64KB-NAPOT-aligned at 0x22020000; cover with 32K+32K. */
     [2] = {
         .entry_flag = ENTRY_FLAG_ADDR_NAPOT | ENTRY_FLAG_PERM_W | ENTRY_FLAG_PERM_R,
         .entry_pa_base = 0x22020000,
-        .entry_pa_length = PMP_REG_SZ_16K, /* 16K: XRAM shared with M0 bl808-m0-fh.bin */
+        .entry_pa_length = PMP_REG_SZ_32K, /* M0 .nocache 16KB + EMAC pool low 16KB */
     },
 
     [3] = {
         .entry_flag = ENTRY_FLAG_ADDR_NAPOT | ENTRY_FLAG_PERM_X | ENTRY_FLAG_PERM_W | ENTRY_FLAG_PERM_R,
         .entry_pa_base = 0x40000000,
-        .entry_pa_length = PMP_REG_SZ_16K,
+        .entry_pa_length = PMP_REG_SZ_16K, /* XRAM ring */
     },
 
     [4] = {
@@ -100,9 +101,9 @@ const pmp_config_entry_t pmp_entry_tab[8] = {
     },
 
     [7] = {
-        .entry_flag = ENTRY_FLAG_ADDR_TOR,
-        .entry_pa_base = 0xffffffffff, /* 40-bit PA */
-        .entry_pa_length = 0,
+        .entry_flag = ENTRY_FLAG_ADDR_NAPOT | ENTRY_FLAG_PERM_W | ENTRY_FLAG_PERM_R,
+        .entry_pa_base = 0x22028000,
+        .entry_pa_length = PMP_REG_SZ_32K, /* EMAC OCRAM pool high 32KB */
     },
 };
 

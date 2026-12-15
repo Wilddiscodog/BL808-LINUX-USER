@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMAC / eth0 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <h1>BL808 外设文档</h1>
+  <div class="sub">Sipeed M1s / BL808</div>
+  <nav>
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="overview.html">芯片与系统</a>
+    <a href="m1s_peripherals.html">M1s 外设使用</a>
+    <a href="video.html">CSI / H.264 / MJPEG</a>
+    <a href="bus.html">AXI 与总线</a>
+    <a href="can.html">CAN / PeliCAN</a>
+    <a class="active" href="emac.html">EMAC / eth0</a>
+    <a href="../registers/index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方参考手册 (RM)</a>
+  </nav>
+</aside>
+<main class="main">
+<h2>EMAC（OpenCores / RMII → eth0）</h2>
+<div class="meta">Linux 驱动 <code>bflb_emac.c</code>（<code>CONFIG_BFLB_EMAC</code>）。网卡名 <code>eth0</code>，与 Wi‑Fi 桥 <code>bleth0</code>（XRAM-net）独立。工程说明见 <a href="../../EMAC_LINUX.md">docs/EMAC_LINUX.md</a>。寄存器页若有 <a href="../registers/emac.html">EMAC</a>。</div>
+
+<h3>在芯片上的位置</h3>
+<table class="reg">
+<thead><tr><th>项目</th><th>值</th></tr></thead>
+<tbody>
+<tr><td>基址</td><td><code>0x20070000</code>（MCU 域 OpenCores ethmac）</td></tr>
+<tr><td>PHY</td><td>RMII；无 MDIO；<code>PHYRSTB</code> = GPIO21</td></tr>
+<tr><td>中断</td><td><code>m0ic</code> bit 24 → PLIC IRQ 81</td></tr>
+<tr><td>缓冲池</td><td>OCRAM <code>emac_ocram</code> <code>0x22024000</code>，48 KB（16+16×1536）</td></tr>
+<tr><td>DTS</td><td><code>bl808_dts/hw808c.dts</code> → <code>emac@20070000</code></td></tr>
+</tbody>
+</table>
+
+<h3>OCRAM 划分</h3>
+<p>E907 <code>ram_memory</code> 只用 OCRAM 低 16 KB（<code>0x22020000</code>）。尾 48 KB 给 Linux EMAC 环，链接脚本不得占用。PSRAM 环曾测得约 11/0.8 Mbps 且 RX 错多；改 OCRAM 后稳定。</p>
+
+<h3>驱动版本</h3>
+<p>当前量产路径为 <strong>opt v3</strong>（探针：<code>napi-tx+rxmiss+coal1</code>）：TX NAPI、RX Miss 非致命、IRQ 合并。进一步砍 IFG 的 v4 曾导致卡死，已弃用。</p>
+
+<h3>布线与性能</h3>
+<p>REFCLK / RX / TX 与 GND 双绞或贴地。优化布线后 TCP 约 <strong>35–36 ↓ / 24–25 ↑ Mbps</strong>，错包≈0；UDP 下行约 <strong>53 Mbps</strong>（同 TX 上限）。未跑满百兆，瓶颈在协议栈与中断路径，而非仅 USB/m0ic 补丁类改动。</p>
+
+<pre><code>ip link set eth0 up
+ip addr add 192.168.1.241/24 dev eth0
+net_speed_test.sh &lt;PC_IP&gt; 16</code></pre>
+
+<p>大镜像 OTA 优先 E907 直推，避免 <code>m1s_ota</code> HTTP 大文件暂存 OOM。</p>
+
+<h3>相关</h3>
+<ul>
+  <li><a href="../../EMAC_LINUX.md">EMAC_LINUX.md</a> — 完整工程说明与测速表</li>
+  <li><a href="../../MEMORY_AND_FLASH_LAYOUT.md">MEMORY_AND_FLASH_LAYOUT.md</a> — <code>emac_ocram</code></li>
+  <li><a href="bus.html">AXI 与总线</a> — OCRAM 访存路径</li>
+</ul>
+</main>
+</div>
+</body>
+</html>

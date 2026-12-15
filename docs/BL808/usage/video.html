@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIPI CSI / H.264 / MJPEG · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <h1>BL808 外设文档</h1>
+  <div class="sub">Sipeed M1s / BL808</div>
+  <nav>
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="overview.html">芯片与系统</a>
+    <a href="m1s_peripherals.html">M1s 外设使用</a>
+    <a class="active" href="video.html">CSI / H.264 / MJPEG</a>
+    <a href="bus.html">AXI 与总线</a>
+    <a href="can.html">CAN / PeliCAN</a>
+    <a href="emac.html">EMAC / eth0</a>
+    <a href="../registers/index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方参考手册 (RM)</a>
+  </nav>
+</aside>
+<main class="main">
+<h2>MIPI CSI、H.264、MJPEG 用法</h2>
+<div class="meta">依据本 SDK 的 Linux 驱动与用户态程序：<code>bflb_cam.c</code>、<code>bflb_h264.c</code>、<code>bflb_mjpeg.c</code>，以及 <code>apps/m1s_cam_stream</code>、<code>apps/m1s_screen_stream</code>。三者是三个独立的 misc 设备，没有 V4L2 节点。</div>
+
+<div class="cards">
+  <div class="card"><strong>/dev/bflb_cam</strong><span>MIPI CSI-2 → NV12</span></div>
+  <div class="card"><strong>/dev/bflb_h264</strong><span>NV12 → H.264，最大 1280×720</span></div>
+  <div class="card"><strong>/dev/bflb_mjpeg</strong><span>YUYV → JPEG，最大 800×480</span></div>
+</div>
+
+<h3>数据通路</h3>
+<pre><code>OV2685 (YUV422, 1600×1200, I2C/SCCB)
+    → CSI0 0x3001A000
+    → DVP_TSRC0 0x30012800
+    → Scaler A → OSD A → YUV Adjust A → YUV420
+    → CAM0 0x30012000 (Y) + CAM1 0x30012100 (UV)
+    → /dev/bflb_cam   mmap NV12
+
+NV12 → /dev/bflb_h264 (VIDEO 0x30022000) → Annex-B 码流
+RGB565 帧缓冲 → 软件转 YUYV → /dev/bflb_mjpeg (0x30021000) → JPEG</code></pre>
+<p>摄像头链路不经过 Bayer ISP。画面亮度/对比度/饱和度由 Scaler 之后的 YUV Adjust A 调节。传感器自身的 AE/AWB 由用户态 I2C 初始化表配置。</p>
+<p>C906 调试串口在 <strong>GPIO16 / GPIO17</strong>（UART3）。设备树已关掉 DPI 引脚占用，把这两脚留给调试，并把 <strong>GPIO33</strong> 留给摄像头 MCLK。</p>
+
+<h3>CAM0–CAM7</h3>
+<p>CAM0–CAM7 是多媒体子系统里的 8 个 DVP2AXI 写口。每个口从图像总线上选一级像素，再 DMA 写到 PSRAM。一路 NV12 的 Y 和 UV 各占一个口，所以本工程用 CAM0 写 Y、CAM1 写 UV。H.264 编码器在 <code>0x30022000</code>，它从这块内存读 NV12，编码器本身没有 CAM 编号。</p>
+<p>芯片上只有这 8 个口，枚举止于 <code>CAM_ID_MAX</code> / <code>DSP2_MISC_CAM_ID_MAX</code>。基址从 <code>DVP0_BASE</code> 起，每个间隔 <code>0x100</code>。</p>
+<table class="reg">
+<thead><tr><th>写口</th><th>基址</th><th>本工程</th></tr></thead>
+<tbody>
+<tr><td>CAM0</td><td><code>0x30012000</code></td><td>YUV420_0 的 Y</td></tr>
+<tr><td>CAM1</td><td><code>0x30012100</code></td><td>YUV420_0 的 UV</td></tr>
+<tr><td>CAM2</td><td><code>0x30012200</code></td><td>未使用</td></tr>
+<tr><td>CAM3</td><td><code>0x30012300</code></td><td>未使用</td></tr>
+<tr><td>CAM4</td><td><code>0x30012400</code></td><td>未使用</td></tr>
+<tr><td>CAM5</td><td><code>0x30012500</code></td><td>未使用</td></tr>
+<tr><td>CAM6</td><td><code>0x30012600</code></td><td>未使用</td></tr>
+<tr><td>CAM7</td><td><code>0x30012700</code></td><td>未使用</td></tr>
+</tbody>
+</table>
+<p>输入选择在 DSP2_MISC <code>0x30010000</code>。<code>DSP2_MISC_CAM_Input_Select()</code> 按口号写 6 位源选择：CAM0–CAM3 在 <code>DSP2_MISC_DVP2BUS_SRC_SEL_1</code>（偏移 <code>0x08</code>），每个口占 8 位里的低 6 位；CAM4–CAM7 在 <code>DSP2_MISC_DVP2BUS_SRC_SEL_2</code>。本驱动把 CAM0 和 CAM1 都设成 <code>DSP2_MISC_CAM_YUV420_0_OUTPUT</code>（<code>0x19</code>）。</p>
+<p>每个口可以单独接到下面某一级（<code>DSP2_MISC_CAM_Input_Type</code>）：</p>
+<table class="reg">
+<thead><tr><th>可抓的点</th><th>典型用途</th></tr></thead>
+<tbody>
+<tr><td>DSP2 输入、DVP / CSI 后的有效图像</td><td>抓未经 ISP 的原始流</td></tr>
+<tr><td>坏点校正、CCM R/G/B、Gamma R/G/B、BNR、NR、EE、LSC、WDR 的 Y/U/V、AWB2、YUV2RGB</td><td>抓 ISP 中间结果</td></tr>
+<tr><td>Scaler 0–3、OSD 0–3、Adjust 0–3</td><td>抓不同分辨率，或叠了 OSD、调过亮度的图</td></tr>
+<tr><td>YUV420 转换器 0–3</td><td>Y、UV 分两个口写出 NV12。本工程接的是转换器 0</td></tr>
+</tbody>
+</table>
+<p>同名编号的处理块和这 8 个写口是不同硬件：Scaler、OSD、Adjust、Crop 各 4 路，YUV420 转换器 4 路，DVP_TSRC 只有 0 和 1（<code>0x30012800</code>、<code>0x30012900</code>）。标准驱动里 <code>CAM_SW_MODE_AUTO</code> 可以把某个 CAM 口和 MJPEG 硬件连在一起；本工程的 <code>/dev/bflb_mjpeg</code> 不走这条路径，JPEG 输入是软件写入的 YUYV。</p>
+
+<h3>1. MIPI CSI（<code>/dev/bflb_cam</code>）</h3>
+<table class="reg">
+<thead><tr><th>模块</th><th>基址</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>CSI0</td><td><code>0x3001A000</code></td><td>MIPI CSI-2 接收。<a href="../registers/csi.html">寄存器</a> · <a href="../rm/content/Cam.html">RM</a></td></tr>
+<tr><td>DVP_TSRC0</td><td><code>0x30012800</code></td><td>时序源</td></tr>
+<tr><td>Scaler A / OSD A / YUV Adjust A</td><td>DSP2_MISC <code>0x30010000</code>，OSD A <code>0x30013000</code></td><td>缩放、右上角时间 OSD、亮度对比度饱和度</td></tr>
+<tr><td>CAM0 / CAM1</td><td><code>0x30012000</code> / <code>0x30012100</code></td><td>Y、UV 两个 DVP2AXI，写出 NV12</td></tr>
+</tbody>
+</table>
+<p>默认：传感器 1600×1200，缩放到 1280×720 NV12。缓冲个数 2～4，在 <code>START</code> 时分配，<code>STOP</code> 或关闭设备时释放。OSD 在画面右上角叠日期时间。</p>
+<p>mmap 布局（两段环形缓冲接在一起）：</p>
+<pre><code>[Y0][Y1]...[Yn-1][UV0][UV1]...[UVn-1]
+frame_size = out_w * out_h * 3 / 2</code></pre>
+
+<table class="reg">
+<thead><tr><th>ioctl</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>BFLB_CAM_IOC_START</code></td><td>填 <code>bflb_cam_start</code>（src/out 宽高、buf_count）。返回 frame_size、buf_size、y_size、uv_size。之后才能 mmap。</td></tr>
+<tr><td><code>BFLB_CAM_IOC_ENABLE</code></td><td>传感器已经开始出流之后再打开 CAM DMA。顺序不能反。</td></tr>
+<tr><td><code>BFLB_CAM_IOC_GET_FRAME</code></td><td>等待一帧。返回 Y 偏移 <code>offset</code>、UV 偏移 <code>uv_offset</code>、长度、CSI/CAM 状态。</td></tr>
+<tr><td><code>BFLB_CAM_IOC_POP_FRAME</code></td><td>用完当前帧后归还缓冲。</td></tr>
+<tr><td><code>BFLB_CAM_IOC_STOP</code></td><td>停采集并释放 DMA。</td></tr>
+<tr><td><code>BFLB_CAM_IOC_GET_ISP</code> / <code>SET_ISP</code></td><td>直播中可改。brightness −128～127；contrast、saturation 为相对出厂值的百分比，50～200，100 为原值。</td></tr>
+</tbody>
+</table>
+<pre><code>fd = open("/dev/bflb_cam", O_RDWR);
+ioctl(fd, BFLB_CAM_IOC_START, &amp;st);          /* 1600x1200 → 1280x720 */
+buf = mmap(NULL, st.buf_size, PROT_READ, MAP_SHARED, fd, 0);
+ov2685_init();                               /* 用户态 I2C，开始出 YUV422 */
+ioctl(fd, BFLB_CAM_IOC_ENABLE);
+ioctl(fd, BFLB_CAM_IOC_GET_FRAME, &amp;fr);      /* NV12: buf+offset / buf+uv_offset */
+ioctl(fd, BFLB_CAM_IOC_POP_FRAME);</code></pre>
+<p>现成程序：<code>m1s_cam_stream [-r rtsp_port] [-f fps]</code>。它按上面的顺序采集，再送给 H.264，RTSP 地址 <code>rtsp://&lt;板子 IP&gt;:8554/cam</code>。头文件：<code>include/uapi/linux/bflb_cam.h</code>。</p>
+
+<h3>2. H.264（<code>/dev/bflb_h264</code>）</h3>
+<p>编码器在 VIDEO 块 <code>0x30022000</code>（杂项寄存器见 <a href="../registers/codec_misc.html">CODEC_MISC</a>，原理见 <a href="../rm/content/VENC.html">RM VENC</a>）。只接受 NV12，宽高不超过 <strong>1280×720</strong>。参考帧和扩展缓冲由驱动自己分配，用户态 mmap 里只有输入和码流。输入来自内存里的 NV12：本工程由 CAM0（Y）和 CAM1（UV）写好后，经 <code>/dev/bflb_cam</code> 再交给本设备。CAM2–CAM7 不参与编码。</p>
+<table class="reg">
+<thead><tr><th>mmap 区间</th><th>偏移</th><th>大小</th></tr></thead>
+<tbody>
+<tr><td>NV12 输入（Y 在开头，UV 在 <code>width*height</code>）</td><td><code>0x00000000</code></td><td>输入区预留 <code>0x160000</code></td></tr>
+<tr><td>码流</td><td><code>BFLB_H264_BS_OFFSET</code> = <code>0x160000</code></td><td>256 KB</td></tr>
+<tr><td>mmap 总长</td><td colspan="2"><code>BFLB_H264_BUF_SIZE</code> = 输入区 + 256 KB</td></tr>
+</tbody>
+</table>
+<p>唯一 ioctl：<code>BFLB_H264_IOC_ENCODE</code>。填 <code>width</code>、<code>height</code>。返回 <code>bs_offset</code>、<code>bs_len</code>、<code>frame_type</code>（0 = I，1 = P）。<code>flags</code> 置 <code>BFLB_H264_FLAG_FORCE_IDR</code> 可强制 IDR，RTSP 有新客户端加入时使用。</p>
+<pre><code>fd = open("/dev/bflb_h264", O_RDWR);
+buf = mmap(NULL, BFLB_H264_BUF_SIZE, PROT_READ|PROT_WRITE, MAP_SHARED, fd, 0);
+/* 把一帧 NV12 写到 buf + BFLB_H264_IN_Y_OFFSET */
+req.width = 1280; req.height = 720;
+req.flags = force_idr ? BFLB_H264_FLAG_FORCE_IDR : 0;
+ioctl(fd, BFLB_H264_IOC_ENCODE, &amp;req);
+/* 码流在 buf + req.bs_offset，长度 req.bs_len。按字节拷贝，地址不一定 4 字节对齐。 */</code></pre>
+<p>DMA 缓冲在第一次 <code>open</code> 时分配，最后一个 <code>close</code> 时释放。头文件：<code>include/uapi/linux/bflb_h264.h</code>。测试程序：<code>m1s_h264_test</code>。</p>
+
+<h3>3. MJPEG（<code>/dev/bflb_mjpeg</code>）</h3>
+<p>硬件 JPEG 编码器基址 <code>0x30021000</code>。<a href="../registers/mjpeg.html">寄存器</a> · <a href="../rm/content/MJPEG.html">RM</a>。输入必须是打包 <strong>YUYV</strong>（Y0 U Y1 V），不是 NV12，也不是摄像头那条通路的直接输出。</p>
+<table class="reg">
+<thead><tr><th>限制</th><th>值</th></tr></thead>
+<tbody>
+<tr><td>最大分辨率</td><td>800×480（与本板 fb0 一致）</td></tr>
+<tr><td>对齐</td><td>宽是 16 的倍数，高是 8 的倍数</td></tr>
+<tr><td>输入区</td><td><code>BFLB_MJPEG_IN_SIZE</code> = 1 MB，从 mmap 偏移 0 写入 YUYV</td></tr>
+<tr><td>输出区</td><td><code>BFLB_MJPEG_OUT_SIZE</code> = 512 KB，JPEG 起点由 ioctl 返回</td></tr>
+<tr><td>mmap 总长</td><td><code>BFLB_MJPEG_BUF_SIZE</code> = 1.5 MB</td></tr>
+</tbody>
+</table>
+<pre><code>fd = open("/dev/bflb_mjpeg", O_RDWR);
+buf = mmap(NULL, BFLB_MJPEG_BUF_SIZE, PROT_READ|PROT_WRITE, MAP_SHARED, fd, 0);
+/* 把 w*h*2 字节 YUYV 写入 buf[0 ...] */
+req.width = 800; req.height = 480;
+ioctl(fd, BFLB_MJPEG_IOC_ENCODE, &amp;req);
+/* JPEG 在 buf + req.jpeg_offset，长度 req.jpeg_len */</code></pre>
+<p>缓冲同样是第一次打开时分配、最后一次关闭时释放。单次编码等待上限约 500 ms。<code>m1s_screen_stream</code> 从 <code>/dev/fb0</code>（800×480 RGB565）转成 YUYV，经该设备编码，以 HTTP MJPEG 提供在端口 8081。同一程序也可以改走 H.264/RTSP，两条编码路径互不共用缓冲。</p>
+
+<h3>和本工程程序的对应关系</h3>
+<table class="reg">
+<thead><tr><th>程序</th><th>设备</th><th>做什么</th></tr></thead>
+<tbody>
+<tr><td><code>m1s_cam_stream</code></td><td>cam + h264</td><td>OV2685 → NV12 → H.264 → RTSP <code>:8554/cam</code></td></tr>
+<tr><td><code>m1s_screen_stream</code></td><td>mjpeg，可选 h264</td><td>fb0 800×480 → JPEG HTTP <code>:8081</code>，或屏幕 RTSP</td></tr>
+<tr><td><code>m1s_cam_test</code> / <code>m1s_h264_test</code></td><td>cam / h264</td><td>单设备冒烟</td></tr>
+</tbody>
+</table>
+<div class="footer">docs/BL808/usage/video.html · M1s Linux SDK</div>
+</main>
+</div>
+</body>
+</html>

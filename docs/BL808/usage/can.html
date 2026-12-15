@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAN / PeliCAN · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <h1>BL808 外设文档</h1>
+  <div class="sub">Sipeed M1s / BL808</div>
+  <nav>
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="overview.html">芯片与系统</a>
+    <a href="m1s_peripherals.html">M1s 外设使用</a>
+    <a href="video.html">CSI / H.264 / MJPEG</a>
+    <a href="bus.html">AXI 与总线</a>
+    <a class="active" href="can.html">CAN / PeliCAN</a>
+    <a href="emac.html">EMAC / eth0</a>
+    <a href="../registers/index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方参考手册 (RM)</a>
+  </nav>
+</aside>
+<main class="main">
+<h2>CAN（PeliCAN / ISO11898）</h2>
+<div class="meta">驱动是 <code>bl808_iso11898.c</code> / <code>bl808_iso11898.h</code>。寄存器页 <a href="../registers/iso11898.html">ISO11898</a>。官方参考手册没有单独的 CAN 章节。本 Linux 配置没有 CAN 协议栈，也没有对应驱动，用法在 E907 侧。</div>
+
+<h3>PeliCAN 是什么</h3>
+<p>PeliCAN 是 NXP（原 Philips）SJA1000 CAN 控制器的一种寄存器模式。SJA1000 有两套寄存器：</p>
+<table class="reg">
+<thead><tr><th>模式</th><th>时钟分频寄存器 bit7</th><th>能力</th></tr></thead>
+<tbody>
+<tr><td>BasicCAN</td><td>0</td><td>只做 11 位标准帧，寄存器少</td></tr>
+<tr><td>PeliCAN</td><td>1</td><td>CAN 2.0B：11 位标准帧和 29 位扩展帧、验收滤波、错误捕获、接收队列</td></tr>
+</tbody>
+</table>
+<p>BL808 把这块控制器命名为 ISO11898，因为 ISO 11898 是 CAN 的数据链路和物理层标准。它的总线时序寄存器、命令寄存器、验收码 ACR、验收屏蔽 AMR、错误捕获寄存器和 SJA1000 的 PeliCAN 模式对齐。<code>ISO11898_Init()</code> 置位 <code>ISO11898_CLOCK_DIVIDER</code> 的 bit7（<code>ISO11898_MODE</code>），注释写的是 “Force using Peli not Basic”。所以本芯片的 CAN 固定工作在 PeliCAN，数据场 0～8 字节，没有 CAN FD 的可变速率和 64 字节数据场。</p>
+<p><code>bl808_can.c</code> 引用了头文件里不存在的 <code>CAN_FD_BASE</code> 和 <code>GLB_UART2_IO_SEL_CAN_FD</code>，编不过。使用 <code>bl808_iso11898.c</code>。</p>
+
+<h3>在芯片上的位置</h3>
+<table class="reg">
+<thead><tr><th>项目</th><th>值</th></tr></thead>
+<tbody>
+<tr><td>基址</td><td><code>ISO11898_BASE</code> = <code>UART2_BASE</code> = <code>0x2000AA00</code></td></tr>
+<tr><td>时钟</td><td>与 UART2 共用。<code>GLB_PER_Clock_UnGate(GLB_AHB_CLOCK_UART2)</code>，并打开 <code>GLB_UART_CLK_EN</code></td></tr>
+<tr><td>中断</td><td><code>UART2_IRQn</code>。Init 里把它登记成 <code>ISO11898_IRQHandler</code></td></tr>
+<tr><td>和 UART2 的关系</td><td><code>GLB_Set_UART2_IO_Sel(GLB_UART2_IO_SEL_ISO11898)</code> 把这块选成 CAN。选回 <code>GLB_UART2_IO_SEL_UART2</code> 才是串口。两者不能同时用</td></tr>
+<tr><td>管脚电平</td><td>控制器给出的是逻辑 TX/RX。总线上要外接收发器（如 TJA1050、SN65HVD230），总线两端各接 120 Ω</td></tr>
+</tbody>
+</table>
+
+<h3>1. 选择 TX / RX 管脚</h3>
+<p>CAN 的 TX、RX 走 UART2 的信号复用，不是固定的两个脚。先把 GPIO 配成 <code>GPIO_FUN_UART</code>（值 7），再用 <code>GLB_UART_Fun_Sel</code> 把该脚所在的信号槽接到 <code>GLB_UART_SIG_FUN_UART2_TXD</code> 或 <code>GLB_UART_SIG_FUN_UART2_RXD</code>。板级代码里信号槽号是 <code>引脚号 % 12</code>。</p>
+<pre><code>GLB_GPIO_Cfg_Type gpio = {
+    .gpioPin = tx_pin,
+    .gpioFun = GPIO_FUN_UART,
+    .gpioMode = GPIO_MODE_AF,
+    .pullType = GPIO_PULL_UP,
+    .drive = 1,
+    .smtCtrl = 1,
+};
+GLB_GPIO_Init(&amp;gpio);
+GLB_UART_Fun_Sel(tx_pin % 12, GLB_UART_SIG_FUN_UART2_TXD);
+
+gpio.gpioPin = rx_pin;
+GLB_GPIO_Init(&amp;gpio);
+GLB_UART_Fun_Sel(rx_pin % 12, GLB_UART_SIG_FUN_UART2_RXD);</code></pre>
+<p>本板已经占用的脚不要拿来做 CAN：GPIO16 / GPIO17 是 C906 调试串口 UART3，GPIO0～5 是 SD，GPIO33 是摄像头 MCLK。UART2 一旦切到 ISO11898，就不能再当串口。</p>
+
+<h3>2. 初始化，并留在复位模式里配时序</h3>
+<p><code>ISO11898_Init()</code> 打开时钟、切到 ISO11898、进入复位模式、置 PeliCAN 位、关中断，然后写入默认时序：BRP = 0，SJW 字段 = 3，采样次数 = 1（三点采样），TSEG1 = 8，TSEG2 = 5。时序、分频和验收滤波只能在复位模式里写。</p>
+<p>位时间与 SJA1000 相同。设 BRP、<code>head</code>（TSEG1）、<code>tail</code>（TSEG2）为写入寄存器的字段值：</p>
+<pre><code>每比特时间量子数 = 1 + (TSEG1 + 1) + (TSEG2 + 1)
+波特率 = f_uart / ( 2 * (BRP + 1) * 每比特时间量子数 )</code></pre>
+<p><code>f_uart</code> 是 MCU UART 时钟，由 <code>GLB_Set_UART_CLK</code> 决定。<code>ISO11898_Init()</code> 只打开这路时钟，不改分频，所以默认时序的波特率要按当前 UART 时钟算。默认量子数是 1 + 9 + 6 = 16，总除数是 32。</p>
+<p>若 UART 时钟是 40 MHz、目标 500 kbit/s：<code>(BRP + 1) * 量子数 = 40</code>。可取 BRP = 1、量子数 = 20，即 TSEG1 = 13（14 个量子）、TSEG2 = 4（5 个量子），再加 1 个同步量子。</p>
+<pre><code>ISO11898_Init();   /* 结束后仍在复位模式 */
+ISO11898_Clock_Div_Set(1);                         /* BRP */
+ISO11898_Synchronization_Jump_Width_Set(1);        /* SJW 字段，实际跳转宽度 = 字段 + 1 */
+ISO11898_Sample_Parameter_Set(0, 13, 4);           /* 单次采样, TSEG1, TSEG2 */</code></pre>
+<p>这三个函数在正常工作模式下返回 <code>ERROR</code>。采样参数 <code>num = 1</code> 是三点采样，<code>num = 0</code> 是单次采样。</p>
+
+<h3>3. 验收滤波</h3>
+<p><code>ISO11898_Filter_Set()</code> 自己进出复位模式，写 ACR0～3 和 AMR0～3，然后恢复原来的复位位。屏蔽位为 1 表示该位不参与比较。</p>
+<table class="reg">
+<thead><tr><th>模式</th><th>标准帧（11 位 ID）</th><th>扩展帧（29 位 ID）</th></tr></thead>
+<tbody>
+<tr><td>单滤波 <code>ACCEPTANCE_FILTER_SINGLE</code></td><td>ID + RTR + 数据第 1、2 字节</td><td>ID28～0 + RTR</td></tr>
+<tr><td>双滤波 <code>ACCEPTANCE_FILTER_DUAL</code></td><td>两路：一路看到 ID + RTR + 数据高半字节，另一路看到 ID + RTR</td><td>两路都只比较 ID28～13</td></tr>
+</tbody>
+</table>
+<pre><code>ISO11898_FILTER_CFG_Type flt = {
+    .formatType = ISO11898_FRAME_FORMAT_STANDARD,
+    .filterMode = ISO11898_MODE_VALUE_ACCEPTANCE_FILTER_SINGLE,
+    .matchId1 = 0x123,
+    .maskId1 = 0x000,          /* 0：这几位必须相等 */
+    .matchRtr1 = ISO11898_FRAME_TYPE_DATA,
+    .maskRtr1 = MASK,          /* 不比较 RTR 时按驱动写入 AMR */
+};
+ISO11898_Filter_Set(&amp;flt);</code></pre>
+
+<h3>4. 离开复位模式再收发</h3>
+<p>发送前必须退出复位。听模式（listen only）下 <code>ISO11898_Transmit()</code> 直接返回 <code>ERROR</code>。自测模式（self test）下发送走 <code>ISO11898_Cmd_Request_Self_Reception()</code>，帧在控制器内部环回，可以不接外部节点先确认寄存器路径。</p>
+<pre><code>ISO11898_Mode_Set(ISO11898_MODE_TYPE_RESET, ISO11898_MODE_VALUE_NORMAL);
+
+uint8_t payload[8] = { 0x11, 0x22, 0x33, 0x44 };
+ISO11898_CFG_Type tx = {
+    .frameType = ISO11898_FRAME_TYPE_DATA,
+    .frameFormat = ISO11898_FRAME_FORMAT_STANDARD,
+    .id = 0x123,
+    .dataLen = 4,
+    .dataAddr = payload,
+    .timeout = 1000,
+};
+ISO11898_Transmit(&amp;tx);
+
+uint8_t rxbuf[8];
+ISO11898_CFG_Type rx = { .dataAddr = rxbuf, .timeout = 1000 };
+if (ISO11898_Receive(&amp;rx) == SUCCESS) {
+    /* rx.id、rx.frameFormat、rx.frameType、rx.dataLen 由硬件帧填回 */
+}</code></pre>
+<p><code>timeout</code> 为 0 时不等待；大于等于 <code>ISO11898_TIMEOUT_MAX</code>（32000）时一直等到缓冲可用。标准帧 ID 写 11 位，扩展帧写 29 位。<code>dataLen</code> 为 0～8。<code>ISO11898_Receive()</code> 读完后调用 <code>ISO11898_Cmd_Release_Recv_Buff()</code>。队列里还有多少帧用 <code>ISO11898_Receive_Buff_Frame_Count_Get()</code>。</p>
+
+<h3>5. 中断和错误</h3>
+<table class="reg">
+<thead><tr><th>中断</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td><code>ISO11898_INT_RECEIVE</code></td><td>接收缓冲有帧</td></tr>
+<tr><td><code>ISO11898_INT_TRANSMIT</code></td><td>发送缓冲可写</td></tr>
+<tr><td><code>ISO11898_INT_ERROR_WARNING</code></td><td>错误计数达到警告限</td></tr>
+<tr><td><code>ISO11898_INT_OVERRUN</code></td><td>接收溢出</td></tr>
+<tr><td><code>ISO11898_INT_PASSIVE</code></td><td>进入错误被动</td></tr>
+<tr><td><code>ISO11898_INT_ARBITRATION_LOST</code></td><td>仲裁丢失，位置用 <code>ISO11898_Arbitration_Lost_Position_Get()</code></td></tr>
+<tr><td><code>ISO11898_INT_BUS_ERROR</code></td><td>总线错误。类型、方向、位置用 <code>ISO11898_Error_Get()</code></td></tr>
+</tbody>
+</table>
+<pre><code>ISO11898_Int_Callback_Install(ISO11898_INT_RECEIVE, rx_isr);
+ISO11898_Int_Enable(ISO11898_INT_RECEIVE, ENABLE);</code></pre>
+<p>状态用 <code>ISO11898_Status_Get()</code>。总线关闭看 <code>ISO11898_STATUS_BUS</code> 是否为 <code>ISO11898_STATUS_BUS_OFF</code>。发送、接收错误计数分别是 <code>ISO11898_Error_Tx_Counter_Get()</code> 和 <code>ISO11898_Error_Rx_Counter_Get()</code>。溢出后调用 <code>ISO11898_Cmd_Clear_Data_Overrun()</code>。</p>
+
+<h3>模式一览</h3>
+<table class="reg">
+<thead><tr><th>调用</th><th>效果</th></tr></thead>
+<tbody>
+<tr><td><code>Mode_Set(RESET, RESET)</code></td><td>复位。才能改 BRP、TSEG、滤波</td></tr>
+<tr><td><code>Mode_Set(RESET, NORMAL)</code></td><td>进入正常收发</td></tr>
+<tr><td><code>Mode_Set(LISTEN_ONLY, LISTEN_ONLY)</code></td><td>只听，不应答，不能发</td></tr>
+<tr><td><code>Mode_Set(SELF_TSET, SELF_TSET)</code></td><td>自接收。发送在控制器内部环回</td></tr>
+<tr><td><code>Cmd_Abort_Transmit()</code></td><td>放弃当前发送</td></tr>
+</tbody>
+</table>
+<div class="footer">docs/BL808/usage/can.html · M1s Linux SDK</div>
+</main>
+</div>
+</body>
+</html>

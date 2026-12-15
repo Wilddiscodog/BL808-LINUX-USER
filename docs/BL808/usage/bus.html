@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXI 与总线 · BL808</title>
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <h1>BL808 外设文档</h1>
+  <div class="sub">Sipeed M1s / BL808</div>
+  <nav>
+    <div class="sec">导航</div>
+    <a href="../index.html">总览</a>
+    <a href="overview.html">芯片与系统</a>
+    <a href="m1s_peripherals.html">M1s 外设使用</a>
+    <a href="video.html">CSI / H.264 / MJPEG</a>
+    <a class="active" href="bus.html">AXI 与总线</a>
+    <a href="can.html">CAN / PeliCAN</a>
+    <a href="emac.html">EMAC / eth0</a>
+    <a href="../registers/index.html">寄存器索引</a>
+    <a href="../rm/index.html">官方参考手册 (RM)</a>
+  </nav>
+</aside>
+<main class="main">
+<h2>AXI 与总线架构</h2>
+<div class="meta">依据参考手册第 1 章、<code>bl808_tzc_sec.h</code> 的主设备名单，以及本工程链接脚本 <code>bl808_flash.ld</code>、<code>ring.h</code>、<code>bl_xram_eth.h</code>。CPU 通过 AXI 访问存储器，通过 AHB 访问外设寄存器。时钟树见 <a href="../../CLOCK_AND_BUS.md">CLOCK_AND_BUS.md</a>。</div>
+
+<pre><code>无线子系统                              多媒体子系统
+E907  AXI4 访存 + AHB5 访外设           C906  AXI4 128-bit
+LP    AHB-Lite                          DSP2  DVP2AXI×8、3DNR、AXI2DVP
+DMA0 / DMA1  AHB Master                 CODEC H.264 + MJPEG
+SDH   AXI DMA                           BLAI  NPU
+USB、Wi-Fi、EMAC、LZ4                   DMA2、DMA2D
+        \                              /
+         +-- 访存从设备 ----------------+
+         |  UHS PSRAM   0x50000000  64MB
+         |  XRAM        0x40000000  16KB   核间 ring
+         |  OCRAM       0x22020000  64KB   AHB，Cache 别名 0x62020000
+         |  WRAM        0x22030000  160KB
+         |  MM SRAM     0x3EF80000 / 0x3F000000
+         |  Flash XIP   0x58000000
+         |  Bootrom     0x90000000
+         +-- 寄存器从设备（AHB / APB）----+
+            MCU 外设  0x20000000
+            MM 外设   0x30000000</code></pre>
+<p>多媒体侧整组进入无线侧时，TrustZone 控制器把它记成一个主设备 <code>MM_BUS</code>。两边看到同一套物理地址，能不能访问由 TZC 按主设备放行。</p>
+
+<h3>手册写明走 AXI 的主设备</h3>
+<table class="reg">
+<thead><tr><th>主设备</th><th>依据</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>C906（D0）</td><td>RM 1.2.2：AXI4，128-bit Master</td><td>Linux 读写 PSRAM、MM SRAM、Flash、XRAM</td></tr>
+<tr><td>E907（M0）</td><td>RM 1.2.1：AXI4 Master，另有 AHB5 外设口</td><td>Wi-Fi 固件访存走 AXI，访问 UART、GLB 等走 AHB</td></tr>
+<tr><td>DVP2AXI × 8</td><td>寄存器块 <code>dvp2axi_*</code>，含 AXI 起始地址和 QoS。TZC 主设备名 <code>DSP2</code></td><td>CAM0–CAM7，把图像流写入 PSRAM。基址 <code>0x30012000</code> 起，间隔 <code>0x100</code></td></tr>
+<tr><td>DSP2 3DNR</td><td><code>dsp2_axi_ctrl</code> 有 AXI 读、写通道空闲状态</td><td>ISP 3D 降噪自己读写参考帧</td></tr>
+<tr><td>AXI2DVP</td><td><code>DVP_TSRC</code> 的 AXI burst 与起始地址</td><td>从内存读像素送回图像流。本工程摄像头路径不用这条</td></tr>
+<tr><td>SDH</td><td><code>SDH_AXI_RESP_ERR</code></td><td>SD 卡 DMA。本工程 SDH 时钟来自 WiFiPLL 96 MHz</td></tr>
+<tr><td>PSRAM EMI</td><td>普通 PSRAM 寄存器 “EMI AXI bus clock”</td><td>存储器从设备的口，时钟从 <code>psram_ck</code> 分频。M1s 使用 MM 域 UHS 控制器</td></tr>
+</tbody>
+</table>
+<p>参考手册 CAM 章节的特征列表仍写 “AHB 总线、512 字节 FIFO”。寄存器块已经是 <code>dvp2axi</code>，地址和 QoS 按 AXI 主设备配置。8 个写口的输入选择见 <a href="video.html">CSI / H.264 / MJPEG</a>。</p>
+
+<h3>TZC 主设备名单</h3>
+<p><code>TZC_SEC_Master_Type</code> 列出能主动发起访问的 17 个主设备：<code>LP</code>、<code>MM_BUS</code>、<code>USB</code>、<code>WIFI</code>、<code>CCI</code>、<code>SDH</code>、<code>EMAC</code>、<code>M0</code>、<code>DMA0</code>、<code>DMA1</code>、<code>LZ4</code>、<code>D0</code>、<code>BLAI</code>、<code>CODEC</code>、<code>DSP2</code>、<code>2DDMA</code>、<code>DMA2</code>。</p>
+<table class="reg">
+<thead><tr><th>主设备</th><th>总线</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>LP</td><td>AHB-Lite</td><td>指令总线和系统总线，无 Cache</td></tr>
+<tr><td>DMA0 / DMA1</td><td>AHB Master</td><td>DMA 章节写的是一组 AHB Master。控制寄存器 <code>0x2000C000</code>、<code>0x20071000</code></td></tr>
+<tr><td>DMA2</td><td>与 DMA0 同一类</td><td>在 MM 域 <code>0x30001000</code>。手册没有单独把它改称为 AXI</td></tr>
+<tr><td>CODEC</td><td>访存主设备</td><td>H.264 与 MJPEG 共用这一个主设备号，直接读写 PSRAM</td></tr>
+<tr><td>BLAI</td><td>访存主设备</td><td>NPU。片上 128 KB SRAM 之外的张量走 PSRAM</td></tr>
+<tr><td>2DDMA</td><td>访存主设备</td><td>两通道 2D DMA，控制寄存器 <code>0x30006000</code></td></tr>
+<tr><td>USB、WIFI、EMAC、LZ4</td><td>各自 DMA</td><td>TZC 单独编号。手册没有逐个写成 AXI</td></tr>
+<tr><td>CCI</td><td>配置口</td><td>同时出现在主设备和从设备名单里，是缓存和互联配置，基址 <code>0x20008000</code></td></tr>
+</tbody>
+</table>
+
+<h3>访存从设备</h3>
+<table class="reg">
+<thead><tr><th>从设备</th><th>地址</th><th>大小</th><th>本工程</th></tr></thead>
+<tbody>
+<tr><td>UHS PSRAM</td><td><code>0x50000000</code></td><td>64 MB</td><td>控制寄存器在 MM 域 <code>0x3000F000</code>。Linux 主存、OpenSBI、载荷池、OTA 都在这 64 MB 里</td></tr>
+<tr><td>XRAM</td><td><code>0x40000000</code></td><td>16 KB</td><td>核间 ring。链接脚本 <code>xram_memory</code>，段 <code>.static_xram_region</code>。E907 <code>XRAM_RING_ADDRESS</code> 与 Linux <code>BL_XRAM_ADDR</code> 都是这个地址。网络环每个方向 <code>4096 - 8</code> 字节</td></tr>
+<tr><td>OCRAM</td><td><code>0x22020000</code><br>Cache 别名 <code>0x62020000</code></td><td>64 KB</td><td><code>0x62020000</code> 经 Cache 和 AXI，再 AXI 转 AHB。<code>0x22020000</code> 不经 Cache，直接 AHB。当前划分：E907 <code>ram_memory</code> 占低 16 KB（<code>0x22020000</code>）；尾 48 KB（<code>0x22024000</code>）为 Linux <code>emac_ocram</code>（eth0 TX/RX 环）。核间 ring 在 XRAM，不在 OCRAM。见 <a href="emac.html">EMAC</a></td></tr>
+<tr><td>WRAM</td><td><code>0x22030000</code><br>Cache 别名 <code>0x62030000</code></td><td>160 KB</td><td>链接脚本 <code>ram_wifi</code> 使用其中 96 KB，给 Wi-Fi MAC/PHY</td></tr>
+<tr><td>MM DRAM</td><td><code>0x3EF80000</code></td><td>最多 512 KB</td><td>NPU / ISP / 预取 SRAM 释放出来。Linux <code>memory@0</code> 不包含它</td></tr>
+<tr><td>MM VRAM</td><td><code>0x3F000000</code></td><td>32 KB</td><td>多媒体 SRAM</td></tr>
+<tr><td>Flash XIP</td><td><code>0x58000000</code></td><td>窗口 64 MB</td><td>经 SF_CTRL</td></tr>
+<tr><td>Bootrom</td><td><code>0x90000000</code></td><td>128 KB</td><td>启动 ROM</td></tr>
+</tbody>
+</table>
+<p>普通 PSRAM 控制器在 <code>0x20052000</code>，同样挂 EMI AXI 时钟。M1s 没有使用它。</p>
+<p>C906 的 PMP（<code>low_load/main.c</code>）同时放行两块 16 KB：条目 2 是 <code>0x22020000</code>（源码注释仍写 XRAM），条目 3 是 <code>0x40000000</code>。正在跑的 ring 在条目 3。</p>
+
+<h3>寄存器从设备</h3>
+<p>这些地址上是控制寄存器，CPU 用 <code>ioremap</code> 访问。像素和码流不经过这组寄存器总线。</p>
+<table class="reg">
+<thead><tr><th>总线</th><th>地址</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>MCU 外设</td><td><code>0x20000000</code></td><td>GLB、GPIO、UART0–2、SPI0、I2C0/1、DMA0/1、USB、SDH、EMAC、Audio、PDS、HBN、SF_CTRL、eFuse、SEC、TZC</td></tr>
+<tr><td>MM 外设</td><td><code>0x30000000</code></td><td>MM_GLB、UART3、I2C2/3、SPI1、DMA2、DMA2D、IPC、UHS PSRAM 控制器、DSP2、DVP0–7、CSI/DSI、MJPEG、H.264、NPU</td></tr>
+</tbody>
+</table>
+
+<h3>本工程视频通路在总线上的位置</h3>
+<p>CSI、Scaler、OSD 的寄存器在 <code>0x30000000</code>。CAM0、CAM1 这两个 DVP2AXI 作为 AXI 主设备，把 NV12 写入 <code>0x50000000</code> 的 PSRAM。H.264 用 CODEC 这个主设备从同一块 PSRAM 把帧读走。核间网络的描述符在 XRAM <code>0x40000000</code>，以太网载荷在 PSRAM <code>0x53120000</code> 的池里，完成通知走 IPC 中断。</p>
+<div class="footer">docs/BL808/usage/bus.html · M1s Linux SDK</div>
+</main>
+</div>
+</body>
+</html>

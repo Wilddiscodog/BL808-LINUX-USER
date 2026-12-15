@@ -2,6 +2,8 @@
 
 本文档基于当前工程实际源码（`bl808_e907_rtos/app/main.c`、`bl808_e907_rtos/components/sipeed/e907/m1s_boot_d0/src/boot_cpu0.c`、`bl_mcu_sdk_bl808/examples/low_load/main.c`、`out/partition_cfg_16M_ota.toml`、`bl808_dts/hw808c.dts`）整理，说明系统上电后的完整启动过程、E907 (M0) 与 C906 (D0) 的协作方式，以及 Flash、PSRAM、PMP 的内存布局。
 
+时钟树与总线矩阵见 [`CLOCK_AND_BUS.md`](CLOCK_AND_BUS.md)。
+
 ---
 
 ## 一、整体启动流程与双核协作
@@ -19,7 +21,7 @@ sequenceDiagram
 
     ROM->>M0: 从 FW 活跃槽 (Slot 0: 0x010000 / Slot 1: 0x110000)<br/>启动 e907_rtos_m0.bin
 
-    Note over M0: 1. 初始化系统时钟 / UHS PSRAM (64MB) / Flash<br/>2. 读取 para 参数区 (0xFF0000 A/B 槽)，检查 OTA 状态<br/>   (若上次刷写中断则留在 Rescue HTTP 恢复模式)<br/>3. 初始化 Wi-Fi / lwIP / XRAM (0x22020000)
+    Note over M0: 1. 初始化系统时钟 / UHS PSRAM (64MB) / Flash<br/>2. 读取 para 参数区 (0xFF0000 A/B 槽)，检查 OTA 状态<br/>   (若上次刷写中断则留在 Rescue HTTP 恢复模式)<br/>3. 初始化 Wi-Fi / lwIP / XRAM (0x40000000)
 
     M0->>D0: 4. 从 D0FW (0x210000) 拷贝 low_load_bl808_d0.bin<br/>至 PSRAM 0x53000000，清 D-Cache 后释放 C906 复位
 
@@ -29,7 +31,7 @@ sequenceDiagram
 
     Note over D0: 8. Linux 挂载 rootfs，加载 pinctrl / m0ic / DPI LCD / GT911 / SDHCI<br/>执行 /etc/init.d/rcS: insmod xram_net.ko -> udhcpc -> 启动 m1s_launcher
 
-    D0<-->M0: 9. 正常运行: XRAM (0x22020000) + IPC 中断 (IRQ 3)<br/>收发 Wi-Fi 控制命令、以太网帧及 OTA 状态
+    D0<-->M0: 9. 正常运行: XRAM (0x40000000) + IPC 中断 (IRQ 3)<br/>收发 Wi-Fi 控制命令、以太网帧及 OTA 状态
 ```
 
 ### 双核职责对比
@@ -94,8 +96,8 @@ D0 跳转 OpenSBI 前配置的 8 条 PMP 决定了 Linux（S-Mode）可访问的
 |---|---|---|---|---|
 | `[0]` | `0x20000000` | 1 MB | RW | MCU 域外设（GLB、GPIO、PDS、`m0ic`、SDHCI、IPC0 等） |
 | `[1]` | `0x30000000` | 1 MB | RW | MM 域外设（UART3、DPI 显示、IPC2 等） |
-| `[2]` | `0x3EFF0000` | 64 KB | RWX | C906 ITCM |
-| `[3]` | `0x22020000` | 16 KB | RWX | **XRAM 核间共享内存**（Wi-Fi 驱动 `xram_net.ko` 使用） |
+| `[2]` | `0x22020000` | 16 KB | RW | OCRAM 窗口。源码注释仍写 XRAM，当前 ring 不在这里 |
+| `[3]` | `0x40000000` | 16 KB | RWX | **XRAM 核间共享内存**（`xram_net.ko` / `XRAM_RING_ADDRESS`） |
 | `[4]` | `0x50000000` | 64 MB | RWX | **64 MB PSRAM** |
 | `[5]` | `0x58000000` | 64 MB | RW | Flash XIP 映射区 |
 | `[6]` | `0xE0000000` | 128 MB | RW | PLIC / CLINT 中断控制器 |
