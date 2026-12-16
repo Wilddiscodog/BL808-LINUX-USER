@@ -1,6 +1,7 @@
 #ifndef __M1S_PARA_H__
 #define __M1S_PARA_H__
 
+#include <stddef.h>
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -11,7 +12,10 @@
 #define M1S_PARA_SECTOR_SIZE   (4096U)
 
 #define M1S_PARA_MAGIC         (0x4D315350U) /* "M1SP" */
-#define M1S_PARA_VERSION       (1U)
+#define M1S_PARA_VERSION       (2U)          /* v2: multi Wi-Fi profiles */
+#define M1S_PARA_VERSION_V1    (1U)
+
+#define M1S_WIFI_MAX_PROFILES  (8U)
 
 #define M1S_E907_FW_VERSION    "1.0.0"
 
@@ -27,15 +31,21 @@ typedef enum {
 } m1s_ota_state_t;
 
 typedef struct __attribute__((packed)) {
+    uint8_t  valid;
+    uint8_t  auto_connect;
+    uint8_t  reserved[2];
+    char     ssid[33];
+    char     pwd[65];
+} m1s_wifi_profile_t;
+
+typedef struct __attribute__((packed)) {
     uint32_t magic;
     uint32_t version;
     uint32_t seq;
-    uint8_t  wifi_valid;
-    uint8_t  auto_connect;
     uint8_t  ota_state;
-    uint8_t  reserved;
-    char     wifi_ssid[33];
-    char     wifi_pwd[65];
+    uint8_t  wifi_count; /* number of valid profiles (diagnostic) */
+    uint8_t  reserved[2];
+    m1s_wifi_profile_t wifi[M1S_WIFI_MAX_PROFILES];
     uint32_t ota_img_len;
     uint32_t ota_img_crc32;
     uint32_t ota_target_addr;
@@ -113,9 +123,22 @@ typedef struct __attribute__((packed)) {
 
 int  m1s_para_init(void);
 const m1s_para_t *m1s_para_get(void);
+
+/* Upsert by SSID (newest preferred). Returns 0 on success. */
 int  m1s_para_save_wifi(const char *ssid, const char *pwd, uint8_t auto_connect);
+/* Clear all Wi-Fi profiles. */
 int  m1s_para_delete_wifi(void);
 int  m1s_para_set_ota_state(uint8_t state, uint32_t img_len, uint32_t img_crc32, uint32_t target_addr);
+
+/* Helpers for auto-connect / XRAM */
+int  m1s_para_wifi_count(void);
+int  m1s_para_has_auto_wifi(void);
+/* Find profile by SSID; returns index >=0 or -1. Copies pwd if non-NULL. */
+int  m1s_para_wifi_find(const char *ssid, char *pwd_out, size_t pwd_cap, uint8_t *auto_out);
+/* Index of first auto-connect profile, or -1. */
+int  m1s_para_wifi_first_auto(void);
+const m1s_wifi_profile_t *m1s_para_wifi_at(int idx);
+
 uint32_t m1s_crc32_calc(uint32_t crc, const uint8_t *data, uint32_t len);
 
 #endif /* __M1S_PARA_H__ */

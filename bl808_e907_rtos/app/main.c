@@ -41,6 +41,7 @@
 
 #include "m1s_para.h"
 #include "m1s_ota.h"
+#include "m1s_mic.h"
 #if defined(CFG_BLE_ENABLE) || defined(CONFIG_BTBLE_STACK)
 #include <m1s_bt_stack.h>
 #endif
@@ -214,6 +215,37 @@ static void wifi_sta_connect(char *ssid, char *password)
     wifi_mgmr_sta_connect(wifi_interface, ssid, password, NULL, NULL, 0, 0);
 }
 
+/* Persist STA credentials once associated (blctl / UI / CLI). Skip if unchanged. */
+static void wifi_save_on_connected(void)
+{
+    wifi_mgmr_sta_connect_ind_stat_info_t st;
+    char ssid[33];
+    char pwd[65];
+    char old_pwd[65];
+    uint8_t old_auto = 0;
+    int idx;
+
+    memset(&st, 0, sizeof(st));
+    wifi_mgmr_sta_connect_ind_stat_get(&st);
+    if (st.ssid[0] == '\0')
+        return;
+
+    memset(ssid, 0, sizeof(ssid));
+    memset(pwd, 0, sizeof(pwd));
+    strncpy(ssid, st.ssid, sizeof(ssid) - 1);
+    strncpy(pwd, st.passphr, sizeof(pwd) - 1);
+
+    memset(old_pwd, 0, sizeof(old_pwd));
+    idx = m1s_para_wifi_find(ssid, old_pwd, sizeof(old_pwd), &old_auto);
+    if (idx >= 0 && old_auto && strcmp(old_pwd, pwd) == 0)
+        return;
+
+    if (m1s_para_save_wifi(ssid, pwd, 1) == 0)
+        printf("[APP] [WIFI] saved '%s' to para (slot multi, auto)\r\n", ssid);
+    else
+        printf("[APP] [WIFI] save to para failed for '%s'\r\n", ssid);
+}
+
 static unsigned char char_to_hex(char asccode)
 {
     unsigned char ret;
@@ -277,32 +309,96 @@ static void bssid_str_to_mac(uint8_t *hex, char *bssid, int len)
         hex[i / 2] = (h4 << 4) + l4;
     }
 }
-static void _connect_wifi()
+static void wifi_sta_connect_saved(const char *ssid, const char *password)
 {
-    const m1s_para_t *p = m1s_para_get();
-    char ssid[33];
-    char password[65];
+    bool rescue = m1s_ota_is_rescue_needed();
 
-    if (!p || !p->wifi_valid || !p->auto_connect || p->wifi_ssid[0] == '\0') {
-        puts("[APP] [WIFI] No saved Wi-Fi in para partition, skipping auto-connect\r\n");
+    wifi_interface = wifi_mgmr_sta_enable();
+    wifi_mgmr_sta_autoconnect_enable();
+    printf("[APP] [WIFI] [T] %lld connecting '%s' (dhcp=%d)\r\n",
+           aos_now_ms(), ssid, rescue ? 1 : 0);
+    /* Normal: Linux udhcpc on bleth0. Rescue: E907 lwIP DHCP for :8080. */
+    wifi_mgmr_sta_connect_mid(wifi_interface, (char *)ssid,
+                              (password && password[0]) ? (char *)password : NULL,
+                              NULL, NULL, 0, 0, rescue ? 1 : 0, 0);
+}
+
+typedef struct {
+    int best_rssi;
+    int best_idx;
+} wifi_scan_match_ctx_t;
+
+static void wifi_scan_match_cb(wifi_mgmr_ap_item_t *env, uint32_t *param1, wifi_mgmr_ap_item_t *item)
+{
+    wifi_scan_match_ctx_t *ctx = (wifi_scan_match_ctx_t *)env;
+    char pwd[65];
+    int idx;
+    (void)param1;
+
+    if (!ctx || !item || item->ssid[0] == '\0')
+        return;
+    idx = m1s_para_wifi_find(item->ssid, pwd, sizeof(pwd), NULL);
+    if (idx < 0)
+        return;
+    {
+        const m1s_wifi_profile_t *pr = m1s_para_wifi_at(idx);
+        if (!pr || !pr->auto_connect)
+            return;
+    }
+    if (ctx->best_idx < 0 || item->rssi > ctx->best_rssi) {
+        ctx->best_rssi = item->rssi;
+        ctx->best_idx = idx;
+    }
+}
+
+static volatile int g_wifi_boot_scan;
+
+static void _connect_wifi_after_scan(void)
+{
+    wifi_scan_match_ctx_t ctx = { .best_rssi = -127, .best_idx = -1 };
+    const m1s_wifi_profile_t *pr;
+    uint32_t dummy = 0;
+
+    wifi_mgmr_scan_ap_all((wifi_mgmr_ap_item_t *)&ctx, &dummy, wifi_scan_match_cb);
+
+    if (ctx.best_idx >= 0) {
+        pr = m1s_para_wifi_at(ctx.best_idx);
+        if (pr) {
+            printf("[APP] [WIFI] scan matched '%s' rssi=%d\r\n", pr->ssid, ctx.best_rssi);
+            wifi_sta_connect_saved(pr->ssid, pr->pwd);
+            return;
+        }
+    }
+
+    /* No visible match (hidden SSID etc.): try profiles in preference order */
+    for (unsigned i = 0; i < M1S_WIFI_MAX_PROFILES; i++) {
+        pr = m1s_para_wifi_at((int)i);
+        if (!pr || !pr->auto_connect)
+            continue;
+        printf("[APP] [WIFI] no scan hit, trying saved '%s'\r\n", pr->ssid);
+        wifi_sta_connect_saved(pr->ssid, pr->pwd);
+        return;
+    }
+    puts("[APP] [WIFI] scan done, no usable saved profile\r\n");
+}
+
+static void _connect_wifi(void)
+{
+    if (!m1s_para_has_auto_wifi()) {
+        puts("[APP] [WIFI] No saved auto Wi-Fi, skipping scan/connect\r\n");
         return;
     }
 
-    memset(ssid, 0, sizeof(ssid));
-    memset(password, 0, sizeof(password));
-    strncpy(ssid, p->wifi_ssid, sizeof(ssid) - 1);
-    strncpy(password, p->wifi_pwd, sizeof(password) - 1);
-
-    bool rescue = m1s_ota_is_rescue_needed();
     wifi_interface = wifi_mgmr_sta_enable();
     wifi_mgmr_sta_autoconnect_enable();
-    printf("[APP] [WIFI] [T] %lld auto-connecting to saved SSID '%s' (dhcp=%d)\r\n",
-           aos_now_ms(), ssid, rescue ? 1 : 0);
-    /* Normal mode: use_dhcp=false (Linux bleth0 runs udhcpc).
-     * OTA rescue mode: use_dhcp=true (C906 is halted; E907 lwIP gets IP for HTTP rescue server). */
-    wifi_mgmr_sta_connect_mid(wifi_interface, ssid,
-                              password[0] ? password : NULL,
-                              NULL, NULL, 0, 0, rescue, 0);
+    g_wifi_boot_scan = 1;
+    printf("[APP] [WIFI] [T] %lld scanning for up to %u saved SSIDs...\r\n",
+           aos_now_ms(), (unsigned)M1S_WIFI_MAX_PROFILES);
+    if (wifi_mgmr_scan(NULL, NULL) != 0) {
+        g_wifi_boot_scan = 0;
+        puts("[APP] [WIFI] scan start failed, fallback to first profile\r\n");
+        _connect_wifi_after_scan();
+    }
 }
 
 #if defined(CFG_BLE_ENABLE) || defined(CONFIG_BTBLE_STACK)
@@ -343,6 +439,10 @@ static void event_cb_wifi_event(input_event_t *event, void *private_data)
         case CODE_WIFI_ON_SCAN_DONE: {
             printf("[APP] [EVT] SCAN Done %lld\r\n", aos_now_ms());
             wifi_mgmr_cli_scanlist();
+            if (g_wifi_boot_scan) {
+                g_wifi_boot_scan = 0;
+                _connect_wifi_after_scan();
+            }
         } break;
         case CODE_WIFI_ON_SCAN_DONE_ONJOIN: {
             printf("[APP] [EVT] SCAN On Join %lld\r\n", aos_now_ms());
@@ -358,15 +458,8 @@ static void event_cb_wifi_event(input_event_t *event, void *private_data)
             printf("[APP] [EVT] Reconnect %lld\r\n", aos_now_ms());
         } break;
         case CODE_WIFI_ON_CONNECTED: {
-#if 0
-            uint32_t val;
-
-            val = *(volatile uint32_t*)0x24b00060;
-            val |= (1 << 1);
-            *(volatile uint32_t*)0x24b00060 = val;
-#endif
-
             printf("[APP] [EVT] connected %lld\r\n", aos_now_ms());
+            wifi_save_on_connected();
         } break;
         case CODE_WIFI_ON_PRE_GOT_IP: {
 #if 0
@@ -529,6 +622,10 @@ static void aos_loop_proc(void *pvParameters)
         /* Now initialize Wi-Fi RF & firmware stack in parallel while C906 decompresses/boots Linux */
         puts("[OS] Starting Wi-Fi stack...\r\n");
         cmd_stack_wifi(NULL, 0, 0, NULL);
+
+        /* MIC1 AUADC power/analog only; C906 polls FIFO (no shm / XRAM audio path) */
+        if (m1s_mic_start())
+            puts("[MIC] hw enable failed (RTSP may be video-only)\r\n");
     }
 
     puts("start aos loop... \r\n");
@@ -589,9 +686,8 @@ void send_data_per_second(int sockfd, struct sockaddr_in *client_addr, socklen_t
 static void cmd_para(char *buf, int len, int argc, char **argv)
 {
     const m1s_para_t *p = m1s_para_get();
-    printf("para: seq=%lu wifi_valid=%u auto=%u ssid='%s' ota_state=%u\r\n",
-           (unsigned long)p->seq, p->wifi_valid, p->auto_connect,
-           p->wifi_valid ? p->wifi_ssid : "", p->ota_state);
+    printf("para: seq=%lu wifi_count=%u ota_state=%u\r\n",
+           (unsigned long)p->seq, p->wifi_count, p->ota_state);
 }
 
 #if defined(CFG_BLE_ENABLE) || defined(CONFIG_BTBLE_STACK)

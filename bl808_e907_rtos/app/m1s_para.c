@@ -7,6 +7,23 @@
 #include <semphr.h>
 #include <bl_flash.h>
 
+/* Legacy single-credential layout (version 1) for migration */
+typedef struct __attribute__((packed)) {
+    uint32_t magic;
+    uint32_t version;
+    uint32_t seq;
+    uint8_t  wifi_valid;
+    uint8_t  auto_connect;
+    uint8_t  ota_state;
+    uint8_t  reserved;
+    char     wifi_ssid[33];
+    char     wifi_pwd[65];
+    uint32_t ota_img_len;
+    uint32_t ota_img_crc32;
+    uint32_t ota_target_addr;
+    uint32_t crc32;
+} m1s_para_v1_t;
+
 static m1s_para_t g_para;
 static int g_active_slot = -1; /* 0 = Slot A, 1 = Slot B, -1 = none */
 static SemaphoreHandle_t g_para_mutex = NULL;
@@ -23,13 +40,51 @@ uint32_t m1s_crc32_calc(uint32_t crc, const uint8_t *data, uint32_t len)
     return ~c;
 }
 
-static bool para_is_valid(const m1s_para_t *p)
+static void para_recount(void)
 {
-    if (p->magic != M1S_PARA_MAGIC || p->version != M1S_PARA_VERSION) {
-        return false;
+    uint8_t n = 0;
+    for (unsigned i = 0; i < M1S_WIFI_MAX_PROFILES; i++) {
+        if (g_para.wifi[i].valid && g_para.wifi[i].ssid[0])
+            n++;
+        g_para.wifi[i].ssid[sizeof(g_para.wifi[i].ssid) - 1] = '\0';
+        g_para.wifi[i].pwd[sizeof(g_para.wifi[i].pwd) - 1] = '\0';
     }
+    g_para.wifi_count = n;
+}
+
+static bool para_is_valid_v2(const m1s_para_t *p)
+{
+    if (p->magic != M1S_PARA_MAGIC || p->version != M1S_PARA_VERSION)
+        return false;
     uint32_t expect = m1s_crc32_calc(0, (const uint8_t *)p, sizeof(m1s_para_t) - sizeof(uint32_t));
     return (expect == p->crc32);
+}
+
+static bool para_is_valid_v1(const m1s_para_v1_t *p)
+{
+    if (p->magic != M1S_PARA_MAGIC || p->version != M1S_PARA_VERSION_V1)
+        return false;
+    uint32_t expect = m1s_crc32_calc(0, (const uint8_t *)p, sizeof(m1s_para_v1_t) - sizeof(uint32_t));
+    return (expect == p->crc32);
+}
+
+static void para_from_v1(const m1s_para_v1_t *v1, m1s_para_t *dst)
+{
+    memset(dst, 0, sizeof(*dst));
+    dst->magic = M1S_PARA_MAGIC;
+    dst->version = M1S_PARA_VERSION;
+    dst->seq = v1->seq;
+    dst->ota_state = v1->ota_state;
+    dst->ota_img_len = v1->ota_img_len;
+    dst->ota_img_crc32 = v1->ota_img_crc32;
+    dst->ota_target_addr = v1->ota_target_addr;
+    if (v1->wifi_valid && v1->wifi_ssid[0]) {
+        dst->wifi[0].valid = 1;
+        dst->wifi[0].auto_connect = v1->auto_connect ? 1 : 0;
+        strncpy(dst->wifi[0].ssid, v1->wifi_ssid, sizeof(dst->wifi[0].ssid) - 1);
+        strncpy(dst->wifi[0].pwd, v1->wifi_pwd, sizeof(dst->wifi[0].pwd) - 1);
+        dst->wifi_count = 1;
+    }
 }
 
 static int para_commit_locked(void)
@@ -40,8 +95,7 @@ static int para_commit_locked(void)
     g_para.magic = M1S_PARA_MAGIC;
     g_para.version = M1S_PARA_VERSION;
     g_para.seq++;
-    g_para.wifi_ssid[sizeof(g_para.wifi_ssid) - 1] = '\0';
-    g_para.wifi_pwd[sizeof(g_para.wifi_pwd) - 1] = '\0';
+    para_recount();
     g_para.crc32 = m1s_crc32_calc(0, (const uint8_t *)&g_para, sizeof(m1s_para_t) - sizeof(uint32_t));
 
     if (bl_flash_erase(addr, M1S_PARA_SECTOR_SIZE) != 0) {
@@ -62,17 +116,43 @@ static int para_commit_locked(void)
     }
 
     g_active_slot = next_slot;
-    printf("[PARA] committed slot %c (0x%08lx) seq=%lu wifi_valid=%u ssid='%s'\r\n",
+    printf("[PARA] committed slot %c (0x%08lx) seq=%lu wifi_count=%u\r\n",
            next_slot == 0 ? 'A' : 'B', (unsigned long)addr,
-           (unsigned long)g_para.seq, g_para.wifi_valid,
-           g_para.wifi_valid ? g_para.wifi_ssid : "");
+           (unsigned long)g_para.seq, g_para.wifi_count);
     return 0;
+}
+
+static int para_try_load_slot(uint32_t addr, m1s_para_t *out_v2, int *from_v1)
+{
+    m1s_para_t v2;
+    m1s_para_v1_t v1;
+
+    memset(&v2, 0, sizeof(v2));
+    memset(&v1, 0, sizeof(v1));
+    *from_v1 = 0;
+
+    if (bl_flash_read(addr, (uint8_t *)&v2, sizeof(v2)) != 0)
+        return -1;
+    if (para_is_valid_v2(&v2)) {
+        *out_v2 = v2;
+        return 0;
+    }
+
+    if (bl_flash_read(addr, (uint8_t *)&v1, sizeof(v1)) != 0)
+        return -1;
+    if (para_is_valid_v1(&v1)) {
+        para_from_v1(&v1, out_v2);
+        *from_v1 = 1;
+        return 0;
+    }
+    return -1;
 }
 
 int m1s_para_init(void)
 {
     m1s_para_t slot_a, slot_b;
-    bool valid_a = false, valid_b = false;
+    int valid_a = 0, valid_b = 0;
+    int a_v1 = 0, b_v1 = 0;
 
     if (!g_para_mutex) {
         g_para_mutex = xSemaphoreCreateMutex();
@@ -82,12 +162,10 @@ int m1s_para_init(void)
     memset(&slot_b, 0, sizeof(slot_b));
     memset(&g_para, 0, sizeof(g_para));
 
-    if (bl_flash_read(M1S_PARA_SLOT_A_ADDR, (uint8_t *)&slot_a, sizeof(slot_a)) == 0) {
-        valid_a = para_is_valid(&slot_a);
-    }
-    if (bl_flash_read(M1S_PARA_SLOT_B_ADDR, (uint8_t *)&slot_b, sizeof(slot_b)) == 0) {
-        valid_b = para_is_valid(&slot_b);
-    }
+    if (para_try_load_slot(M1S_PARA_SLOT_A_ADDR, &slot_a, &a_v1) == 0)
+        valid_a = 1;
+    if (para_try_load_slot(M1S_PARA_SLOT_B_ADDR, &slot_b, &b_v1) == 0)
+        valid_b = 1;
 
     if (valid_a && valid_b) {
         if ((int32_t)(slot_b.seq - slot_a.seq) > 0) {
@@ -107,19 +185,23 @@ int m1s_para_init(void)
         g_para.magic = M1S_PARA_MAGIC;
         g_para.version = M1S_PARA_VERSION;
         g_para.seq = 0;
-        g_para.wifi_valid = 0;
-        g_para.auto_connect = 1;
         g_para.ota_state = M1S_OTA_STATE_IDLE;
         g_active_slot = -1;
     }
 
-    g_para.wifi_ssid[sizeof(g_para.wifi_ssid) - 1] = '\0';
-    g_para.wifi_pwd[sizeof(g_para.wifi_pwd) - 1] = '\0';
+    if ((valid_a && a_v1 && g_active_slot == 0) || (valid_b && b_v1 && g_active_slot == 1))
+        printf("[PARA] migrated v1 -> v2 multi-profile\r\n");
 
-    printf("[PARA] init: slot=%c seq=%lu wifi_valid=%u auto=%u ssid='%s' ota_state=%u\r\n",
+    para_recount();
+    printf("[PARA] init: slot=%c seq=%lu wifi_count=%u ota_state=%u\r\n",
            g_active_slot < 0 ? '-' : (g_active_slot == 0 ? 'A' : 'B'),
-           (unsigned long)g_para.seq, g_para.wifi_valid, g_para.auto_connect,
-           g_para.wifi_valid ? g_para.wifi_ssid : "", g_para.ota_state);
+           (unsigned long)g_para.seq, g_para.wifi_count, g_para.ota_state);
+    for (unsigned i = 0; i < M1S_WIFI_MAX_PROFILES; i++) {
+        if (g_para.wifi[i].valid && g_para.wifi[i].ssid[0]) {
+            printf("[PARA]   [%u] ssid='%s' auto=%u\r\n",
+                   i, g_para.wifi[i].ssid, g_para.wifi[i].auto_connect);
+        }
+    }
     return 0;
 }
 
@@ -128,24 +210,114 @@ const m1s_para_t *m1s_para_get(void)
     return &g_para;
 }
 
+int m1s_para_wifi_count(void)
+{
+    return (int)g_para.wifi_count;
+}
+
+int m1s_para_has_auto_wifi(void)
+{
+    for (unsigned i = 0; i < M1S_WIFI_MAX_PROFILES; i++) {
+        if (g_para.wifi[i].valid && g_para.wifi[i].auto_connect && g_para.wifi[i].ssid[0])
+            return 1;
+    }
+    return 0;
+}
+
+int m1s_para_wifi_first_auto(void)
+{
+    for (unsigned i = 0; i < M1S_WIFI_MAX_PROFILES; i++) {
+        if (g_para.wifi[i].valid && g_para.wifi[i].auto_connect && g_para.wifi[i].ssid[0])
+            return (int)i;
+    }
+    return -1;
+}
+
+const m1s_wifi_profile_t *m1s_para_wifi_at(int idx)
+{
+    if (idx < 0 || (unsigned)idx >= M1S_WIFI_MAX_PROFILES)
+        return NULL;
+    if (!g_para.wifi[idx].valid)
+        return NULL;
+    return &g_para.wifi[idx];
+}
+
+int m1s_para_wifi_find(const char *ssid, char *pwd_out, size_t pwd_cap, uint8_t *auto_out)
+{
+    if (!ssid || !ssid[0])
+        return -1;
+    for (unsigned i = 0; i < M1S_WIFI_MAX_PROFILES; i++) {
+        if (!g_para.wifi[i].valid)
+            continue;
+        if (strcmp(g_para.wifi[i].ssid, ssid) != 0)
+            continue;
+        if (pwd_out && pwd_cap) {
+            strncpy(pwd_out, g_para.wifi[i].pwd, pwd_cap - 1);
+            pwd_out[pwd_cap - 1] = '\0';
+        }
+        if (auto_out)
+            *auto_out = g_para.wifi[i].auto_connect;
+        return (int)i;
+    }
+    return -1;
+}
+
 int m1s_para_save_wifi(const char *ssid, const char *pwd, uint8_t auto_connect)
 {
     int ret;
-    if (!ssid || ssid[0] == '\0') {
+    int found = -1;
+    int empty = -1;
+
+    if (!ssid || ssid[0] == '\0')
         return -1;
-    }
     if (g_para_mutex) xSemaphoreTake(g_para_mutex, portMAX_DELAY);
 
-    g_para.wifi_valid = 1;
-    g_para.auto_connect = auto_connect ? 1 : 0;
-    memset(g_para.wifi_ssid, 0, sizeof(g_para.wifi_ssid));
-    memset(g_para.wifi_pwd, 0, sizeof(g_para.wifi_pwd));
-    strncpy(g_para.wifi_ssid, ssid, sizeof(g_para.wifi_ssid) - 1);
-    if (pwd) {
-        strncpy(g_para.wifi_pwd, pwd, sizeof(g_para.wifi_pwd) - 1);
+    for (unsigned i = 0; i < M1S_WIFI_MAX_PROFILES; i++) {
+        if (g_para.wifi[i].valid && strcmp(g_para.wifi[i].ssid, ssid) == 0) {
+            found = (int)i;
+            break;
+        }
+        if (empty < 0 && !g_para.wifi[i].valid)
+            empty = (int)i;
     }
-    ret = para_commit_locked();
 
+    if (found >= 0) {
+        /* Update in place; promote to index 0 if not already */
+        m1s_wifi_profile_t upd = g_para.wifi[found];
+        upd.valid = 1;
+        upd.auto_connect = auto_connect ? 1 : 0;
+        memset(upd.pwd, 0, sizeof(upd.pwd));
+        if (pwd)
+            strncpy(upd.pwd, pwd, sizeof(upd.pwd) - 1);
+        if (found > 0) {
+            memmove(&g_para.wifi[1], &g_para.wifi[0], (size_t)found * sizeof(m1s_wifi_profile_t));
+            g_para.wifi[0] = upd;
+        } else {
+            g_para.wifi[0] = upd;
+        }
+    } else if (empty >= 0) {
+        /* Insert at front */
+        if (empty > 0)
+            memmove(&g_para.wifi[1], &g_para.wifi[0], (size_t)empty * sizeof(m1s_wifi_profile_t));
+        memset(&g_para.wifi[0], 0, sizeof(g_para.wifi[0]));
+        g_para.wifi[0].valid = 1;
+        g_para.wifi[0].auto_connect = auto_connect ? 1 : 0;
+        strncpy(g_para.wifi[0].ssid, ssid, sizeof(g_para.wifi[0].ssid) - 1);
+        if (pwd)
+            strncpy(g_para.wifi[0].pwd, pwd, sizeof(g_para.wifi[0].pwd) - 1);
+    } else {
+        /* Full: drop last, insert at front */
+        memmove(&g_para.wifi[1], &g_para.wifi[0],
+                (M1S_WIFI_MAX_PROFILES - 1) * sizeof(m1s_wifi_profile_t));
+        memset(&g_para.wifi[0], 0, sizeof(g_para.wifi[0]));
+        g_para.wifi[0].valid = 1;
+        g_para.wifi[0].auto_connect = auto_connect ? 1 : 0;
+        strncpy(g_para.wifi[0].ssid, ssid, sizeof(g_para.wifi[0].ssid) - 1);
+        if (pwd)
+            strncpy(g_para.wifi[0].pwd, pwd, sizeof(g_para.wifi[0].pwd) - 1);
+    }
+
+    ret = para_commit_locked();
     if (g_para_mutex) xSemaphoreGive(g_para_mutex);
     return ret;
 }
@@ -155,10 +327,8 @@ int m1s_para_delete_wifi(void)
     int ret;
     if (g_para_mutex) xSemaphoreTake(g_para_mutex, portMAX_DELAY);
 
-    g_para.wifi_valid = 0;
-    g_para.auto_connect = 0;
-    memset(g_para.wifi_ssid, 0, sizeof(g_para.wifi_ssid));
-    memset(g_para.wifi_pwd, 0, sizeof(g_para.wifi_pwd));
+    memset(g_para.wifi, 0, sizeof(g_para.wifi));
+    g_para.wifi_count = 0;
     ret = para_commit_locked();
 
     if (g_para_mutex) xSemaphoreGive(g_para_mutex);
@@ -209,15 +379,27 @@ int rnm_user_ext_cb(const uint8_t *req, uint16_t req_len, uint8_t *rsp, uint16_t
     }
     case M1S_EXT_WIFI_GET: {
         m1s_ext_wifi_get_rsp_t *out = (m1s_ext_wifi_get_rsp_t *)rsp;
+        const m1s_wifi_profile_t *pr;
+        int idx;
         memset(out, 0, sizeof(*out));
         out->subcmd = subcmd;
         out->status = 0;
         if (g_para_mutex) xSemaphoreTake(g_para_mutex, portMAX_DELAY);
-        out->wifi_valid = g_para.wifi_valid;
-        out->auto_connect = g_para.auto_connect;
-        if (g_para.wifi_valid) {
-            strncpy(out->ssid, g_para.wifi_ssid, sizeof(out->ssid) - 1);
-            strncpy(out->pwd, g_para.wifi_pwd, sizeof(out->pwd) - 1);
+        idx = m1s_para_wifi_first_auto();
+        if (idx < 0) {
+            for (unsigned i = 0; i < M1S_WIFI_MAX_PROFILES; i++) {
+                if (g_para.wifi[i].valid) {
+                    idx = (int)i;
+                    break;
+                }
+            }
+        }
+        pr = (idx >= 0) ? &g_para.wifi[idx] : NULL;
+        if (pr && pr->valid) {
+            out->wifi_valid = 1;
+            out->auto_connect = pr->auto_connect;
+            strncpy(out->ssid, pr->ssid, sizeof(out->ssid) - 1);
+            strncpy(out->pwd, pr->pwd, sizeof(out->pwd) - 1);
         }
         if (g_para_mutex) xSemaphoreGive(g_para_mutex);
         *rsp_len = sizeof(*out);
@@ -270,7 +452,7 @@ int rnm_user_ext_cb(const uint8_t *req, uint16_t req_len, uint8_t *rsp, uint16_t
         out->subcmd = subcmd;
         out->status = 0;
         out->ota_state = g_para.ota_state;
-        out->wifi_valid = g_para.wifi_valid;
+        out->wifi_valid = m1s_para_has_auto_wifi() ? 1 : (m1s_para_wifi_count() > 0 ? 1 : 0);
         out->ota_psram_base = M1S_OTA_PSRAM_BASE;
         out->ota_psram_size = M1S_OTA_PSRAM_SIZE;
         out->ota_flash_base = M1S_OTA_FLASH_MEDIA;

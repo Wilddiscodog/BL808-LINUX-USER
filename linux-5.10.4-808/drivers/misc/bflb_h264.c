@@ -457,13 +457,11 @@ static int bflb_h264_release(struct inode *inode, struct file *file)
 	struct bflb_h264 *h = container_of(file->private_data, struct bflb_h264, misc);
 
 	mutex_lock(&h->lock);
-	if (h->users && --h->users == 0) {
-		/* Keep refs (probe-owned); free only the userspace IN+BS buffer. */
-		if (h->usr_cpu) {
-			dma_free_coherent(h->dev, BFLB_H264_BUF_SIZE, h->usr_cpu, h->usr_dma);
-			h->usr_cpu = NULL;
-		}
-	}
+	if (h->users)
+		h->users--;
+	/* Keep usr + refs for the lifetime of the driver (probe-owned).
+	 * Freeing 1.6MB coherent on close then reallocating on next open
+	 * fails under buddy fragmentation on this 35MB DMA32 heap. */
 	mutex_unlock(&h->lock);
 	return 0;
 }
@@ -566,9 +564,15 @@ static int bflb_h264_probe(struct platform_device *pdev)
 	h->ready = true;
 	platform_set_drvdata(pdev, h);
 
-	/* Grab ref/EXT DMA early, before userspace fragments the buddy allocator. */
+	/* Grab ref/EXT + usr IN/BS DMA early, before userspace fragments buddy. */
 	if (h264_alloc_refs(h))
 		dev_warn(dev, "early ref alloc failed; will retry on open\n");
+	if (h264_alloc_usr(h))
+		dev_warn(dev, "early usr alloc(%u) failed; will retry on open\n",
+			 BFLB_H264_BUF_SIZE);
+	else
+		dev_info(dev, "h264 usr buffer %uKB reserved at probe\n",
+			 BFLB_H264_BUF_SIZE / 1024);
 
 	dev_info(dev, "BL808 H.264 encoder ready (/dev/bflb_h264, max %ux%u)\n",
 		 BFLB_H264_MAX_WIDTH, BFLB_H264_MAX_HEIGHT);

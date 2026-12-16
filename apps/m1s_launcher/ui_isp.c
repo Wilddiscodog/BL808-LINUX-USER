@@ -290,8 +290,9 @@ lv_obj_t *ui_isp_create_panel(lv_obj_t *parent)
 	lv_label_set_long_mode(hint, LV_LABEL_LONG_WRAP);
 	lv_obj_set_width(hint, LV_PCT(100));
 	lv_label_set_text(hint,
-			  "OV2685 is YUV (on-sensor AE/AWB). Live controls use "
-			  "DSP2 YUV Adjust + AWB gain regs. Bayer ISP not in path.");
+			  "Path: OV2685 RAW10 1-lane → DSP2 ISP → 1280x720 RTSP. "
+			  "Live: YUV Adjust (bri/con/sat) + sensor AWB gains. "
+			  "Saved to /etc/m1s_isp.conf (also kill -HUP cam_stream).");
 	lv_obj_set_style_text_font(hint, &lv_font_montserrat_14, 0);
 	lv_obj_set_style_text_color(hint, lv_color_hex(0x94A3B8), 0);
 
@@ -302,11 +303,11 @@ lv_obj_t *ui_isp_create_panel(lv_obj_t *parent)
 	lv_obj_set_style_text_font(g_status_lbl, &lv_font_montserrat_14, 0);
 	lv_obj_set_style_text_color(g_status_lbl, lv_color_hex(0x93C5FD), 0);
 
-	make_step_row(g_panel, "Brightness (YUV luma)", &g_bri_lbl, 0, 4);
-	make_step_row(g_panel, "Contrast %", &g_con_lbl, 1, 4);
-	make_step_row(g_panel, "Saturation %", &g_sat_lbl, 2, 4);
-	make_step_row(g_panel, "WB Red gain (0x5186)", &g_wbr_lbl, 3, 4);
-	make_step_row(g_panel, "WB Blue gain (0x5187)", &g_wbb_lbl, 4, 4);
+	make_step_row(g_panel, "Brightness (YUVC/Adj)", &g_bri_lbl, 0, 2);
+	make_step_row(g_panel, "Contrast %", &g_con_lbl, 1, 2);
+	make_step_row(g_panel, "Saturation %", &g_sat_lbl, 2, 2);
+	make_step_row(g_panel, "WB Red gain (0x5186)", &g_wbr_lbl, 3, 2);
+	make_step_row(g_panel, "WB Blue gain (0x5187)", &g_wbb_lbl, 4, 2);
 
 	lv_obj_t *btn = lv_btn_create(g_panel);
 	lv_obj_set_size(btn, LV_PCT(100), 44);
@@ -319,7 +320,8 @@ lv_obj_t *ui_isp_create_panel(lv_obj_t *parent)
 	isp_load_conf();
 	cam_isp_ioctl(0); /* prefer driver values if available */
 	isp_update_labels();
-	lv_label_set_text(g_status_lbl, "Ready. Start camera RTSP then fine-tune.");
+	lv_label_set_text(g_status_lbl,
+			  "Ready. RTSP m1s_cam_stream then fine-tune live.");
 
 	return g_panel;
 }

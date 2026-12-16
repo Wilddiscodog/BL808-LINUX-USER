@@ -9,22 +9,23 @@
 
 /*
  * Hardware NV12 capture:
- *   Scaler A → OSD A (blend datetime) → YUV Adjust A → YUV420_0 → CAM0/CAM1.
- * Default: sensor 1600×1200 → scaled 1280×720 NV12.
+ *   Default ISP path (module_param isp_mode=1):
+ *     CSI RAW10 → DVP_TSRC0 → DSP2 ISP → Scaler A (DSP2_OUTPUT) →
+ *     OSD A → YUV Adjust A → YUV420_0 → CAM0/CAM1.
+ *   Bypass (isp_mode=0): Scaler A (DSP2_INPUT) skips Bayer ISP.
+ * Default sensor window: 1280×720 RAW10 → 1280×720 NV12.
  *
  * mmap layout (two DMA rings, contiguous):
  *   [Y0][Y1]...[Yn-1][UV0][UV1]...[UVn-1]
  * GET_FRAME returns Y offset and UV offset within that mmap.
  * frame_size = out_w * out_h * 3 / 2 (full NV12 bytes).
  *
- * Note: OV2685 outputs YUV422; DSP2 Bayer ISP is not in this path.
- * ISP_* ioctls drive post-scaler YUV Adjust A (OEM DSP2_MISC), which is the
- * supported live picture control on this board. Sensor on-chip AWB/AE are
- * tuned separately via userspace I2C / init tables.
+ * ISP_* ioctls drive post-scaler YUV Adjust A (OEM DSP2_MISC) and, when the
+ * RAW+DSP2 path is active, also DSP2 YUVC brightness/contrast (DSP2+0x34C).
  */
 struct bflb_cam_start {
-	__u32 src_width;	/* sensor width (default 1600) */
-	__u32 src_height;	/* sensor height (default 1200) */
+	__u32 src_width;	/* sensor width (default 1600; RAW path 1280) */
+	__u32 src_height;	/* sensor height (default 1200; RAW path 720) */
 	__u32 out_width;	/* scaled output width (default 1280) */
 	__u32 out_height;	/* scaled output height (default 720) */
 	__u32 buf_count;	/* number of frame buffers (2..4, default 2) */
@@ -47,16 +48,29 @@ struct bflb_cam_frame {
 };
 
 /*
- * Picture control via YUV Adjust A (live, works while streaming).
- *   brightness: -128..127  → y_luma (OEM default 0)
- *   contrast:     50..200  → % of OEM y_mul0/1 (100 = stock)
- *   saturation:   50..200  → % of OEM uv_mul0/1 (100 = stock)
+ * Picture control (live, works while streaming):
+ *   brightness: -128..127  → YUV Adjust y_luma + DSP2 YUVC brightness
+ *   contrast:     50..200  → % of OEM y_mul0/1 + DSP2 YUVC contrast
+ *   saturation:   50..200  → % of OEM uv_mul0/1 + DSP2 YUVC Cb/Cr sat
  */
 struct bflb_cam_isp {
 	__s32 brightness;
 	__u32 contrast;
 	__u32 saturation;
 	__u32 reserved;
+};
+
+/*
+ * DSP2 3DNR reference frame (YUV422, W*H*2), DMA-coherent + AXI_CTRL_NR3D.
+ * enable=1 allocates/programs; enable=0 frees and disables AXI.
+ */
+struct bflb_cam_nr3d {
+	__u32 enable;		/* in */
+	__u32 width;		/* in: ISP active width (e.g. 1600) */
+	__u32 height;		/* in: ISP active height (e.g. 1200) */
+	__u32 phys;		/* out: buffer DMA address */
+	__u32 size;		/* out: bytes allocated */
+	__s32 status;		/* out: 0 ok, negative errno */
 };
 
 #define BFLB_CAM_IOC_START	_IOWR(BFLB_CAM_IOC_MAGIC, 1, struct bflb_cam_start)
@@ -66,5 +80,6 @@ struct bflb_cam_isp {
 #define BFLB_CAM_IOC_ENABLE	_IO(BFLB_CAM_IOC_MAGIC, 5)	/* CAM_Enable after sensor streams */
 #define BFLB_CAM_IOC_GET_ISP	_IOR(BFLB_CAM_IOC_MAGIC, 6, struct bflb_cam_isp)
 #define BFLB_CAM_IOC_SET_ISP	_IOW(BFLB_CAM_IOC_MAGIC, 7, struct bflb_cam_isp)
+#define BFLB_CAM_IOC_NR3D	_IOWR(BFLB_CAM_IOC_MAGIC, 8, struct bflb_cam_nr3d)
 
 #endif /* _UAPI_LINUX_BFLB_CAM_H */
