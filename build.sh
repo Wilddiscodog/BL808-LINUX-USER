@@ -26,6 +26,13 @@ build_linux()
     fi
     make ARCH=riscv CROSS_COMPILE=$LINUX_CROSS_PREFIX Image modules dtbs -j$(nproc)
     make ARCH=riscv CROSS_COMPILE=$LINUX_CROSS_PREFIX modules_install INSTALL_MOD_PATH=$OUT_DIR/modules 
+    # Keep rootfs xram_net.ko in sync with the Image just built (OTA packages this path).
+    KO=$(find $OUT_DIR/modules -name xram_net.ko 2>/dev/null | head -1)
+    if [ -n "$KO" ]; then
+        mkdir -p $PRE_BUILD_DIR/rootfs/lib/modules
+        cp -f "$KO" $PRE_BUILD_DIR/rootfs/lib/modules/xram_net.ko
+        echo "installed $KO -> rootfs/lib/modules/xram_net.ko"
+    fi
     echo " "
     echo "=========== high compression kernel image =========="
     lz4 -9 -f $SHELL_DIR/linux-5.10.4-808/arch/riscv/boot/Image $SHELL_DIR/linux-5.10.4-808/arch/riscv/boot/Image.lz4

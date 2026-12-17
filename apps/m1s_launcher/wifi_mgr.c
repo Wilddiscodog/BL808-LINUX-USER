@@ -583,22 +583,54 @@ void wifi_mgr_get_status(wifi_status_t *out)
 {
     /* Fast local ioctl check: if rcS udhcpc obtained an IP on bleth0, reflect it immediately */
     char live_ip[32] = "";
+    char live_ssid[65] = "";
+    int live_rssi = 0;
+    bool ip_up;
+    bool changed = false;
+
     read_bleth0_ip(live_ip, sizeof(live_ip));
+    ip_up = (live_ip[0] != '\0');
 
     pthread_mutex_lock(&g_lock);
-    if (live_ip[0] != '\0' && strcmp(g_status.ip_addr, live_ip) != 0) {
-        g_status.state = WIFI_STATE_CONNECTED;
-        snprintf(g_status.ip_addr, sizeof(g_status.ip_addr), "%s", live_ip);
-        if (g_status.connected_ssid[0] == '\0' && g_saved_ssid[0] != '\0') {
-            snprintf(g_status.connected_ssid, sizeof(g_status.connected_ssid), "%s", g_saved_ssid);
+    /* Recover live SSID once when IP is up but SSID unknown (avoid netlink every tick) */
+    if (ip_up && g_status.connected_ssid[0] == '\0' && g_saved_ssid[0] == '\0') {
+        pthread_mutex_unlock(&g_lock);
+        (void)m1s_xram_get_sta_ssid(live_ssid, sizeof(live_ssid), &live_rssi);
+        pthread_mutex_lock(&g_lock);
+    }
+    if (ip_up) {
+        if (g_status.state != WIFI_STATE_CONNECTED ||
+            strcmp(g_status.ip_addr, live_ip) != 0) {
+            g_status.state = WIFI_STATE_CONNECTED;
+            snprintf(g_status.ip_addr, sizeof(g_status.ip_addr), "%s", live_ip);
+            changed = true;
         }
-        if (g_status.connected_ssid[0] != '\0') {
-            snprintf(g_status.status_msg, sizeof(g_status.status_msg),
-                     "Connected to %s (%s)", g_status.connected_ssid, live_ip);
-        } else {
-            snprintf(g_status.status_msg, sizeof(g_status.status_msg),
-                     "Connected (%s)", live_ip);
+        if (live_ssid[0] != '\0' &&
+            strcmp(g_status.connected_ssid, live_ssid) != 0) {
+            snprintf(g_status.connected_ssid, sizeof(g_status.connected_ssid),
+                     "%s", live_ssid);
+            changed = true;
+        } else if (g_status.connected_ssid[0] == '\0' && g_saved_ssid[0] != '\0') {
+            snprintf(g_status.connected_ssid, sizeof(g_status.connected_ssid),
+                     "%s", g_saved_ssid);
+            changed = true;
         }
+        if (changed) {
+            if (g_status.connected_ssid[0] != '\0') {
+                snprintf(g_status.status_msg, sizeof(g_status.status_msg),
+                         "Connected to %s (%s)", g_status.connected_ssid, live_ip);
+            } else {
+                snprintf(g_status.status_msg, sizeof(g_status.status_msg),
+                         "Connected (%s)", live_ip);
+            }
+            g_status.version++;
+        }
+    } else if (g_status.state == WIFI_STATE_CONNECTED && !g_busy) {
+        /* Lost DHCP/IP while idle — reflect disconnect in UI */
+        g_status.state = WIFI_STATE_IDLE;
+        g_status.ip_addr[0] = '\0';
+        g_status.connected_ssid[0] = '\0';
+        snprintf(g_status.status_msg, sizeof(g_status.status_msg), "Not connected");
         g_status.version++;
     }
     *out = g_status;

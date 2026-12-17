@@ -281,6 +281,30 @@ static void bl_psram_advance_e2l_cons(struct bl_eth_device *dev)
     writel(cons + 1, &dev->psram_meta->e2l_cons.v);
 }
 
+/* After OTA halt / boot race the 4KB XRAM ring can be mid-frame; drop junk and
+ * snap e2l_cons=prod so E907 can TX again (otherwise cons stuck → slots full). */
+static void bl_xram_rx_resync(struct bl_eth_device *dev)
+{
+    struct xram_ring_info *ring = &dev->rx_ring;
+    u8 dump[64];
+    ssize_t n;
+
+    while ((n = ring_used_size(ring)) > 0) {
+        if (n > (ssize_t)sizeof(dump))
+            n = sizeof(dump);
+        ring_read(dev, dump, (size_t)n);
+    }
+    if (dev->psram_meta) {
+        u32 prod = readl(&dev->psram_meta->e2l_prod.v);
+
+        writel(prod, &dev->psram_meta->e2l_cons.v);
+    }
+    dev->rx_desc.cur_skb = NULL;
+    dev->rx_desc.processed = 0;
+    dev->rx_desc.left = 0;
+    dev->rx_desc.have_hdr = false;
+}
+
 static int bl_psram_alloc_l2e_slot(struct bl_eth_device *dev, u32 *offset_out)
 {
     u32 prod, cons, offset;
@@ -361,7 +385,8 @@ static void bl_read_progress(struct bl_eth_device *dev)
                 }
                 ring_read(dev, (u8 *)&hdr, XRAM_NET_DATA_HDR_LEN);
                 if (memcmp(&hdr.header, XRAM_NET_HEADER, 4)) {
-                    pr_err("xram header magic wrong\n");
+                    pr_err_ratelimited("xram header magic wrong — flush+resync\n");
+                    bl_xram_rx_resync(dev);
                     break;
                 }
             }

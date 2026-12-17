@@ -23,7 +23,7 @@
 
 #include "common.h"
 
-#define CTL_PORT_SESSIONS 2
+#define CTL_PORT_SESSIONS 8
 
 struct ctl_port_session {
     bool used;

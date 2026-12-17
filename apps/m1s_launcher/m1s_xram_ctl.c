@@ -18,11 +18,15 @@
 #define CTL_PORT_MSG_CONNECT_RSP             1
 #define CTL_PORT_MSG_DISCONNECT_REQ          2
 #define CTL_PORT_MSG_DISCONNECT_RSP          3
+#define CTL_PORT_MSG_DISCONNECT_ALL_REQ      4
+#define CTL_PORT_MSG_DISCONNECT_ALL_RSP      5
 #define CTL_PORT_MSG_TRANSPARENT_HOST2DEVICE 6
 #define CTL_PORT_MSG_TRANSPARENT_DEVICE2HOST 7
 
-#define BF1B_CMD_USER_EXT           27
-#define RNM_MSG_FLAG_ACK            (1U << 0)
+#define BF1B_CMD_STA_GET_LINK_STATUS 13
+#define BF1B_CMD_USER_EXT            27
+#define RNM_MSG_FLAG_ACK             (1U << 0)
+#define BF1B_WIFI_LINK_STATUS_UP     2
 
 typedef struct __attribute__((packed)) {
     uint8_t  magic[8];
@@ -38,13 +42,14 @@ typedef struct __attribute__((packed)) {
     uint16_t session_id;
 } ctl_port_msg_conn_rsp_t;
 
+/* Must match linux/E907 rnm_msg.h rnm_base_msg_t field order exactly. */
 typedef struct __attribute__((packed)) {
     uint16_t cmd;
     uint16_t flags;
-    uint16_t session_id;
-    uint16_t msg_id;
-    uint16_t msg_id_replying;
     uint16_t status;
+    uint16_t msg_id;
+    uint16_t session_id;
+    uint16_t msg_id_replying;
 } rnm_base_msg_t;
 
 static pthread_mutex_t g_nl_mutex = PTHREAD_MUTEX_INITIALIZER;
@@ -96,10 +101,15 @@ static int nl_recv_buf(int fd, void *out, size_t out_cap, int timeout_ms)
     return (int)dlen;
 }
 
-int m1s_xram_user_ext(const void *req, size_t req_len,
-                      void *rsp, size_t *rsp_len, int timeout_ms)
+/*
+ * Transparent RNM transaction over xram_net NETLINK_USERSOCK.
+ * Copies response payload after rnm_base_msg_t into rsp (not including the hdr).
+ */
+static int m1s_xram_rnm_xfer(uint16_t cmd, const void *req, size_t req_len,
+                             void *rsp, size_t *rsp_len, int timeout_ms)
 {
-    if (!req || req_len == 0 || req_len > 512) return -1;
+    if (req_len > 512) return -1;
+    if (req_len > 0 && !req) return -1;
     if (timeout_ms <= 0) timeout_ms = 3000;
 
     pthread_mutex_lock(&g_nl_mutex);
@@ -114,7 +124,6 @@ int m1s_xram_user_ext(const void *req, size_t req_len,
     struct sockaddr_nl src;
     memset(&src, 0, sizeof(src));
     src.nl_family = AF_NETLINK;
-    /* Let kernel assign unique portid (nl_pid = 0), then read it back via getsockname */
     src.nl_pid = 0;
     if (bind(fd, (struct sockaddr *)&src, sizeof(src)) < 0) {
         close(fd);
@@ -129,31 +138,50 @@ int m1s_xram_user_ext(const void *req, size_t req_len,
     }
     uint32_t my_pid = src.nl_pid;
 
-    /* 1. Connect session */
-    ctl_port_msg_hdr_t conn_req;
-    memset(&conn_req, 0, sizeof(conn_req));
-    memcpy(conn_req.magic, CTL_PORT_MSG_MAGIC, 8);
-    conn_req.type = CTL_PORT_MSG_CONNECT_REQ;
-    conn_req.length = sizeof(conn_req);
-
-    if (nl_send_buf(fd, my_pid, &conn_req, sizeof(conn_req)) != 0) {
-        goto out_close;
-    }
-
     uint8_t rx_buf[1024];
-    int rx_len = nl_recv_buf(fd, rx_buf, sizeof(rx_buf), timeout_ms);
-    if (rx_len < (int)sizeof(ctl_port_msg_conn_rsp_t)) {
-        goto out_close;
-    }
-    ctl_port_msg_conn_rsp_t *crsp = (ctl_port_msg_conn_rsp_t *)rx_buf;
-    if (memcmp(crsp->hdr.magic, CTL_PORT_MSG_MAGIC, 8) != 0 ||
-        crsp->hdr.type != CTL_PORT_MSG_CONNECT_RSP ||
-        !crsp->success) {
-        goto out_close;
-    }
-    uint16_t session_id = crsp->session_id;
+    int rx_len;
+    uint16_t session_id = 0;
+    int connected = 0;
 
-    /* 2. Send transparent BF1B_CMD_USER_EXT */
+    /*
+     * Kernel only has 2 ctl sessions. kill -9 / crashed clients leave them
+     * occupied forever. Clear stale slots, then connect (retry once).
+     */
+    for (int attempt = 0; attempt < 2 && !connected; attempt++) {
+        if (attempt == 1) {
+            ctl_port_msg_hdr_t all;
+            memset(&all, 0, sizeof(all));
+            memcpy(all.magic, CTL_PORT_MSG_MAGIC, 8);
+            all.type = CTL_PORT_MSG_DISCONNECT_ALL_REQ;
+            all.length = sizeof(all);
+            if (nl_send_buf(fd, my_pid, &all, sizeof(all)) == 0)
+                (void)nl_recv_buf(fd, rx_buf, sizeof(rx_buf), 500);
+        }
+
+        ctl_port_msg_hdr_t conn_req;
+        memset(&conn_req, 0, sizeof(conn_req));
+        memcpy(conn_req.magic, CTL_PORT_MSG_MAGIC, 8);
+        conn_req.type = CTL_PORT_MSG_CONNECT_REQ;
+        conn_req.length = sizeof(conn_req);
+
+        if (nl_send_buf(fd, my_pid, &conn_req, sizeof(conn_req)) != 0)
+            goto out_close;
+
+        rx_len = nl_recv_buf(fd, rx_buf, sizeof(rx_buf), timeout_ms);
+        if (rx_len < (int)sizeof(ctl_port_msg_conn_rsp_t))
+            goto out_close;
+        ctl_port_msg_conn_rsp_t *crsp = (ctl_port_msg_conn_rsp_t *)rx_buf;
+        if (memcmp(crsp->hdr.magic, CTL_PORT_MSG_MAGIC, 8) != 0 ||
+            crsp->hdr.type != CTL_PORT_MSG_CONNECT_RSP)
+            goto out_close;
+        if (!crsp->success)
+            continue;
+        session_id = crsp->session_id;
+        connected = 1;
+    }
+    if (!connected)
+        goto out_close;
+
     uint8_t tx_buf[sizeof(ctl_port_msg_hdr_t) + sizeof(rnm_base_msg_t) + 512];
     size_t rnm_total = sizeof(rnm_base_msg_t) + req_len;
     size_t ctl_total = sizeof(ctl_port_msg_hdr_t) + rnm_total;
@@ -167,29 +195,27 @@ int m1s_xram_user_ext(const void *req, size_t req_len,
     rnm_base_msg_t *rnm = (rnm_base_msg_t *)(tx_buf + sizeof(ctl_port_msg_hdr_t));
     memset(rnm, 0, sizeof(*rnm));
     uint16_t my_msg_id = ++g_msg_seq;
-    rnm->cmd = BF1B_CMD_USER_EXT;
+    rnm->cmd = cmd;
     rnm->flags = 0;
     rnm->session_id = session_id;
     rnm->msg_id = my_msg_id;
-    memcpy(tx_buf + sizeof(ctl_port_msg_hdr_t) + sizeof(rnm_base_msg_t), req, req_len);
+    if (req_len)
+        memcpy(tx_buf + sizeof(ctl_port_msg_hdr_t) + sizeof(rnm_base_msg_t), req, req_len);
 
-    if (nl_send_buf(fd, my_pid, tx_buf, ctl_total) != 0) {
+    if (nl_send_buf(fd, my_pid, tx_buf, ctl_total) != 0)
         goto out_disc;
-    }
 
-    /* 3. Wait for matching ACK (skip unrelated async events if any) */
     for (int tries = 0; tries < 8; tries++) {
         rx_len = nl_recv_buf(fd, rx_buf, sizeof(rx_buf), timeout_ms);
-        if (rx_len < (int)sizeof(ctl_port_msg_hdr_t)) {
+        if (rx_len < (int)sizeof(ctl_port_msg_hdr_t))
             break;
-        }
         ctl_port_msg_hdr_t *rh = (ctl_port_msg_hdr_t *)rx_buf;
         if (memcmp(rh->magic, CTL_PORT_MSG_MAGIC, 8) != 0) continue;
         if (rh->type != CTL_PORT_MSG_TRANSPARENT_DEVICE2HOST) continue;
         if (rx_len < (int)(sizeof(ctl_port_msg_hdr_t) + sizeof(rnm_base_msg_t))) continue;
 
         rnm_base_msg_t *rr = (rnm_base_msg_t *)(rx_buf + sizeof(ctl_port_msg_hdr_t));
-        if (rr->cmd != BF1B_CMD_USER_EXT) continue;
+        if (rr->cmd != cmd) continue;
         if (!(rr->flags & RNM_MSG_FLAG_ACK)) continue;
         if (rr->msg_id_replying != my_msg_id) continue;
 
@@ -215,15 +241,54 @@ out_disc:
         memcpy(disc_req.magic, CTL_PORT_MSG_MAGIC, 8);
         disc_req.type = CTL_PORT_MSG_DISCONNECT_REQ;
         disc_req.length = sizeof(disc_req);
-        if (nl_send_buf(fd, my_pid, &disc_req, sizeof(disc_req)) == 0) {
+        if (nl_send_buf(fd, my_pid, &disc_req, sizeof(disc_req)) == 0)
             (void)nl_recv_buf(fd, rx_buf, sizeof(rx_buf), 300);
-        }
     }
 
 out_close:
     close(fd);
     pthread_mutex_unlock(&g_nl_mutex);
     return ret;
+}
+
+int m1s_xram_user_ext(const void *req, size_t req_len,
+                      void *rsp, size_t *rsp_len, int timeout_ms)
+{
+    if (!req || req_len == 0)
+        return -1;
+    return m1s_xram_rnm_xfer(BF1B_CMD_USER_EXT, req, req_len, rsp, rsp_len, timeout_ms);
+}
+
+int m1s_xram_get_sta_ssid(char *ssid, size_t ssid_len, int *rssi_out)
+{
+    struct __attribute__((packed)) {
+        uint8_t link_status;
+        uint8_t bssid[6];
+        uint8_t ssid[33];
+        uint8_t channel;
+        int8_t rssi;
+        uint8_t auth_mode;
+        uint8_t cipher;
+    } rec;
+    size_t rlen = sizeof(rec);
+
+    if (ssid && ssid_len > 0)
+        ssid[0] = '\0';
+    if (rssi_out)
+        *rssi_out = 0;
+
+    if (m1s_xram_rnm_xfer(BF1B_CMD_STA_GET_LINK_STATUS, NULL, 0, &rec, &rlen, 2000) != 0)
+        return -1;
+    if (rlen < sizeof(rec) || rec.link_status != BF1B_WIFI_LINK_STATUS_UP)
+        return -1;
+
+    if (ssid && ssid_len > 0) {
+        rec.ssid[sizeof(rec.ssid) - 1] = '\0';
+        snprintf(ssid, ssid_len, "%s", (char *)rec.ssid);
+    }
+    if (rssi_out)
+        *rssi_out = rec.rssi;
+    return (ssid && ssid[0]) ? 0 : -1;
 }
 
 int m1s_xram_wifi_save(const char *ssid, const char *pwd, uint8_t auto_connect)
@@ -380,9 +445,10 @@ static bool g_e907_ver_started = false;
 static void *e907_ver_worker(void *arg)
 {
     (void)arg;
-    /* Give xram_net & wifi_mgr a moment to settle at boot, then query up to 5 times */
-    for (int i = 0; i < 5; i++) {
-        if (i > 0) sleep(2);
+    /* xram_net needs a moment; keep trying — UI polls until cache is non-empty */
+    for (int i = 0; i < 15; i++) {
+        if (i > 0)
+            sleep(1);
         m1s_ext_info_rsp_t info;
         if (m1s_xram_get_info(&info) == 0 && info.fw_version[0] != '\0') {
             pthread_mutex_lock(&g_e907_ver_mutex);
@@ -391,6 +457,9 @@ static void *e907_ver_worker(void *arg)
             return NULL;
         }
     }
+    pthread_mutex_lock(&g_e907_ver_mutex);
+    g_e907_ver_started = false; /* allow another UI-triggered retry later */
+    pthread_mutex_unlock(&g_e907_ver_mutex);
     return NULL;
 }
 

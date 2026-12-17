@@ -11,8 +11,8 @@ LDFLAGS   := -march=rv64gcxthead -mabi=lp64d -lpthread
 
 all: $(TARGET)
 
-$(TARGET): main.c isp_loop.c isp_loop.h ov2685_regs.h bflb_cam.h bflb_h264.h
-	$(CC) $(CFLAGS) -o $@ main.c isp_loop.c $(LDFLAGS)
+$(TARGET): main.c ov2685_regs.h bflb_cam.h bflb_h264.h
+	$(CC) $(CFLAGS) -o $@ main.c $(LDFLAGS)
 	$(STRIP) $@
 	@ls -lh $@
 

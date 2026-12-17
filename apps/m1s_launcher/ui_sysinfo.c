@@ -36,6 +36,16 @@ void ui_sysinfo_refresh(void)
     unsigned long free_kb  = (si.freeram  * si.mem_unit) / 1024;
     unsigned long used_kb  = total_kb > free_kb ? (total_kb - free_kb) : 0;
 
+    char wifi_line[96];
+    if (wst.state == WIFI_STATE_CONNECTED || wst.ip_addr[0] != '\0') {
+        if (wst.connected_ssid[0])
+            snprintf(wifi_line, sizeof(wifi_line), "%s", wst.connected_ssid);
+        else
+            snprintf(wifi_line, sizeof(wifi_line), "Connected");
+    } else {
+        snprintf(wifi_line, sizeof(wifi_line), "Not connected");
+    }
+
     char buf[512];
     snprintf(buf, sizeof(buf),
              "C906 FW:  v%s\n"
@@ -47,11 +57,11 @@ void ui_sysinfo_refresh(void)
              "IP Addr:  %s",
              g_sys_c906_ver[0] ? g_sys_c906_ver : M1S_C906_FW_VERSION,
              g_sys_e907_ver[0] ? "v" : "",
-             g_sys_e907_ver[0] ? g_sys_e907_ver : "N/A",
+             g_sys_e907_ver[0] ? g_sys_e907_ver : "...",
              u.sysname, u.release, u.machine,
              si.uptime / 60, si.uptime % 60,
              used_kb, total_kb, free_kb,
-             wst.connected_ssid[0] ? wst.connected_ssid : "Not connected",
+             wifi_line,
              wst.ip_addr[0] ? wst.ip_addr : "N/A");
 
     lv_label_set_text(g_info_lbl, buf);

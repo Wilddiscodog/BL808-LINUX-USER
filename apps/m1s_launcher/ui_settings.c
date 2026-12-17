@@ -1,5 +1,4 @@
 #include "ui_app.h"
-#include "ui_isp.h"
 #include "wifi_mgr.h"
 #include "hal_linux.h"
 #include "m1s_xram_ctl.h"
@@ -27,14 +26,12 @@ static lv_obj_t *g_panel_wifi = NULL;
 static lv_obj_t *g_panel_disp = NULL;
 static lv_obj_t *g_panel_ota = NULL;
 static lv_obj_t *g_panel_stream = NULL;
-static lv_obj_t *g_panel_isp = NULL;
 static lv_obj_t *g_panel_about = NULL;
 
 static lv_obj_t *g_nav_wifi_btn = NULL;
 static lv_obj_t *g_nav_disp_btn = NULL;
 static lv_obj_t *g_nav_ota_btn = NULL;
 static lv_obj_t *g_nav_stream_btn = NULL;
-static lv_obj_t *g_nav_isp_btn = NULL;
 static lv_obj_t *g_nav_about_btn = NULL;
 
 /* Stream panel widgets */
@@ -646,7 +643,7 @@ typedef struct {
 } stream_svc_t;
 
 static stream_svc_t g_svc_mjpeg = { "-h 8081 -r 0",  STREAM_MJPEG_PID, NULL, false, 0 };
-/* Desktop RTSP removed: camera RTSP is m1s_cam_stream; screen keeps HTTP MJPEG only. */
+/* Screen keeps HTTP MJPEG only; camera device is for other apps (no built-in RTSP). */
 
 static pid_t stream_read_pid(const char *path)
 {
@@ -750,16 +747,12 @@ static void select_tab(int tab)
     lv_obj_add_flag(g_panel_disp, LV_OBJ_FLAG_HIDDEN);
     lv_obj_add_flag(g_panel_ota, LV_OBJ_FLAG_HIDDEN);
     lv_obj_add_flag(g_panel_stream, LV_OBJ_FLAG_HIDDEN);
-    if (g_panel_isp)
-        lv_obj_add_flag(g_panel_isp, LV_OBJ_FLAG_HIDDEN);
     lv_obj_add_flag(g_panel_about, LV_OBJ_FLAG_HIDDEN);
 
     lv_obj_set_style_bg_color(g_nav_wifi_btn, lv_color_hex(0x334155), 0);
     lv_obj_set_style_bg_color(g_nav_disp_btn, lv_color_hex(0x334155), 0);
     lv_obj_set_style_bg_color(g_nav_ota_btn, lv_color_hex(0x334155), 0);
     lv_obj_set_style_bg_color(g_nav_stream_btn, lv_color_hex(0x334155), 0);
-    if (g_nav_isp_btn)
-        lv_obj_set_style_bg_color(g_nav_isp_btn, lv_color_hex(0x334155), 0);
     lv_obj_set_style_bg_color(g_nav_about_btn, lv_color_hex(0x334155), 0);
 
     if (tab == 0) {
@@ -778,12 +771,6 @@ static void select_tab(int tab)
         wifi_status_t st;
         wifi_mgr_get_status(&st);
         sync_stream_status(&st);
-    } else if (tab == 4) {
-        if (g_panel_isp)
-            lv_obj_clear_flag(g_panel_isp, LV_OBJ_FLAG_HIDDEN);
-        if (g_nav_isp_btn)
-            lv_obj_set_style_bg_color(g_nav_isp_btn, lv_color_hex(0x2563EB), 0);
-        ui_isp_refresh();
     } else {
         lv_obj_clear_flag(g_panel_about, LV_OBJ_FLAG_HIDDEN);
         lv_obj_set_style_bg_color(g_nav_about_btn, lv_color_hex(0x2563EB), 0);
@@ -794,8 +781,7 @@ static void nav_wifi_cb(lv_event_t *e)   { (void)e; select_tab(0); }
 static void nav_disp_cb(lv_event_t *e)   { (void)e; select_tab(1); }
 static void nav_ota_cb(lv_event_t *e)    { (void)e; select_tab(2); }
 static void nav_stream_cb(lv_event_t *e) { (void)e; select_tab(3); }
-static void nav_isp_cb(lv_event_t *e)    { (void)e; select_tab(4); }
-static void nav_about_cb(lv_event_t *e)  { (void)e; select_tab(5); }
+static void nav_about_cb(lv_event_t *e)  { (void)e; select_tab(4); }
 
 void ui_settings_sync_wifi(void)
 {
@@ -932,14 +918,6 @@ lv_obj_t *ui_settings_create(lv_obj_t *parent)
     lv_obj_t *lstream = lv_label_create(g_nav_stream_btn);
     lv_label_set_text(lstream, LV_SYMBOL_VIDEO "  Stream");
     lv_obj_align(lstream, LV_ALIGN_LEFT_MID, 6, 0);
-
-    g_nav_isp_btn = lv_btn_create(sidebar);
-    lv_obj_set_size(g_nav_isp_btn, LV_PCT(100), 46);
-    lv_obj_set_style_bg_color(g_nav_isp_btn, lv_color_hex(0x334155), 0);
-    lv_obj_add_event_cb(g_nav_isp_btn, nav_isp_cb, LV_EVENT_CLICKED, NULL);
-    lv_obj_t *lisp = lv_label_create(g_nav_isp_btn);
-    lv_label_set_text(lisp, LV_SYMBOL_IMAGE "  ISP");
-    lv_obj_align(lisp, LV_ALIGN_LEFT_MID, 6, 0);
 
     g_nav_about_btn = lv_btn_create(sidebar);
     lv_obj_set_size(g_nav_about_btn, LV_PCT(100), 46);
@@ -1369,17 +1347,14 @@ lv_obj_t *ui_settings_create(lv_obj_t *parent)
     lv_obj_set_style_bg_color(g_svc_mjpeg.sw, lv_color_hex(0x2563EB), LV_PART_INDICATOR | LV_STATE_CHECKED);
     lv_obj_add_event_cb(g_svc_mjpeg.sw, stream_switch_cb, LV_EVENT_VALUE_CHANGED, &g_svc_mjpeg);
 
-    /* Desktop RTSP removed — use m1s_cam_stream for camera H.264 RTSP. */
+    /* No built-in camera RTSP; /dev/bflb_cam left for other apps. */
     lv_obj_t *hint_cam = lv_label_create(card_st);
-    lv_label_set_text(hint_cam, "Camera RTSP: m1s_cam_stream  (rtsp://ip:8554/cam)");
+    lv_label_set_text(hint_cam, "Camera: /dev/bflb_cam (other apps; no built-in RTSP)");
     lv_obj_set_style_text_font(hint_cam, &lv_font_montserrat_14, 0);
     lv_obj_set_style_text_color(hint_cam, lv_color_hex(0x64748B), 0);
     lv_obj_align(hint_cam, LV_ALIGN_TOP_LEFT, 0, 148);
 
-    /* ================= Panel 5: ISP / Picture ================= */
-    g_panel_isp = ui_isp_create_panel(page);
-
-    /* ================= Panel 6: About ================= */
+    /* ================= Panel 5: About ================= */
     g_panel_about = lv_obj_create(page);
     lv_obj_remove_style_all(g_panel_about);
     lv_obj_set_pos(g_panel_about, 180, 0);

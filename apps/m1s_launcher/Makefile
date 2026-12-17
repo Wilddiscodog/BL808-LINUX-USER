@@ -14,7 +14,7 @@ CFLAGS := -O2 -march=rv64gcxthead -mabi=lp64d -Wall -Wextra -Wno-unused-paramete
 TOOL_CFLAGS := -O2 -march=rv64gcxthead -mabi=lp64d -Wall -Wextra -Wno-unused-parameter -I.
 LDFLAGS := -march=rv64gcxthead -mabi=lp64d -lpthread
 
-APP_SRCS := main.c hal_linux.c m1s_xram_ctl.c wifi_mgr.c ui_home.c ui_settings.c ui_isp.c ui_sysinfo.c ui_storage.c ui_touchtest.c
+APP_SRCS := main.c hal_linux.c m1s_xram_ctl.c wifi_mgr.c ui_home.c ui_settings.c ui_sysinfo.c ui_storage.c ui_touchtest.c
 
 LVGL_SRCS := $(shell find $(LVGL_DIR)/src -name "*.c")
 

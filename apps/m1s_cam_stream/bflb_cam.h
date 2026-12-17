@@ -9,11 +9,10 @@
 
 /*
  * Hardware NV12 capture:
- *   Default ISP path (module_param isp_mode=1):
- *     CSI RAW10 → DVP_TSRC0 → DSP2 ISP → Scaler A (DSP2_OUTPUT) →
- *     OSD A → YUV Adjust A → YUV420_0 → CAM0/CAM1.
- *   Bypass (isp_mode=0): Scaler A (DSP2_INPUT) skips Bayer ISP.
- * Default sensor window: 1280×720 RAW10 → 1280×720 NV12.
+ *   Default (module_param isp_mode=0): CSI YUV → DVP_TSRC0 →
+ *     Scaler A (DSP2_INPUT) → OSD A → YUV Adjust A → YUV420_0 → CAM0/CAM1.
+ *   Optional (isp_mode=1): CSI RAW10 → DSP2 ISP → Scaler A (DSP2_OUTPUT) → …
+ * Default sensor window: 1600×1200 YUV422 → 1280×720 NV12.
  *
  * mmap layout (two DMA rings, contiguous):
  *   [Y0][Y1]...[Yn-1][UV0][UV1]...[UVn-1]
@@ -24,8 +23,8 @@
  * RAW+DSP2 path is active, also DSP2 YUVC brightness/contrast (DSP2+0x34C).
  */
 struct bflb_cam_start {
-	__u32 src_width;	/* sensor width (default 1600; RAW path 1280) */
-	__u32 src_height;	/* sensor height (default 1200; RAW path 720) */
+	__u32 src_width;	/* sensor width (default 1600) */
+	__u32 src_height;	/* sensor height (default 1200) */
 	__u32 out_width;	/* scaled output width (default 1280) */
 	__u32 out_height;	/* scaled output height (default 720) */
 	__u32 buf_count;	/* number of frame buffers (2..4, default 2) */
@@ -60,15 +59,6 @@ struct bflb_cam_isp {
 	__u32 reserved;
 };
 
-struct bflb_cam_nr3d {
-	__u32 enable;
-	__u32 width;
-	__u32 height;
-	__u32 phys;
-	__u32 size;
-	__s32 status;
-};
-
 #define BFLB_CAM_IOC_START	_IOWR(BFLB_CAM_IOC_MAGIC, 1, struct bflb_cam_start)
 #define BFLB_CAM_IOC_STOP	_IO(BFLB_CAM_IOC_MAGIC, 2)
 #define BFLB_CAM_IOC_GET_FRAME	_IOWR(BFLB_CAM_IOC_MAGIC, 3, struct bflb_cam_frame)
@@ -76,6 +66,5 @@ struct bflb_cam_nr3d {
 #define BFLB_CAM_IOC_ENABLE	_IO(BFLB_CAM_IOC_MAGIC, 5)	/* CAM_Enable after sensor streams */
 #define BFLB_CAM_IOC_GET_ISP	_IOR(BFLB_CAM_IOC_MAGIC, 6, struct bflb_cam_isp)
 #define BFLB_CAM_IOC_SET_ISP	_IOW(BFLB_CAM_IOC_MAGIC, 7, struct bflb_cam_isp)
-#define BFLB_CAM_IOC_NR3D	_IOWR(BFLB_CAM_IOC_MAGIC, 8, struct bflb_cam_nr3d)
 
 #endif /* _UAPI_LINUX_BFLB_CAM_H */

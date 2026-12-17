@@ -2,10 +2,9 @@
 /*
  * Bouffalo Lab BL808 MIPI CSI-2 camera capture (/dev/bflb_cam).
  *
- * Default (isp_mode=1): CSI RAW10 → DVP_TSRC0 → DSP2 ISP → Scaler A
- *   (input=DSP2_OUTPUT) → OSD A → YUV Adjust A → YUV420_0 → CAM0/CAM1 NV12.
- * Bypass (isp_mode=0): CSI YUV → DVP_TSRC0 → Scaler A (DSP2_INPUT) → OSD →
+ * Default (isp_mode=0): CSI YUV → DVP_TSRC0 → Scaler A (DSP2_INPUT) → OSD →
  *   Adjust → NV12 (no on-chip Bayer ISP).
+ * Optional (isp_mode=1): CSI RAW10 → DSP2 ISP → Scaler A (DSP2_OUTPUT) → …
  *
  * Hardware OSD (OSD_A blend layer0) draws datetime in the top-right corner.
  * Buffers are allocated on START and freed on STOP / close().
@@ -36,17 +35,9 @@
 #define BFLB_CAM0_BASE		0x30012000UL	/* DVP2AXI A: Y */
 #define BFLB_CAM1_BASE		0x30012100UL	/* DVP2AXI B: UV */
 #define BFLB_DVP_TSRC0_BASE	0x30012800UL
-#define BFLB_AXI_CTRL_NR3D_BASE	0x30012a00UL	/* DSP2 3DNR AXI frame buf */
 #define BFLB_OSD_A_BASE		0x30013000UL	/* OSD A (4 blend + draw) */
 #define BFLB_CSI0_BASE		0x3001a000UL
 
-/*
- * 3DNR ref frame lives in the OTA PSRAM staging window (mutually exclusive
- * with OTA). System RAM is too tight (~3–4MB avail while streaming) for
- * 1600×1200×2 ≈ 3.84MB dma_alloc. Layout: low_load OTA @ 0x53200000.
- */
-#define NR3D_FB_PHYS		0x53200000UL
-#define NR3D_FB_MAX		(4U * 1024U * 1024U)
 
 #define BFLB_GLB_BASE		0x20000000UL
 #define GLB_LDO15CIS		0x6c8
@@ -84,25 +75,8 @@
 #define DSP2_MIDDLE_AWB_BGB_GAIN	0x294
 #define DSP2_MIDDLE_AE_COEFF		0x2CC
 #define DSP2_BLBACK_YUVC_A		0x34C
-#define DSP2_BLBACK_DNR_A		0x354
 #define DSP2_BLBACK_DNR_B		0x358
 
-/* AXI_CTRL_NR3D registers (relative to BFLB_AXI_CTRL_NR3D_BASE) */
-#define AXI_NR_CONTROL			0x00
-#define AXI_NR_HADDR_START		0x04
-#define AXI_NR_MEMORY_BURST_COUNT	0x08
-#define AXI_NR_HSYNC_CONTROL		0x0C
-#define AXI_NR_VSYNC_CONTROL		0x10
-#define AXI_NR_STATUS			0x14
-#define AXI_NR_EN			BIT(0)
-#define AXI_NR_DRAIN_CLR		BIT(1)
-#define AXI_NR_OVERFLOW_CLR		BIT(2)
-#define AXI_NR_XLEN_SHIFT		4
-/* Matches DSP2_3DNR_BURST_TYPE_INCR64 (enum gap: INCR32=5, INCR64=6) */
-#define AXI_NR_BURST_INCR64		6U
-#define AXI_NR_INCR64_UNIT		512U
-
-#define MM_GLB_SWRST_NR3D_CTRL		BIT(4)
 
 #define DSP2_SYNC_MODE_VBLANK_NO_TOGGLE	3U
 /* Upstream B0+/NEW_ARCH 10-bit: DVP[0:9], not A0's 0xFFC */
@@ -226,7 +200,6 @@ struct bflb_cam_dev {
 	void __iomem *cam_y;	/* CAM0 */
 	void __iomem *cam_uv;	/* CAM1 */
 	void __iomem *dtsrc0;
-	void __iomem *axi_nr3d;	/* AXI_CTRL_NR3D @ 0x30012a00 */
 	void __iomem *osd_a;	/* OSD A blend/draw */
 	void __iomem *csi0;
 	bool isp_on;		/* RAW10 + DSP2 ISP active this session */
@@ -250,14 +223,6 @@ struct bflb_cam_dev {
 	bool running;
 	unsigned int open_count;
 
-	/* DSP2 3DNR reference frame (YUV422 W*H*2) */
-	void __iomem *nr3d_vaddr;
-	dma_addr_t nr3d_paddr;
-	size_t nr3d_size;
-	u32 nr3d_w;
-	u32 nr3d_h;
-	bool nr3d_on;
-	bool nr3d_psram;	/* true: ioremap OTA PSRAM; false: dma_alloc */
 
 	/* Hardware OSD blend layer0 — OEM BPP8ARGB text path */
 	void *osd_vaddr;
@@ -276,12 +241,12 @@ struct bflb_cam_dev {
 };
 
 /*
- * isp_mode=1 (default): CSI RAW10 → DSP2 ISP → Scaler(DSP2_OUTPUT).
- * isp_mode=0: YUV bypass Scaler(DSP2_INPUT). Also auto-on for 1280x720 src.
+ * isp_mode=0 (default): YUV bypass Scaler(DSP2_INPUT).
+ * isp_mode=1: CSI RAW10 → DSP2 ISP → Scaler(DSP2_OUTPUT).
  */
-static int isp_mode = 1;
+static int isp_mode;
 module_param(isp_mode, int, 0644);
-MODULE_PARM_DESC(isp_mode, "1=RAW+DSP2 ISP (default), 0=YUV bypass");
+MODULE_PARM_DESC(isp_mode, "0=YUV bypass (default), 1=RAW+DSP2 ISP");
 
 /* 8x8 glyphs used by hardware OSD bitmap (MSB = left). */
 static const u8 osd_font[128][8] = {
@@ -706,118 +671,6 @@ static void cam_disable(void __iomem *cam)
 	writel(v & ~BIT(0), cam + CAM_DVP2AXI_CONFIGUE);
 }
 
-static void cam_nr3d_hw_disable(struct bflb_cam_dev *c)
-{
-	u32 v;
-
-	if (!c->axi_nr3d)
-		return;
-	v = readl(c->axi_nr3d + AXI_NR_CONTROL);
-	writel(v & ~AXI_NR_EN, c->axi_nr3d + AXI_NR_CONTROL);
-	c->nr3d_on = false;
-}
-
-static void cam_nr3d_free(struct bflb_cam_dev *c)
-{
-	cam_nr3d_hw_disable(c);
-	if (!c->nr3d_vaddr)
-		return;
-	if (c->nr3d_psram)
-		iounmap(c->nr3d_vaddr);
-	else
-		dma_free_coherent(c->dev, c->nr3d_size,
-				  (void *)c->nr3d_vaddr, c->nr3d_paddr);
-	c->nr3d_vaddr = NULL;
-	c->nr3d_paddr = 0;
-	c->nr3d_size = 0;
-	c->nr3d_w = 0;
-	c->nr3d_h = 0;
-	c->nr3d_psram = false;
-}
-
-/*
- * Program AXI_CTRL_NR3D + DNR NR_HSIZE (upstream bl_dsp2_enable_3dnr).
- * Buffer: YUV422 packed, W*H*2, INCR64 burst.
- */
-static int cam_nr3d_enable(struct bflb_cam_dev *c, u32 width, u32 height)
-{
-	size_t need;
-	u32 v, burst_cnt;
-	void *cpu;
-
-	if (!c->axi_nr3d || !c->dsp2 || !c->mm_glb)
-		return -ENODEV;
-	if (width < 16 || height < 16 || width > 4096 || height > 4096)
-		return -EINVAL;
-
-	need = (size_t)width * height * 2U;
-	if (need > NR3D_FB_MAX || (need % AXI_NR_INCR64_UNIT))
-		return -EINVAL;
-
-	cam_nr3d_hw_disable(c);
-
-	/* Reuse existing buffer if size matches. */
-	if (c->nr3d_vaddr && c->nr3d_size < need)
-		cam_nr3d_free(c);
-
-	if (!c->nr3d_vaddr) {
-		/* Prefer OTA PSRAM carve-out — System RAM is usually too tight. */
-		c->nr3d_vaddr = ioremap_wc(NR3D_FB_PHYS, need);
-		if (c->nr3d_vaddr) {
-			c->nr3d_paddr = NR3D_FB_PHYS;
-			c->nr3d_size = need;
-			c->nr3d_psram = true;
-		} else {
-			cpu = dma_alloc_coherent(c->dev, need, &c->nr3d_paddr, GFP_KERNEL);
-			if (!cpu) {
-				dev_err(c->dev, "3DNR alloc %zu failed (psram+dma)\n", need);
-				return -ENOMEM;
-			}
-			c->nr3d_vaddr = (void __iomem *)cpu;
-			c->nr3d_size = need;
-			c->nr3d_psram = false;
-		}
-	}
-
-	c->nr3d_w = width;
-	c->nr3d_h = height;
-
-	/* Release SWRST_NR3D_CTRL if held. */
-	v = readl(c->mm_glb + MM_GLB_SW_RESET_DSP2_SUB);
-	if (v & MM_GLB_SWRST_NR3D_CTRL) {
-		writel(v & ~MM_GLB_SWRST_NR3D_CTRL, c->mm_glb + MM_GLB_SW_RESET_DSP2_SUB);
-		udelay(10);
-	}
-
-	/* DNR NR_HSIZE_PRE [23:8] = active width */
-	v = readl(c->dsp2 + DSP2_BLBACK_DNR_A);
-	v &= ~(0xffffU << 8);
-	v |= (width & 0xffffU) << 8;
-	writel(v, c->dsp2 + DSP2_BLBACK_DNR_A);
-
-	burst_cnt = (u32)(need / AXI_NR_INCR64_UNIT);
-	v = readl(c->axi_nr3d + AXI_NR_CONTROL);
-	v &= ~AXI_NR_EN;
-	v &= ~(0x7U << AXI_NR_XLEN_SHIFT);
-	v |= (AXI_NR_BURST_INCR64 << AXI_NR_XLEN_SHIFT);
-	v |= AXI_NR_DRAIN_CLR | AXI_NR_OVERFLOW_CLR;
-	writel(v, c->axi_nr3d + AXI_NR_CONTROL);
-
-	writel((u32)c->nr3d_paddr, c->axi_nr3d + AXI_NR_HADDR_START);
-	writel(burst_cnt, c->axi_nr3d + AXI_NR_MEMORY_BURST_COUNT);
-	/* hsync/vsync: start<<16 | end — upstream uses 0 .. width/height */
-	writel((0U << 16) | (width & 0xffffU), c->axi_nr3d + AXI_NR_HSYNC_CONTROL);
-	writel((0U << 16) | (height & 0xffffU), c->axi_nr3d + AXI_NR_VSYNC_CONTROL);
-
-	v = readl(c->axi_nr3d + AXI_NR_CONTROL);
-	writel(v | AXI_NR_EN, c->axi_nr3d + AXI_NR_CONTROL);
-	c->nr3d_on = true;
-
-	dev_info(c->dev, "3DNR AXI fb %ux%u phys=0x%08x size=%zu (%s)\n",
-		 width, height, (u32)c->nr3d_paddr, need,
-		 c->nr3d_psram ? "psram" : "dma");
-	return 0;
-}
 
 static void bflb_cam_hw_stop(struct bflb_cam_dev *c)
 {
@@ -828,8 +681,6 @@ static void bflb_cam_hw_stop(struct bflb_cam_dev *c)
 	cancel_delayed_work_sync(&c->osd_work);
 	if (c->osd_a)
 		osd_blend_ctrl(osd_blend0(c), false);
-
-	cam_nr3d_hw_disable(c);
 
 	cam_disable(c->cam_y);
 	cam_disable(c->cam_uv);
@@ -926,8 +777,8 @@ static int bflb_cam_hw_start(struct bflb_cam_dev *c, struct bflb_cam_start *req)
 	if ((out_w & 1) || (out_h & 1) || out_w < 16 || out_h < 16)
 		return -EINVAL;
 
-	/* Prefer ISP when module_param isp_mode=1, or when src is RAW 1280x720. */
-	use_isp = isp_mode || (src_w == ISP_TG_ACT_W && src_h == ISP_TG_ACT_H);
+	/* ISP only when explicitly requested — YUV 1600x1200 must not force ISP. */
+	use_isp = isp_mode != 0;
 
 	if (c->running)
 		bflb_cam_hw_stop(c);
@@ -1152,7 +1003,6 @@ static long bflb_cam_ioctl(struct file *file, unsigned int cmd, unsigned long ar
 	case BFLB_CAM_IOC_STOP:
 		bflb_cam_hw_stop(c);
 		bflb_cam_free_buf(c);
-		cam_nr3d_free(c);
 		break;
 	case BFLB_CAM_IOC_GET_FRAME: {
 		struct bflb_cam_frame fr;
@@ -1261,33 +1111,6 @@ static long bflb_cam_ioctl(struct file *file, unsigned int cmd, unsigned long ar
 		writel(v | BIT(0), c->cam_uv + CAM_DVP2AXI_CONFIGUE);
 		break;
 	}
-	case BFLB_CAM_IOC_NR3D: {
-		struct bflb_cam_nr3d nr;
-
-		if (copy_from_user(&nr, (void __user *)arg, sizeof(nr))) {
-			ret = -EFAULT;
-			break;
-		}
-		if (nr.enable) {
-			u32 w = nr.width ? nr.width : ISP_TG_ACT_W;
-			u32 h = nr.height ? nr.height : ISP_TG_ACT_H;
-
-			ret = cam_nr3d_enable(c, w, h);
-			nr.status = ret;
-			nr.width = w;
-			nr.height = h;
-			nr.phys = ret ? 0 : (u32)c->nr3d_paddr;
-			nr.size = ret ? 0 : (u32)c->nr3d_size;
-		} else {
-			cam_nr3d_free(c);
-			nr.status = 0;
-			nr.phys = 0;
-			nr.size = 0;
-		}
-		if (copy_to_user((void __user *)arg, &nr, sizeof(nr)))
-			ret = -EFAULT;
-		break;
-	}
 	default:
 		ret = -ENOTTY;
 		break;
@@ -1347,7 +1170,6 @@ static int bflb_cam_release(struct inode *inode, struct file *file)
 		if (c->running)
 			bflb_cam_hw_stop(c);
 		bflb_cam_free_buf(c);
-		cam_nr3d_free(c);
 		osd_free_buf(c);
 	}
 	mutex_unlock(&c->lock);
@@ -1384,12 +1206,10 @@ static int bflb_cam_probe(struct platform_device *pdev)
 	c->cam_y     = devm_ioremap(&pdev->dev, BFLB_CAM0_BASE, 0x100);
 	c->cam_uv    = devm_ioremap(&pdev->dev, BFLB_CAM1_BASE, 0x100);
 	c->dtsrc0    = devm_ioremap(&pdev->dev, BFLB_DVP_TSRC0_BASE, 0x100);
-	c->axi_nr3d  = devm_ioremap(&pdev->dev, BFLB_AXI_CTRL_NR3D_BASE, 0x100);
 	c->osd_a     = devm_ioremap(&pdev->dev, BFLB_OSD_A_BASE, 0x1000);
 	c->csi0      = devm_ioremap(&pdev->dev, BFLB_CSI0_BASE, 0x100);
 	if (!c->glb || !c->mm_misc || !c->mm_glb || !c->dsp2 || !c->dsp2_misc ||
-	    !c->cam_y || !c->cam_uv || !c->dtsrc0 || !c->axi_nr3d ||
-	    !c->osd_a || !c->csi0)
+	    !c->cam_y || !c->cam_uv || !c->dtsrc0 || !c->osd_a || !c->csi0)
 		return -ENOMEM;
 
 	cam_isp_init_defaults(c);
@@ -1404,7 +1224,7 @@ static int bflb_cam_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, c);
 	dev_info(&pdev->dev,
-		 "BL808 MIPI CSI-2 NV12+OSD_A+DSP2 ISP camera ready (/dev/bflb_cam, isp_mode=%d)\n",
+		 "BL808 MIPI CSI-2 NV12+OSD_A camera ready (/dev/bflb_cam, isp_mode=%d)\n",
 		 isp_mode);
 	return 0;
 }
@@ -1416,7 +1236,6 @@ static int bflb_cam_remove(struct platform_device *pdev)
 	if (c->running)
 		bflb_cam_hw_stop(c);
 	bflb_cam_free_buf(c);
-	cam_nr3d_free(c);
 	osd_free_buf(c);
 	misc_deregister(&c->miscdev);
 	return 0;

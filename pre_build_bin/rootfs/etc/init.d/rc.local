@@ -47,17 +47,13 @@ fi
 if [ -w /sys/class/graphics/fbcon/cursor_blink ]; then
     echo 0 > /sys/class/graphics/fbcon/cursor_blink
 fi
-# Keep /tmp off the tiny rootfs so RTSP logs don't ENOSPC.
+# Keep /tmp off the tiny rootfs so logs don't ENOSPC.
 grep -q ' /tmp ' /proc/mounts || mount -t tmpfs -o size=3072k,mode=1777 tmpfs /tmp 2>/dev/null
 
-# Camera RTSP first: reserve H.264/CAM coherent DMA before UI fragments buddy.
-# RAW10 1-lane + DSP2 ISP → 1280x720 H.264 (isp_mode=1).
+# Default YUV path for later camera apps (driver still mounts /dev/bflb_cam).
+# No built-in RTSP/H.264 encode in this product image.
 if [ -w /sys/module/bflb_cam/parameters/isp_mode ]; then
-    echo 1 > /sys/module/bflb_cam/parameters/isp_mode
-fi
-if [ -x /usr/bin/m1s_cam_stream ]; then
-    echo "Starting m1s_cam_stream (RTSP :8554/cam, 1-lane RAW+ISP)..."
-    /usr/bin/m1s_cam_stream -f 10 -p /tmp/m1s_cam_rtsp.pid >/tmp/cam_rtsp.log 2>&1 &
+    echo 0 > /sys/module/bflb_cam/parameters/isp_mode
 fi
 
 if [ -x /usr/bin/m1s_launcher ]; then

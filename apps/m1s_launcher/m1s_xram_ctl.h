@@ -99,6 +99,9 @@ typedef struct __attribute__((packed)) {
 int m1s_xram_user_ext(const void *req, size_t req_len,
                       void *rsp, size_t *rsp_len, int timeout_ms);
 
+/* Query live STA association (SSID/RSSI) via BF1B_CMD_STA_GET_LINK_STATUS. */
+int m1s_xram_get_sta_ssid(char *ssid, size_t ssid_len, int *rssi_out);
+
 /* Convenience helpers */
 int m1s_xram_wifi_save(const char *ssid, const char *pwd, uint8_t auto_connect);
 int m1s_xram_wifi_get(bool *valid, bool *auto_connect,
